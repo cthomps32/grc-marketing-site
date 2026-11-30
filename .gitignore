@@ -1,0 +1,32 @@
+# grc-marketing-site: what stays out of git (repo split, 2026-11-29; same rules as the project's first .gitignore)
+
+# Files waiting for Connor to delete
+**/_to_delete/
+
+# Sensitive data: never committed (CLAUDE.md hard rules)
+.env
+.env.*
+!.env.example
+customer-data/
+erp-extracts/
+**/.claude/settings.local.json
+
+# Python, Node and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+node_modules/
+*.partial
+
+# Office lock and temp files (a ~$ file means a workbook is open)
+~$*
+.~lock*
+*.tmp
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
