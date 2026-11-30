@@ -1,0 +1,1166 @@
+{
+ "netsuite": {
+  "items": [
+   {
+    "slot": 1,
+    "id": "SA-ADM-0001",
+    "shared": "SA-ADM-0001",
+    "type": "Sensitive Access",
+    "name": "Administer Users",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could grant themselves or others any role, including privileged roles, resulting in unauthorized access that bypasses every other control.",
+    "access": "Users can give login access, assign roles, set global permissions, and reset access for other users, on employee, vendor, customer, and partner records.",
+    "mit": "Approval of user access requests; periodic user access review and review of role assignment changes, by someone without this access. For the access itself: review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 2,
+    "id": "SA-ADM-0002",
+    "shared": "SA-ADM-0002",
+    "type": "Sensitive Access",
+    "name": "Administer Roles",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could add privileged permissions to a role or remove its restrictions, resulting in everyone holding that role gaining unauthorized access.",
+    "access": "Users can create and customize roles, change role permissions and restrictions, including in bulk, and compare roles.",
+    "mit": "Approval of role changes; periodic review of role permissions against the approved role design, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 3,
+    "id": "SA-CFG-0001",
+    "shared": "SA-CFG-0001",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Workflows",
+    "rank": "Critical",
+    "cycle": "CFG (IT: System Configuration)",
+    "risk": "A user could remove or change an approval step, a condition, or a field-setting action, or cancel running workflows, resulting in transactions that skip approval or carry values no one authorized on every record the workflow covers.",
+    "access": "Users can create and change SuiteFlow workflows, their states, transitions, conditions, and actions, and initiate, transition, or cancel running workflows in bulk.",
+    "mit": "Approval of new and changed workflows before release, with testing outside production; periodic review of workflow changes and bulk cancellations, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 4,
+    "id": "SA-DEV-0006",
+    "shared": "SA-DEV-0006",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Keys, Certificates, and API Secrets",
+    "rank": "Critical",
+    "cycle": "DEV (IT: Development and Integrations)",
+    "risk": "A user could replace, delete, or share a key, certificate, or stored secret that integrations and scripts use to connect or sign, resulting in files or data sent with credentials the company didn't approve, documents signed in its name, or broken bank and partner connections.",
+    "access": "Users can upload, change, and delete SSH keys, digital certificates, and API secrets, decide which employees and scripts can use them, and make secrets shareable with SuiteApps.",
+    "mit": "Approval of new and changed keys, certificates, and secrets; periodic review of credential changes and who can use each one, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 5,
+    "id": "SA-GEN-0003",
+    "shared": "SA-GEN-0003",
+    "type": "Sensitive Access",
+    "name": "Purge Archived Transactions",
+    "rank": "High",
+    "cycle": "GEN (General System Use)",
+    "risk": "A user could permanently remove transactions from the system, resulting in incomplete records, lost audit evidence, and understated or unsupported balances.",
+    "access": "Users can submit purges that delete transactions, such as archived ones, from the account.",
+    "mit": "Independent approval of each purge before it runs, against the company's retention policy; periodic review of purge submissions and deleted record logs, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 6,
+    "id": "SA-P2P-0001",
+    "shared": "SA-P2P-0001",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Master Data",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could create a fictitious vendor, change a real vendor's details, or give outsiders logins to the vendor self-service portal, resulting in payments to an unauthorized party, misstated payables, or an outside party given access to the account. Viewing the record alone exposes individual (1099) vendors' Tax IDs, often SSNs, resulting in a privacy breach and identity theft risk.",
+    "access": "Users can view, create, change, or inactivate vendors, including addresses, payment terms, and full Tax IDs (often SSNs for 1099 vendors), and give vendors Vendor Center (portal) logins.",
+    "mit": "Independent approval of new and changed vendors before first use; periodic review of vendor changes and Vendor Center logins against supporting documents, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 7,
+    "id": "SA-P2P-0002",
+    "shared": "SA-P2P-0002",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Banking Detail Master Data",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could redirect a vendor's electronic payments to an account they control, resulting in direct financial loss that may go unnoticed until the vendor chases payment.",
+    "access": "Users can add or change the bank account details used to pay vendors by EFT, on the vendor record or in Electronic Bank Payments entity bank records, which also hold employee and customer accounts.",
+    "mit": "Independent verification and approval of vendor bank detail changes before the next payment; periodic review of bank detail changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 8,
+    "id": "SA-P2P-0006",
+    "shared": "SA-P2P-0006",
+    "type": "Sensitive Access",
+    "name": "Process Vendor Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could release payments to the wrong party or a fraudulent vendor for unapproved amounts, resulting in direct financial loss.",
+    "access": "Users can pay vendor bills, write checks, record vendor prepayments, issue and pay tegata payable, and generate, roll back, reprocess, or recreate Electronic Bank Payments payment files.",
+    "mit": "Independent approval of payments before release; separate entry and approval access so no business user holds both; periodic review of payments made, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 9,
+    "id": "SA-TRE-0009",
+    "shared": "SA-TRE-0009",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Company Bank Details",
+    "rank": "Critical",
+    "cycle": "TRE (Treasury and Cash)",
+    "risk": "A user could change the company bank account that electronic payment and collection files name, resulting in customer collections sent to an account the company doesn't control, or payments drawn from the wrong account.",
+    "access": "Users can create and change Electronic Bank Payments company bank records, which hold the company's own bank account and routing numbers used in payment and direct debit files.",
+    "mit": "Independent approval of new and changed company bank records before use; periodic review of company bank records against bank statements and account agreements, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 10,
+    "id": "SA-R2R-0001",
+    "shared": "SA-R2R-0001",
+    "type": "Sensitive Access",
+    "name": "Record and Maintain Manual Journal Entries",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could post unsupported or incorrect entries, such as entries that overstate assets, reverse accrued liabilities, or move expenses between periods, resulting in misstated financial statements or a theft concealed in the ledger.",
+    "access": "Users can create and change journal entries, including intercompany, book-specific, and statistical entries.",
+    "mit": "Independent approval of journal entries before they post, with entry and approval access separated so no business user holds both; periodic review of manual entries and their support, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 11,
+    "id": "SA-R2R-0003",
+    "shared": "SA-R2R-0003",
+    "type": "Sensitive Access",
+    "name": "Manage Accounting Periods",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could reopen or unlock a closed or locked period, or shift period boundaries, resulting in changes to results after they were closed and reported, such as late entries that understate liabilities or overstate assets at period end.",
+    "access": "Users can set up fiscal calendars and accounting periods, lock, close, and reopen periods, and close the year.",
+    "mit": "Independent approval of period reopens and calendar changes; periodic review of period status changes and of entries posted after a reopen, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 12,
+    "id": "SA-H2R-0001",
+    "shared": "SA-H2R-0001",
+    "type": "Sensitive Access",
+    "name": "View and Maintain Employee SSNs and Government IDs",
+    "rank": "Critical",
+    "cycle": "H2R (Hire to Retire)",
+    "risk": "A user could view, change, or extract employee Social Security numbers and other government ID numbers, resulting in identity theft, a reportable privacy breach, and regulatory penalties.",
+    "access": "Users can view and change employee SSNs, unmasked only at Full, and passport, driver's license, and other government ID numbers; Basic IDs show only at Full, Advanced IDs open at View.",
+    "mit": "Access limited to roles that need it; periodic review of who holds this access and of employee data exports, by someone without this access. For the access itself: review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 13,
+    "id": "SOD-P2P-0001",
+    "shared": "SOD-P2P-0001",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Process Vendor Payments",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor, or change a real vendor's name and address to their own, and then pay it directly by check or bill payment, resulting in theft of company funds. The vendor record makes the payment look legitimate, so it passes as routine. The conflict defeats independent vendor approval: the person who sets up the payee is the one who pays it.",
+    "mit": "Approval of new and changed vendors before first use; independent approval of payment runs; periodic review of payments to new or recently changed vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 14,
+    "id": "SOD-P2P-0002",
+    "shared": "SOD-P2P-0002",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could change a real vendor's bank account to one they control and then release the vendor's next payment, resulting in theft of funds meant for that vendor. The loss often surfaces only when the vendor chases the unpaid invoice, after the money is gone. The conflict defeats independent verification of bank changes before money is sent.",
+    "mit": "Independent verification of vendor bank detail changes before the next payment; independent approval of payment runs; periodic review of payments made soon after a bank detail change, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Banking Detail Master Data",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 15,
+    "id": "SOD-P2P-0003",
+    "shared": "SOD-P2P-0003",
+    "type": "SoD",
+    "name": "Record and Maintain AP Invoices / Vendor Bills vs Process Vendor Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could enter a false, duplicate, or inflated invoice and pay it themselves, resulting in improper payments and overstated payables and expenses. Each bill and payment looks normal on its own. The conflict defeats an independent person releasing payment for the bills AP enters.",
+    "mit": "Approval of vendor bills; independent approval of payment runs; periodic review for duplicate or unusual payments, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain AP Invoices / Vendor Bills",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 16,
+    "id": "SOD-P2P-0004",
+    "shared": "SOD-P2P-0004",
+    "type": "SoD",
+    "name": "Record and Maintain Purchase Orders vs Record and Maintain Goods and Services Receipts vs Record and Maintain AP Invoices / Vendor Bills",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could order goods for personal use or from a vendor they are connected to, confirm the goods were received, and record the invoice, resulting in the company paying for goods it never got and overstated inventory or expenses. The three-way match passes because the same person controlled all three documents. The conflict defeats a match done by independent people.",
+    "mit": "Approval of purchase orders; approval of vendor bills; periodic review of purchases where the same person ordered, received, and recorded the bill, by someone who holds none of the sides.",
+    "sides": [
+     "Record and Maintain Purchase Orders",
+     "Record and Maintain Goods and Services Receipts",
+     "Record and Maintain AP Invoices / Vendor Bills"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 17,
+    "id": "SOD-P2P-0005",
+    "shared": "SOD-P2P-0005",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Record and Maintain AP Invoices / Vendor Bills",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor and enter invoices for it, resulting in false bills paid in the next payment run and expenses recorded for services never provided. The bills look routine because the vendor is on file. The conflict defeats independent vendor approval before bills can be entered against a vendor.",
+    "mit": "Approval of new and changed vendors before first use; approval of vendor bills; periodic review of spend with new vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Record and Maintain AP Invoices / Vendor Bills"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 18,
+    "id": "SOD-ADM-0001",
+    "shared": "SOD-ADM-0001",
+    "type": "SoD",
+    "name": "Administer Users vs Administer Roles",
+    "rank": "High",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could build a role with any permissions and assign it to any user, including themselves, resulting in unrestricted access across the system that looks like normal, approved role design. The conflict defeats separating role design from role assignment.",
+    "mit": "Approval of user access and role changes; periodic review of both change logs and a periodic user access review, by someone who holds neither side.",
+    "sides": [
+     "Administer Users",
+     "Administer Roles"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 19,
+    "id": "SOD-R2R-0001",
+    "shared": "SOD-R2R-0001",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries vs Approve Journal Entries",
+    "rank": "Critical",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could post and approve their own journal entries, resulting in material misstatement, such as overstated revenue or assets, understated expenses or liabilities, or a theft covered up elsewhere in the ledger. A self-approved entry looks like any other approved entry. Where journal approval is required, the conflict defeats it.",
+    "mit": "Independent approval of journal entries; periodic review of journal entries the same person created and approved, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries",
+     "Approve Journal Entries"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 20,
+    "id": "SOD-R2R-0002",
+    "shared": "SOD-R2R-0002",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries vs Manage Accounting Periods",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could reopen or unlock a closed period, post an entry into it, and close it again, resulting in changes to results already reported, such as late entries that understate period-end liabilities. The conflict defeats the period lock: the same person can unlock a period and post into it.",
+    "mit": "Independent approval of period reopens and of journal entries; periodic review of entries posted after period lock or close, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries",
+     "Manage Accounting Periods"
+    ],
+    "standin": false
+   }
+  ],
+  "n_sa": 400,
+  "n_sod": 328
+ },
+ "sap-concur": {
+  "items": [
+   {
+    "slot": 1,
+    "id": "SA-ADM-0001",
+    "shared": "SA-ADM-0001",
+    "type": "Sensitive Access",
+    "name": "Administer Users",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could grant themselves or others any role, including privileged roles, resulting in unauthorized access that bypasses every other control.",
+    "access": "Users can open User Permissions and grant any role on the Expense, Invoice, and Request tabs to users in their groups; the Travel tab's Permission Administrator comes with it.",
+    "mit": "Approval of role assignments before they are made; periodic user access review and review of role assignment changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 2,
+    "id": "SA-ADM-0002",
+    "shared": "SA-ADM-0002",
+    "type": "Sensitive Access",
+    "name": "Administer Roles",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could add privileged permissions to a role or remove its restrictions, resulting in everyone holding that role gaining unauthorized access.",
+    "access": "Users can build and change what roles grant. The software provider reserves the role for its own staff, with few exceptions.",
+    "mit": "Approval of role changes; periodic review of role contents against the approved role design, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 3,
+    "id": "SA-CFG-0001",
+    "shared": "SA-CFG-0001",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Workflows / Configuration Administration",
+    "rank": "Critical",
+    "cycle": "CFG (IT: System Configuration)",
+    "risk": "A user could remove or change an approval step, a condition, or a field-setting action, or cancel running workflows, resulting in transactions that skip approval or carry values no one authorized on every record the workflow covers.",
+    "access": "Users can fully manage group configurations, policies, forms, validations, expense types, audit rules, and the report, invoice, request, and authorized approver workflows; two roles are custom or no longer supported.",
+    "mit": "Approval of configuration and workflow changes before release, with testing outside production; periodic review of the configuration change log, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 4,
+    "id": "SA-DEV-0006",
+    "shared": "SA-DEV-0006",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Keys, Certificates, and API Secrets / Profile Sync Passwords",
+    "rank": "Critical",
+    "cycle": "DEV (IT: Development and Integrations)",
+    "risk": "A user could replace, delete, or share a key, certificate, or stored secret that integrations and scripts use to connect or sign, resulting in files or data sent with credentials the company didn't approve, documents signed in its name, or broken bank and partner connections.",
+    "access": "Users can update and retrieve the passwords stored on the Profile Sync Configuration page.",
+    "mit": "Approval of integration password changes; periodic review of who can retrieve them and of password changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 5,
+    "id": "SA-GEN-0003",
+    "shared": "SA-GEN-0003",
+    "type": "Sensitive Access",
+    "name": "Purge Archived Transactions / Purge Users",
+    "rank": "High",
+    "cycle": "GEN (General System Use)",
+    "risk": "A user could permanently remove transactions from the system, resulting in incomplete records, lost audit evidence, and understated or unsupported balances.",
+    "access": "Users can set the company's data retention policy and hold or purge individual users, permanently removing their data.",
+    "mit": "Independent approval of each purge and policy change against the company's retention policy; periodic review of purged users, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 6,
+    "id": "SA-P2P-0001",
+    "shared": "SA-P2P-0001",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Master Data",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could create a fictitious vendor, change a real vendor's details, or give outsiders logins to the vendor self-service portal, resulting in payments to an unauthorized party, misstated payables, or an outside party given access to the account. Viewing the record alone exposes individual (1099) vendors' Tax IDs, often SSNs, resulting in a privacy breach and identity theft risk.",
+    "access": "Users can add, approve, change, and map vendors on the vendor master list and, where the invoice group allows it, enter vendors' bank details.",
+    "mit": "Independent approval of new and changed vendors, and of vendor bank details, before first use; periodic review of vendor changes against supporting documents, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 7,
+    "id": "SA-E2R-0027",
+    "shared": "SA-P2P-0002",
+    "type": "Sensitive Access",
+    "name": "Process Expense Reimbursement Payments / Expense Pay",
+    "rank": "Critical",
+    "cycle": "E2R (Expense to Reimburse)",
+    "risk": "A user could change the company accounts reimbursements are funded from, or how reimbursement batches are built and paid, resulting in payments diverted or sent twice and direct financial loss.",
+    "access": "Users can add, change, and delete Expense Pay funding accounts, batch configurations, card programs, and settings, and view batches, funding, payees, and employees' banking status.",
+    "mit": "Approval of funding account and batch configuration changes, with the bank's confirmation of new funding accounts; periodic review of reimbursement batches against approved reports, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": true
+   },
+   {
+    "slot": 8,
+    "id": "SA-P2P-0006",
+    "shared": "SA-P2P-0006",
+    "type": "Sensitive Access",
+    "name": "Process Vendor Payments / Invoice Pay",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could release payments to the wrong party or a fraudulent vendor for unapproved amounts, resulting in direct financial loss.",
+    "access": "Users can manage Invoice Pay batches and invoices scheduled for payment, define the checking and ACH funding accounts payments come from, and run imports and extracts, including vendor bank details.",
+    "mit": "Independent approval of payment batches before release; approval of funding account and vendor bank detail changes by someone without payment access; periodic review of payments against approved invoices, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 9,
+    "id": "SA-E2R-0028",
+    "shared": "SA-TRE-0009",
+    "type": "Sensitive Access",
+    "name": "View Expense Reimbursement Payments and Funding Accounts / Expense Pay",
+    "rank": "High",
+    "cycle": "E2R (Expense to Reimburse)",
+    "risk": "A user could see the company's funding accounts, payment batches, and employees' banking status beyond their role, resulting in bank details exposed for fraud against those accounts.",
+    "access": "Users can view Expense Pay funding accounts, batch configurations, card programs, batches, funding amounts, payees, and employees' banking status. Whether account numbers show in full is still to be confirmed in an account.",
+    "mit": "Limit these pages to treasury and audit staff; periodic review of who can see funding accounts, by someone without this access. For the access itself: approval before it is granted and periodic recertification of who holds it.",
+    "standin": true
+   },
+   {
+    "slot": 10,
+    "id": "SA-R2R-0006",
+    "shared": "SA-R2R-0001",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Account Mapping and Posting Rules / Account Codes",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could change which accounts transactions post to, resulting in balances recorded in the wrong accounts or books, such as expenses posted as assets or misstated secondary book results, with no manual entry to review.",
+    "access": "Users can maintain the account codes that map expense types to general ledger accounts. The role is no longer supported, so what it still grants is to be confirmed in an account.",
+    "mit": "Approval of account code changes before use; periodic review of account code mappings against the chart of accounts, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": true
+   },
+   {
+    "slot": 11,
+    "id": "SA-CFG-0025",
+    "shared": "SA-R2R-0003",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Expense Approver Limits and Audit Rules / Restricted Configuration",
+    "rank": "Critical",
+    "cycle": "CFG (IT: System Configuration)",
+    "risk": "A user could change who may approve expense reports and up to what amount, or switch off or weaken the audit rules that flag exceptions, resulting in reports approved by the wrong people or passing checks the company set.",
+    "access": "Users can fully manage expense authorized approvers and their limits, custom audit rules, account codes, and delegate and payment hold configurations, but not workflows or policies.",
+    "mit": "Approval of approver, limit, and audit rule changes before they take effect; periodic review of authorized approvers and the configuration change log, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": true
+   },
+   {
+    "slot": 12,
+    "id": "SA-E2R-0015",
+    "shared": "SA-H2R-0001",
+    "type": "Sensitive Access",
+    "name": "Act as Other Employees in Expense / Proxy Logon",
+    "rank": "High",
+    "cycle": "E2R (Expense to Reimburse)",
+    "risk": "A user could log in as other employees and create, change, or submit expense reports in their names, resulting in false claims that look like the employees' own and changes no one can trace to the person who made them.",
+    "access": "Users can log in as employees in their assigned groups and work in Expense on their behalf, including creating and submitting reports.",
+    "mit": "Grant proxy access only to named support staff, with review of proxy sessions against support requests; periodic review of reports submitted by proxies, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the login audit trail.",
+    "standin": true
+   },
+   {
+    "slot": 13,
+    "id": "SOD-P2P-0001",
+    "shared": "SOD-P2P-0001",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Process Vendor Payments / Invoice Pay",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor, or change a real vendor's name and address to their own, and then pay it directly by check or bill payment, resulting in theft of company funds. The vendor record makes the payment look legitimate, so it passes as routine. The conflict defeats independent vendor approval: the person who sets up the payee is the one who pays it.",
+    "mit": "Approval of new and changed vendors and vendor bank details before first use; independent approval of payment batches; periodic review of payments to new or recently changed vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Process Vendor Payments / Invoice Pay"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 14,
+    "id": "SOD-E2R-0020",
+    "shared": "SOD-P2P-0002",
+    "type": "SoD",
+    "name": "Submit Own Expense Reports vs Approve Expense Reports",
+    "rank": "High",
+    "cycle": "E2R (Expense to Reimburse)",
+    "risk": "A user could submit their own false or inflated expense report and then approve it, resulting in reimbursement of expenses no one incurred. It can go unnoticed because the report shows a normal approval trail. It defeats independent approval of expense reports.",
+    "mit": "Approval routing that never sends a report to its submitter, with the setting that lets employees choose their own approver turned off; periodic review of reports approved or processed by their own submitter, by someone who holds neither side.",
+    "sides": [
+     "Submit Own Expense Reports",
+     "Approve Expense Reports"
+    ],
+    "standin": true
+   },
+   {
+    "slot": 15,
+    "id": "SOD-P2P-0003",
+    "shared": "SOD-P2P-0003",
+    "type": "SoD",
+    "name": "Record and Maintain AP Invoices vs Process Vendor Payments / Invoice Pay",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could enter a false, duplicate, or inflated invoice and pay it themselves, resulting in improper payments and overstated payables and expenses. Each bill and payment looks normal on its own. The conflict defeats an independent person releasing payment for the bills AP enters.",
+    "mit": "Approval of invoices before payment; independent approval of payment batches; periodic review for duplicate or unusual payments, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain AP Invoices",
+     "Process Vendor Payments / Invoice Pay"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 16,
+    "id": "SOD-P2P-0004",
+    "shared": "SOD-P2P-0004",
+    "type": "SoD",
+    "name": "Record and Maintain Purchase Orders vs Record and Maintain Goods and Services Receipts vs Record and Maintain AP Invoices",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could order goods for personal use or from a vendor they are connected to, confirm the goods were received, and record the invoice, resulting in the company paying for goods it never got and overstated inventory or expenses. The three-way match passes because the same person controlled all three documents. The conflict defeats a match done by independent people.",
+    "mit": "Approval of purchase orders; approval of invoices; periodic review of purchases where the same person processed the order, recorded the receipt, and recorded the invoice, by someone who holds none of the sides.",
+    "sides": [
+     "Record and Maintain Purchase Orders",
+     "Record and Maintain Goods and Services Receipts",
+     "Record and Maintain AP Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 17,
+    "id": "SOD-P2P-0005",
+    "shared": "SOD-P2P-0005",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Record and Maintain AP Invoices",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor and enter invoices for it, resulting in false bills paid in the next payment run and expenses recorded for services never provided. The bills look routine because the vendor is on file. The conflict defeats independent vendor approval before bills can be entered against a vendor.",
+    "mit": "Approval of new and changed vendors before first use; approval of invoices; periodic review of spend with new vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Record and Maintain AP Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 18,
+    "id": "SOD-ADM-0001",
+    "shared": "SOD-ADM-0001",
+    "type": "SoD",
+    "name": "Administer Users vs Administer Roles",
+    "rank": "High",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could build a role with any permissions and assign it to any user, including themselves, resulting in unrestricted access across the system that looks like normal, approved role design. The conflict defeats separating role design from role assignment.",
+    "mit": "Approval of user access and role changes; periodic review of both change logs and a periodic user access review, by someone who holds neither side.",
+    "sides": [
+     "Administer Users",
+     "Administer Roles"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 19,
+    "id": "SOD-P2P-0013",
+    "shared": "SOD-R2R-0001",
+    "type": "SoD",
+    "name": "Record and Maintain AP Invoices vs Approve AP Invoices",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could enter a false, duplicate, or inflated invoice and approve it themselves, resulting in improper payments and overstated payables and expenses. A self-approved bill looks like any other approved bill. Where bill approval is required, the conflict defeats it.",
+    "mit": "Independent approval of invoices; periodic review of invoices the same person recorded and approved, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain AP Invoices",
+     "Approve AP Invoices"
+    ],
+    "standin": true
+   },
+   {
+    "slot": 20,
+    "id": "SOD-E2R-0019",
+    "shared": "SOD-R2R-0002",
+    "type": "SoD",
+    "name": "Submit Own Expense Reports vs Approve Expense Reports for Accounting / Process Expense Reports",
+    "rank": "High",
+    "cycle": "E2R (Expense to Reimburse)",
+    "risk": "A user could submit their own false or inflated expense report and then pass it at the accounting review it, resulting in reimbursement of expenses no one incurred. It can go unnoticed because the report shows a normal approval trail. It defeats independent approval of expense reports.",
+    "mit": "Approval routing that never sends a report to its submitter, with the setting that lets employees choose their own approver turned off; periodic review of reports approved or processed by their own submitter, by someone who holds neither side.",
+    "sides": [
+     "Submit Own Expense Reports",
+     "Approve Expense Reports for Accounting / Process Expense Reports"
+    ],
+    "standin": true
+   }
+  ],
+  "n_sa": 108,
+  "n_sod": 71
+ },
+ "fusion-cloud": {
+  "items": [
+   {
+    "slot": 1,
+    "id": "SA-ADM-0001",
+    "shared": "SA-ADM-0001",
+    "type": "Sensitive Access",
+    "name": "Administer Users / User Accounts and Role Assignments",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could grant themselves or others any role, including privileged roles, resulting in unauthorized access that bypasses every other control.",
+    "access": "Users can create and change user accounts, password resets and locks included, and assign or remove roles, in the Security Console, the HCM user account pages, the project user service and the user account and identity REST services.",
+    "mit": "Approval of user access requests; periodic user access review and review of role assignment changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 2,
+    "id": "SA-ADM-0002",
+    "shared": "SA-ADM-0002",
+    "type": "Sensitive Access",
+    "name": "Administer Roles / Roles and Function Security",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could add privileged permissions to a role or remove its restrictions, resulting in everyone holding that role gaining unauthorized access.",
+    "access": "Users can create, copy and change job, abstract, duty and data roles and their hierarchies, the page and function security and data security policies they grant, and migrate security setup between environments.",
+    "mit": "Approval and testing of role changes before they are used; periodic review of role changes against the role design, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 3,
+    "id": "SA-CFG-0001",
+    "shared": "SA-CFG-0001",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Workflows / Approval Rules",
+    "rank": "Critical",
+    "cycle": "CFG (IT: System Configuration)",
+    "risk": "A user could remove or change an approval step, a condition, or a field-setting action, or cancel running workflows, resulting in transactions that skip approval or carry values no one authorized on every record the workflow covers.",
+    "access": "Users can set the approval rules and workflow rules that route requisitions, purchase orders, payables invoices, journals, sales orders, expenses, HCM changes and external bank accounts to their approvers.",
+    "mit": "Approval of new and changed approval rules before they take effect, with testing outside production; periodic review of approval rule changes and of documents approved soon after one, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 4,
+    "id": "SA-DEV-0006",
+    "shared": "SA-DEV-0006",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Keys, Certificates, and API Secrets / Certificates and Credentials",
+    "rank": "Critical",
+    "cycle": "DEV (IT: Development and Integrations)",
+    "risk": "A user could replace, delete, or share a key, certificate, or stored secret that integrations and scripts use to connect or sign, resulting in files or data sent with credentials the company didn't approve, documents signed in its name, or broken bank and partner connections.",
+    "access": "Users can import, generate and export digital certificates, manage B2B messaging certificates, call the security certificates REST service, set up inbound and outbound API authentication, and store payment system and function credentials.",
+    "mit": "Approval of certificate and credential changes before they are made; periodic review of the trust store and imported credentials, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 5,
+    "id": "SA-GEN-0003",
+    "shared": "SA-GEN-0003",
+    "type": "Sensitive Access",
+    "name": "Purge Archived Transactions / Archives, Purges and Data Lifecycle Policies",
+    "rank": "High",
+    "cycle": "GEN (General System Use)",
+    "risk": "A user could permanently remove transactions from the system, resulting in incomplete records, lost audit evidence, and understated or unsupported balances.",
+    "access": "Users can archive financials business objects and approval transactions, purge HCM transaction and event archives, historical collaboration records and batch assignment information, and create and run data lifecycle policies that purge sales and service data.",
+    "mit": "Approval of each purge and data lifecycle policy against the retention policy; periodic review of purges run, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 6,
+    "id": "SA-P2P-0001",
+    "shared": "SA-P2P-0001",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Master Data / Suppliers",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could create a fictitious vendor, change a real vendor's details, or give outsiders logins to the vendor self-service portal, resulting in payments to an unauthorized party, misstated payables, or an outside party given access to the account. Viewing the record alone exposes individual (1099) vendors' Tax IDs, often SSNs, resulting in a privacy breach and identity theft risk.",
+    "access": "Users can create, change, import, or merge suppliers and their sites, contacts, attachments, terms, assignments, and tax details, including through the supplier REST and web services.",
+    "mit": "Independent approval of new and changed suppliers before first use, including registration and profile change requests; periodic review of supplier changes against supporting documents, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 7,
+    "id": "SA-P2P-0002",
+    "shared": "SA-P2P-0002",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Banking Detail Master Data",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could redirect a vendor's electronic payments to an account they control, resulting in direct financial loss that may go unnoticed until the vendor chases payment.",
+    "access": "Users can add or change the bank accounts and payment details of suppliers and payees, assign accounts to payees, and import bank accounts.",
+    "mit": "Independent verification and approval of payee bank account changes before the next payment; periodic review of bank account changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 8,
+    "id": "SA-P2P-0006",
+    "shared": "SA-P2P-0006",
+    "type": "Sensitive Access",
+    "name": "Process Vendor Payments / Payables Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could release payments to the wrong party or a fraudulent vendor for unapproved amounts, resulting in direct financial loss.",
+    "access": "Users can create single payments, submit and process payment runs, choose which invoices a run pays, build, format, and transmit payment files, and void, reissue, or escheat payments.",
+    "mit": "Independent approval of payment runs and single payments before they are sent; periodic review of voided, stopped, and reissued payments, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 9,
+    "id": "SA-TRE-0009",
+    "shared": "SA-TRE-0009",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Company Bank Details / Bank Accounts",
+    "rank": "Critical",
+    "cycle": "TRE (Treasury and Cash)",
+    "risk": "A user could change the company bank account that electronic payment and collection files name, resulting in customer collections sent to an account the company doesn't control, or payments drawn from the wrong account.",
+    "access": "Users can create and change the company's own bank accounts, which hold the account numbers payments are drawn from and receipts are paid into, and their payment instruments.",
+    "mit": "Independent approval of new and changed company bank accounts before use; periodic review of company bank accounts against bank confirmations, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 10,
+    "id": "SA-R2R-0001",
+    "shared": "SA-R2R-0001",
+    "type": "Sensitive Access",
+    "name": "Record and Maintain Manual Journal Entries / Journals",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could post unsupported or incorrect entries, such as entries that overstate assets, reverse accrued liabilities, or move expenses between periods, resulting in misstated financial statements or a theft concealed in the ledger.",
+    "access": "Users can enter, import, reverse or post journals, including by spreadsheet and with overridden accounted amounts.",
+    "mit": "Independent approval of journal entries before they post, with entry and approval access separated so no business user holds both; periodic review of manual entries and their support, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 11,
+    "id": "SA-R2R-0003",
+    "shared": "SA-R2R-0003",
+    "type": "Sensitive Access",
+    "name": "Manage Accounting Periods / Accounting Period Status",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could reopen or unlock a closed or locked period, or shift period boundaries, resulting in changes to results after they were closed and reported, such as late entries that understate liabilities or overstate assets at period end.",
+    "access": "Users can open, close and permanently close general ledger, payables, receivables and intercompany accounting periods, and define accounting calendars.",
+    "mit": "Independent approval of period reopens and calendar changes; periodic review of period status changes and of entries posted after a reopen, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 12,
+    "id": "SA-H2R-0001",
+    "shared": "SA-H2R-0001",
+    "type": "Sensitive Access",
+    "name": "View and Maintain Employee SSNs and Government IDs / National Identifiers and Identity Documents",
+    "rank": "Critical",
+    "cycle": "H2R (Hire to Retire)",
+    "risk": "A user could view, change, or extract employee Social Security numbers and other government ID numbers, resulting in identity theft, a reportable privacy breach, and regulatory penalties.",
+    "access": "Users can view and change workers' national identifiers and social insurance numbers, passports, driver's licenses, citizenship and documents of record such as visas and work permits, archive, download and expire them, and search workers by national identifier.",
+    "mit": "Restriction of identifier access to HR staff who need it; periodic review of who holds it and of identifier changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it.",
+    "standin": false
+   },
+   {
+    "slot": 13,
+    "id": "SOD-P2P-0001",
+    "shared": "SOD-P2P-0001",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data / Suppliers vs Process Vendor Payments / Payables Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor, or change a real vendor's name and address to their own, and then pay it directly by check or bill payment, resulting in theft of company funds. The vendor record makes the payment look legitimate, so it passes as routine. The conflict defeats independent vendor approval: the person who sets up the payee is the one who pays it.",
+    "mit": "Approval of new and changed suppliers before first use; independent approval of payment runs; periodic review of payments to new or recently changed suppliers, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data / Suppliers",
+     "Process Vendor Payments / Payables Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 14,
+    "id": "SOD-P2P-0002",
+    "shared": "SOD-P2P-0002",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments / Payables Payments",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could change a real vendor's bank account to one they control and then release the vendor's next payment, resulting in theft of funds meant for that vendor. The loss often surfaces only when the vendor chases the unpaid invoice, after the money is gone. The conflict defeats independent verification of bank changes before money is sent.",
+    "mit": "Independent verification of payee bank account changes before the next payment; independent approval of payment runs; periodic review of payments made soon after a bank account change, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Banking Detail Master Data",
+     "Process Vendor Payments / Payables Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 15,
+    "id": "SOD-P2P-0003",
+    "shared": "SOD-P2P-0003",
+    "type": "SoD",
+    "name": "Record and Maintain AP Invoices / Payables Invoices vs Process Vendor Payments / Payables Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could enter a false, duplicate, or inflated invoice and pay it themselves, resulting in improper payments and overstated payables and expenses. Each bill and payment looks normal on its own. The conflict defeats an independent person releasing payment for the bills AP enters.",
+    "mit": "Approval of invoices before payment; independent approval of payment runs; periodic review for duplicate or unusual payments, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain AP Invoices / Payables Invoices",
+     "Process Vendor Payments / Payables Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 16,
+    "id": "SOD-P2P-0004",
+    "shared": "SOD-P2P-0004",
+    "type": "SoD",
+    "name": "Record and Maintain Purchase Orders vs Record and Maintain Goods and Services Receipts vs Record and Maintain AP Invoices / Payables Invoices",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could order goods for personal use or from a vendor they are connected to, confirm the goods were received, and record the invoice, resulting in the company paying for goods it never got and overstated inventory or expenses. The three-way match passes because the same person controlled all three documents. The conflict defeats a match done by independent people.",
+    "mit": "Approval of purchase orders; approval of invoices before payment; periodic review of purchases where the same person ordered, received, and recorded the invoice, by someone who holds none of the sides.",
+    "sides": [
+     "Record and Maintain Purchase Orders",
+     "Record and Maintain Goods and Services Receipts",
+     "Record and Maintain AP Invoices / Payables Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 17,
+    "id": "SOD-P2P-0005",
+    "shared": "SOD-P2P-0005",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data / Suppliers vs Record and Maintain AP Invoices / Payables Invoices",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor and enter invoices for it, resulting in false bills paid in the next payment run and expenses recorded for services never provided. The bills look routine because the vendor is on file. The conflict defeats independent vendor approval before bills can be entered against a vendor.",
+    "mit": "Approval of new and changed suppliers before first use; approval of invoices before payment; periodic review of spend with new suppliers, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data / Suppliers",
+     "Record and Maintain AP Invoices / Payables Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 18,
+    "id": "SOD-ADM-0001",
+    "shared": "SOD-ADM-0001",
+    "type": "SoD",
+    "name": "Administer Users / User Accounts and Role Assignments vs Administer Roles / Roles and Function Security",
+    "rank": "High",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could build a role with any permissions and assign it to any user, including themselves, resulting in unrestricted access across the system that looks like normal, approved role design. The conflict defeats separating role design from role assignment.",
+    "mit": "Approval of user access and role changes; periodic review of both change logs and a periodic user access review, by someone who holds neither side.",
+    "sides": [
+     "Administer Users / User Accounts and Role Assignments",
+     "Administer Roles / Roles and Function Security"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 19,
+    "id": "SOD-R2R-0001",
+    "shared": "SOD-R2R-0001",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries / Journals vs Approve Journal Entries / Journals Requiring Approval",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could post and approve their own journal entries, resulting in material misstatement, such as overstated revenue or assets, understated expenses or liabilities, or a theft covered up elsewhere in the ledger. A self-approved entry looks like any other approved entry. Where journal approval is required, the conflict defeats it.",
+    "mit": "Independent approval of journal entries; periodic review of journal entries the same person created and approved, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries / Journals",
+     "Approve Journal Entries / Journals Requiring Approval"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 20,
+    "id": "SOD-R2R-0002",
+    "shared": "SOD-R2R-0002",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries / Journals vs Manage Accounting Periods / Accounting Period Status",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could reopen or unlock a closed period, post an entry into it, and close it again, resulting in changes to results already reported, such as late entries that understate period-end liabilities. The conflict defeats the period lock: the same person can unlock a period and post into it.",
+    "mit": "Independent approval of period reopens and of journal entries; periodic review of entries posted after period lock or close, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries / Journals",
+     "Manage Accounting Periods / Accounting Period Status"
+    ],
+    "standin": false
+   }
+  ],
+  "n_sa": 952,
+  "n_sod": 364
+ },
+ "business-central": {
+  "items": [
+   {
+    "slot": 1,
+    "id": "SA-ADM-0001",
+    "shared": "SA-ADM-0001",
+    "type": "Sensitive Access",
+    "name": "Administer Users",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could grant themselves or others any role, including privileged roles, resulting in unauthorized access that bypasses every other control.",
+    "access": "Users can create and change users, Entra application and device users, and security groups, assign permission sets to users and groups, and choose the companies each assignment reaches.",
+    "mit": "Approval of user access requests; periodic user access review and review of permission assignment changes, by someone without this access. For the access itself: review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 2,
+    "id": "SA-ADM-0002",
+    "shared": "SA-ADM-0002",
+    "type": "Sensitive Access",
+    "name": "Administer Roles / Permission Sets",
+    "rank": "Critical",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could add privileged permissions to a permission set, remove its exclusions, or change the default sets a license gives new users, resulting in everyone holding that set, or every new user, gaining unauthorized access.",
+    "access": "Users can create, copy, and change permission sets and their lines, inclusions, and exclusions, import and export them, and change the default sets each license gives new users.",
+    "mit": "Approval of permission set changes before they are used; periodic review of permission set changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 3,
+    "id": "SA-CFG-0001",
+    "shared": "SA-CFG-0001",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Workflows",
+    "rank": "Critical",
+    "cycle": "CFG (IT: System Configuration)",
+    "risk": "A user could remove or change an approval step, a condition, or a field-setting action, or cancel running workflows, resulting in transactions that skip approval or carry values no one authorized on every record the workflow covers.",
+    "access": "Users can create, change, and delete workflows, their steps, conditions, responses, and rules, and the workflow user groups that decide who approves documents, journals, and vendors.",
+    "mit": "Independent approval and testing of workflow changes before they are enabled; periodic review of enabled workflows and their approvers, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 4,
+    "id": "SA-DEV-0006",
+    "shared": "SA-DEV-0006",
+    "type": "Sensitive Access",
+    "name": "Set Up and Maintain Keys, Certificates, and API Secrets",
+    "rank": "Critical",
+    "cycle": "DEV (IT: Development and Integrations)",
+    "risk": "A user could replace, delete, or share a key, certificate, or stored secret that integrations and scripts use to connect or sign, resulting in files or data sent with credentials the company didn't approve, documents signed in its name, or broken bank and partner connections.",
+    "access": "Users can manage certificates, OAuth and Entra app setup, token caches, stored administrator credentials, service connections, and data encryption keys.",
+    "mit": "Independent approval of credential and key changes; periodic review of the credentials in use, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 5,
+    "id": "SA-GEN-0003",
+    "shared": "SA-GEN-0003",
+    "type": "Sensitive Access",
+    "name": "Purge Archived Transactions / Retention Policies",
+    "rank": "High",
+    "cycle": "GEN (General System Use)",
+    "risk": "A user could set up or apply retention policies or date compression that delete or summarize records and logs, resulting in incomplete records, lost audit evidence such as change log entries, and unsupported balances.",
+    "access": "Users can set up, apply, and schedule retention policies that delete records and logs, run date compression, truncate and delete application logs, and clean up media and orphaned links.",
+    "mit": "Independent approval of retention policy changes before they apply; periodic review of the policies and their log, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 6,
+    "id": "SA-P2P-0001",
+    "shared": "SA-P2P-0001",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Master Data",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could create a fictitious vendor or change a real vendor's address, payment terms, or payment method, resulting in payments to an unauthorized party or misstated payables.",
+    "access": "Users can create and change vendors, including names, addresses, payment terms, and payment methods, and the remit-to addresses where checks are sent.",
+    "mit": "Independent approval of new and changed vendors and remit-to addresses before first use; periodic review of vendor changes against supporting documents, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 7,
+    "id": "SA-P2P-0002",
+    "shared": "SA-P2P-0002",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Vendor Banking Detail Master Data",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could redirect a vendor's electronic payments to an account they control, resulting in direct financial loss that may go unnoticed until the vendor chases payment.",
+    "access": "Users can view, create, and change vendor bank accounts, including account numbers, IBANs, and SWIFT codes that electronic payments go to.",
+    "mit": "Independent verification of bank detail changes with the vendor through a known contact before the next payment; periodic review of bank detail changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 8,
+    "id": "SA-P2P-0006",
+    "shared": "SA-P2P-0006",
+    "type": "Sensitive Access",
+    "name": "Process Vendor Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could release payments to the wrong party or a fraudulent vendor for unapproved amounts, resulting in direct financial loss.",
+    "access": "Users can suggest vendor payments and create the electronic payment files and credit transfers sent to the bank. Payment journal entry and posting use the general journal.",
+    "mit": "Independent approval of payment runs and payment files before release to the bank; periodic review of payments against approved invoices, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 9,
+    "id": "SA-TRE-0009",
+    "shared": "SA-TRE-0009",
+    "type": "Sensitive Access",
+    "name": "Create and Maintain Company Bank Details",
+    "rank": "Critical",
+    "cycle": "TRE (Treasury and Cash)",
+    "risk": "A user could change the company bank account that electronic payment and collection files name, resulting in customer collections sent to an account the company doesn't control, or payments drawn from the wrong account.",
+    "access": "Users can create and change the company's bank accounts, including account numbers, IBANs, SWIFT codes, payment export formats, and the next check numbers.",
+    "mit": "Independent verification of company bank account changes with the bank before use; periodic review of bank account changes, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 10,
+    "id": "SA-R2R-0001",
+    "shared": "SA-R2R-0001",
+    "type": "Sensitive Access",
+    "name": "Record and Maintain Manual Journal Entries",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could post unsupported or incorrect entries, such as entries that overstate assets, reverse accrued liabilities, or move expenses between periods, resulting in misstated financial statements or a theft concealed in the ledger.",
+    "access": "Users can create and change general journal lines in every journal, including general, recurring, payment, and cash receipt journals, with accounts, amounts, posting dates, and balancing accounts.",
+    "mit": "Independent approval of journal entries before posting, with support attached; periodic review of posted manual entries, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 11,
+    "id": "SA-R2R-0003",
+    "shared": "SA-R2R-0003",
+    "type": "Sensitive Access",
+    "name": "Manage Accounting Periods / Posting Dates",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could widen the allowed posting date range or change accounting periods, resulting in entries posted into periods already closed and reported, such as late entries that understate liabilities or overstate assets at period end.",
+    "access": "Users can create, change, and delete accounting periods, and change general ledger setup, which holds the company's allowed posting date range along with its other ledger options.",
+    "mit": "Independent approval of period and posting date changes; periodic review of setup changes and of entries posted after close, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 12,
+    "id": "SA-H2R-0001",
+    "shared": "SA-H2R-0001",
+    "type": "Sensitive Access",
+    "name": "View and Maintain Employee SSNs and Government IDs",
+    "rank": "Critical",
+    "cycle": "H2R (Hire to Retire)",
+    "risk": "A user could view, change, or extract employee Social Security numbers and other government ID numbers, resulting in identity theft, a reportable privacy breach, and regulatory penalties.",
+    "access": "Users can view and change Social Security numbers on employee and resource cards, and Read shows them for every record. The same tables hold the rest of each record.",
+    "mit": "Access limited to roles that need it; periodic review of who holds this access and of employee data exports, by someone without this access. For the access itself: approval before it is granted, periodic recertification of who holds it, and review of activity in the system's change log.",
+    "standin": false
+   },
+   {
+    "slot": 13,
+    "id": "SOD-P2P-0001",
+    "shared": "SOD-P2P-0001",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Process Vendor Payments",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor, or change a real vendor's name and address to their own, and then pay it directly through the payment journal or a payment file, resulting in theft of company funds. The vendor record makes the payment look legitimate, so it passes as routine. The conflict defeats independent vendor approval: the person who sets up the payee is the one who pays it.",
+    "mit": "Approval of new and changed vendors before first use; independent approval of payment files; periodic review of payments to new or recently changed vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 14,
+    "id": "SOD-P2P-0002",
+    "shared": "SOD-P2P-0002",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could change a real vendor's bank account to one they control and then release the vendor's next payment, resulting in theft of funds meant for that vendor. The loss often surfaces only when the vendor chases the unpaid invoice, after the money is gone. The conflict defeats independent verification of bank changes before money is sent.",
+    "mit": "Independent verification of bank detail changes with the vendor; independent approval of payment files; periodic review of payments to recently changed bank accounts, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Banking Detail Master Data",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 15,
+    "id": "SOD-P2P-0003",
+    "shared": "SOD-P2P-0003",
+    "type": "SoD",
+    "name": "Record and Maintain AP Invoices / Posted Purchase Invoices vs Process Vendor Payments",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could enter a false, duplicate, or inflated invoice and pay it themselves, resulting in improper payments and overstated payables and expenses. Each bill and payment looks normal on its own. The conflict defeats an independent person releasing payment for the bills AP enters.",
+    "mit": "Independent approval of invoices before posting and of payment files; periodic review of payments against posted invoices, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain AP Invoices / Posted Purchase Invoices",
+     "Process Vendor Payments"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 16,
+    "id": "SOD-P2P-0004",
+    "shared": "SOD-P2P-0004",
+    "type": "SoD",
+    "name": "Record and Maintain Purchase Orders vs Record and Maintain Goods and Services Receipts vs Record and Maintain AP Invoices / Posted Purchase Invoices",
+    "rank": "Critical",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could order goods for personal use or from a vendor they are connected to, post the receipt, and post the invoice, resulting in the company paying for goods it never got and overstated inventory or expenses. Nothing matches the three documents automatically, and posting the order can record the receipt and the invoice in one step. The conflict defeats a match done by independent people.",
+    "mit": "Independent approval of orders and invoices; receipts recorded by someone other than the buyer; periodic review of orders, receipts, and invoices for the same vendors, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Purchase Orders",
+     "Record and Maintain Goods and Services Receipts",
+     "Record and Maintain AP Invoices / Posted Purchase Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 17,
+    "id": "SOD-P2P-0005",
+    "shared": "SOD-P2P-0005",
+    "type": "SoD",
+    "name": "Create and Maintain Vendor Master Data vs Record and Maintain AP Invoices / Posted Purchase Invoices",
+    "rank": "High",
+    "cycle": "P2P (Procure to Pay)",
+    "risk": "A user could set up a fictitious vendor and enter invoices for it, resulting in false bills paid in the next payment run and expenses recorded for services never provided. The bills look routine because the vendor is on file. The conflict defeats independent vendor approval before bills can be entered against a vendor.",
+    "mit": "Approval of new vendors before first use; independent approval of invoices before posting; periodic review of invoices from new vendors, by someone who holds neither side.",
+    "sides": [
+     "Create and Maintain Vendor Master Data",
+     "Record and Maintain AP Invoices / Posted Purchase Invoices"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 18,
+    "id": "SOD-ADM-0001",
+    "shared": "SOD-ADM-0001",
+    "type": "SoD",
+    "name": "Administer Users vs Administer Roles / Permission Sets",
+    "rank": "High",
+    "cycle": "ADM (IT: Access Administration)",
+    "risk": "A user could build a role with any permissions and assign it to any user, including themselves, resulting in unrestricted access across the system that looks like normal, approved role design. The conflict defeats separating role design from role assignment.",
+    "mit": "Approval of user access and permission set changes; periodic review of both change logs and a periodic user access review, by someone who holds neither side.",
+    "sides": [
+     "Administer Users",
+     "Administer Roles / Permission Sets"
+    ],
+    "standin": false
+   },
+   {
+    "slot": 19,
+    "id": "SOD-R2R-0018",
+    "shared": "SOD-R2R-0001",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries vs Set Up and Maintain User Posting Dates and Approval Limits",
+    "rank": "Critical",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could widen their own allowed posting dates and post manual journal entries into a period already closed, resulting in any balance misstated for a period under close review or already reported. The late entry looks like any other journal. The conflict defeats the period lock: the same person can lift it for themselves.",
+    "mit": "Independent approval of user setup changes; independent approval of journal entries; periodic review of entries posted after close, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries",
+     "Set Up and Maintain User Posting Dates and Approval Limits"
+    ],
+    "standin": true
+   },
+   {
+    "slot": 20,
+    "id": "SOD-R2R-0002",
+    "shared": "SOD-R2R-0002",
+    "type": "SoD",
+    "name": "Record and Maintain Manual Journal Entries vs Manage Accounting Periods / Posting Dates",
+    "rank": "High",
+    "cycle": "R2R (Record to Report)",
+    "risk": "A user could widen the allowed posting dates to take in a closed period, post an entry into it, and narrow the dates again, resulting in changes to results already reported, such as late entries that understate period-end liabilities. The conflict defeats the posting date lock: the same person can open a period and post into it.",
+    "mit": "Independent approval of journal entries and of posting date and period changes; periodic review of entries posted after close, by someone who holds neither side.",
+    "sides": [
+     "Record and Maintain Manual Journal Entries",
+     "Manage Accounting Periods / Posting Dates"
+    ],
+    "standin": false
+   }
+  ],
+  "n_sa": 245,
+  "n_sod": 195
+ }
+}

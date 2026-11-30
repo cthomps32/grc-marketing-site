@@ -1,0 +1,107 @@
+```
+Page 4f of sitemap.md. Route /erp-systems/request. ERP Systems dropdown, Coverage column (W-0087, W-0111).
+**Four-field form with the system typed in** (Connor, 2026-11-26, W-0112): name, work email, company, and the system, so
+any system can be named. The demo and starter pack forms keep W-0100's Ready-only list and still point other systems to
+/erp-systems#design-partners. Form rules: 4 fields max (ban 12, WEB-010), labels always visible, errors per standards
+3.17, honeypot plus rate limits (W-0007), any email domain. Retention: docs/form-data-retention.md, system request row.
+Design partner terms W-0025 (80% off year one; the step-up in pricing.md is [CONFIRM]). Layout B (W-0116).
+No graphics (3D paused).
+```
+
+Voice: technical-dry with proof (positioning.md section 6)
+
+## Meta
+
+Title: Request a System | Countersign
+
+Meta description: Run a system Countersign doesn't map yet? Tell us which one. Design partners help us build its ruleset and get 80% off their first year of the software.
+
+Layout: B, numbered path (W-0116)
+
+## Hero
+
+# Request a System We Don't Map Yet
+
+Countersign is built to read any ERP's users, roles, and entitlements. Tell us which system your company runs, and we'll talk through mapping it with you as a design partner. [LAUNCH CHECK]
+
+Button: Book a Demo
+
+## How a New System Gets Mapped
+
+Each system gets the same five-step method as every ruleset we've released.
+
+Link: Read How We Build Rulesets
+
+```
+Pinned beside the numbered path; the rows below are its numbered steps (layout B).
+```
+
+## Tell Us the System
+
+Send the form below with the system your company runs. Any system is fine, including one we haven't listed.
+
+## Talk It Through
+
+A person on the team replies within one business day to set up a 30-minute call about your system, how you use it, and the export we'd need.
+
+```
+Reply time matches the demo form (W-0024).
+```
+
+## We Map It with You
+
+We build the sensitive access and SoD ruleset and the Risk Analysis engine with you, from the vendor's own published sources. Where a vendor doesn't publish a full entitlement list, we start from your own export. [LAUNCH CHECK]
+
+```
+ERP Systems design partner line (W-0088); P-19 (Workday and Coupa start from an export).
+```
+
+## It Passes Our Acceptance Check
+
+Your system's ruleset and reporting go through the same checks as every release before you rely on them. [LAUNCH CHECK]
+
+```
+W-0025: the discount starts once the ruleset and reporting pass our acceptance check.
+```
+
+## You Get 80% Off Your First Year
+
+As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms. [LAUNCH CHECK]
+
+Link: See the Design Partner Terms
+
+```
+W-0025 terms agreed with Daniel and Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008).
+```
+
+## Request a System
+
+Label: Name
+
+Label: Work email
+
+Hint: We'll reply about your system here.
+
+Label: Company
+
+Label: Which system?
+
+Hint: For example, the ERP or business system and its edition, if you know it.
+
+Button: Send System Request
+
+We use these details only to reply about your system and follow up on it. Privacy Policy.
+
+```
+Errors: Name: Enter your name. Work email: Enter an email address, like name@company.com. Company: Enter your
+company's name. Which system?: Enter the system you'd like us to map. Too many requests and server errors as on the
+demo form. Sent: redirect to /thank-you/system-request. Privacy line links to /privacy.
+```
+
+## Close
+
+## Running a Ready System Too?
+
+If you also run NetSuite, SAP Concur, Oracle Fusion Cloud, or Business Central, we can show you the reporting our software would offer for that system in a 30-minute demo.
+
+Button: Book a Demo

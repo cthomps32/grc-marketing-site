@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SAP Concur Access Model Guide | Countersign</title>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+@page { size: letter; margin: 0; }
+html { background: #FBF1EE; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Host Grotesk", sans-serif; color: #1A0820; background: #FBF1EE; font-size: 10.5pt; line-height: 1.5;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cover { height: 11in; display: flex; flex-direction: column; background: #FBF1EE; page-break-after: always; }
+.hero { background: linear-gradient(160deg, #1A0820 55%, #541740 140%); color: #FBF1EE; padding: 0.6in 0.65in 0.5in; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.55in; }
+.wordmark { font-weight: 500; font-size: 13pt; }
+.label { font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B98047; }
+h1 { font-weight: 500; font-size: 32pt; line-height: 1.07; letter-spacing: -0.035em; }
+.sub { margin-top: 12pt; font-size: 12pt; max-width: 6.4in; color: #EBDCE2; }
+.byline { margin-top: 18pt; font-size: 9.5pt; color: #C4ABBB; }
+.glance { padding: 0.4in 0.65in 0; flex: 1; }
+.glance h2, main h2 { font-weight: 500; font-size: 15pt; letter-spacing: -0.02em; color: #541740; margin-bottom: 8pt; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8pt 0; border-top: 1px solid #E6D3D2; vertical-align: top; font-size: 10pt; }
+tr:last-child td { border-bottom: 1px solid #E6D3D2; }
+td.k { width: 1.9in; font-weight: 500; color: #8A5A2B; padding-right: 12pt; }
+.intro { margin-top: 14pt; font-size: 10.5pt; color: #3a2536; }
+main section { margin-bottom: 14pt; break-inside: auto; }
+main h2 { margin-top: 6pt; break-after: avoid; }
+main p + p, main p + ul, main ul + p { margin-top: 6pt; }
+main ul { margin-left: 14pt; }
+main li { margin-top: 3pt; }
+a { color: #541740; }
+.check { background: #F3E4E0; border: 1px solid #E6D3D2; border-radius: 10px; padding: 14pt 16pt; break-inside: avoid; margin-bottom: 14pt; }
+.check ol { list-style: none; counter-reset: s; }
+.check li { counter-increment: s; position: relative; padding: 6pt 0 6pt 26pt; border-top: 1px solid #E6D3D2; }
+.check li:first-child { border-top: 0; }
+.check li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 6pt;
+                    font-family: "JetBrains Mono", monospace; font-size: 9pt; color: #8A5A2B; }
+.close { background: #1A0820; color: #FBF1EE; border-radius: 10px; padding: 16pt 18pt; break-inside: avoid; margin-top: 8pt; }
+.close h2 { color: #FBF1EE; margin: 0 0 4pt; }
+.close p { color: #EBDCE2; }
+.close .btn { display: inline-block; margin-top: 10pt; background: #A63B5B; color: #fff; padding: 6pt 14pt; border-radius: 8px;
+              font-weight: 500; text-decoration: none; box-shadow: 0 0 0 1px #FBF1EE; }
+main { padding: 0.6in 0.65in 0.7in; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.foot { font-size: 8pt; color: #6b4a5c; margin-top: 12pt; }
+</style></head><body>
+<div class="cover"><div class="hero"><div class="topline"><span class="wordmark">Countersign</span><span class="label">Access Model Guide</span></div>
+<h1>How SAP Concur Grants Access</h1>
+<p class="sub">A practical guide to who counts as a user, how each entitlement reaches them, where a role review misses access, and what to test, in order.</p>
+<p class="byline">By Connor Thompson, CIA, CISA, CISSP</p></div>
+<div class="glance"><h2>SAP Concur at a Glance</h2><table><tr><td class="k">Who counts as a user</td><td>One SAP Concur identity shared by Expense, Request, Invoice, and Travel, including approvers, processors, and administrators.</td></tr><tr><td class="k">Smallest entitlement</td><td>An SAP-defined role (Professional edition) or a checkbox permission on the user record (Standard edition).</td></tr><tr><td class="k">Access levels</td><td>None. A role is held or it isn&#x27;t, and its name says what it does.</td></tr><tr><td class="k">How rights are bundled</td><td>Roles add up across the product tabs; the user&#x27;s access is the combined set.</td></tr><tr><td class="k">Access outside the role</td><td>Approver assignments and limits, delegates, proxy logon roles, and linked roles.</td></tr><tr><td class="k">What limits records</td><td>Groups on each group-aware role. A role assigned with no group reaches the whole company.</td></tr></table><p class="intro">In SAP Concur, roles are only part of a user&#x27;s access. Groups decide where each role reaches, and approver assignments, delegates, and proxies let one person act with another person&#x27;s authority. A review that reads only the role list misses who can approve for whom, and with what limits.</p></div></div>
+<main><section><h2>Who Counts as a User</h2><p>A user is one SAP Concur identity shared by the travel and spend services. Granting a product (Expense, Request, Invoice, or Travel) gives the user that product&#x27;s base role, which lets them create and submit their own reports, requests, or invoices. Every other role adds to that.</p><p>Your population is every Concur identity, not only the people who submit expenses. Approvers, processors, administrators, and users provisioned through integrations all count.</p></section><section><h2>Roles Are the Entitlements</h2><p>In the Professional edition, access comes from roles on the Expense, Request, Invoice, and Reporting tabs, plus permissions on the Travel tab. SAP defines the roles, and customers assign them rather than build them. So a Concur role works like a single entitlement, not a container of permissions.</p><p>The Standard edition uses checkbox permissions on each user&#x27;s record instead, such as Can Approve Expense Reports. Our software covers both editions.</p><p>There are no View, Create, Edit, or Full levels. A role is held or it isn&#x27;t, and SAP puts the action in the role&#x27;s name. Expense Processor (Audit) views reports, Expense Processor views and updates them, and Expense Processor Manager can also delete them.</p></section><section><h2>Roles Add Up</h2><p>A user can hold many roles across the product tabs, and their access is the combined set. SAP blocks a few pairs from being assigned together, but most risky pairs are allowed.</p><p>Our software reviews that combined access. For example, a user might hold Invoice Vendor Manager and Invoice Payment Manager. Neither role has that SoD conflict by itself, but the user holding both can set up a vendor, or change a real vendor&#x27;s bank details, and pay it.</p></section><section><h2>Groups Decide Where a Role Reaches</h2><p>A group-aware role is assigned with one or more groups, such as one country or one business unit, and reaches only those parts of the company. A group-aware role assigned with no group defaults to the global group, which means the whole company. The same pair of roles can be harmless in separate groups and a conflict in the same one.</p></section><section><h2>Approvers, Delegates, and Proxies</h2><p>Concur approvals come from several places: the manager on each user&#x27;s profile, approver roles, authorized approvers with limits, and cost object approvers. Those assignments are access, even though they live in workflow and profile setup.</p><p>Delegates are named per person, with options such as preparing, submitting, viewing receipts, and approving. A delegate for an authorized approver approves with that approver&#x27;s limits, and those limits may not be rechecked if they change later. SAP blocks a delegate from approving their own expense reports, but confirm how that check handles reports a delegate prepared for someone else.</p><p>Proxy logon roles let a user log in as employees in their groups and work on their behalf, so reports and changes carry the other employee&#x27;s name.</p></section><section><h2>Access That Changes Access</h2><p><strong>Company Administration.</strong> This Travel tab role opens user and permission administration together with payment card and approval queue administration.</p><p><strong>Role Administrator.</strong> This role grants roles on the Expense, Invoice, and Request tabs.</p><p><strong>Restricted configuration roles.</strong> These sound limited, but they can make anyone, including the holder, an authorized approver with any limit.</p><p><strong>Linked roles.</strong> Granting Employee Administrator on the Expense tab also grants User Administration on the Travel tab, so one assignment can carry more than its name says.</p><p>Keep the list of users holding these roles short and make sure each one has a business reason.</p></section><div class="check"><h2>What to Test, in Order</h2><ol><li><strong>Population.</strong> Every Concur identity, with each user&#x27;s edition. Keep how and when you pulled it.</li><li><strong>Roles per user.</strong> Every role and checkbox, across all tabs.</li><li><strong>Groups.</strong> The group on each group-aware role, with no-group assignments flagged as global.</li><li><strong>Approvers.</strong> Managers, authorized approvers and their limits, and cost object approvers.</li><li><strong>Delegates and proxies.</strong> What each delegate may do, and every proxy logon role.</li><li><strong>Who can change access.</strong> Company Administration, Role Administrator, Permission Administrator, Password Manager, and the configuration admin roles.</li></ol><p>For each pull, expect the auditor to ask how the data was pulled and when, who reviewed it, and whether access marked for removal was removed, with the date.</p></div>
+<div class="close"><h2>See Every Path Checked in the Software</h2><p>Our software checks each of these paths for every SAP Concur user, and shows the user, role, entitlement, and level behind each finding. We walk you through it in a 30-minute demo built on made-up SAP Concur data.</p><a class="btn" href="#">Book a Demo</a></div>
+<p class="foot">Countersign [TBD domain]. Based on SAP Concur as documented by the vendor at the time of writing. Check your own release before relying on any setting.</p>
+</main></body></html>

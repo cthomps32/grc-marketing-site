@@ -1,0 +1,19 @@
+<style>
+@font-face{font-family:"Host Grotesk";src:url(/_blob/e9fdde80391237903b09c72d31a6d30d) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/_blob/64eb3872a4de4fd7333006c98d258072) format("woff2");font-weight:100 800;font-display:swap}
+body{margin:0;font-family:"Host Grotesk",system-ui,sans-serif;color:#1a0820;background:#fbf1ee}
+a{color:#541740}a:hover{color:#1a0820}
+.btn{display:inline-block;box-shadow:0 0 0 1px #fbf1ee;background:#a63b5b;color:#fff;font-weight:500;font-size:16px;text-decoration:none;border-radius:8px;padding:14px 22px;line-height:20px}
+.btn:hover{background:#8e2f4d;color:#fff}
+.btn:focus-visible,.lnk:focus-visible,.pause:focus-visible{outline:2px solid #fbf1ee;outline-offset:3px}
+.lnk{color:#fbf1ee;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#b98047}
+.pause{position:absolute;right:24px;bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #c4abbb;background:#2b1033;color:#fbf1ee;font:500 14px "Host Grotesk",system-ui,sans-serif;cursor:pointer}
+.pause:hover{background:#1a0820}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#c4abbb;font-size:15px;text-decoration:none}
+.tab:hover{color:#fbf1ee}
+.tab[aria-expanded="true"],.tab[aria-current="page"],.tab.here{color:#fbf1ee}
+.tab:focus-visible{outline:2px solid #fbf1ee;outline-offset:3px;border-radius:4px}
+.flink{color:#c4abbb}.flink:hover{color:#fbf1ee}
+.mitem:hover{background:#3a1645}.mitem:focus-visible{outline:2px solid #fbf1ee;outline-offset:2px}

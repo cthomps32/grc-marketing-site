@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Oracle Fusion Cloud Access Model Guide | Countersign</title>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+@page { size: letter; margin: 0; }
+html { background: #FBF1EE; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Host Grotesk", sans-serif; color: #1A0820; background: #FBF1EE; font-size: 10.5pt; line-height: 1.5;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cover { height: 11in; display: flex; flex-direction: column; background: #FBF1EE; page-break-after: always; }
+.hero { background: linear-gradient(160deg, #1A0820 55%, #541740 140%); color: #FBF1EE; padding: 0.6in 0.65in 0.5in; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.55in; }
+.wordmark { font-weight: 500; font-size: 13pt; }
+.label { font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #B98047; }
+h1 { font-weight: 500; font-size: 32pt; line-height: 1.07; letter-spacing: -0.035em; }
+.sub { margin-top: 12pt; font-size: 12pt; max-width: 6.4in; color: #EBDCE2; }
+.byline { margin-top: 18pt; font-size: 9.5pt; color: #C4ABBB; }
+.glance { padding: 0.4in 0.65in 0; flex: 1; }
+.glance h2, main h2 { font-weight: 500; font-size: 15pt; letter-spacing: -0.02em; color: #541740; margin-bottom: 8pt; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 8pt 0; border-top: 1px solid #E6D3D2; vertical-align: top; font-size: 10pt; }
+tr:last-child td { border-bottom: 1px solid #E6D3D2; }
+td.k { width: 1.9in; font-weight: 500; color: #8A5A2B; padding-right: 12pt; }
+.intro { margin-top: 14pt; font-size: 10.5pt; color: #3a2536; }
+main section { margin-bottom: 14pt; break-inside: auto; }
+main h2 { margin-top: 6pt; break-after: avoid; }
+main p + p, main p + ul, main ul + p { margin-top: 6pt; }
+main ul { margin-left: 14pt; }
+main li { margin-top: 3pt; }
+a { color: #541740; }
+.check { background: #F3E4E0; border: 1px solid #E6D3D2; border-radius: 10px; padding: 14pt 16pt; break-inside: avoid; margin-bottom: 14pt; }
+.check ol { list-style: none; counter-reset: s; }
+.check li { counter-increment: s; position: relative; padding: 6pt 0 6pt 26pt; border-top: 1px solid #E6D3D2; }
+.check li:first-child { border-top: 0; }
+.check li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 6pt;
+                    font-family: "JetBrains Mono", monospace; font-size: 9pt; color: #8A5A2B; }
+.close { background: #1A0820; color: #FBF1EE; border-radius: 10px; padding: 16pt 18pt; break-inside: avoid; margin-top: 8pt; }
+.close h2 { color: #FBF1EE; margin: 0 0 4pt; }
+.close p { color: #EBDCE2; }
+.close .btn { display: inline-block; margin-top: 10pt; background: #A63B5B; color: #fff; padding: 6pt 14pt; border-radius: 8px;
+              font-weight: 500; text-decoration: none; box-shadow: 0 0 0 1px #FBF1EE; }
+main { padding: 0.6in 0.65in 0.7in; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.foot { font-size: 8pt; color: #6b4a5c; margin-top: 12pt; }
+</style></head><body>
+<div class="cover"><div class="hero"><div class="topline"><span class="wordmark">Countersign</span><span class="label">Access Model Guide</span></div>
+<h1>How Oracle Fusion Cloud Grants Access</h1>
+<p class="sub">A practical guide to who counts as a user, how each privilege reaches them, where a role review misses access, and what to test, in order.</p>
+<p class="byline">By Connor Thompson, CIA, CISA, CISSP</p></div>
+<div class="glance"><h2>Oracle Fusion Cloud at a Glance</h2><table><tr><td class="k">Who counts as a user</td><td>Every person with a Fusion user account. Access always comes through assigned roles.</td></tr><tr><td class="k">Smallest entitlement</td><td>A privilege: function privileges for actions, aggregate privileges bundled with their data security.</td></tr><tr><td class="k">Access levels</td><td>None. A user holds a privilege or doesn&#x27;t, and its name says what it does.</td></tr><tr><td class="k">How rights are bundled</td><td>Job and abstract roles inherit duty roles, which hold the privileges, several levels deep.</td></tr><tr><td class="k">Access outside the request</td><td>Role mappings that grant roles automatically from HR data, and data access administration.</td></tr><tr><td class="k">What limits records</td><td>Data security policies and each user&#x27;s security context: business unit, ledger, data access set, and HCM security profiles.</td></tr></table><p class="intro">In Oracle Fusion Cloud, access always comes through roles, but three different things decide what a user can do: which roles they hold, what those roles contain several levels down, and which records their data access reaches. Roles can also be granted automatically from HR data, with no access request at all. A review that reads role names misses most of this.</p></div></div>
+<main><section><h2>Users and Roles</h2><p>A user is a person with a Fusion user account, and access always comes through the roles assigned to them. Job roles fit a specific job, such as Accounts Payable Manager. Abstract roles fit everyone in a group, such as Employee or Line Manager.</p><p>Job and abstract roles inherit duty roles, which hold the privileges. The hierarchy can run several levels deep, so a role&#x27;s real access is its whole tree, expanded down to privileges.</p></section><section><h2>Privileges, and Why There Are No Levels</h2><p>Fusion calls its smallest entitlement a privilege. A function privilege lets a user act on pages, tasks, reports, or processes. An aggregate privilege bundles a function privilege with its data security policies.</p><p>Fusion has no View, Create, Edit, or Full ladder. A user holds a privilege or doesn&#x27;t, and the action lives in the privilege&#x27;s name: Create Supplier, View Supplier. So the review has to read privilege names, not access levels.</p></section><section><h2>Data Security: Which Records</h2><p>Function privileges say what a user can do. Data security says on which records. A data security policy grants a role actions on an object&#x27;s data under a condition, such as the business units the user is assigned.</p><p>Users get data access by security context: business unit, ledger, data access set, asset book, inventory organization, and, in HCM, security profiles. Two defaults are easy to miss. A data access set created automatically for a ledger grants full read and write access. And with segment value security, a user no rule matches can reach every value, not none.</p></section><section><h2>Predefined Roles and Their Copies</h2><p>Oracle&#x27;s predefined roles have codes starting with ORA_, and they can&#x27;t be edited, only copied. Most companies run on copies, so role names in a real tenant won&#x27;t match Oracle&#x27;s, and a copied role can drift a long way from its source. Review what a role contains at the privilege level, not its name.</p></section><section><h2>Several Roles, All at Once</h2><p>A user can hold many job, abstract, and data roles, and their access is the combined set. There&#x27;s no role to switch between. Our software reviews that combined access and shows which role supplies each side of a conflict.</p><p>For example, a user might get supplier bank accounts from one role and payment runs from another. Neither role has that SoD conflict by itself, but the user holding both can change where a supplier&#x27;s payments go and run the payment.</p></section><section><h2>How Roles Reach Users</h2><p>Roles are assigned by hand in the Security Console, requested, or provisioned automatically. A role mapping gives a user a role when one of their assignments matches its conditions, and removes it when they stop matching. When a worker transfers from purchasing to payables, their roles can change because HR data changed. That&#x27;s why access to role mappings is Critical: one rule gives its roles to every matching user, including future hires.</p></section><section><h2>Access That Changes Access</h2><p><strong>The Security Console.</strong> This is where roles are created, copied, and assigned, and using it needs the IT Security Manager job role. Keep that list short and make sure each user has a business reason.</p><p><strong>Data access administration.</strong> Giving a user more data access widens every role they hold without touching the roles.</p><p><strong>Implementation roles.</strong> Oracle suggests assigning Application Implementation Consultant only during setup and removing it afterward. Leftover implementation access is worth a search.</p></section><div class="check"><h2>What to Test, in Order</h2><ol><li><strong>Population.</strong> Every user account, with every role assigned. Keep how and when you pulled it.</li><li><strong>Role contents.</strong> Every role expanded through its hierarchy to privileges and aggregate privileges.</li><li><strong>Data access.</strong> Business units, ledgers, data access sets, and HCM security profiles per user, with auto-created data access sets flagged.</li><li><strong>Role mappings.</strong> Which roles they grant automatically, and to whom.</li><li><strong>Who can change access.</strong> IT Security Manager and Application Implementation Consultant holders, plus anyone who can administer users, roles, or data access.</li><li><strong>Custom roles.</strong> Compared at the privilege level with the predefined roles they came from.</li></ol><p>The User and Role Access Audit Report gives the function and data security privileges for a user, a role, all users, or all roles, which makes it a good source for each step. For each pull, expect the auditor to ask how the data was pulled and when, who reviewed it, and whether access marked for removal was removed, with the date.</p></div>
+<div class="close"><h2>See Every Path Checked in the Software</h2><p>Our software checks each of these paths for every Oracle Fusion Cloud user, and shows the user, role, privilege, and level behind each finding. We walk you through it in a 30-minute demo built on made-up Oracle Fusion Cloud data.</p><a class="btn" href="#">Book a Demo</a></div>
+<p class="foot">Countersign [TBD domain]. Based on Oracle Fusion Cloud as documented by the vendor at the time of writing. Check your own release before relying on any setting.</p>
+</main></body></html>

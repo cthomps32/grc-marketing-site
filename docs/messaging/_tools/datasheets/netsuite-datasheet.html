@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+  NetSuite datasheet source (W-0122, item 6; W-0126 terms and W-0125 demo close, 2026-11-27). Titled by the system, not the ruleset (Connor, 2026-11-26): scanning
+  engine and software sections join it once their [LAUNCH CHECK] items are proven. One letter page, printed to PDF by build_datasheet.py.
+  Claims true today only, no [LAUNCH CHECK] items: P-01, P-02, P-03, P-03b, P-07, P-08, P-09, P-10, P-28, P-29, P-31.
+  Re-check every count against systems/netsuite/STATUS.md the day the site goes live.
+  Fonts are self-hosted from ./fonts (SIL OFL 1.1, Fontsource packages). Palette: Plum Dusk (PLAN section 5).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oracle NetSuite Datasheet | Countersign</title>
+<style>
+  @font-face {
+    font-family: "Host Grotesk";
+    src: url("fonts/host-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 800;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+  }
+  @page { size: letter; margin: 0; }
+  :root {
+    --night: #1A0820; --plum: #541740; --raspberry: #A63B5B; --ochre: #B98047;
+    --orange: #DA5431; --red: #C64042; --paper: #FBF1EE; --ochre-dark: #8A5A2B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    font-family: "Host Grotesk", sans-serif; font-weight: 400; color: var(--night);
+    background: var(--paper); font-size: 9.6pt; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    display: flex; flex-direction: column;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Hero: dark band, one subtle night to plum gradient (PLAN section 5) */
+  header {
+    background: linear-gradient(160deg, var(--night) 55%, var(--plum) 140%);
+    color: var(--paper); padding: 0.45in 0.6in 0.38in;
+  }
+  .topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3in; }
+  .wordmark { font-weight: 500; font-size: 12pt; letter-spacing: -0.01em; }
+  .label { font-size: 8pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ochre); }
+  h1 { font-weight: 500; font-size: 27pt; line-height: 1.08; letter-spacing: -0.035em; }
+  .sub { margin-top: 10pt; font-size: 11pt; max-width: 6.6in; color: #EBDCE2; }
+
+  .band { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.3in; border-top: 1px solid var(--ochre); }
+  .stat { padding: 12pt 12pt 0 0; }
+  .stat + .stat { padding-left: 12pt; border-left: 1px solid rgba(185,128,71,0.45); }
+  .num { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24pt; line-height: 1; color: var(--orange); letter-spacing: -0.02em; }
+  .what { margin-top: 6pt; font-size: 8.8pt; color: #EBDCE2; }
+
+  /* Body: paper, two columns */
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.4in; padding: 0.3in 0.6in 0.04in; }
+  section { margin-bottom: 0.17in; }
+  h2 { font-weight: 500; font-size: 12.5pt; letter-spacing: -0.02em; color: var(--plum); margin-bottom: 5pt; }
+  p + p { margin-top: 5pt; }
+  ul { list-style: none; }
+  .sources li { padding: 5pt 0; border-top: 1px solid #E6D3D2; }
+  .sources li:last-child { border-bottom: 1px solid #E6D3D2; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 10pt; margin-top: 6pt; }
+  .fields li { font-family: "JetBrains Mono", monospace; font-size: 8.2pt; color: var(--plum);
+               padding: 4pt 6pt; border: 1px solid #E6D3D2; border-radius: 4px; background: #FFF8F6; }
+
+  .crit { margin-top: 7pt; border-collapse: collapse; width: 100%; }
+  .crit td { padding: 5pt 0; border-top: 1px solid #E6D3D2; vertical-align: middle; }
+  .crit tr:last-child td { border-bottom: 1px solid #E6D3D2; }
+  .crit td.n { text-align: right; font-family: "JetBrains Mono", monospace; font-weight: 500; }
+  .badge { display: inline-block; font-size: 7.6pt; font-weight: 500; padding: 1.5pt 6pt; border-radius: 3px;
+           background: var(--red); color: #FFFFFF; margin-right: 6pt; }
+
+  /* Close: dark band */
+  footer { background: var(--night); color: var(--paper); padding: 0.28in 0.6in 0.28in; }
+  .close { display: flex; justify-content: space-between; align-items: center; gap: 0.3in; }
+  .close h2 { color: var(--paper); font-size: 14pt; margin-bottom: 3pt; }
+  .close p { color: #EBDCE2; font-size: 9.4pt; max-width: 4.6in; }
+  .button { flex: none; background: var(--raspberry); color: #FFFFFF; font-weight: 500; font-size: 10pt;
+            padding: 9pt 16pt; border-radius: 6px; box-shadow: 0 0 0 1px var(--paper); text-decoration: none; }
+  .fine { margin-top: 0.16in; padding-top: 8pt; border-top: 1px solid rgba(185,128,71,0.45);
+          display: flex; justify-content: space-between; font-size: 7.6pt; color: #CDB6C0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topline">
+    <span class="wordmark">Countersign</span>
+    <span class="label">Datasheet</span>
+  </div>
+  <h1>Oracle NetSuite</h1>
+  <p class="sub">The NetSuite Standard Ruleset v1.0: sensitive access rules and SoD conflicts mapped to the individual permission and access level, covering NetSuite 2026.2.</p>
+  <div class="band">
+    <div class="stat"><div class="num">400</div><div class="what">sensitive access rules</div></div>
+    <div class="stat"><div class="num">328</div><div class="what">SoD conflicts</div></div>
+    <div class="stat"><div class="num">823</div><div class="what">permissions and access levels the rules point at</div></div>
+    <div class="stat"><div class="num">2026.2</div><div class="what">the NetSuite release this ruleset covers</div></div>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Built From Oracle's Own Published Sources</h2>
+      <p>Every permission in the ruleset comes from what Oracle publishes, never from a sample account:</p>
+      <ul class="sources" style="margin-top:6pt">
+        <li>The NetSuite permissions usage worksheet</li>
+        <li>The Permission Names and IDs page</li>
+        <li>The SuiteCloud SDK permission list</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Ranked, With the Reason Written Down</h2>
+      <p>Every rule carries a ranking of Critical, High, Medium, or Low, and the rationale behind it.</p>
+      <table class="crit">
+        <tr><td><span class="badge">Critical</span>Sensitive access rules</td><td class="n">70 of 400</td></tr>
+        <tr><td><span class="badge">Critical</span>SoD conflicts</td><td class="n">85 of 328</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <div>
+    <section>
+      <h2>What Every Rule Carries</h2>
+      <p>The same fields on every sensitive access rule and SoD conflict:</p>
+      <ul class="fields">
+        <li>Access Description</li>
+        <li>Risk Description</li>
+        <li>Risk Rank</li>
+        <li>Risk Ranking Rationale</li>
+        <li>Compliance Mapping</li>
+        <li>Financial Statement Assertions</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How the Rules Read NetSuite Access</h2>
+      <p>The ruleset sets out how NetSuite grants access: users, roles, permissions, access levels, and restrictions, and what each means for a finding.</p>
+      <p>SoD conflicts never fire on view-only access. A rule flags view-only access only when seeing the data is the risk itself.</p>
+    </section>
+    <section>
+      <h2>Approved by a Certified Internal Auditor</h2>
+      <p>Release v1.0 was approved on 17 November 2026 by a Certified Internal Auditor. Each ruleset release names the NetSuite release it covers and ships with release notes. The next ruleset release follows Oracle's NetSuite 2027.1 release.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="close">
+    <div>
+      <h2>See NetSuite Findings in a Demo</h2>
+      <p>A 30-minute demo of the software and its reports.</p>
+    </div>
+    <span class="button">Book a Demo</span>
+  </div>
+  <div class="fine">
+    <span>[TBD domain]/demo</span>
+    <span>Counts from the NetSuite Standard Ruleset v1.0, approved 17 November 2026.</span>
+    <span>&copy; 2026 [TBD legal entity]</span>
+  </div>
+</footer>
+
+</body>
+</html>
