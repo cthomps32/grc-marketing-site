@@ -19,6 +19,13 @@ __pycache__/
 .ruff_cache/
 .hypothesis/
 node_modules/
+.venv/
+dist/
+build/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
 *.partial
 
 # Office lock and temp files (a ~$ file means a workbook is open)
