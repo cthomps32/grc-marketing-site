@@ -1,20 +1,24 @@
 # CLAUDE.md: Marketing Website
 
-Rules for every session working in `website/`. The root `CLAUDE.md` and `CODING_STANDARDS.md` still apply; this file adds the site's own rules. Where a skill's advice clashes with anything here or in the root files, these files win.
+Rules for every session in this repo (the marketing site; `website/` in grc-project before the repo split, 2026-11-29). The project's `CLAUDE.md` (master in grc-access-tool) and `CODING_STANDARDS.md` (a copy of its master, imported below) still apply; this file adds the site's own rules. Where a skill's advice clashes with anything here or in the root files, these files win.
+
+## Coding standards (auto-loaded)
+
+@CODING_STANDARDS.md
 
 ## Read first
 
-- `website/PROJECT_LOG.md`: where the site stands, decisions (W- IDs) and next steps.
-- `website/docs/PLAN.md`: the site plan, pages, brand basics and open questions.
-- `website/docs/TOOLS.md`: the skills and tools, their pinned versions, and how they run.
-- `website/docs/design-tokens.md`: the exact colors, fonts, type and spacing values (W-0032).
-- `website/docs/ux-principles.md`: the UX laws every page follows, and the page review checklist (W-0030).
+- `PROJECT_LOG.md`: where the site stands, decisions (W- IDs) and next steps.
+- `docs/PLAN.md`: the site plan, pages, brand basics and open questions.
+- `docs/TOOLS.md`: the skills and tools, their pinned versions, and how they run.
+- `docs/design-tokens.md`: the exact colors, fonts, type and spacing values (W-0032).
+- `docs/ux-principles.md`: the UX laws every page follows, and the page review checklist (W-0030).
 - `docs/messaging/copy-lessons-learned.md`: Connor's copy corrections as rules. Read before writing any site copy (W-0137).
-- `design-resources.md` (root): license notes, ruled-out tools, the inspiration sites (section F) and which one to open for each UI task (section G).
+- `design-resources.md`: license notes, ruled-out tools, the inspiration sites (section F) and which one to open for each UI task (section G).
 
 ## Scope
 
-- Work only in `website/`. Never edit `systems/`, `ruleset-mapping/` or other project files from a website session without Connor's OK.
+- Work only in this repo. Never edit the other repos (grc-ruleset-builder, grc-access-tool) or the project's OneDrive files from a website session without Connor's OK.
 - Lead magnet packs are exported copies of finished rules, never live links into the ruleset work.
 
 ## Skills
@@ -68,4 +72,4 @@ Rules for every session working in `website/`. The root `CLAUDE.md` and `CODING_
 - Small commits (about 100 lines), one logical change each, with clear messages (standards 10.1).
 - WCAG 2.2 AA on every page: keyboard reachable, visible focus, reduced motion respected, contrast checked.
 - Synthetic data only in any screenshot or demo (SEC-007).
-- Update `website/PROJECT_LOG.md` at the end of every session.
+- Update `PROJECT_LOG.md` at the end of every session.

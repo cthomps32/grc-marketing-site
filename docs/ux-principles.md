@@ -27,7 +27,7 @@
 | 15 | Tesler's law | Every system has complexity that someone must carry | We carry it: we map the permissions so the buyer only uploads an export; the site explains the method once on How we map, not on every page |
 | 16 | Postel's law | Be liberal in what you accept, strict in what you send | Forms accept any email domain, trim stray spaces and accept any capitalization; what we send back is exact and consistent |
 | 18 | Parkinson's law | Work fills the time given to it | Forms ask for four fields only; each page has one job; copy budgets per section (Taste `copy.md`) |
-| 19 | Occam's razor | The simplest workable design wins | Cut any section, effect or element that doesn't help a buyer decide; no decoration that the bans (`website/CLAUDE.md`) don't already rule out |
+| 19 | Occam's razor | The simplest workable design wins | Cut any section, effect or element that doesn't help a buyer decide; no decoration that the bans (`CLAUDE.md`) don't already rule out |
 | 20 | Pareto principle | About 20% of pages do 80% of the work | Most design and testing time goes to Home, Pricing, Book a Demo and How we map |
 
 ## Where the laws meet our other rules

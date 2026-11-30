@@ -4,7 +4,7 @@
 
 **Status:** planning, no code yet. **Last updated:** 2026-11-25 (starter pack as a free SoD check, W-0078 and W-0082; four ERPs ready at launch, W-0084; Pricing dropdown, W-0085).
 
-**Scope of this folder:** everything for the site (code, planning docs, and the conflicts exported for the starter pack check) lives in `website/`, kept separate from the ruleset work. The check uses exported copies of finished rules, never live links into `systems/` or `ruleset-mapping/`.
+**Scope of this folder:** everything for the site (code, planning docs, and the conflicts exported for the starter pack check) lives in this repo, grc-marketing-site (`website/` before the repo split, 2026-11-29), kept separate from the ruleset work. The check uses exported copies of finished rules, never live links into `systems/` or `ruleset-mapping/`.
 
 **Checklist items this covers:** WEB-001 to WEB-019, plus PRV-015 (privacy policy), PRV-016 (terms) and PRV-017 (cookie settings). The checklist stays the source of truth for each item. This doc is the build plan that ties them together.
 
@@ -115,11 +115,11 @@ The starter pack is a free access risk check on the visitor's own data (W-0078, 
 - **Dropdown:** Ready systems only, with a note under the field pointing other systems to the design partner offer (W-0100, replaces W-0044).
 - **"Other" reply:** says clearly that we'll onboard any system they care about, at a large discount, if their company works with us as a design partner. It doubles as research on which system to map next.
 - **Privacy:** lead data and prospect exports go in the PII inventory (PRV-001). Marketing emails need opt-in consent and an unsubscribe link (CAN-SPAM, GDPR).
-- **Where the conflicts come from:** a script exports the 20 key risks from each system's finished release into `website/lead-magnets/`. It only reads finished releases and never writes to `systems/`.
+- **Where the conflicts come from:** a script exports the 20 key risks from each system's finished release into `lead-magnets/`. It only reads finished releases and never writes to `systems/`.
 
 ## 7. Banned patterns
 
-These are hard rules in `website/CLAUDE.md`, so every session follows them. That file also bans scroll-triggered reveals and stock or AI-generated photos of people.
+These are hard rules in `CLAUDE.md`, so every session follows them. That file also bans scroll-triggered reveals and stock or AI-generated photos of people.
 
 1. Purple to blue gradients
 2. 3 feature cards in a row
