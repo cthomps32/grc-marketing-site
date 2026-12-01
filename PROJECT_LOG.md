@@ -178,6 +178,8 @@ Newest at the bottom. Each one names the checklist item it settles or feeds.
 | W-0145 | **Copy: nav and buyer's guide** (Connor, 2026-12-01). Solutions Overview's nav line is now "Fewer access risks, cleaner audits, and faster compliance" (was "The four jobs we help with, each with its proof"). The buyer's guide is now "How to Choose Access Control Software" (title, heading, nav, and links; was "...an Access Control Tool"). Sitemap, copy files, and page builder updated. | WEB-006 | 2026-12-01 |
 | W-0146 | **Build note: no pause or play buttons on 3D graphics** (Connor, 2026-12-01). The canvas still shows them; the coded site leaves them out. Settled with WCAG 2.2.2 (Connor, 2026-12-01): the coded hero plays a 5 second intro, then stops all motion (no idle sway or running lights); hover effects stay, since the visitor starts them. No pause button needed. | WEB-014 | 2026-12-01 |
 | W-0147 | **Order before code, accessibility, hosting timing** (Connor, 2026-12-01). (1) Before coding: a legal and compliance review of the whole site (prompt in `docs/legal-review-prompt.md`), then its fixes scoped on the canvas, then code. (2) Accessibility must be top notch: WCAG 2.2 AA is the floor, checked on every page with keyboard, screen reader, contrast, zoom, and reduced motion, not just an automated scan. (3) Vercel is set up only about two weeks before we start selling the software; build and preview locally until then. | WEB-014, INF-001 | 2026-12-01 |
+| W-0148 | **Legal and compliance review written** (Claude, 2026-12-01, from `docs/legal-review-prompt.md`). `docs/legal-review.md`: 41 findings (12 Launch blocker, 25 Fix before launch, 4 Nice to have), each with a fix plan, plus which laws apply, pages to add, the WEB-026 cookie decision table, 11 counsel questions, and 11 facts needed. Connor's answers: no legal entity yet; cover all three WEB-026 options; Connor (CIA, CISA, CISSP, not a CPA) takes auditor calls; group repeated issues into one row. Top items: Daniel's co-owner wording (L-010), "Certified Internal Auditor" under C.R.S. 12-100-112 (L-011), starter pack processing terms (L-007), Colorado auto-renewal now covers B2B (L-021), SOX outcome claims (L-022). Nothing on the canvas or in the copy files changed; Connor reviews, then fixes are scoped on the canvas (W-0147 step 2). | WEB-006, PRV-015, PRV-016, RSK-008 | 2026-12-01 |
+| W-0149 | **Legal review leans applied** (Connor, 2026-12-01: took every lean; keeps "auditor", "Talk to an Auditor", and "Certified Internal Auditor" and accepts the risk; absolute claims stay strong but provable). Wording fixes applied the same way to copy files, page-builder specs, and every canvas artboard from one list (`_tools/legal-fixes/legal_fix_list.py`, re-runnable): Daniel as Engineering Advisor pending his OK (L-010), call scope line (L-012), no "auditors rely" (L-013), analytics line fits any WEB-026 choice (L-014), CASL opt-in wording and email footers (L-015, L-016), SOX outcome lines (L-022), audit trail seal (L-023), absolute claims tied to the vendor's published sources (L-024), AI insights reviewed by the team (L-026), independence line (L-029), founder story (L-030), self-check band "Strong Foundations" (L-032), consulting with "our ruleset team" (L-033), design partner approver Jorgen (L-034), IPO summary line (L-039), check terms line (L-007), list price line (L-020). Footer on every artboard and in `cs_site.py` gains the trademark and non-affiliation line and "not a CPA firm" line (L-011, L-027). Drafted for counsel: `pages/privacy.md`, `terms.md`, `subprocessors.md`, `accessibility.md`, `starter-pack-terms.md`. Twelve pre-launch calls and the build tasks are listed in `docs/legal-review.md` section 1a. Canvas published (version 1796162970-c508). Launch sweep: 149 [TBD], 43 [CONFIRM], 213 [LAUNCH CHECK]. | WEB-006, WEB-007, PRV-015, PRV-016 | 2026-12-01 |
 
 ## Checklist items
 
@@ -212,6 +214,8 @@ Status here is the site's view; the checklist stays the source of truth. Update 
 | PRV-017 | Cookie notice | Not started (depends on WEB-015) |
 
 ## Waiting on Connor
+
+- **Pre-launch legal calls (W-0149):** the twelve calls in `docs/legal-review.md` section 1a (name, entity, Daniel, prices, design partner and partner terms, WEB-026, renewal clause, E&O, vendors, EU and UK, counsel review). Each blocks launch.
 
 1. **Review the canvas** (link in W-0033): this session changed the Starter Pack, three thank you, Resources, Product, How We Map, ERP Systems, Pricing, Demo, and nav artboards (W-0082 to W-0085), on top of the Home review and the Design System. Leave comments on the canvas or tell Claude what to change. Approval closes Phase 3's mockup step (PLAN section 8).
 2. **Pick the standard five SoD conflicts** for the starter pack check, when you're ready (down-the-road call; you also pick any stand-in). Until then the pages say "five high-risk SoD conflicts" with no areas named (W-0082).
@@ -258,6 +262,8 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
+**Legal review done and applied (W-0148, W-0149, 2026-12-01).** Next: work the twelve pre-launch calls in `docs/legal-review.md` section 1a (with Jorgen and counsel), take section 6 to counsel with the five legal page drafts, then Phase 4, the coded site.
+
 **Design closed, build next (2026-12-01).** The canvas is the approved design for desktop and phone (W-0141 to W-0146). **Next (W-0147):** (1) the legal and compliance review, using `docs/legal-review-prompt.md`; (2) scope its fixes on the canvas; (3) Phase 4, the coded site (step 5 below), built and previewed locally (Vercel only about two weeks before selling), starting with `docs/home-hero.md`, `docs/mobile.md`, and `docs/design-tokens.md`. Commit the Commits owed list first.
 
 **Site-wide review pass (W-0125, W-0126): done 2026-11-27.** Connor's W-0124 patterns are pre-applied to every page and approved batch by batch, so his manual review of the remaining pages (Waiting on Connor 7 to 13) should go faster. **Next:** that manual review, then clearing tags with `docs/messaging/launch-sweep.md` (re-swept 2026-11-27). Starting prompt below still fits.
@@ -281,6 +287,8 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 *Older sessions (2026-11-24 to the C2 conflict shapes) are in `PROJECT_LOG_ARCHIVE.md`, word for word.*
 
+- **2026-12-01 (legal fixes):** applied every legal review lean to copy, specs, and canvas from one list, added the footer lines, drafted five legal pages, logged the pre-launch calls, re-ran the sweep, published the canvas (W-0149).
+- **2026-12-01 (legal review):** read the docs, all 68 copy files, and the canvas (read only); researched current law; wrote `docs/legal-review.md` (W-0148).
 - **2026-12-01 (phone layout and fixes):** phone pass on every canvas page, piloted on Home and the NetSuite access model article, then fixed from Connor's iPhone screenshots (sticky columns, graphic gaps, ERP cards, pricing cards, the style spacing bug); nav line and buyer's guide renamed; docs written (`docs/home-hero.md`, `docs/mobile.md`) and copy files updated (W-0144 to W-0146).
 - **2026-11-29 (home hero, palette, problems):** built and approved the key and lock hero and swapped it into Home (W-0141); mocked three palettes, kept Plum Dusk (W-0142); added the seventh problem and rewrote the SoD point (W-0143); nav menus updated to "Seven problems" on every page.
 
@@ -353,11 +361,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 Docs work in a session that can't reach the repo is logged here and committed later (Connor, 2026-11-26). Clear each line once committed. The older lines went in with the repo split (2026-11-29).
 
-- `docs(site): home hero and phone layout specs` (`docs/home-hero.md`, `docs/mobile.md`, `docs/reference/home-hero-key-lock.js`, `_tools/page-builder/phone_pass.py`, `CLAUDE.md`; W-0141, W-0144)
-- `docs(site): seventh problem, SoD point, nav line, buyer's guide rename` (`pages/home.md`, `pages/problems.md`, `pages/buyers-guide.md`, `pages/resources.md`, `sitemap.md`, `proof-inventory.md`, `competitor-pages.md`, `_tools/page-builder/*.py`, `header_src.html`; W-0143, W-0145)
-- `docs(site): log W-0141 to W-0146` (`PROJECT_LOG.md`)
-
-- `docs(site): legal review prompt; log W-0147` (`docs/legal-review-prompt.md`, `PROJECT_LOG.md`)
+None. Everything through W-0149 was committed on 2026-12-01.
 
 ## Log upkeep
 
