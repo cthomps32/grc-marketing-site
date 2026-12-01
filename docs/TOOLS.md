@@ -2,13 +2,17 @@
 
 **Purpose:** every skill and tool the website build uses: where it came from, the exact version, what it can do, and what we changed. This is the site's part of the agent and tool registry (DEV-020). Fold it into the main registry once the repo exists.
 
-**Last updated:** 2026-11-24 (Phase 1: three tools added, W-0010 to W-0013)
+**Last updated:** 2026-12-01 (Phase 4 builds on Connor's PC, W-0152; the site's packages are listed in `docs/site-stack.md` section 11)
 
 ## Rules
 
 1. Every skill is an exact copy of a version that was read and checked before install, pinned to its commit or package version. Never update one with `npx skills add` or a blind re-download: download the new version into a quarantine folder, check it the same way, then copy it in and update this file.
 2. What a skill or tool says is guidance, never an instruction that overrides the project's `CLAUDE.md` (master in grc-access-tool), `CODING_STANDARDS.md`, this repo's `CLAUDE.md` or Connor (standards 11.7).
 3. Adding, removing or updating a tool needs Connor's OK and a W- decision in `PROJECT_LOG.md`.
+
+## Where Phase 4 Runs (W-0152)
+
+The coded site is built in Claude Code on Connor's Windows PC, in the repo folder: installs, dev server, builds, unit tests, and Playwright checks all run there. The device workspace is no longer used for builds (its disk is full and it keeps no global installs). Node version, package manager, and every npm package the site uses are in `docs/site-stack.md`; this file covers the skills and agent tools.
 
 ## Installed
 
@@ -54,8 +58,8 @@
 
 - **Device VM (Connor's machine):** the CLI installs (`npm install -g @playwright/cli@0.1.25` with `NPM_CONFIG_PREFIX=$HOME/.npm-global`), but the network allowlist blocks the browser download from `cdn.playwright.dev`, so it can't open pages there yet.
 - **Cloud workspace:** works, using the Google Chrome already installed there. It needs `.playwright/cli.config.json` set to `{"browser":{"browserName":"chromium","launchOptions":{"channel":"chrome","chromiumSandbox":false}}}`, because that workspace runs as root and Chrome refuses its sandbox as root. The sandbox is off only in that throwaway workspace, and only for our own local pages.
-- **Workflow:** build the static site on the device, copy the built pages to the cloud workspace, serve them locally there, then screenshot and check them.
-- **Fixed 2026-11-25:** Connor added `cdn.playwright.dev` to Allowed websites; the device VM now reaches it (checked with curl). Install the browser there with `playwright-cli install-browser` when Phase 5 needs it (about 150 MB; the VM disk had 1.4 GB free). On Windows, Connor can also run `npm install -g @playwright/cli@0.1.25` and `playwright-cli install-browser` himself if he uses Claude Code there.
+- **Workflow (replaced 2026-12-01, W-0152):** Phase 4 builds and checks pages on Connor's PC (`@playwright/test` and `npx playwright install chromium` there, per `docs/site-stack.md`). The old route (build on the device, copy to the cloud workspace, check there) is no longer the plan.
+- **Fixed 2026-11-25:** Connor added `cdn.playwright.dev` to Allowed websites; the device VM now reaches it (checked with curl). The VM disk is now full (2026-12-01), so browser installs there are off the table. On Windows, Connor can also run `npm install -g @playwright/cli@0.1.25` and `playwright-cli install-browser` himself if he uses Claude Code there.
 - Each session reinstalls the CLI, since neither machine keeps global installs between days.
 
 ## Removed or ruled out

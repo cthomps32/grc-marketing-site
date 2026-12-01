@@ -27,6 +27,7 @@
 | Lead magnet | Starter pack: a free check of 20 key access risks on the visitor's own export, with a 30-minute results call (section 6, W-0078; replaces the emailed five-rule pack) | 2026-11-25 |
 | Unmapped systems | We onboard any system a company wants, at a large discount, if they work with us as a design partner (section 6) | 2026-11-24 |
 | Figma | Dropped for v1. No one on the team uses it. | 2026-11-24 |
+| Styling | **Tailwind CSS v4**, its theme built from `docs/design-tokens.md`; only brand colors and the token spacing exist (W-0154, `docs/site-stack.md`) | 2026-12-01 |
 | Bot protection (WEB-011) | Hidden honeypot field plus rate limits, server-side validation and length limits. No third-party script, so nothing extra to approve under WEB-014. | 2026-11-24 |
 | Site log | The site gets its own `website/PROJECT_LOG.md`, separate from the main project log | 2026-11-24 |
 | Icons | Lucide for plain UI icons, used sparingly, plus one small custom set for key moments, drawn on Lucide's grid and stroke so they read as one family. Standards 3.13 updated (v0.17). | 2026-11-24 |
@@ -165,7 +166,7 @@ Each phase starts with a short plain English plan and Connor's go-ahead.
 
 **Rules from the checklist and standards to remember:** no scroll-triggered fade-ins or slide-ins (standards 3.18); fonts, icons and scripts self-hosted (standards 3.x, WEB-014); a one-line notice under each form saying what we collect and why, linked to the privacy policy (WEB-010); any design partner quote must disclose the discount (WEB-008, FTC 16 CFR 465); the footer carries the legal entity, year, accessibility statement, subprocessor list, business address and privacy@ (WEB-006).
 
-**OneDrive note:** Node creates a large `node_modules` folder that OneDrive struggles to sync. Exclude it from sync when the project is scaffolded.
+**Build machine:** Phase 4 runs in Claude Code on Connor's PC (W-0152). The repo lives outside OneDrive (`C:\Users\Connor Thompson\repos`), so `node_modules` needs no sync exclusion; it's in `.gitignore`. The stack, template rules, and dependency list are in `docs/site-stack.md`.
 
 ## 8a. Inspiration
 

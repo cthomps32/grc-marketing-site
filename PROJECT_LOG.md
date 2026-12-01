@@ -2,7 +2,7 @@
 
 **Purpose:** a short record of where the marketing site stands, so any new chat can pick up where the last one stopped. Read this first in every website session. It's separate from the main `PROJECT_LOG.md`, which covers the app and the rulesets. The plan itself lives in `website/docs/PLAN.md`; this log tracks progress, decisions and next steps.
 
-**Last updated:** 2026-12-01 (pre-build gap review, W-0151 to W-0153; Home key and lock hero, W-0141; phone layout, W-0144; design phase closed, build next)
+**Last updated:** 2026-12-01 (site stack drafted, W-0154 to W-0156; pre-build gap review, W-0151 to W-0153; Home key and lock hero, W-0141; phone layout, W-0144; design phase closed, build next)
 
 ---
 
@@ -18,7 +18,7 @@ Paste this into the new chat:
 
 - **What:** the public marketing site for the company. Placeholder name **Countersign**; no domain yet.
 - **Phase:** 0 (decisions) and 1 (tools) done. Phase 2 (messaging) drafted 2026-11-24 and Connor's answers applied 2026-11-25; written as the launch site with the full tool built (W-0023); open facts listed below. Phase 3 (design) in progress: Design System and Home and Pricing mockups made, waiting on Connor's review; Connor approved C2 Terrain as the home hero for now (W-0040) and it is now on the Home artboard (W-0041); the hero variants stay on the canvas for reference. The six-tab nav and every tab page (Product, How We Map, Solutions, ERP Systems, Resources, Who We Are) are now on the same canvas in a new row, waiting on Connor's review (W-0047).
-- **Stack:** React Router (framework mode) + TypeScript, pages pre-rendered to static HTML. Hosting not chosen.
+- **Stack:** React Router 8 (framework mode) + TypeScript, pages pre-rendered to static HTML; Tailwind v4 from the tokens; npm, Node 26 LTS (`docs/site-stack.md`, W-0154 to W-0156). Hosting not chosen.
 - **Code:** none yet. **Phase 3 (design) closed 2026-12-01:** the canvas is the approved design, desktop and phone (W-0141 to W-0146). Phase 4 (build) starts next; read `docs/home-hero.md` and `docs/mobile.md` first.
 - **Hosting:** likely Vercel (Connor, 2026-11-29); set up only about two weeks before selling starts (W-0147); Daniel makes the hosting and cloud calls with Connor's help (W-0153).
 - **Owner notes:** Jorgen leads the marketing site and brand (main `CLAUDE.md`); Connor is driving the planning. Daniel has moved to a consultant role (Connor, 2026-11-28) and still makes the hosting and cloud calls with Connor's help (W-0153).
@@ -184,6 +184,9 @@ Newest at the bottom. Each one names the checklist item it settles or feeds.
 | W-0151 | **Pre-build gap review written** (Claude, 2026-12-01, Connor's ask). `docs/pre-build-gap-review.md`: three review agents (content and conversion; build readiness; accessibility, SEO, and launch operations), merged and ranked by Claude, checked by a fourth agent against the repo. Top 5: (1) build machine and site stack baseline (stack note, pinned toolchain, first dependency list, which standards apply, CSP plan); (2) content source of truth and which source wins, including an L-010 miss: "run by one of the three of us" survives on the Demo, Home, and Self-Check artboards and in `header_src.html` (log only, fix next session, Connor); (3) form and upload architecture on a pre-rendered site, including the unspecified starter pack upload page; (4) which graphics ship and one WCAG 2.2.2 motion rule for all of them; (5) accessibility and performance baseline in the scaffold (test protocol, skip link and main, autocomplete, budget, SEO mechanics, tagged PDFs). Items 1 and 2 block starting Phase 4. The launch runbook and the two-week hosting window are ruled out as a flagged follow-up (Connor). Nothing on the canvas or in the copy files changed. | WEB-001, WEB-011, WEB-012, WEB-014, WEB-020 | 2026-12-01 |
 | W-0152 | **Phase 4 runs in Claude Code on Connor's PC** (Connor, 2026-12-01), not on the device workspace (its disk is full). Coding hasn't started. `docs/TOOLS.md` lines 57 and 58 still describe the device build; update them when item 1 of the gap review is worked. | WEB-001, DEV-020 | 2026-12-01 |
 | W-0153 | **Daniel still makes the hosting and cloud calls, with Connor's help** (Connor, 2026-12-01), as a consultant. Replaces "hosting and cloud calls need a new owner" (Snapshot, Parked for Later). Covers the hosting-dependent parts of gap review items 1 and 3 (CSP and headers, form runtime and store). | INF-001, WEB-001 | 2026-12-01 |
+| W-0154 | **Styling: Tailwind CSS v4 built from the design tokens** (Connor, 2026-12-01; gap review item 1). Theme comes from `docs/design-tokens.md` as CSS variables; Tailwind's default colors are cleared so only brand colors and the token spacing and radius exist; desktop-first `nav` (900px) and `layout` (760px) breakpoints; plain CSS only for canvas graphics and complex animation; no inline `style` in markup. Tailwind doesn't touch the canvas graphics (plain 2D canvas, no library). | WEB-001, WEB-003 | 2026-12-01 |
+| W-0155 | **Toolchain** (Connor, 2026-12-01; gap review item 1): npm with a committed lockfile and exact versions; Node 26 LTS (fallback 24 LTS if the host can't run 26, Daniel's call); markdown copy parsed at build into React elements with the unified tools (no `dangerouslySetInnerHTML`, standards 3.6); ESLint (with jsx-a11y) + Prettier + Vitest, plus Playwright with axe. | WEB-001, WEB-014 | 2026-12-01 |
+| W-0156 | **`docs/site-stack.md` drafted** (Claude, 2026-12-01): where the build runs, toolchain pins, rendering (`ssr: false` plus pre-render now; forms behind an adapter until item 3), styling, copy pipeline basics, folder layout, which `CODING_STANDARDS.md` rules apply to the site, template rules from the first commit (skip link, main, scroll padding, focus, autocomplete), tiered checks, a host-neutral security header and CSP plan, and every dependency now and later. **Waiting:** Connor approves the dependency list (section 11, the `CLAUDE.md` rule); Daniel, with Connor, approves the header and CSP plan (section 10, W-0153). Stale lines fixed in `docs/TOOLS.md`, `design-resources.md` (Astro, Tailwind), and `docs/PLAN.md` (OneDrive note, styling row). | WEB-001, WEB-011, WEB-014, DEV-020 | 2026-12-01 |
 
 ## Checklist items
 
@@ -219,6 +222,7 @@ Status here is the site's view; the checklist stays the source of truth. Update 
 
 ## Waiting on Connor
 
+- **Site stack (W-0156):** approve the dependency list in `docs/site-stack.md` section 11 (nothing installs until then), and take section 10 (security headers and CSP) to Daniel.
 - **Pre-launch legal calls (W-0149):** the twelve calls in `docs/legal-review.md` section 1a (name, entity, Daniel, prices, design partner and partner terms, WEB-026, renewal clause, E&O, vendors, EU and UK, counsel review). Each blocks launch.
 
 1. **Review the canvas** (link in W-0033): this session changed the Starter Pack, three thank you, Resources, Product, How We Map, ERP Systems, Pricing, Demo, and nav artboards (W-0082 to W-0085), on top of the Home review and the Design System. Leave comments on the canvas or tell Claude what to change. Approval closes Phase 3's mockup step (PLAN section 8).
@@ -266,6 +270,8 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
+**Gap review item 1 drafted (W-0154 to W-0156, 2026-12-01).** `docs/site-stack.md` is written; it waits on Connor's dependency approval and Daniel's header review. Next: gap review item 2 (content source of truth), starting with the L-010 phrase sweep.
+
 **Pre-build gap review done (W-0151, 2026-12-01).** `docs/pre-build-gap-review.md` lists five gaps to close before and during Phase 4. Next session first: the L-010 phrase sweep (item 2, step 1). Then items 1 and 2 (stack note, dependency list, content pipeline), which block starting the build.
 
 **Legal review done and applied (W-0148, W-0149, 2026-12-01).** Legal pages are on the canvas and every link is checked (W-0150). Next: work the twelve pre-launch calls in `docs/legal-review.md` section 1a (with Jorgen and counsel), take section 6 to counsel with the five legal page drafts, then Phase 4, the coded site.
@@ -293,6 +299,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 *Older sessions (2026-11-24 to the C2 conflict shapes) are in `PROJECT_LOG_ARCHIVE.md`, word for word.*
 
+- **2026-12-01 (site stack, gap review item 1):** Connor picked npm, Tailwind v4, markdown parsed at build, and ESLint, Prettier, and Vitest; checked current versions online; wrote `docs/site-stack.md` with the full dependency list for approval; fixed stale lines in TOOLS, design-resources, and PLAN (W-0154 to W-0156).
 - **2026-12-01 (pre-build gap review):** three review agents read the docs and the canvas (read only); Claude merged and ranked their findings, and a fourth agent checked them against the repo; Connor answered four questions; wrote `docs/pre-build-gap-review.md` (W-0151); logged the PC build (W-0152) and Daniel as hosting decider (W-0153).
 - **2026-12-01 (legal pages and links):** built the five legal artboards, wired footer and privacy links, checked every link on the canvas and fixed the broken ones, published (W-0150).
 - **2026-12-01 (legal fixes):** applied every legal review lean to copy, specs, and canvas from one list, added the footer lines, drafted five legal pages, logged the pre-launch calls, re-ran the sweep, published the canvas (W-0149).

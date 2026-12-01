@@ -33,13 +33,13 @@
 
 | # | Resource | Type | What it offers | When to use it | Cost / license |
 |---|---|---|---|---|---|
-| 5 | **Tailwind CSS** (tailwindcss.com) | npm | Utility-first CSS. Brand colors, type and spacing live in one theme config, so the site and app stay consistent. | Styling the site and the app (pending the styling decision). | Free, MIT. |
+| 5 | **Tailwind CSS** (tailwindcss.com) | npm | Utility-first CSS. Brand colors, type and spacing live in one theme config, so the site and app stay consistent. | Styling the site (decided: Tailwind v4 built from the design tokens, website W-0154; see the site's `docs/site-stack.md`) and the app (FE-018, leaning). | Free, MIT. |
 | 6 | **shadcn/ui** (ui.shadcn.com) | npm CLI, copy-in components | Accessible React components (built on Radix primitives and Tailwind) copied into our codebase, so we own and can read every line. | App forms, tables, dialogs, menus; site sections. Its CLI also installs React Bits components. | Free, MIT. |
 | 7 | **React Bits** (reactbits.dev) | Copy-in components | 215+ animated text effects, backgrounds and components in TS or JS, CSS or Tailwind. Its free **Center Stage** tool turns screenshots into polished device mockups. | Sparingly on the marketing site: one hero background or headline effect. Not in the app's report screens. Center Stage for WEB-008 product shots. | Free for commercial use; MIT + Commons Clause (we can't resell the components themselves). |
 | 8 | **Motion** (motion.dev, formerly Framer Motion) | npm | React animation library with built-in support for "reduce motion". | Subtle transitions in the app and site where React Bits is too much. | Free, MIT. |
 | 9 | **Lucide** (lucide.dev) | npm | Clean, consistent open-source icon set; the default icons for shadcn/ui. | Plain UI icons in the site and app, used sparingly. The site adds one small custom set for key moments, matched to Lucide's grid and stroke (standards 3.13, website W-0009). Icon-only buttons get an aria-label. | Free, ISC. |
 | 10 | **Fontsource** (fontsource.org) | npm | Google and other open-source fonts as packages we host ourselves. | Brand fonts. Self-hosting means visitors' browsers never call Google, which fits the privacy lean (WEB-014, PRV-015). | Free; each font keeps its own open license. |
-| 11 | **Astro** (astro.build) | npm framework | Static-first framework for fast marketing sites that can still use React components where needed. | Candidate platform for the site (WEB-001 decision is still open). | Free, MIT. |
+| 11 | **Astro** (astro.build) | npm framework | Static-first framework for fast marketing sites that can still use React components where needed. | Ruled out for the site: React Router (framework mode) was chosen instead (website W-0003). | Free, MIT. |
 
 ## C. Claude and Anthropic
 
