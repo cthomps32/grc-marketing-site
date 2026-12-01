@@ -13,6 +13,8 @@ Rules for every session in this repo (the marketing site; `website/` in grc-proj
 - `docs/TOOLS.md`: the skills and tools, their pinned versions, and how they run.
 - `docs/design-tokens.md`: the exact colors, fonts, type and spacing values (W-0032).
 - `docs/ux-principles.md`: the UX laws every page follows, and the page review checklist (W-0030).
+- `docs/home-hero.md`: the Home key and lock hero, its timeline, and build notes (W-0141, W-0146).
+- `docs/mobile.md`: the phone layout, its lessons, and the canvas CSS (W-0144).
 - `docs/messaging/copy-lessons-learned.md`: Connor's copy corrections as rules. Read before writing any site copy (W-0137).
 - `design-resources.md`: license notes, ruled-out tools, the inspiration sites (section F) and which one to open for each UI task (section G).
 
