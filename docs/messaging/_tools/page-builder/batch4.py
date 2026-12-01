@@ -171,7 +171,7 @@ real value before a demo; the software's training guides and on-demand onboardin
             ("p", "Customers get written training guides and recorded, self-paced onboarding classes on loading data, reading reports, clearing a covered conflict, and comparing runs, so new team members can start without waiting for a live session.")],
             note="OPS-006, customers only (W-0118). Home and Product promise the same (launch gate)."),
         dict(q="Who helps when the rules don't fit our roles?", h2="Customers: Consulting Hours in Every Plan", lc=True, parts=[
-            ("p", "Every plan includes consulting hours with the people who built the ruleset, to fit the rules to your roles, plan a cleanup, or prepare for testing."),
+            ("p", "Every plan includes consulting hours with our ruleset team, to fit the rules to your roles, plan a cleanup, or prepare for testing."),
             ("link", "See Pricing", "Pricing.dc.html")],
             note="Hours by plan in W-0094 (20, 40, 60, or 100 a year)."),
     ],

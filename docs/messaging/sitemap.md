@@ -36,7 +36,7 @@ Phones: one menu button opens a full-height panel with each tab as an expanding 
 SafePaaS is the model for the menus' structure and feel only; nothing is copied and it is never named (W-0045).
 ```
 
-**Footer (WEB-006):** Product, How We Build Rulesets, Solutions, ERP Systems, Resources, Pricing, Who We Are, Security, Contact (Title Case, W-0034); Privacy, Terms, Accessibility, Subprocessors, Cookie settings (only if PRV-017 needs it); the legal row: © 2026 [TBD legal entity name]; [TBD business mailing address]; privacy@[TBD domain]. No sign-off line.
+**Footer (WEB-006):** Product, How We Build Rulesets, Solutions, ERP Systems, Resources, Pricing, Who We Are, Security, Contact (Title Case, W-0034); Privacy, Terms, Accessibility, Subprocessors, Cookie settings (only if PRV-017 needs it); the legal row: © 2026 [TBD legal entity name]; [TBD business mailing address]; privacy@[TBD domain]. No sign-off line. Under the links, two lines (legal review L-011, L-027, W-0149): the trademark and non-affiliation line naming Oracle (NetSuite, Oracle Fusion Cloud), SAP (SAP Concur), and Microsoft (Business Central), plus "other product names are trademarks of their owners"; and "Countersign is not a CPA firm and does not perform audits, reviews, compilations, or other attest services."
 
 **Headings:** every heading on every page, the h1 included, is in Title Case (W-0042). We follow Chicago style: capitalize every word except articles (a, an, the), coordinating conjunctions (and, but, or, nor, for, so, yet) and prepositions (of, to, in, on, for, with and the like), unless the word comes first, last or after a colon. Product names and acronyms keep their own spelling (NetSuite, SoD, ERP).
 

@@ -55,7 +55,7 @@ The hint is plain text tied to the field with aria-describedby, so screen reader
 "See the Design Partner Offer" links to /erp-systems#design-partners.
 ```
 
-**Checkbox, unticked, optional:** Email me when you publish a new ruleset or resource. You can unsubscribe from any email.
+**Checkbox, unticked, optional:** Email me when [Company] publishes a new ruleset or resource. You can unsubscribe at any time. [Company], [mailing address], privacy@[TBD domain].
 
 ```
 The marketing opt-in is separate and unticked (CAN-SPAM, GDPR; PRV-019 no pre-ticked boxes). Without it we send only
@@ -120,7 +120,7 @@ Shown on the thank you page when Other is picked (`pages/thank-you-starter-pack.
 > [TBD business mailing address]
 
 ```
-Sent from a person's role mailbox (sales@), not a no-reply address. Not a marketing email, so no unsubscribe line,
+Sent from a person's role mailbox (sales@), not a no-reply address. Every email we send, transactional or not, ends with our legal name and postal address (CAN-SPAM, CASL; legal review L-016, W-0149). Keep the upload and results emails strictly about the check: no design partner pitch, or they count as commercial and need the unsubscribe line too. Not a marketing email, so no unsubscribe line,
 but the postal address stays in the signature (WEB-017). Any partner quote later must disclose the discount (WEB-008).
 The ready list is read from the shared system list at send time, so it always matches the ERP Systems page.
 [system name] is the visitor's own text: escape it, and cap its length (W-0007 length limits).
@@ -181,6 +181,8 @@ Sent by a person on the team from sales@, within one business day of the request
 > [TBD business mailing address]
 >
 > You're getting this because you requested an access risk check at [TBD domain]. [If they ticked the opt-in: You also asked for updates when we publish a new ruleset or resource. Unsubscribe: [link]]
+>
+> [TBD legal entity], [TBD business mailing address]
 
 ```
 [secure upload link]: WEB-020 (encrypted, expires in 7 days, malware scan, strict file validation, DB-011 format checks).

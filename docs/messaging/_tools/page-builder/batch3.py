@@ -21,7 +21,7 @@ def erp(slug, artboard, file, page_no, name, short, meta, access_p, access_note,
         file=file, artboard=artboard, layout="base", title=name, meta=meta,
         top_note=f"Page {page_no} of sitemap.md. Route /erp-systems/{slug}. " + ERP_COMMON.format(slug=slug),
         eyebrow="ERP Systems", h1=f"Sensitive Access and SoD Reporting for {name}",
-        sub=(f"A complete sensitive access and SoD ruleset for {short}, mapped to every {term} from the vendor's own "
+        sub=(f"A full sensitive access and SoD ruleset for {short}, mapped to every {term} from the vendor's own "
              f"published sources, with every finding traced to the user, role, and {term} behind it."),
         sub_lc=True,
         band=band, band_lc=band_lc,
@@ -189,7 +189,7 @@ No graphics (3D paused).""",
         dict(h2="You Get 80% Off Your First Year", lc=True, parts=[
             ("p", "As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms."),
             ("link", "See the Design Partner Terms", "Pricing.dc.html")],
-            note="W-0025 terms agreed with Daniel and Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008)."),
+            note="W-0025 terms agreed with Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008)."),
         dict(h2="Request a System", outro=True, parts=[
             ("form", "System request", [
                 ("r-name", "Name", "text", None),

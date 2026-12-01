@@ -15,7 +15,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Report Audit Trail | Countersign
 
-Meta description: Every Countersign risk report carries an audit trail and a seal, so testers can check it is complete, accurate, and unchanged before they rely on it.
+Meta description: Every Countersign risk report carries an audit trail and a seal, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP.
 
 Layout: E, editorial (W-0116)
 
@@ -23,7 +23,7 @@ Layout: E, editorial (W-0116)
 
 # Access Reports Testers Can Trust
 
-Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can check it is complete, accurate, and unchanged before they rely on it. [LAUNCH CHECK]
+Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP. [LAUNCH CHECK]
 
 Button: Book a Demo
 

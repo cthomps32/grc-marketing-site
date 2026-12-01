@@ -64,7 +64,7 @@ Any design partner quote shown on the site discloses the discount (WEB-008, FTC 
 
 ## Start with the System You Run Today
 
-We get you set up fast and on your way to clean access and SOX compliance. Running a system we don't cover yet? Map it with us as a design partner.
+We get you set up fast and on your way to cleaner access. Running a system we don't cover yet? Map it with us as a design partner.
 
 Button: Book a Demo
 

@@ -53,7 +53,7 @@ Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007),
 - Where testing or reviews keep breaking down, and what companies should be doing about it
 - How our software and consulting might help, from access reports to authentication, change management, key control mapping, and building a RACM [LAUNCH CHECK]
 
-We come with set questions to find the problems quickly, so you leave with a plan to work from. For a walkthrough of the product, book a demo.
+We come with set questions to find the problems quickly, so you leave with a plan to work from. It's an introductory call, not an audit, an assurance engagement, or legal advice. For a walkthrough of the product, book a demo.
 
 Link: Book a Demo
 

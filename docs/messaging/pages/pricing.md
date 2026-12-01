@@ -42,7 +42,7 @@ For two core ERPs, five secondary ERPs, and up to 10,000 users. Everything in Pr
 
 ### Enterprise Intelligence, from $185,000 a Year
 
-For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions), a quarterly findings briefing, a named advisor, and 100 consulting hours. [LAUNCH CHECK: AI insights, PRD-008]
+For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions your team reviews before any change), a quarterly findings briefing, a named advisor, and 100 consulting hours. [LAUNCH CHECK: AI insights, PRD-008]
 
 ```
 Plan ladder: four full-width rows stacked, each saying what it adds over the one above. No "Most popular" badge.
@@ -50,6 +50,12 @@ Enterprise Intelligence is the price anchor; AI insights stay exclusive to it fo
 are list, from Connor's research (W-0094). W-0129 (Connor, 2026-11-28): Enterprise 5 and Enterprise Intelligence 6
 secondary ERPs, user bands $7,500 per 2,500 above 10,000 with a volume quote above 25,000, Essentials UAR add-on $5,000,
 design partner year two 20% off.
+```
+
+List prices in US dollars per year, before tax. Your order form sets your final price and scope. [TBD prices final for launch, Connor and Jorgen, L-020]
+
+```
+Legal review L-020 (W-0149): each "from" price must be the real list price for the scope shown. If prices aren't final at launch, the plan rows switch to "Get a Quote".
 ```
 
 ## Compare Plans
@@ -111,13 +117,14 @@ We take on up to five design partners at a time: companies on a system we're sti
 - **Year two:** 20% off
 - **Year three on:** our standard price
 
-In return, we ask for a two-year term, an export or test data from your system, a named subject matter expert for working sessions, a feedback call each month in the first year, and, only with your written approval, your logo and a short quote on this site. [CONFIRM terms with Daniel and Jorgen]
+In return, we ask for a two-year term, an export or test data from your system, a named subject matter expert for working sessions, a feedback call each month in the first year, and, only with your written approval, your logo and a short quote on this site. [CONFIRM terms with Jorgen, L-034]
 
 ```
-Step-up schedule from the pricing doc (Connor, 2026-11-26, W-0094), replacing W-0025's year-one-only discount once Daniel
-and Jorgen agree. The contract also covers using the mapped ruleset for all customers and limits the discount to the
+Step-up schedule from the pricing doc (Connor, 2026-11-26, W-0094), replacing W-0025's year-one-only discount once Jorgen
+agrees. The contract also covers using the mapped ruleset for all customers and limits the discount to the
 scope signed at the start (doc); those stay in the contract, not on the page. Any quote shown discloses the discount
 (WEB-008, FTC 16 CFR 465).
+Disclosure wording, placed beside any quote (L-019): "[Company] is a Countersign design partner and received a discount in return for feedback." Written release on file first.
 ```
 
 ## Pricing Questions

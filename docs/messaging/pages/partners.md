@@ -51,7 +51,7 @@ A 30-minute call on your clients, the systems they run, and how you'd like to wo
 
 ## Agree the Terms
 
-Referral or joint project terms, in writing, before any client work. [TBD terms, Jorgen]
+Referral or joint project terms, in writing, before any client work. Each firm decides how its independence rules apply before working with us. [TBD terms, Jorgen]
 
 ## Work Together
 

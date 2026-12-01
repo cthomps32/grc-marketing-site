@@ -71,7 +71,7 @@ As a design partner, you get 80% off your first year of the software once your s
 Link: See the Design Partner Terms
 
 ```
-W-0025 terms agreed with Daniel and Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008).
+W-0025 terms agreed with Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008).
 ```
 
 ## Request a System

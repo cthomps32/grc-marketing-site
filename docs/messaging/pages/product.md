@@ -114,7 +114,7 @@ Work with us as a design partner: we build its ruleset and reports with you, and
 Link: See the Design Partner Terms
 
 ```
-W-0025; terms agreed with Daniel and Jorgen before launch. Link goes to /pricing#design-partners.
+W-0025; terms agreed with Jorgen before launch. Link goes to /pricing#design-partners.
 ```
 
 ## What the Software Doesn't Do

@@ -104,7 +104,7 @@ SPECS = [
                 ("p", "Each conflict carries suggested mitigating controls and a place for your own control IDs, so a risk your controls already cover is cleared with a reason on record.")],
                 note="P-30 (the fields are true today); clearing in the software is the launch check."),
             dict(h2="Start Without Building Rules from Scratch", lc=True, parts=[
-                ("p", "Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible."),
+                ("p", "Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible."),
                 ("link", "See the Plans", "Pricing.dc.html")],
                 note="Problems row 5 wording; OPS-006; consulting hours W-0094. No go-live time (buyer-research.md section 5)."),
             dict(h2="Access Reviews on the Same Rules", lc=True, parts=[

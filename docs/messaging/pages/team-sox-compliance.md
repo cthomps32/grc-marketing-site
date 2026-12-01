@@ -52,7 +52,7 @@ P-30 (the fields are true today); clearing in the software is the launch check.
 
 ## Start Without Building Rules from Scratch
 
-Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
+Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
 
 Link: See the Plans
 

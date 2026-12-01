@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for SAP Concur
 
-A complete sensitive access and SoD ruleset for SAP Concur, mapped to every entitlement from the vendor's own published sources, with every finding traced to the user, role, and entitlement behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for SAP Concur, mapped to every entitlement in the vendor's published sources for the release it covers, with every finding traced to the user, role, and entitlement behind it. [LAUNCH CHECK]
 
 Button: Book a Demo
 

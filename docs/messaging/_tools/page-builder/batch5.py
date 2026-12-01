@@ -70,7 +70,7 @@ item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items o
     rows=[
         dict(q="What's changed lately?", h2="Updates", parts=[
             ("table", ["Date", "Update"], [
-                ["9 November 2026", "Our compliance roadmap now covers a SOC 1 Type II report as well as SOC 2 Type II, since our reports feed our customers' SOX controls."],
+                ["9 November 2026", "Our compliance roadmap now covers a SOC 1 Type II report as well as SOC 2 Type II, since customers may use our reports in their SOX controls."],
                 ["6 November 2026", "We set OWASP ASVS 5.0 Level 2 as the security target for the application, tracked requirement by requirement."]])],
             note=("True items only, newest first (W-0122): add an entry the day a document is first published or changed, a "
                   "report lands, or an advisory goes out; never a future item, and an entry's date never changes. 9 November: "
@@ -89,7 +89,7 @@ item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items o
             ("p", "An independent firm has tested the application. We share the summary letter under NDA.")],
             note="W-0111: pen test summary on request [LAUNCH CHECK]. Proof inventory Not yet: pen tested."),
         dict(q="Do you have a SOC 1 or SOC 2 report?", h2="SOC 1 and SOC 2: On Our Roadmap", lc=True, parts=[
-            ("p", "Not yet. A SOC 1 Type II report comes first, since our customers' auditors rely on our reports for their SOX controls, followed by a SOC 2 Type II report for security reviews. We're building toward both sets of controls. Until we have the reports, the questionnaires, whitepaper, and policies answer the same questions.")],
+            ("p", "Not yet. A SOC 1 Type II report comes first, since customers may use our reports in their SOX controls, followed by a SOC 2 Type II report for security reviews. We're building toward both sets of controls. Until we have the reports, the questionnaires, whitepaper, and policies answer the same questions.")],
             note="Roadmap only (W-0111). Never \"SOC 1 or SOC 2 compliant\" or \"ready\" as a status (proof inventory). SOC 1 first (Connor, 2026-11-28, W-0133). The launch check is the documents named in the last sentence."),
         dict(q="What policies do you follow?", h2="Policy Set", lc=True, parts=[
             ("p", "Our information security, access control, incident response, vendor management, and data retention policies, sent on request.")],

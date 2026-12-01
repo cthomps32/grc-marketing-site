@@ -16,7 +16,7 @@ Meta description: How SOX, IT audit, and security teams use Countersign: ITGC ac
 
 ## Hero
 
-# Solutions for Access Risks, ITGCs, and SOX Compliance
+# Solutions for Access Risks, ITGCs, and SOX Programs
 
 Countersign supports the access control work behind IT General Control testing and SOX compliance, from detailed access reports and SoD conflict cleanup to least privilege and audit readiness. Our consulting also covers the IT General Controls around access, such as authentication, change management, and key control mapping. Find the job closest to the work in front of you. [LAUNCH CHECK]
 
@@ -52,7 +52,7 @@ Link: See the Product
 
 For chief audit executives, SOX program managers, and companies preparing for an IPO.
 
-Each ruleset release names the ERP release it covers, ships with release notes, and is approved by a Certified Internal Auditor. Each run is kept with its audit trail, so you stay audit ready and can show what changed between quarters. [LAUNCH CHECK]
+Each ruleset release names the ERP release it covers, ships with release notes, and is approved by a Certified Internal Auditor. Each run is kept with its audit trail, so you can show testers what changed between quarters. [LAUNCH CHECK]
 
 Link: See IPO Readiness
 

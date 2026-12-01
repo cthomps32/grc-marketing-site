@@ -30,7 +30,7 @@ and keeps nothing after the tab closes [CONFIRM in the Phase 5 build check, as P
 
 ## How It Works
 
-Answer each question Yes, No, or Not Sure. Each Yes scores one point. Not Sure scores zero, since an auditor treats an answer you can't show the same way as a No.
+Answer each question Yes, No, or Not Sure. Each Yes scores one point. Not Sure scores zero, since an auditor treats an answer you can't show the same way as a No. This self-check is a guide, not an audit or assessment.
 
 ## Who Has Access
 
@@ -85,9 +85,9 @@ Most access findings start with who has access. Start by pulling a complete, pro
 
 You have the pieces, but a tester could still question how the list was pulled, why a rule is ranked the way it is, or whether a removal happened.
 
-### 15 to 20: Ready to Test
+### 15 to 20: Strong Foundations
 
-Your controls look ready for most tests. The next gain is checking them against a full ruleset on your own data.
+Your answers point to strong habits. The next step is checking them against a full ruleset on your own data.
 
 ```
 "Your lowest group" line, shown under the band: "Your lowest score is in [group]. Start there."

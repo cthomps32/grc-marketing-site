@@ -38,7 +38,7 @@ even in browser storage. Main action points to the Starter Pack, since this page
     hero_note="""The button scrolls to question 1. "Nothing leaves your browser" is a build check: the page makes no network call
 and keeps nothing after the tab closes [CONFIRM in the Phase 5 build check, as P-27].""",
     intro=[dict(h2="How It Works", parts=[
-        ("p", "Answer each question Yes, No, or Not Sure. Each Yes scores one point. Not Sure scores zero, since an auditor treats an answer you can't show the same way as a No.")])],
+        ("p", "Answer each question Yes, No, or Not Sure. Each Yes scores one point. Not Sure scores zero, since an auditor treats an answer you can't show the same way as a No. This self-check is a guide, not an audit or assessment.")])],
     groups=[
         dict(h2="Who Has Access", questions=[
             "Can you pull a complete list of every active user in your ERP, including integration, service, and non-employee users?",
@@ -75,7 +75,7 @@ the lowest group is named first. One band message, below.""",
         bands=[
             (0, 7, "Start With the Population", "Most access findings start with who has access. Start by pulling a complete, provable list of active users and what they hold, then check it against a ruleset built for your ERP."),
             (8, 14, "The Basics Are There", "You have the pieces, but a tester could still question how the list was pulled, why a rule is ranked the way it is, or whether a removal happened."),
-            (15, 20, "Ready to Test", "Your controls look ready for most tests. The next gain is checking them against a full ruleset on your own data."),
+            (15, 20, "Ready to Test", "Your answers point to strong habits. The next step is checking them against a full ruleset on your own data."),
         ],
         lowest_line="Your lowest score is in [group]. Start there.",
         after_note=""""Your lowest group" line, shown under the band: "Your lowest score is in [group]. Start there."
@@ -123,7 +123,7 @@ on information produced by the company (April 18, 2024). No claim about any audi
                 ("First annual report:", "newly public companies can usually leave out management's report on internal control over financial reporting."),
                 ("Second annual report:", "management's assessment under Section 404(a) is generally due. The auditor's attestation under 404(b) follows for most filers."),
                 ("Emerging growth companies:", "the auditor's attestation isn't required while the company stays an emerging growth company.")]),
-            ("p", "Confirm your dates with your counsel and auditor.")],
+            ("p", "This is a summary, not legal advice. Confirm your dates with your counsel and auditor.")],
             note="""Short, plain timeline. Every line cites its source in this note; the page shows "Confirm your dates with your
 counsel and auditor" under the list. EGC thresholds are not quoted, since they change. Sources: KPMG, "The IT SOX and IPO journey"
 (302 and 906 with the first periodic report), https://assets.kpmg.com/content/dam/kpmg/bm/pdf/2024/01/kpmg-it-sox-journey-summary.pdf ;
@@ -150,7 +150,7 @@ https://www.marcumllp.com/insights/going-public-what-companies-need-to-know-abou
             note="""First paragraph repeats Product and Audit Trail claims (RPT-012; access reviews ship after launch, Q-09 C; cut
 that item if not built). Second paragraph is true today: P-04, P-29, P-30, P-31."""),
     ],
-    close_h2="Start Your First SOX Year With the Evidence Ready",
+    close_h2="Start Your First SOX Year With Access Evidence in Order",
     close_p="A 30-minute overview of how the reports work on your ERP, and what an auditor would see.",
 )
 
@@ -220,9 +220,9 @@ margin facts (W-0116). No graphics (3D paused). Never says auditors accept, appr
 (proof inventory, Not yet, until PRD-023). Never names a firm or shows a logo (ban 3). Pitch changed (Connor, 2026-11-28,
 W-0128): rulesets are our IP and are never shared with firms; the page pitches partnering with us and the ruleset as
 a premium model. The method row is cut to one line and the source list is gone (replaces W-0125's "kept on purpose").""",
-    meta="For audit and advisory firms: partner with Countersign to serve your clients better, with a premium ruleset model that maps every entitlement and ranks what's worth reviewing.",
+    meta="For audit and advisory firms: partner with Countersign to serve your clients better, with a premium ruleset model that maps every published entitlement and ranks what's worth reviewing.",
     eyebrow="Solutions", h1="For Audit and Advisory Firms",
-    sub="Partner with us on your clients' access control work. Our rulesets are a premium model that maps every entitlement and, from that, accurately prioritizes the entitlements worth reviewing.",
+    sub="Partner with us on your clients' access control work. Our rulesets are a premium model that maps every entitlement in the vendor's published sources and ranks each risk with a written reason, so your team reviews what matters first.",
     hero_buttons=[DEMO, AUDITOR],
     rows=[
         dict(h2="A Premium Ruleset Model", parts=[
@@ -248,7 +248,7 @@ a premium model. The method row is cut to one line and the source list is gone (
             ("button", "Talk to an Auditor", "TalkToAuditor.dc.html")],
             note="P-21, P-08, true today. Button goes to /talk-to-an-auditor (W-0121)."),
         dict(h2="Partner With Us", parts=[
-            ("p", "Partner with us to serve your clients better: refer clients, work on client projects together, and bring our software and consulting into your access control work. [TBD terms, Jorgen]"),
+            ("p", "Partner with us to serve your clients better: refer clients, work on client projects together, and bring our software and consulting into your access control work. Each firm decides how its independence rules apply before working with us. [TBD terms, Jorgen]"),
             ("link", "See the Partner Program", "Partners.dc.html")]),
     ],
     close_h2="See the Software in Action or Discuss Partnership Opportunities",
@@ -276,7 +276,7 @@ No graphics (3D paused).""",
     rows=[
         dict(h2="Tell Us About Your Firm", parts=[("p", "Send the short form below. We reply within one business day.")]),
         dict(h2="Talk It Through", parts=[("p", "A 30-minute call on your clients, the systems they run, and how you'd like to work together.")]),
-        dict(h2="Agree the Terms", parts=[("p", "Referral or joint project terms, in writing, before any client work. [TBD terms, Jorgen]")]),
+        dict(h2="Agree the Terms", parts=[("p", "Referral or joint project terms, in writing, before any client work. Each firm decides how its independence rules apply before working with us. [TBD terms, Jorgen]")]),
         dict(h2="Work Together", lc=True, parts=[
             ("p", "Once the terms are signed, your firm gets its own Countersign tenant, set up under your partner contract, so your team can run reports for your clients. We walk your team through the software and its reports first.")],
             note="Partner tenant under the partner contract (Connor, 2026-11-28, W-0133); a tenant is one customer organization, hard isolated, so client data stays inside the partner tenant; needs the app (launch check)."),
@@ -394,7 +394,7 @@ auditors test more ERPs than the four Ready ones. Retention: docs/form-data-rete
                 "Your biggest ITGC problems, starting with access controls",
                 "Where testing or reviews keep breaking down, and what companies should be doing about it",
                 "How our software and consulting might help, from access reports to authentication, change management, key control mapping, and building a RACM [LAUNCH CHECK]"]),
-            ("p", "We come with set questions to find the problems quickly, so you leave with a plan to work from. For a walkthrough of the product, book a demo."),
+            ("p", "We come with set questions to find the problems quickly, so you leave with a plan to work from. It's an introductory call, not an audit, an assurance engagement, or legal advice. For a walkthrough of the product, book a demo."),
             ("link", "Book a Demo", "Demo.dc.html")],
             note='Reworded 2026-11-26: the old line, "a working call, not a sales pitch", broke ban 20. Now a consulting call (Connor, 2026-11-28, W-0128, changes W-0121); the set questions and answers are a WEB build item.'),
     ],

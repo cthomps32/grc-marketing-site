@@ -69,9 +69,9 @@ change shows (W-0124, launch check). Never "auditors accept our
 evidence" or any claim that an auditor has reviewed the rules (PRD-023, proof inventory "Not yet"). Release facts (P-08,
 P-09, P-10) are true today; everything the software does is a [LAUNCH CHECK]. Margin facts are true today or tagged.
 """ + COMMON_B1,
-    meta="Every Countersign risk report carries an audit trail and a seal, so testers can check it is complete, accurate, and unchanged before they rely on it.",
+    meta="Every Countersign risk report carries an audit trail and a seal, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP.",
     eyebrow="Product", h1="Access Reports Testers Can Trust",
-    sub="Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can check it is complete, accurate, and unchanged before they rely on it.",
+    sub="Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP.",
     sub_lc=True,
     pull="If testers can't be sure a report is complete, accurate, and untouched, they can't trust it.", pull_after=1,
     rows=[

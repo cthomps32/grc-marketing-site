@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for Oracle Fusion Cloud
 
-A complete sensitive access and SoD ruleset for Fusion Cloud, mapped to every privilege from the vendor's own published sources, with every finding traced to the user, role, and privilege behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for Fusion Cloud, mapped to every privilege in the vendor's published sources for the release it covers, with every finding traced to the user, role, and privilege behind it. [LAUNCH CHECK]
 
 Button: Book a Demo
 

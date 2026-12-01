@@ -43,7 +43,7 @@ risks from the final list.
 
 ## Your Data
 
-We use your reports only to run the check, and we delete the reports and the results within 60 days of the upload. Ask us for an NDA before you send anything, and we'll sign one. [LAUNCH CHECK]
+We use your reports only to run the check, and we delete the reports and the results within 60 days of the upload. Ask us for an NDA before you send anything, and we'll sign one. The check runs under our Free Access Risk Check Terms, which you accept before you upload. [LAUNCH CHECK: terms page live, L-007] [LAUNCH CHECK]
 
 ```
 Retention: docs/form-data-retention.md (prospect export row, W-0082). Launch check: the secure upload (encrypted, expiring

@@ -13,19 +13,19 @@ Voice: facts only (copy-registers.md 1), with a short founder's story
 
 Title: Who We Are | Countersign
 
-Meta description: Countersign is three people building SoD and sensitive access reporting for ERP systems, led by Connor Thompson, who holds the CIA, CISA, and CISSP credentials.
+Meta description: Countersign builds SoD and sensitive access reporting for ERP systems, led by Connor Thompson, who holds the CIA, CISA, and CISSP credentials.
 
 ## Hero
 
-# Three People Building ERP Access Risk Software
+# The Team Behind Countersign
 
-Countersign is [TBD legal entity], run by Connor Thompson, Daniel Holthus, and Jorgen Mandl. We build SoD and sensitive access rulesets and the software that reports on them.
+Countersign is [TBD legal entity], run by Connor Thompson and Jorgen Mandl. We build SoD and sensitive access rulesets and the software that reports on them.
 
 Button: Book a Demo
 
 ## Why We Started Countersign
 
-We started Countersign to serve SOX teams better. Most access risk tools hand you a long list of conflicts and leave the cleanup to you. We wanted the cleanup to be quick and orderly: rules mapped to the exact entitlement, a written reason behind each one, and reports that make it easy for management to act on access risk.
+We started Countersign to serve SOX teams better. Too many access reviews end with a long list of conflicts and the cleanup left to the customer. We wanted the cleanup to be quick and orderly: rules mapped to the exact entitlement, a written reason behind each one, and reports that make it easy for management to act on access risk.
 
 ```
 [CONFIRM] Connor reads this in his own voice and edits freely. It holds only what he gave: SOX, efficient cleanup,
@@ -40,9 +40,9 @@ Holds the Certified Internal Auditor (CIA), CISA, and CISSP certifications, and 
 
 Link: Connor on LinkedIn
 
-### Daniel Holthus, Head of Engineering
+### Daniel Holthus, Engineering Advisor
 
-Co-owner. Leads how the software is built: its architecture, code quality, cloud services, and the security controls that keep each customer's data apart.
+Consultant. Advises on how the software is built: its architecture, code quality, cloud services, and the security controls that keep each customer's data apart. [CONFIRM Daniel's written OK to be shown, or remove this entry, L-010]
 
 Link: Daniel on LinkedIn
 
@@ -69,6 +69,6 @@ copy-lint may WARN "Daniel" as a default-cast name: he's real, keep it.
 
 ## See the Software with the People Who Built It
 
-The demo is run by one of the three of us.
+The demo is run by one of our founders.
 
 Button: Book a Demo

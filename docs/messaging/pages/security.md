@@ -27,11 +27,11 @@ Button: Email the Security Team
 - We ask only for the export the ruleset needs: users, roles, and entitlements, never transactions. [LAUNCH CHECK]
 - Screenshots and demos on this site use made-up data.
 - Our team can't open a customer's data unless that customer grants access for a support request, and every access is logged. [LAUNCH CHECK, SEC-014]
-- This site's fonts and icons are served from our own domain, and it uses privacy-friendly, cookie-free analytics, with no ad trackers or third-party tracking scripts. [LAUNCH CHECK, WEB-014]
+- This site's fonts and icons are served from our own domain, and it runs no ad trackers or third-party tracking scripts. Any analytics run on our own domain and set no cookies. [LAUNCH CHECK, WEB-014; WEB-026: name the tool, or say the site runs none]
 
 ## What We're Working Toward
 
-- A SOC 1 Type II report first, since customers' auditors rely on our reports for their SOX controls, then a SOC 2 Type II report [TBD status at launch, RSK-008]
+- A SOC 1 Type II report first, since customers may use our reports in their SOX controls, then a SOC 2 Type II report [TBD status at launch, RSK-008]
 - OWASP ASVS 5.0 Level 2 for the application [LAUNCH CHECK: move up when tested]
 - WCAG 2.2 AA for the application and this site [LAUNCH CHECK: move up when tested]
 

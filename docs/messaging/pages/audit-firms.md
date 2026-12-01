@@ -13,7 +13,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: For Audit and Advisory Firms | Countersign
 
-Meta description: For audit and advisory firms: partner with Countersign to serve your clients better, with a premium ruleset model that maps every entitlement and ranks what's worth reviewing.
+Meta description: For audit and advisory firms: partner with Countersign to serve your clients better, with a premium ruleset model that maps every published entitlement and ranks what's worth reviewing.
 
 Layout: E, editorial (W-0116)
 
@@ -21,7 +21,7 @@ Layout: E, editorial (W-0116)
 
 # For Audit and Advisory Firms
 
-Partner with us on your clients' access control work. Our rulesets are a premium model that maps every entitlement and, from that, accurately prioritizes the entitlements worth reviewing.
+Partner with us on your clients' access control work. Our rulesets are a premium model that maps every entitlement in the vendor's published sources and ranks each risk with a written reason, so your team reviews what matters first.
 
 Button: Book a Demo
 
@@ -83,7 +83,7 @@ P-21, P-08, true today. Button goes to /talk-to-an-auditor (W-0121).
 
 ## Partner With Us
 
-Partner with us to serve your clients better: refer clients, work on client projects together, and bring our software and consulting into your access control work. [TBD terms, Jorgen]
+Partner with us to serve your clients better: refer clients, work on client projects together, and bring our software and consulting into your access control work. Each firm decides how its independence rules apply before working with us. [TBD terms, Jorgen]
 
 Link: See the Partner Program
 

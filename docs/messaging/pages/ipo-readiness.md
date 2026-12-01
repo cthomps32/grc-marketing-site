@@ -71,7 +71,7 @@ Save each run, with the rules it used and the data it read, so you can show the 
 - **Second annual report:** management's assessment under Section 404(a) is generally due. The auditor's attestation under 404(b) follows for most filers.
 - **Emerging growth companies:** the auditor's attestation isn't required while the company stays an emerging growth company.
 
-Confirm your dates with your counsel and auditor.
+This is a summary, not legal advice. Confirm your dates with your counsel and auditor.
 
 ```
 Short, plain timeline. Every line cites its source in this note; the page shows "Confirm your dates with your
@@ -118,7 +118,7 @@ that item if not built). Second paragraph is true today: P-04, P-29, P-30, P-31.
 
 ## Close
 
-## Start Your First SOX Year With the Evidence Ready
+## Start Your First SOX Year With Access Evidence in Order
 
 A 30-minute overview of how the reports work on your ERP, and what an auditor would see.
 

@@ -85,7 +85,7 @@ W-0128 (Connor, 2026-11-28). Never "fewer false positives" or a number.
 
 **The problem:** setup can take months, the sensitive access and SoD rules a team starts with often need more work before they cover every risk, and teams get little training on how to use it.
 
-**How we solve it:** Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
+**How we solve it:** Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
 
 Link: See the Plans
 
@@ -104,14 +104,14 @@ Link: See the Design Partner Terms
 
 ```
 T5. Proof: P-07, P-13, P-03b, P-29. Design partner deal: W-0025. Launch check: every entitlement mapped for each ready system;
-terms agreed with Daniel and Jorgen. No cross-system SoD (PRD-024).
+terms agreed with Jorgen. No cross-system SoD (PRD-024).
 ```
 
 ## Software That Finds Risks but Leaves You to Fix Them
 
 **The problem:** most access control tools hand you a report and stop there. Your team is left with a long list of findings and no plan to fix them, so the same risks show up again at the next audit.
 
-**How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on the steps to reach compliance and stay there. The software finds the risks, and we help you close them. [LAUNCH CHECK]
+**How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on keeping access clean between reviews. The software finds the risks, and we help you close them. [LAUNCH CHECK]
 
 Link: Talk to an Auditor
 

@@ -94,7 +94,7 @@ OPS-006, customers only (W-0118). Home and Product promise the same (launch gate
 
 Question: Who helps when the rules don't fit our roles?
 
-Every plan includes consulting hours with the people who built the ruleset, to fit the rules to your roles, plan a cleanup, or prepare for testing. [LAUNCH CHECK]
+Every plan includes consulting hours with our ruleset team, to fit the rules to your roles, plan a cleanup, or prepare for testing. [LAUNCH CHECK]
 
 Link: See Pricing
 
