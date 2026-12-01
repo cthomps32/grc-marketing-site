@@ -20,7 +20,7 @@ Paste this into the new chat:
 - **Phase:** 0 (decisions) and 1 (tools) done. Phase 2 (messaging) drafted 2026-11-24 and Connor's answers applied 2026-11-25; written as the launch site with the full tool built (W-0023); open facts listed below. Phase 3 (design) in progress: Design System and Home and Pricing mockups made, waiting on Connor's review; Connor approved C2 Terrain as the home hero for now (W-0040) and it is now on the Home artboard (W-0041); the hero variants stay on the canvas for reference. The six-tab nav and every tab page (Product, How We Map, Solutions, ERP Systems, Resources, Who We Are) are now on the same canvas in a new row, waiting on Connor's review (W-0047).
 - **Stack:** React Router (framework mode) + TypeScript, pages pre-rendered to static HTML. Hosting not chosen.
 - **Code:** none yet. **Phase 3 (design) closed 2026-12-01:** the canvas is the approved design, desktop and phone (W-0141 to W-0146). Phase 4 (build) starts next; read `docs/home-hero.md` and `docs/mobile.md` first.
-- **Hosting:** likely Vercel (Connor, 2026-11-29); not final until hosting has an owner (Parked for Later).
+- **Hosting:** likely Vercel (Connor, 2026-11-29); set up only about two weeks before selling starts (W-0147); not final until hosting has an owner (Parked for Later).
 - **Owner notes:** Jorgen leads the marketing site and brand (main `CLAUDE.md`); Connor is driving the planning. Daniel has moved to a consultant role (Connor, 2026-11-28); hosting and cloud calls need a new owner.
 
 ## Decisions
@@ -177,6 +177,7 @@ Newest at the bottom. Each one names the checklist item it settles or feeds.
 | W-0144 | **Phone layout** (Connor, 2026-12-01). Desktop-first site that still looks professional on a phone: menu button and tap-to-open menus below 900px; one column, 20px side padding, smaller headings, cards for comparison tables, normal scrolling for sticky side columns below 760px; no 3D on phones (graphics and their boxes hidden; Home shows a still lock). Applied to every canvas page and checked on Connor's iPhone. Spec, lessons, and the CSS: `docs/mobile.md`. The canvas is now ahead of the page builder: don't regenerate canvas pages from the builder scripts. | WEB-003, WEB-014 | 2026-12-01 |
 | W-0145 | **Copy: nav and buyer's guide** (Connor, 2026-12-01). Solutions Overview's nav line is now "Fewer access risks, cleaner audits, and faster compliance" (was "The four jobs we help with, each with its proof"). The buyer's guide is now "How to Choose Access Control Software" (title, heading, nav, and links; was "...an Access Control Tool"). Sitemap, copy files, and page builder updated. | WEB-006 | 2026-12-01 |
 | W-0146 | **Build note: no pause or play buttons on 3D graphics** (Connor, 2026-12-01). The canvas still shows them; the coded site leaves them out. Settled with WCAG 2.2.2 (Connor, 2026-12-01): the coded hero plays a 5 second intro, then stops all motion (no idle sway or running lights); hover effects stay, since the visitor starts them. No pause button needed. | WEB-014 | 2026-12-01 |
+| W-0147 | **Order before code, accessibility, hosting timing** (Connor, 2026-12-01). (1) Before coding: a legal and compliance review of the whole site (prompt in `docs/legal-review-prompt.md`), then its fixes scoped on the canvas, then code. (2) Accessibility must be top notch: WCAG 2.2 AA is the floor, checked on every page with keyboard, screen reader, contrast, zoom, and reduced motion, not just an automated scan. (3) Vercel is set up only about two weeks before we start selling the software; build and preview locally until then. | WEB-014, INF-001 | 2026-12-01 |
 
 ## Checklist items
 
@@ -257,7 +258,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
-**Design closed, build next (2026-12-01).** The canvas is the approved design for desktop and phone (W-0141 to W-0146). **Next:** Phase 4, the coded site (step 5 below), starting with `docs/home-hero.md`, `docs/mobile.md`, and `docs/design-tokens.md`. Commit the Commits owed list first.
+**Design closed, build next (2026-12-01).** The canvas is the approved design for desktop and phone (W-0141 to W-0146). **Next (W-0147):** (1) the legal and compliance review, using `docs/legal-review-prompt.md`; (2) scope its fixes on the canvas; (3) Phase 4, the coded site (step 5 below), built and previewed locally (Vercel only about two weeks before selling), starting with `docs/home-hero.md`, `docs/mobile.md`, and `docs/design-tokens.md`. Commit the Commits owed list first.
 
 **Site-wide review pass (W-0125, W-0126): done 2026-11-27.** Connor's W-0124 patterns are pre-applied to every page and approved batch by batch, so his manual review of the remaining pages (Waiting on Connor 7 to 13) should go faster. **Next:** that manual review, then clearing tags with `docs/messaging/launch-sweep.md` (re-swept 2026-11-27). Starting prompt below still fits.
 
@@ -355,6 +356,8 @@ Docs work in a session that can't reach the repo is logged here and committed la
 - `docs(site): home hero and phone layout specs` (`docs/home-hero.md`, `docs/mobile.md`, `docs/reference/home-hero-key-lock.js`, `_tools/page-builder/phone_pass.py`, `CLAUDE.md`; W-0141, W-0144)
 - `docs(site): seventh problem, SoD point, nav line, buyer's guide rename` (`pages/home.md`, `pages/problems.md`, `pages/buyers-guide.md`, `pages/resources.md`, `sitemap.md`, `proof-inventory.md`, `competitor-pages.md`, `_tools/page-builder/*.py`, `header_src.html`; W-0143, W-0145)
 - `docs(site): log W-0141 to W-0146` (`PROJECT_LOG.md`)
+
+- `docs(site): legal review prompt; log W-0147` (`docs/legal-review-prompt.md`, `PROJECT_LOG.md`)
 
 ## Log upkeep
 
