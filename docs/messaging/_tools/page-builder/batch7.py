@@ -303,16 +303,16 @@ No graphics (3D paused).""",
     close_buttons=[DEMO, ("lnk", "See the Product", "Product.dc.html")],
 )
 
-# 5h. How to Choose an Access Control Tool
+# 5h. How to Choose Access Control Software
 BUYERS_GUIDE = dict(
-    file="buyers-guide.md", artboard="BuyersGuide.dc.html", layout="C", title="How to Choose an Access Control Tool",
+    file="buyers-guide.md", artboard="BuyersGuide.dc.html", layout="C", title="How to Choose Access Control Software",
     top_note="""Page 5h of sitemap.md. Route /resources/buyers-guide. Resources dropdown, Learn column (W-0122, item 5). Ten
 questions a buyer should ask any SoD and sensitive access vendor, each with how we answer it and its proof ID or a
 [LAUNCH CHECK]. Names no competitor and compares with no one (W-0015); built from competitor-pages.md section 5 and
 buyer-research.md section 2 (studied, nothing copied, W-0045). Never says auditors accept our evidence (proof
 inventory, Not yet). Layout C, questions first (W-0116). No graphics (3D paused).""",
     meta="Ten questions to ask any SoD and sensitive access vendor before you buy, from who wrote the rules to what it costs, with how Countersign answers each one.",
-    eyebrow="Resources", h1="How to Choose an Access Control Tool",
+    eyebrow="Resources", h1="How to Choose Access Control Software",
     sub="Ten questions to ask every SoD and sensitive access vendor on your shortlist, us included. Under each one is how we answer it, with the proof beside the answer.",
     hero_buttons=[DEMO, STARTER],
     q_h2="Ten Questions to Ask Any Vendor",

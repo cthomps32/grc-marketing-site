@@ -10,7 +10,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 ## Meta
 
-Title: How to Choose an Access Control Tool | Countersign
+Title: How to Choose Access Control Software | Countersign
 
 Meta description: Ten questions to ask any SoD and sensitive access vendor before you buy, from who wrote the rules to what it costs, with how Countersign answers each one.
 
@@ -18,7 +18,7 @@ Layout: C, questions first (W-0116)
 
 ## Hero
 
-# How to Choose an Access Control Tool
+# How to Choose Access Control Software
 
 Ten questions to ask every SoD and sensitive access vendor on your shortlist, us included. Under each one is how we answer it, with the proof beside the answer.
 

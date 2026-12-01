@@ -10,20 +10,20 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Access Control Problems We Solve | Countersign
 
-Meta description: Six access control problems that slow audit, SOX, and security teams, from reviews nobody can judge to rules that fall behind the ERP, and how we solve each.
+Meta description: Seven access control problems that slow audit, SOX, and security teams, from reviews nobody can judge to rules that fall behind the ERP, and how we solve each.
 
 ## Hero
 
 # The Access Control Problems We Solve
 
-Six problems that slow down audit, SOX, and security teams, and how Countersign solves each one.
+Seven problems that slow down audit, SOX, and security teams, and how Countersign solves each one.
 
 Button: Book a Demo
 
 Button: Get a Starter Pack
 
 ```
-Six full-width rows, stacked as a list, never a card grid (ban 2). Each row: the problem as its heading, then two short
+Seven full-width rows, stacked as a list, never a card grid (ban 2). Each row: the problem as its heading, then two short
 labeled parts, "The problem" and "How we solve it", then one link. Row headings are h2 here (they were h3 on Home).
 ```
 
@@ -70,7 +70,7 @@ P-10 (no date promised). True today for NetSuite.
 
 **The problem:** false positives pile up when view-only access counts toward SoD conflicts, when justified users and roles can't be excluded, when rules don't match how the ERP actually functions, and when mitigating controls that already cover a risk aren't documented anywhere.
 
-**How we solve it:** our granular reporting model lets you choose which access levels count toward SoD conflicts, so view-only access can stay out, and every ruleset is written for how that ERP actually works, set out in its own access model. Each conflict carries suggested mitigating controls and a place for your own control IDs, so a covered risk is cleared with a reason on record, then left out of the report or shown with its documentation. [LAUNCH CHECK]
+**How we solve it:** we work with your team to decide which SoD conflicts are actually in scope for your company, based on your business processes and how your ERP is set up. Then we help you map the mitigating controls you already run to the conflicts they cover, with your own control IDs, so out-of-scope and covered conflicts are filtered out as false positives, each with its reason on record. Your team works only the conflicts that matter. Our granular reporting model also lets you choose which access levels count toward SoD conflicts, so view-only access can stay out. [LAUNCH CHECK]
 
 Link: See the Product
 
@@ -105,6 +105,18 @@ Link: See the Design Partner Terms
 ```
 T5. Proof: P-07, P-13, P-03b, P-29. Design partner deal: W-0025. Launch check: every entitlement mapped for each ready system;
 terms agreed with Daniel and Jorgen. No cross-system SoD (PRD-024).
+```
+
+## Software That Finds Risks but Leaves You to Fix Them
+
+**The problem:** most access control tools hand you a report and stop there. Your team is left with a long list of findings and no plan to fix them, so the same risks show up again at the next audit.
+
+**How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on the steps to reach compliance and stay there. The software finds the risks, and we help you close them. [LAUNCH CHECK]
+
+Link: Talk to an Auditor
+
+```
+Added 2026-11-29 at Connor's call (W-0143). Proof: consulting hours in every plan (W-0026). Launch check: the consulting offer and who delivers it.
 ```
 
 ## Close

@@ -71,7 +71,7 @@ Free downloadable guides, such as export steps for each ERP and a mitigating con
 
 Link: See Training and Docs
 
-### How to Choose an Access Control Tool
+### How to Choose Access Control Software
 
 Ten questions to ask any SoD vendor before you buy, with how we answer each one.
 

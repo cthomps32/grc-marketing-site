@@ -17,9 +17,9 @@
 | Tab | Dropdown links (columns) | Side card |
 |---|---|---|
 | Product | **Product:** Product Overview (`/product`); User Access Reviews (`/product/access-reviews`, tagged After launch). **How It Works:** How We Build Rulesets (`/product/how-we-build-rulesets`, W-0134); Integrations: API and Upload (`/product/integrations`); Report Audit Trail (`/product/audit-trail`) | Book a Demo |
-| Solutions | **By Job:** Solutions Overview (`/solutions`, the four jobs, W-0120); Access Control Problems We Solve (`/solutions/problems`, W-0103); IPO Readiness (`/solutions/ipo-readiness`, W-0122); SOX Access Testing (`/solutions/sox-access-testing`, W-0122). **By Team:** Internal Audit (`/solutions/internal-audit`); IT Audit (`/solutions/it-audit`); SOX and Compliance (`/solutions/sox-compliance`); Security and IAM (`/solutions/security-iam`); ERP and Finance Systems Teams (`/solutions/finance-systems`); For Audit and Advisory Firms (`/solutions/audit-firms`, W-0122) (W-0114) | Book a Demo |
+| Solutions | **By Job:** Solutions Overview (`/solutions`, the four jobs; nav line "Fewer access risks, cleaner audits, and faster compliance", W-0145); Access Control Problems We Solve (`/solutions/problems`, W-0103); IPO Readiness (`/solutions/ipo-readiness`, W-0122); SOX Access Testing (`/solutions/sox-access-testing`, W-0122). **By Team:** Internal Audit (`/solutions/internal-audit`); IT Audit (`/solutions/it-audit`); SOX and Compliance (`/solutions/sox-compliance`); Security and IAM (`/solutions/security-iam`); ERP and Finance Systems Teams (`/solutions/finance-systems`); For Audit and Advisory Firms (`/solutions/audit-firms`, W-0122) (W-0114) | Book a Demo |
 | ERP Systems | **Ready ERPs:** Oracle NetSuite (`/erp-systems/netsuite`); SAP Concur (`/erp-systems/sap-concur`); Oracle Fusion Cloud (`/erp-systems/fusion-cloud`); Microsoft Dynamics 365 Business Central (`/erp-systems/business-central`) (W-0117). **Coverage:** Every System's Stage (`/erp-systems`); Ruleset Release Notes (`/erp-systems/release-notes`, a public summary of each release, full notes for customers only); Request a System (`/erp-systems/request`) | Book a Demo |
-| Resources | **Free Tools:** Starter Pack (`/starter-pack`); Access Control Self-Check (`/resources/self-check`, W-0122); Resources Overview (`/resources`: the three extras and the glossary, W-0120). **Learn:** Articles (`/resources/articles`); ERP Access Guides (`/resources/erp-access-guides`); Training and Docs (`/resources/training`) (W-0118); How to Choose an Access Control Tool (`/resources/buyers-guide`, W-0122). How We Build Rulesets sits under Product only (W-0120) | Book a Demo |
+| Resources | **Free Tools:** Starter Pack (`/starter-pack`); Access Control Self-Check (`/resources/self-check`, W-0122); Resources Overview (`/resources`: the three extras and the glossary, W-0120). **Learn:** Articles (`/resources/articles`); ERP Access Guides (`/resources/erp-access-guides`); Training and Docs (`/resources/training`) (W-0118); How to Choose Access Control Software (`/resources/buyers-guide`, W-0122). How We Build Rulesets sits under Product only (W-0120) | Book a Demo |
 | Pricing | **Plans:** Plans (`/pricing`). **More:** Pricing Questions (`/pricing/questions`) (W-0120) | Book a Demo |
 | Who We Are | **Company:** Our Story and Team (`/who-we-are`); News (`/who-we-are/news`); Partners (`/who-we-are/partners`, W-0122); Contact (`/contact`). **Trust:** Security (`/security`); Trust Center (`/trust`, RSK-008) (W-0119) | Book a Demo |
 
@@ -52,8 +52,8 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 2b | `/product/audit-trail` | Report Audit Trail | What the audit trail on every report holds, the seal that shows any later change, and why testers need it (RPT-012, RPT-013, W-0111, W-0124) | Book a Demo | Yes |
 | 2c | `/product/access-reviews` | User Access Reviews | Access reviews at the entitlement level; ships after launch, cut or relabel if not built (Q-09 C, W-0111) | Book a Demo | Yes |
 | 3 | `/product/how-we-build-rulesets` | How We Build Sensitive Access and SoD Rulesets (W-0134) | The method: our real demo until the app exists | Book a Demo | Yes |
-| 3a | `/solutions` | Solutions | The four jobs we help with, each with its proof (W-0043, W-0046) | Book a Demo | Yes |
-| 3b | `/solutions/problems` | Access Control Problems We Solve | The six problems, each with how we solve it and its proof; Home links here from its summary (W-0103) | Book a Demo | Yes |
+| 3a | `/solutions` | Solutions | Fewer access risks, cleaner audits, and faster compliance (W-0043, W-0046) | Book a Demo | Yes |
+| 3b | `/solutions/problems` | Access Control Problems We Solve | The seven problems, each with how we solve it and its proof; Home links here from its summary (W-0103) | Book a Demo | Yes |
 | 3h | `/solutions/ipo-readiness` | IPO Readiness | Five steps to ready ERP access controls before the first SOX year, the timing with sources, and a blank worksheet; Solutions' IPO row links here (W-0122) | Book a Demo | Yes |
 | 3i | `/solutions/sox-access-testing` | SOX Access Testing | What testers ask when they test ERP access and SoD as SOX ITGCs, and how each finding answers it; Solutions' SOX ITGC row links here; never claims auditor acceptance (W-0122) | Book a Demo | Yes |
 | 3j | `/solutions/audit-firms` | For Audit and Advisory Firms | External audit and advisory firms: read the rules, the method, and the release notes before relying on a report; Talk to an Auditor second (W-0121, W-0122) | Book a Demo | Yes |
@@ -77,7 +77,7 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 5d | `/resources/training` | Training and Docs | Free guides (export steps per ERP, how to read a finding, a mitigating control worksheet, the UAR checklist) and what customers get (W-0118) | Book a Demo | Yes |
 | 5e | `/resources/articles/<erp>-<topic>` | Article pages | One per article; NetSuite Access Model (`/resources/articles/netsuite-access-model`) is the template, read from its file in `articles/` (W-0112, W-0118) | Book a Demo | Yes |
 | 5g | `/resources/self-check` | Access Control Self-Check | A free, ungated 20-question checklist scored in the browser, nothing sent or stored; the step before the Starter Pack (W-0122) | Get a Starter Pack | Yes |
-| 5h | `/resources/buyers-guide` | How to Choose an Access Control Tool | Ten questions to ask any SoD vendor, each with how we answer it and its proof; names no competitor (W-0015, W-0122) | Book a Demo | Yes |
+| 5h | `/resources/buyers-guide` | How to Choose Access Control Software | Ten questions to ask any SoD vendor, each with how we answer it and its proof; names no competitor (W-0015, W-0122) | Book a Demo | Yes |
 | 6 | `/who-we-are` | Who We Are | Our story and the team, with credentials and links to check them; Security and Contact sit under this tab (W-0043) | Book a Demo | Yes |
 | 6a | `/who-we-are/news` | News | Company news, newest first, grouped by month; every item [CONFIRM] before launch (W-0111, W-0119) | Book a Demo | Yes |
 | 6b | `/who-we-are/partners` | Partners | Become a Partner for consultants, implementers, and audit and advisory firms; four-field form; no partner list until one signs (W-0122) | Send Partner Request | Yes |
@@ -353,7 +353,7 @@ The copy file points to the article in `articles/`; the page reads it at build t
 4. Your score: total, per group, one band message, the lowest group named
 5. See it on your own data: Starter Pack, Book a Demo
 
-### 5h. How to Choose an Access Control Tool (`pages/buyers-guide.md`)
+### 5h. How to Choose Access Control Software (`pages/buyers-guide.md`)
 1. Hero (Book a Demo, Get a Starter Pack)
 2. Ten questions (layout C): what's inside a rule, the reason behind each ranking, findings at the entitlement level, view-only access, tied to the vendor's release, who built the rules, mitigating controls, evidence a tester can follow, what you read from our ERP, the full price
 3. Where we'll say no (provisioning, access requests, PAM; SOC 2 on the roadmap)

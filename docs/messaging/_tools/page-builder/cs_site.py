@@ -38,7 +38,7 @@ LINKS = {
     "SOX Access Testing": "SoxAccessTesting.dc.html",
     "For Audit and Advisory Firms": "AuditFirms.dc.html",
     "Access Control Self-Check": "SelfCheck.dc.html",
-    "How to Choose an Access Control Tool": "BuyersGuide.dc.html",
+    "How to Choose Access Control Software": "BuyersGuide.dc.html",
     "Partners": "Partners.dc.html",
 }
 

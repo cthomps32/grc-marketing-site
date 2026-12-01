@@ -143,7 +143,7 @@
 3. **SOX Access Testing** (`/solutions/sox-access-testing`, Solutions > By Job, with a long guide in Resources > Articles). Purpose: what testers ask for when they test user access and SoD as ITGCs (population, completeness, evidence), and how our run record answers it. Product rows carry [LAUNCH CHECK].
 4. **For Audit and Advisory Firms** (`/solutions/audit-firms`, Solutions > By Team). Purpose: invite external auditors and advisory firms to see our rules, method, and release notes, and to use the tool with their clients. Never claim auditors accept our evidence (Not yet list).
 5. **Partners** (`/who-we-are/partners`, Who We Are > Company). Purpose: a "become a partner" path for consultants, implementers, and audit firms, with what a partner gets; no partner list until someone signs.
-6. **How to Choose an Access Control Tool** (`/resources/buyers-guide`, Resources > Learn). Purpose: a plain checklist of what to ask any SoD vendor (public rules, entitlement-level findings, release-tied rulesets, prices, data handling), so we win on criteria without naming anyone.
+6. **How to Choose Access Control Software** (`/resources/buyers-guide`, Resources > Learn). Purpose: a plain checklist of what to ask any SoD vendor (public rules, entitlement-level findings, release-tied rulesets, prices, data handling), so we win on criteria without naming anyone.
 7. **ERP Datasheets** (a PDF download on each ERP page, not a nav link). Purpose: one forwardable page per Ready ERP with real counts (NetSuite today; the rest at sign-off).
 8. **Release Alerts sign-up** (a short form on Ruleset Release Notes, at launch). Purpose: keep leads who aren't ready to buy by emailing them when a ruleset ships. One field (work email), inside the four-field limit (ban 12).
 

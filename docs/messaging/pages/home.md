@@ -38,14 +38,15 @@ h1: sensitive access first (Connor, 2026-11-25, W-0076; changes W-0046's wording
 
 ## The Access Control Problems We Solve
 
-Six problems that slow down audit, SOX, and security teams, and how we solve each one.
+Seven problems that slow down audit, SOX, and security teams, and how we solve each one.
 
 - **Reviewers Approve Access They Can't Judge:** every finding says what the access does, why it's risky, and its ranking. [LAUNCH CHECK]
 - **Auditors Can't Rely on the Report:** every report carries an audit trail of the ruleset release and the data it read. [LAUNCH CHECK]
 - **Rules Fall Behind the ERP:** a new ruleset release follows each ERP vendor release.
-- **Too Many SoD Conflicts to Work Through:** no conflicts on view-only access, with mitigating controls built in. [LAUNCH CHECK]
+- **Too Many SoD Conflicts to Work Through:** we help you scope the conflicts that apply and map mitigating controls, so false positives drop out. [LAUNCH CHECK]
 - **Slow Setup and Little Training:** complete rulesets, training, and consulting hours from day one. [LAUNCH CHECK]
 - **Every ERP Grants Access Its Own Way:** each ERP mapped from the vendor's own sources.
+- **Software That Finds Risks but Leaves You to Fix Them:** we consult with your team on fixing each risk and reaching compliance. [LAUNCH CHECK]
 
 Link: See How We Solve Each One
 

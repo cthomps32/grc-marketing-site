@@ -15,7 +15,7 @@ DESC = re.compile(r'(<span style="font-size:14px;line-height:1.45;color:#c4abbb"
 
 # The link that stays for a page: its new name and one-line description (None keeps the description).
 RENAME = {
-    "Solutions.dc.html": ("Solutions Overview", "The four jobs we help with, each with its proof"),
+    "Solutions.dc.html": ("Solutions Overview", "Fewer access risks, cleaner audits, and faster compliance"),
     "Resources.dc.html": ("Resources Overview", "Free tools for access reviews, and the glossary"),
 }
 MOVE = {"Pricing Questions": "PricingQuestions.dc.html"}

@@ -19,7 +19,7 @@ NEW_ITEMS = [
     ("IPO Readiness", "SOX Access Testing", "What testers ask, and how a finding answers"),
     ("ERP and Finance Systems Teams", "For Audit and Advisory Firms", "Check the rules before you rely on a report"),
     ("Starter Pack", "Access Control Self-Check", "Twenty questions, scored in your browser"),
-    ("Training and Docs", "How to Choose an Access Control Tool", "Ten questions to ask any SoD vendor"),
+    ("Training and Docs", "How to Choose Access Control Software", "Ten questions to ask any SoD vendor"),
     ("News", "Partners", "Become a partner"),
 ]
 
