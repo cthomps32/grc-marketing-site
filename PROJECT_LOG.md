@@ -2,7 +2,7 @@
 
 **Purpose:** a short record of where the marketing site stands, so any new chat can pick up where the last one stopped. Read this first in every website session. It's separate from the main `PROJECT_LOG.md`, which covers the app and the rulesets. The plan itself lives in `website/docs/PLAN.md`; this log tracks progress, decisions and next steps.
 
-**Last updated:** 2026-11-28 (Resources review, W-0134; security, Trust Center, and partner wording, W-0133)
+**Last updated:** 2026-12-01 (Home key and lock hero, W-0141; phone layout, W-0144; design phase closed, build next)
 
 ---
 
@@ -19,7 +19,8 @@ Paste this into the new chat:
 - **What:** the public marketing site for the company. Placeholder name **Countersign**; no domain yet.
 - **Phase:** 0 (decisions) and 1 (tools) done. Phase 2 (messaging) drafted 2026-11-24 and Connor's answers applied 2026-11-25; written as the launch site with the full tool built (W-0023); open facts listed below. Phase 3 (design) in progress: Design System and Home and Pricing mockups made, waiting on Connor's review; Connor approved C2 Terrain as the home hero for now (W-0040) and it is now on the Home artboard (W-0041); the hero variants stay on the canvas for reference. The six-tab nav and every tab page (Product, How We Map, Solutions, ERP Systems, Resources, Who We Are) are now on the same canvas in a new row, waiting on Connor's review (W-0047).
 - **Stack:** React Router (framework mode) + TypeScript, pages pre-rendered to static HTML. Hosting not chosen.
-- **Code:** none yet.
+- **Code:** none yet. **Phase 3 (design) closed 2026-12-01:** the canvas is the approved design, desktop and phone (W-0141 to W-0146). Phase 4 (build) starts next; read `docs/home-hero.md` and `docs/mobile.md` first.
+- **Hosting:** likely Vercel (Connor, 2026-11-29); not final until hosting has an owner (Parked for Later).
 - **Owner notes:** Jorgen leads the marketing site and brand (main `CLAUDE.md`); Connor is driving the planning. Daniel has moved to a consultant role (Connor, 2026-11-28); hosting and cloud calls need a new owner.
 
 ## Decisions
@@ -170,6 +171,12 @@ Newest at the bottom. Each one names the checklist item it settles or feeds.
 | W-0138 | **Lessons sweep** (Connor's OK, 2026-11-28). Fixed every spot that broke the new lessons: article and ERP Access Guides closes say a demo environment built on made-up data (was a test tenant, W-0130); Home and How We Build Rulesets say core fields from run to run (W-0136); Problems and SOX and Compliance say Countersign customers get our ruleset, built and kept current by our team (W-0136); Pricing Questions uses the new free check line (W-0134); How We Build Rulesets loses the judgment call line and the "vendors don't publish" line (Request a System keeps its version, since mapping is its subject); the four ERP pages drop rule IDs from their example rules; the Buyer's Guide sources line is generic. Canvas published. | WEB-006 | 2026-11-28 |
 | W-0139 | **Access guide PDFs, How We Build Rulesets route, cleanups** (Connor, 2026-11-28). **WEB-023 built:** one customer-facing access model guide per Ready ERP (`assets/access-guides/<erp>-access-guide.pdf`, 4 letter pages each): a cover with an At a Glance table (who counts as a user, smallest entitlement, access levels, how rights are bundled, access outside the role, what limits records), then the topic 1 article's sections, What to Test as a checklist panel, and a demo close. Source and build script in `docs/messaging/_tools/access-guides/` (headless Chrome, self-hosted fonts); ERP Access Guides links each PDF on the canvas, downloads on the built site; [CONFIRM] Connor's read. **Route:** How We Build Rulesets moves to `/product/how-we-build-rulesets` (was `/how-we-map`, follows W-0112's nesting). **Glossary:** "changes to configurations that affect controls". **Analytics:** logged as checklist decision WEB-026 (self-hosted Plausible, self-hosted Umami, or none). **Design partner year two 20%:** needs Jorgen's approval only; Daniel has moved to a consultant role (Connor, 2026-11-28). Canvas published. | WEB-008, WEB-014 | 2026-11-28 |
 | W-0140 | **SOX Access Testing, What We Don't Claim** (Connor, 2026-11-28; follows W-0128). Now: "Your auditor decides what evidence they rely on. We share our release notes and proof that the software works as intended, such as an administrator's guide and, once complete, our SOC 1 Type II report, so they can judge it." [LAUNCH CHECK]. No rules or method shared. New checklist item WEB-027 (auditor proof pack: administrator's guide plus simple proof the software works, until the SOC 1 Type II report exists). Canvas published. | WEB-008, WEB-027 | 2026-11-28 |
+| W-0141 | **Home hero: key and lock** (Connor, 2026-11-29). Replaces the C2 Terrain wave (W-0040, W-0041) on Home. Access data gathers into a wireframe key and padlock, risks calm as they settle, the key locks the padlock and dissolves, and the lock settles centered under the copy with three lines on its left (Secure Your ERP, Better IT General Controls, Reach SOX Compliance Faster); hover runs a scan over the lock. Hero 1010px tall with about 100px between the buttons and the lock. Spec: `docs/home-hero.md`; reference code: `docs/reference/home-hero-key-lock.js`. The option artboard `HomeHeroKeyLock.dc.html` stays on the canvas. | WEB-003 | 2026-11-29 |
+| W-0142 | **Palette stays Plum Dusk** (Connor, 2026-11-29). Three alternatives were mocked on Home (Midnight Teal, Graphite and Signal Green, Deep Navy and Gold) and dropped; their artboards were removed from the canvas at Connor's request. W-0029 stands. | WEB-003 | 2026-11-29 |
+| W-0143 | **Problems: seven, not six** (Connor, 2026-11-29). New seventh problem, Software That Finds Risks but Leaves You to Fix Them: we consult with your team on fixing each risk and reaching compliance (links to Talk to an Auditor). Too Many SoD Conflicts now leads with helping the customer scope the conflicts that apply and map mitigating controls so false positives drop out; view-only access moves to the last sentence. Home summary, Problems page, and every nav menu say "Seven problems". Copy in `pages/home.md` and `pages/problems.md`. | WEB-006 | 2026-11-29 |
+| W-0144 | **Phone layout** (Connor, 2026-12-01). Desktop-first site that still looks professional on a phone: menu button and tap-to-open menus below 900px; one column, 20px side padding, smaller headings, cards for comparison tables, normal scrolling for sticky side columns below 760px; no 3D on phones (graphics and their boxes hidden; Home shows a still lock). Applied to every canvas page and checked on Connor's iPhone. Spec, lessons, and the CSS: `docs/mobile.md`. The canvas is now ahead of the page builder: don't regenerate canvas pages from the builder scripts. | WEB-003, WEB-014 | 2026-12-01 |
+| W-0145 | **Copy: nav and buyer's guide** (Connor, 2026-12-01). Solutions Overview's nav line is now "Fewer access risks, cleaner audits, and faster compliance" (was "The four jobs we help with, each with its proof"). The buyer's guide is now "How to Choose Access Control Software" (title, heading, nav, and links; was "...an Access Control Tool"). Sitemap, copy files, and page builder updated. | WEB-006 | 2026-12-01 |
+| W-0146 | **Build note: no pause or play buttons on 3D graphics** (Connor, 2026-12-01). The canvas still shows them; the coded site leaves them out. Settled with WCAG 2.2.2 (Connor, 2026-12-01): the coded hero plays a 5 second intro, then stops all motion (no idle sway or running lights); hover effects stay, since the visitor starts them. No pause button needed. | WEB-014 | 2026-12-01 |
 
 ## Checklist items
 
@@ -227,6 +234,7 @@ Status here is the site's view; the checklist stays the source of truth. Update 
 18. **After W-0133:** pick the analytics tool (self-hosted Plausible or Umami) and note it in `design-resources.md` and WEB-014; update the checklist's RSK-008 order (SOC 1 first) when the workbook is next synced.
 19. ~~**Resources review notes (2026-11-28):**~~ Done (W-0134, W-0135). Open: whether `/how-we-map` should move to a route matching the new name.
     Old note: saved word for word in `docs/messaging/review-notes-resources-2026-11-28.md`, with context and one open question (keep, swap, or drop the Sample Access Review Report). Apply them in a new chat.
+20. ~~**WCAG 2.2.2 vs. no pause button (W-0146):**~~ Done: 5 second intro, then still (Connor, 2026-12-01).
 
 **Parked while 3D is paused (W-0086):** the Palermo hero link and whether "Leton" meant Jeton; rule counts per business cycle to size the clock's clusters and the Future-States link (W-0053, W-0056); approving the 3D set and the six custom icons (W-0051 to W-0053), which then go into `design-resources.md` section G with a local Chrome check. Inspiration links Connor asked for: Godly, MotionSites, Codrops.
 
@@ -249,6 +257,8 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
+**Design closed, build next (2026-12-01).** The canvas is the approved design for desktop and phone (W-0141 to W-0146). **Next:** Phase 4, the coded site (step 5 below), starting with `docs/home-hero.md`, `docs/mobile.md`, and `docs/design-tokens.md`. Commit the Commits owed list first.
+
 **Site-wide review pass (W-0125, W-0126): done 2026-11-27.** Connor's W-0124 patterns are pre-applied to every page and approved batch by batch, so his manual review of the remaining pages (Waiting on Connor 7 to 13) should go faster. **Next:** that manual review, then clearing tags with `docs/messaging/launch-sweep.md` (re-swept 2026-11-27). Starting prompt below still fits.
 
 **Competitor gap batch (W-0121 to W-0123): done 2026-11-26.** All seven pages, the datasheet, and the Trust Center upgrade are written and on the canvas in a new row (y 42650), built from `batch7.py` (Trust Center from `batch5.py`). **Next:** Connor's big manual review of the batch on the canvas (Waiting on Connor 13), then clearing tags with `docs/messaging/launch-sweep.md`. The SOX article (`articles/general/sox-access-testing.md`) still waits on Connor's edit. Commits for this batch are under Commits owed.
@@ -269,6 +279,9 @@ Connor will come back to these. Nothing here blocks the canvas.
 ## Session history
 
 *Older sessions (2026-11-24 to the C2 conflict shapes) are in `PROJECT_LOG_ARCHIVE.md`, word for word.*
+
+- **2026-12-01 (phone layout and fixes):** phone pass on every canvas page, piloted on Home and the NetSuite access model article, then fixed from Connor's iPhone screenshots (sticky columns, graphic gaps, ERP cards, pricing cards, the style spacing bug); nav line and buyer's guide renamed; docs written (`docs/home-hero.md`, `docs/mobile.md`) and copy files updated (W-0144 to W-0146).
+- **2026-11-29 (home hero, palette, problems):** built and approved the key and lock hero and swapped it into Home (W-0141); mocked three palettes, kept Plum Dusk (W-0142); added the seventh problem and rewrote the SoD point (W-0143); nav menus updated to "Seven problems" on every page.
 
 - **2026-11-28 (access guides):** built the four access model guide PDFs, moved How We Build Rulesets to /product/how-we-build-rulesets, fixed the glossary, added WEB-026, parked the remaining items (W-0139).
 - **2026-11-28 (articles and lessons):** built a page for every article from the -v3 drafts (W-0137), wrote `copy-lessons-learned.md`, swept the pages against it with Connor's OK (W-0138), published the canvas.
@@ -337,73 +350,11 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Commits owed
 
-Docs work in a session that can't reach the repo is logged here and committed later (Connor, 2026-11-26). Clear each line once committed.
+Docs work in a session that can't reach the repo is logged here and committed later (Connor, 2026-11-26). Clear each line once committed. The older lines went in with the repo split (2026-11-29).
 
-- `docs(site): add competitor pages study` (`docs/messaging/competitor-pages.md`)
-- `docs(site): log W-0121 and W-0122` (`PROJECT_LOG.md`)
-- `docs(site): add Access Control Self-Check copy` (`pages/self-check.md`, sitemap page 5g and nav, proof inventory gate row)
-- `docs(site): add IPO Readiness copy` (`pages/ipo-readiness.md`, sitemap page 3h and nav, proof inventory gate row)
-- `docs(site): add SOX Access Testing copy` (`pages/sox-access-testing.md`, sitemap page 3i and nav, proof inventory gate row)
-- `docs(articles): add general SOX access testing article draft` (`articles/general/sox-access-testing.md`, `articles/PLAN.md`)
-- `docs(site): add Audit Firms, Partners, and Talk to an Auditor copy` (`pages/audit-firms.md`, `partners.md`, `talk-to-an-auditor.md`, `thank-you-auditor-call.md`, `thank-you-partner.md`, sitemap pages 3j, 6b, 8b, 11b, 11c and nav, proof inventory gate rows)
-- `docs(site): add How to Choose an Access Control Tool copy` (`pages/buyers-guide.md`, sitemap page 5h and nav, proof inventory gate row)
-- `docs(site): add NetSuite datasheet` (`assets/datasheets/netsuite-datasheet.pdf`, `docs/messaging/_tools/datasheets/` with its source, build script, and self-hosted fonts, `pages/erp-netsuite.md` and its spec in `batch3.py`, sitemap 4a sections, proof inventory gate row)
-- `docs(site): upgrade Trust Center with updates and one request form` (`pages/trust-center.md`, `pages/thank-you-security-documents.md`, their specs in `_tools/page-builder/batch5.py`, sitemap 7a and 11d, proof inventory Trust Center row)
-- `feat(site-builder): add quiz layout, button lists, and intro and outro rows` (`_tools/page-builder/quiz.py`, `layouts.py`, `cs_spec.py`, `cs_site.py`, `README.md`)
-- `docs(site): move the W-0122 copy files into batch7 specs` (`_tools/page-builder/batch7.py`, `specs.py`, the nine regenerated copy files)
-- `docs(site): add W-0122 pages to the menus` (`_tools/page-builder/add_menu_items.py`, `header_src.html`, `cs_site.py` LINKS)
-- `docs(site): Talk to an Auditor on IT Audit and Internal Audit, Solutions row links, Buyer's Guide on Resources` (`specs.py`, `pages/team-it-audit.md`, `pages/team-internal-audit.md`, `pages/solutions.md`, `pages/resources.md`)
-- `docs(site): retention rows for the partner, auditor call, and security document forms` (`docs/form-data-retention.md`)
-- `docs(site): add launch sweep and log W-0123` (`docs/messaging/launch-sweep.md`, sitemap 5g, `PROJECT_LOG.md`)
-- `docs(site): apply Connor's product page notes and rename run record to audit trail` (`pages/product.md`, `how-we-map.md`, `access-reviews.md`, `integrations.md`, `run-record.md`, every page file with the term, `_tools/page-builder/*.py`, `header_src.html`, sitemap, proof inventory; W-0124)
-- `docs(checklist): add RPT-013 tamper-evident reports` (`_source/checklist_data.json`, `pre-build-checklist.xlsx`)
-
-- `docs(site): apply review patterns to Home and cut its entitlement count stat` (`pages/home.md`, `Main.dc.html`; W-0125)
-- `docs(site): apply review patterns to Solutions pages` (`pages/solutions.md`, `problems.md`, `team-*.md`, `ipo-readiness.md`, `sox-access-testing.md`, `audit-firms.md`, `_tools/page-builder/batch2.py`, `batch7.py`, `specs.py`; W-0125)
-- `docs(site): say approvers are responsible for the users or roles they review` (`pages/access-reviews.md`, `team-it-audit.md`, `team-sox-compliance.md`, `ipo-readiness.md`, `sox-access-testing.md`, specs)
-- `docs(site): move ERP ruleset counts to the datasheets` (`pages/erp-*.md`, `_tools/page-builder/batch3.py`; W-0125)
-- `docs(site): apply review patterns to Resources pages` (`pages/resources*.md`, `starter-pack.md`, `self-check.md`, `buyers-guide.md`, `batch4.py`, `batch7.py`; W-0125)
-- `docs(site): apply review patterns to Pricing` (`pages/pricing.md`, `pricing-questions.md`, `batch6.py`; W-0125)
-- `docs(site): use each system's own term on its ERP page` (`pages/erp-*.md`, `batch3.py`; W-0126)
-- `docs(site): apply review patterns to Who We Are pages` (`pages/who-we-are.md`, `who-we-are-news.md`, `partners.md`, `batch5.py`, `batch7.py`; W-0125)
-- `docs(site): apply review patterns to forms and thank you pages` (`pages/demo.md`, `thank-you-demo.md`, `thank-you-partner.md`, `thank-you-starter-pack.md`, `404.md`, `batch7.py`; W-0125)
-- `docs(site): log W-0125 and W-0126, update positioning and proof inventory, re-run launch sweep` (`PROJECT_LOG.md`, `docs/messaging/positioning.md`, `proof-inventory.md`, `launch-sweep.md`)
-
-- `docs(site): add SAP Concur, Fusion Cloud, and Business Central datasheets` (`docs/messaging/_tools/datasheets/*-datasheet.html`, `assets/datasheets/*.pdf`, `pages/erp-sap-concur.md`, `erp-fusion-cloud.md`, `erp-business-central.md`, `_tools/page-builder/batch3.py`; W-0127)
-
-- `docs(site): align the NetSuite datasheet with W-0125 and W-0126` (`docs/messaging/_tools/datasheets/netsuite-datasheet.html`, `assets/datasheets/netsuite-datasheet.pdf`)
-
-- `docs(site): apply W-0128 notes to Solutions and Problems` (`pages/solutions.md`, `problems.md`)
-- `docs(site): apply W-0128 notes to IPO Readiness and the team pages` (`_tools/page-builder/batch2.py`, `batch7.py`, `pages/ipo-readiness.md`, `team-internal-audit.md`, `team-it-audit.md`, `team-sox-compliance.md`, `team-security-iam.md`)
-- `docs(site): reframe Audit Firms and Talk to an Auditor, apply W-0128 notes to SOX Access Testing, the Buyer's Guide, and the ERP pages` (`batch7.py`, `batch3.py`, `pages/audit-firms.md`, `talk-to-an-auditor.md`, `thank-you-auditor-call.md`, `thank-you-partner.md`, `sox-access-testing.md`, `buyers-guide.md`, `erp-netsuite.md`, `erp-sap-concur.md`, `erp-business-central.md`)
-- `docs(checklist): add RPT-014 and WEB-021` (`_source/checklist_data.json`, `pre-build-checklist.xlsx`)
-- `docs(site): add P-32 and the W-0128 gate row, save the launch sweep script, log W-0128` (`docs/messaging/proof-inventory.md`, `_tools/launch_sweep.py`, `launch-sweep.md`, `PROJECT_LOG.md`)
-
-- `docs(site): apply W-0129 pricing review` (`pages/pricing.md`, `demo.md`, `erp-systems.md`, `home.md`, `resources.md`, `starter-pack.md`, `thank-you-starter-pack.md`, `_tools/page-builder/batch3.py`, `batch5.py`, `batch6.py`, `batch7.py`, `pages/pricing-questions.md`, `erp-request-system.md`, `self-check.md`, `who-we-are-news.md`, `buyers-guide.md`)
-- `docs(site): log W-0129 and re-run the launch sweep` (`PROJECT_LOG.md`, `docs/messaging/launch-sweep.md`)
-
-- `docs(site): apply W-0130 ERP page review` (`_tools/page-builder/batch3.py`, `pages/erp-netsuite.md`, `erp-sap-concur.md`, `erp-fusion-cloud.md`, `erp-business-central.md`, `erp-systems.md`, `PROJECT_LOG.md`, `docs/messaging/launch-sweep.md`)
-
-- `docs(site): free check names users and roles on the call` (`pages/home.md`, `resources.md`, `starter-pack.md`, `thank-you-starter-pack.md`, `pricing-questions.md`, `self-check.md`, `who-we-are-news.md`, `docs/messaging/lead-magnet.md`, `_tools/page-builder/batch5.py`, `batch6.py`, `batch7.py`, `PROJECT_LOG.md`; W-0131)
-
-- `docs(site): consistent ERP tile backs, Fusion release note, Request a System close, datasheet line` (`pages/erp-systems.md`, `pages/erp-netsuite.md`, `erp-sap-concur.md`, `erp-fusion-cloud.md`, `erp-business-central.md`, `_tools/page-builder/batch3.py`, `pages/erp-release-notes.md`, `erp-request-system.md`, `PROJECT_LOG.md`; W-0132)
-
-- `docs(site): security, Trust Center, and partner wording; SOC 1 first; privacy-friendly analytics` (`pages/security.md`, `who-we-are.md`, `_tools/page-builder/batch5.py`, `batch7.py`, `pages/trust-center.md`, `partners.md`, `PROJECT_LOG.md`; W-0133)
-
-- `docs(site): log W-0134 Resources review calls` (`PROJECT_LOG.md`)
-- `docs(site): reword the Self-Check from ITGC research` (`_tools/page-builder/batch7.py`, `pages/self-check.md`)
-- `docs(site): free check call names entitlements; three free extras` (`pages/home.md`, `starter-pack.md`, `resources.md`, `docs/messaging/lead-magnet.md`, `_tools/page-builder/batch5.py`, `pages/who-we-are-news.md`)
-- `docs(site): downloadable access guides, export guides, and Training and Docs articles` (`_tools/page-builder/batch4.py`, `specs.py`, `pages/resources-erp-access-guides.md`, `resources-training.md`, `resources-articles.md`, `integrations.md`)
-- `docs(site): rename How We Map to How We Build Rulesets` (`_tools/page-builder/*.py`, `header_src.html`, `pages/how-we-map.md`, `docs/messaging/sitemap.md`, every regenerated copy file)
-- `chore(checklist): add WEB-022 to WEB-025` (`_source/checklist_data.json`, `pre-build-checklist.xlsx`)
-- `docs(site): log W-0135 and re-run the launch sweep` (`PROJECT_LOG.md`, `docs/messaging/launch-sweep.md`)
-- `docs(site): W-0136 Solutions team page notes; rename Finance Systems` (`_tools/page-builder/batch2.py`, `batch7.py`, `specs.py`, `cs_site.py`, `add_menu_items.py`, `header_src.html`, `docs/messaging/sitemap.md`, regenerated copy files, `PROJECT_LOG.md`)
-- `docs(site): one page per article from the -v3 drafts` (`_tools/page-builder/batch8.py`, `batch4.py`, `batch7.py`, `specs.py`, `pages/article-*.md`, `resources-articles.md`, `resources-erp-access-guides.md`, `sox-access-testing.md`; W-0137)
-- `docs(site): add copy lessons learned` (`docs/messaging/copy-lessons-learned.md`, `website/CLAUDE.md`; W-0137)
-- `docs(site): lessons sweep` (`batch2.py`, `batch3.py`, `batch4.py`, `batch6.py`, `batch7.py`, `batch8.py`, `pages/home.md`, `how-we-map.md`, `problems.md`, regenerated copy files, `PROJECT_LOG.md`, `launch-sweep.md`; W-0138)
-- `docs(site): access model guide PDFs, How We Build Rulesets route, glossary fix, log W-0139` (`assets/access-guides/*.pdf`, `docs/messaging/_tools/access-guides/`, `_tools/page-builder/batch4.py`, `pages/resources-erp-access-guides.md`, `resources.md`, `how-we-map.md`, `docs/messaging/sitemap.md`, `PROJECT_LOG.md`, `launch-sweep.md`)
-- `chore(checklist): add WEB-026, WEB-023 in progress` (`_source/checklist_data.json`, `pre-build-checklist.xlsx`)
-- `docs(site): SOX Access Testing proof line; add WEB-027` (`_tools/page-builder/batch7.py`, `pages/sox-access-testing.md`, `_source/checklist_data.json`, `pre-build-checklist.xlsx`, `PROJECT_LOG.md`; W-0140)
+- `docs(site): home hero and phone layout specs` (`docs/home-hero.md`, `docs/mobile.md`, `docs/reference/home-hero-key-lock.js`, `_tools/page-builder/phone_pass.py`, `CLAUDE.md`; W-0141, W-0144)
+- `docs(site): seventh problem, SoD point, nav line, buyer's guide rename` (`pages/home.md`, `pages/problems.md`, `pages/buyers-guide.md`, `pages/resources.md`, `sitemap.md`, `proof-inventory.md`, `competitor-pages.md`, `_tools/page-builder/*.py`, `header_src.html`; W-0143, W-0145)
+- `docs(site): log W-0141 to W-0146` (`PROJECT_LOG.md`)
 
 ## Log upkeep
 
