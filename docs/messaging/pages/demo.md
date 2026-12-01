@@ -60,6 +60,9 @@ Error summary at the top on submit: "Fix 2 fields to send the request." with a l
 
 We show you the software and the reports it produces, learn where access risk and compliance hurt most for your team, and explain how we'd help. If you'd like one, we send a written quote afterward.
 
+30 minutes, run by one of our founders. We reply within one business day.
+
 ```
+The line above was on the canvas only; added to match it (W-0157, canvas wins), with the L-010 wording.
 Matches Home's close (Connor, 2026-11-25, W-0084). Screens in the demo use a synthetic tenant (SEC-007).
 ```

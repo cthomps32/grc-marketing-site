@@ -48,7 +48,7 @@ role clean-up suggestions (synthetic data only, SEC-007).
 
 **Options:** Oracle NetSuite; SAP Concur; Oracle Fusion Cloud; Microsoft Dynamics 365 Business Central
 
-**Note (always shown under the field):** Running another system? We build its ruleset and scanning engine with design partners. See the Design Partner Offer.
+**Note (always shown under the field):** Running another system? We build its ruleset and Risk Analysis engine with design partners. See the Design Partner Offer.
 
 ```
 The hint is plain text tied to the field with aria-describedby, so screen readers hear it too (standards 3.17).

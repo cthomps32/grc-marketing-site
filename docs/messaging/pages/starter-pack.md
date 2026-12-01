@@ -1,7 +1,7 @@
 ```
 Page 9 of sitemap.md. Route /starter-pack. The lead magnet (WEB-010, WEB-020), a free access risk check on the visitor's own
 data (Connor, 2026-11-25, W-0078, W-0082). Form, privacy line, replies, and emails are in ../lead-magnet.md; this file is
-the page around the form. The system field lists every system we map, plus Other (W-0044).
+the page around the form. The system field lists the four Ready systems only, with a design partner note under it (W-0100, replaces W-0044).
 ```
 
 Voice: technical-dry with proof (positioning.md section 6)

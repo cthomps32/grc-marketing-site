@@ -102,7 +102,7 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 15a | `/starter-pack/terms` | Free Access Risk Check Terms | Processing terms the uploader accepts before uploading (legal review L-007, W-0149); linked from the starter pack page and upload email | none | Yes |
 | 16 | (any unknown URL) | 404 | Keep the visitor; real 404 status (WEB-009) | Go to the Home Page | No |
 
-Pages 12 to 15 are legal pages. Their copy comes from counsel and the privacy work (PRV-001, PRV-003, PRV-004), not from Phase 2, so they have no file in `pages/`.
+Pages 12 to 15 are legal pages. Their copy comes from counsel and the privacy work (PRV-001, PRV-003, PRV-004), not from Phase 2. Drafts for counsel are in `pages/` (`privacy.md`, `terms.md`, `subprocessors.md`, `accessibility.md`, `starter-pack-terms.md`, W-0149), each with an artboard (W-0150).
 
 ## Sections in order
 

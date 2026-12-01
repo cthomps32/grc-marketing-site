@@ -7,6 +7,10 @@ R = [
 ("Three People Building ERP Access Risk Software", "The Team Behind Countersign"),
 ("Countersign is three people building SoD and sensitive access reporting for ERP systems, led by Connor Thompson", "Countersign builds SoD and sensitive access reporting for ERP systems, led by Connor Thompson"),
 ("The demo is run by one of the three of us.", "The demo is run by one of our founders."),
+# L-010 variants missed by the first pass (W-0157): nav side card, Demo page, Who We Are nav line
+("A 30-minute call, run by one of the three of us.", "A 30-minute call, run by one of our founders."),
+("30 minutes, run by one of the three of us.", "30 minutes, run by one of our founders."),
+("Three people building ERP access risk software", "The team behind Countersign"),
 ("Daniel Holthus, Head of Engineering", "Daniel Holthus, Engineering Advisor"),
 ("Co-owner. Leads how the software is built: its architecture, code quality, cloud services, and the security controls that keep each customer's data apart.", "Consultant. Advises on how the software is built: its architecture, code quality, cloud services, and the security controls that keep each customer's data apart. [CONFIRM Daniel's written OK to be shown, or remove this entry, L-010]"),
 # L-012 auditor call scope

@@ -1,7 +1,7 @@
 ```
 Legal page. Route /starter-pack/terms. Linked from the upload page (accepted with an unticked "I agree on behalf of my
 company" box that records time, name, company, and terms version), the upload email, and the starter pack page's
-Your Data section. No artboard. Draft by Claude from docs/legal-review.md L-007 and section 5.7 (W-0149). Counsel
+Your Data section. Artboard: StarterPackTerms (W-0150). Draft by Claude from docs/legal-review.md L-007 and section 5.7 (W-0149). Counsel
 reviews before launch (legal review Question 4). Windows match docs/form-data-retention.md (60 days, W-0082).
 ```
 
