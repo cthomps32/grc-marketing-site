@@ -38,14 +38,18 @@ def _buttons(spec, center=False):
     return f'<div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;{just}margin-top:8px">{inner}</div>'
 
 
+def _anchor(r):
+    """id attribute for a row with an "id" key, so in-page links like #apply land on it (W-0150)."""
+    return f' id="{r["id"]}"' if r.get("id") else ""
+
+
 def _rows_block(rows, top=96, bottom=96):
     """Base rows (heading left, copy right) as one section, for intro and outro rows in any layout (W-0122)."""
     if not rows:
         return "", 0
     items = []
     for r in rows:
-        anchor = f' id="{r["id"]}"' if r.get("id") else ""
-        items.append(f'<li class="row"{anchor}><h2>{esc(r["h2"])}</h2><div class="body">{parts_html(r["parts"])}</div></li>')
+        items.append(f'<li class="row"{_anchor(r)}><h2>{esc(r["h2"])}</h2><div class="body">{parts_html(r["parts"])}</div></li>')
     html = (f'<section class="wrap" style="padding-top:{top}px;padding-bottom:{bottom}px"><ul style="margin:0;padding:0;list-style:none;'
             f'border-bottom:1px solid #d9c2bf">{"".join(items)}</ul></section>')
     h = top + bottom + sum(150 + 27 * (_text_len(r["parts"]) // 80) + (480 if any(p[0] == "form" for p in r["parts"]) else 0) for r in rows)
@@ -110,7 +114,7 @@ def layout_b(spec):
                 f'<p style="margin:0;font-size:13px;font-weight:500;color:#8a5a2b">{esc(cap)}</p><div style="display:grid;grid-template-columns:repeat({len(stats)},minmax(0,1fr));margin-left:-28px">{cells}</div></div></section>')
     after = ""
     if outro:
-        rows = "".join(f'<li class="row"><h2>{esc(r["h2"])}</h2><div class="body">{parts_html(r["parts"])}</div></li>' for r in outro)
+        rows = "".join(f'<li class="row"{_anchor(r)}><h2>{esc(r["h2"])}</h2><div class="body">{parts_html(r["parts"])}</div></li>' for r in outro)
         after = f'<section class="wrap" style="padding-bottom:96px"><ul style="margin:0;padding:0;list-style:none;border-bottom:1px solid #d9c2bf">{rows}</ul></section>'
     h = 70 + 520 + 208 + sum(110 + 27 * (1 + _text_len(r["parts"]) // 75) for r in steps) + (260 if band else 0)
     h += sum(150 + 27 * (_text_len(r["parts"]) // 80) + (480 if any(p[0] == "form" for p in r["parts"]) else 0) for r in outro) + 400 + 170
@@ -123,7 +127,7 @@ def layout_c(spec):
     items = []
     for i, r in enumerate(spec["rows"]):
         bg = "#f7e8e4" if i % 2 else "transparent"
-        items.append(f'<div style="background:{bg}"><div class="wrap split" style="padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:start">'
+        items.append(f'<div style="background:{bg}"{_anchor(r)}><div class="wrap split" style="padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:start">'
                      f'<p style="margin:0;font-size:36px;line-height:1.18;font-weight:500;letter-spacing:-0.025em;color:#541740">{esc(r["q"])}</p>'
                      f'<div class="body" style="display:flex;flex-direction:column;gap:14px;padding-top:6px;font-size:17px;line-height:1.6"><h2 style="margin:0;font-size:14px;font-weight:600;color:#8a5a2b">{esc(r["h2"])}</h2>{parts_html(r["parts"])}</div></div></div>')
     intro = f'<div class="wrap" style="padding-top:96px;padding-bottom:24px"><h2 class="h2" style="font-size:40px">{esc(spec["q_h2"])}</h2></div>'

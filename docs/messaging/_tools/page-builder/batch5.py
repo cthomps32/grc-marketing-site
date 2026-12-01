@@ -96,7 +96,7 @@ item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items o
             note="RSK-008 (policy set). Data retention: docs/form-data-retention.md and PRV-003."),
         dict(q="Who else handles our data?", h2="Subprocessors", lc=True, parts=[
             ("p", "Every company that processes customer data for us, what it does, and where, kept current on its own page."),
-            ("link", "See Subprocessors", "#")],
+            ("link", "See Subprocessors", "Subprocessors.dc.html")],
             note="PRV-004; /subprocessors (W-0020), legal page, no artboard."),
         dict(q="Is the software accessible, and how do you use AI?", h2="Accessibility and AI Statements", lc=True, parts=[
             ("p", "Our accessibility conformance report (VPAT), and our AI development statement, which sets out that the AI tools we use to write code never see customer data.")],
@@ -108,7 +108,7 @@ item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items o
             ("p", "Email the security team with what you found and how to reproduce it. We confirm we got it within one business day. The same address is listed in the security.txt file on our website, the standard place security researchers look for it."),
             ("link", "See Reporting a Vulnerability", "Security.dc.html")],
             note="Matches Security, Reporting a Vulnerability [CONFIRM, OPS-004]."),
-        dict(q="Can we ask for every document at once?", h2="Request Documents", lc=True, parts=[
+        dict(q="Can we ask for every document at once?", h2="Request Documents", lc=True, id="request", parts=[
             ("p", "Name the documents your review needs, or ask for all of them. The security team replies within one business day, and the pen test summary goes out once our NDA is signed."),
             ("form", "Security document request", [
                 ("t-name", "Name", "text", None),

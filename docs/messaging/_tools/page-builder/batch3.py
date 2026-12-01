@@ -67,7 +67,7 @@ NETSUITE["rows"].insert(4, dict(
     h2="One Page to Forward",
     parts=[
         ("p", "A one-page PDF with the ruleset's counts and what we offer for securing your NetSuite environment, from reporting to consulting, ready to share with anyone on your team who wants a closer look."),
-        ("link", "Download the NetSuite Datasheet", "netsuite-datasheet.pdf")],
+        ("link", "Download the NetSuite Datasheet", "assets/datasheets/netsuite-datasheet.pdf")],
     note=("PDF at website/assets/datasheets/netsuite-datasheet.pdf, built from _tools/datasheets/ (W-0122). True-today "
           "claims only (P-01 to P-03b, P-07 to P-10, P-28, P-29, P-31); its footer holds [TBD domain] and [TBD legal "
           "entity]. Re-check the counts against STATUS.md and rebuild it the day the site goes live."),
@@ -79,7 +79,7 @@ def datasheet_row(short, pdf):
         parts=[
             ("p", f"A one-page PDF with the ruleset's counts and what we offer for securing your {short} environment, from reporting to consulting, ready to share with anyone on your team who wants a closer look."),
             ("link", f"Download the {short} Datasheet", pdf)],
-        note=f"PDF at website/assets/datasheets/{pdf}, built 2026-11-27 from _tools/datasheets/ (W-0125). Counts read from the v1.0 client copy; re-check and rebuild the day the site goes live. Footer holds [TBD domain] and [TBD legal entity].")
+        note=f"PDF at website/{pdf}, built 2026-11-27 from _tools/datasheets/ (W-0125). Counts read from the v1.0 client copy; re-check and rebuild the day the site goes live. Footer holds [TBD domain] and [TBD legal entity].")
 
 
 CONCUR = erp(
@@ -225,8 +225,8 @@ No graphics.""",
     close_p="Book a 30-minute demo on one of our ready systems while we set up your call.",
 )
 
-for _spec, _short, _pdf in ((CONCUR, "SAP Concur", "sap-concur-datasheet.pdf"), (FUSION, "Fusion Cloud", "fusion-cloud-datasheet.pdf"),
-                           (BC, "Business Central", "business-central-datasheet.pdf")):
+for _spec, _short, _pdf in ((CONCUR, "SAP Concur", "assets/datasheets/sap-concur-datasheet.pdf"), (FUSION, "Fusion Cloud", "assets/datasheets/fusion-cloud-datasheet.pdf"),
+                           (BC, "Business Central", "assets/datasheets/business-central-datasheet.pdf")):
     _spec["rows"].insert(4, datasheet_row(_short, _pdf))
 
 SPECS = [NETSUITE, CONCUR, FUSION, BC, RELEASE_NOTES, REQUEST, THANKS]

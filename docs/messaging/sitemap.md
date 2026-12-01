@@ -38,6 +38,8 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 
 **Footer (WEB-006):** Product, How We Build Rulesets, Solutions, ERP Systems, Resources, Pricing, Who We Are, Security, Contact (Title Case, W-0034); Privacy, Terms, Accessibility, Subprocessors, Cookie settings (only if PRV-017 needs it); the legal row: © 2026 [TBD legal entity name]; [TBD business mailing address]; privacy@[TBD domain]. No sign-off line. Under the links, two lines (legal review L-011, L-027, W-0149): the trademark and non-affiliation line naming Oracle (NetSuite, Oracle Fusion Cloud), SAP (SAP Concur), and Microsoft (Business Central), plus "other product names are trademarks of their owners"; and "Countersign is not a CPA firm and does not perform audits, reviews, compilations, or other attest services."
 
+**Legal pages on the canvas (W-0150):** Privacy, Terms, Subprocessors, Accessibility, and Free Access Risk Check Terms now have artboards (row at y 55700), rendered from their copy files by `_tools/legal-fixes/gen_legal_artboards.py`, and every footer and form privacy line links to them.
+
 **Headings:** every heading on every page, the h1 included, is in Title Case (W-0042). We follow Chicago style: capitalize every word except articles (a, an, the), coordinating conjunctions (and, but, or, nor, for, so, yet) and prepositions (of, to, in, on, for, with and the like), unless the word comes first, last or after a colon. Product names and acronyms keep their own spelling (NetSuite, SoD, ERP).
 
 **Page titles:** `Page | Countersign` (standards 3.15; the site is one section, so the middle part is dropped). Each page file carries its title and a meta description of 150 to 160 characters (standards 3.16).
@@ -97,6 +99,7 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 13 | `/terms` | Terms | PRV-016 | none | Yes |
 | 14 | `/accessibility` | Accessibility statement | WCAG 2.2 AA commitment and how to report a problem (FE-016) | Email the accessibility report address | Yes |
 | 15 | `/subprocessors` | Subprocessors | PRV-004 list, its own short page linked from the footer and the privacy policy (Claude's call at Connor's request, Q-07) | none | Yes |
+| 15a | `/starter-pack/terms` | Free Access Risk Check Terms | Processing terms the uploader accepts before uploading (legal review L-007, W-0149); linked from the starter pack page and upload email | none | Yes |
 | 16 | (any unknown URL) | 404 | Keep the visitor; real 404 status (WEB-009) | Go to the Home Page | No |
 
 Pages 12 to 15 are legal pages. Their copy comes from counsel and the privacy work (PRV-001, PRV-003, PRV-004), not from Phase 2, so they have no file in `pages/`.

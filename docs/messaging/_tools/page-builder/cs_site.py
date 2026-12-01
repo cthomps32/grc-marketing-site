@@ -100,7 +100,7 @@ input:focus-visible,select:focus-visible{outline:2px solid #1a0820;outline-offse
 FOOTER = """<footer style="background:#1a0820;color:#c4abbb;border-top:1px solid #4a2550">
 <div style="max-width:1200px;margin:0 auto;padding:48px 32px;display:flex;flex-direction:column;gap:24px;font-size:14px">
 <nav aria-label="Footer" style="display:flex;gap:24px;flex-wrap:wrap"><a class="flink" href="Product.dc.html">Product</a><a class="flink" href="HowWeMap.dc.html">How We Build Rulesets</a><a class="flink" href="Solutions.dc.html">Solutions</a><a class="flink" href="ErpSystems.dc.html">ERP Systems</a><a class="flink" href="Resources.dc.html">Resources</a><a class="flink" href="Pricing.dc.html">Pricing</a><a class="flink" href="WhoWeAre.dc.html">Who We Are</a><a class="flink" href="Security.dc.html">Security</a><a class="flink" href="Contact.dc.html">Contact</a></nav>
-<div style="display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid #4a2550;padding-top:20px"><span>© 2026 [Legal entity]</span><span>[Mailing address]</span><a class="flink" href="#">Privacy</a><a class="flink" href="#">Terms</a><a class="flink" href="#">Accessibility</a><a class="flink" href="#">Subprocessors</a></div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid #4a2550;padding-top:20px"><span>© 2026 [Legal entity]</span><span>[Mailing address]</span><a class="flink" href="Privacy.dc.html">Privacy</a><a class="flink" href="Terms.dc.html">Terms</a><a class="flink" href="Accessibility.dc.html">Accessibility</a><a class="flink" href="Subprocessors.dc.html">Subprocessors</a></div>
 <p style="margin:0;font-size:13px;line-height:1.6;color:#c4abbb;max-width:960px">NetSuite and Oracle Fusion Cloud are trademarks of Oracle and/or its affiliates. SAP Concur is a trademark of SAP SE. Microsoft Dynamics 365 Business Central is a trademark of Microsoft Corporation. Workday, Salesforce, Sage Intacct, Coupa, and other product names are trademarks of their owners. Countersign is not affiliated with, endorsed by, or sponsored by any of them. Countersign is not a CPA firm and does not perform audits, reviews, compilations, or other attest services.</p>
 </div>
 </footer>"""
@@ -195,7 +195,7 @@ def parts_html(parts):
             body.append(f'<form aria-label="{esc(aria)}" style="display:flex;flex-direction:column;gap:20px;background:#fff;border:1px solid #d9c2bf;border-radius:20px;padding:32px;max-width:560px">'
                         + "".join(rows)
                         + f'<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a class="sbtn" href="{href}">{esc(button)}</a>'
-                        + f'<p style="margin:0;font-size:14px;line-height:1.5;color:#6b4a5c">{esc(privacy)} <a href="#">Privacy Policy</a>.</p></div></form>')
+                        + f'<p style="margin:0;font-size:14px;line-height:1.5;color:#6b4a5c">{esc(privacy)} <a href="Privacy.dc.html">Privacy Policy</a>.</p></div></form>')
         elif kind == "dl":
             # ('dl', [(term, text)]): a list whose items open with a bold term (W-0122).
             body.append("<ul>" + "".join(f"<li><strong style=\"font-weight:600\">{esc(t)}</strong> {esc(d)}</li>" for t, d in part[1]) + "</ul>")
