@@ -24,7 +24,7 @@ This site is built to the Web Content Accessibility Guidelines (WCAG) 2.2, Level
 
 ## How We Test
 
-We tested every page on [TBD date] by hand: keyboard only, with a screen reader ([TBD screen reader and browser]), at 200% and 400% zoom, with reduced motion turned on, and with a contrast check of every text and control color. We also run an automated scan on every build.
+We tested every page on [TBD date] by hand: keyboard only, with a screen reader (NVDA with Chrome on Windows, and VoiceOver with Safari on iPhone), at 200% and 400% zoom, with reduced motion turned on, and with a contrast check of every text and control color. We also run an automated scan on every build.
 
 ## What We Know Isn't There Yet
 
