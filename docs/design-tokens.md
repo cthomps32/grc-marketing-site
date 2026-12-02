@@ -52,7 +52,7 @@ The scale above is the base; the approved canvas uses these sizes per role. The 
 | Body | 16, 17, 15 | text, table cells (15), form labels (15) |
 | Small | 14, 13 | hints (14), captions, eyebrows, table heads, code (13) |
 
-Line heights in use: 1.04 to 1.12 for hero and section headings, 1.15 to 1.3 for card headings, 1.45 for UI text and labels, 1.5 to 1.65 for body and leads. Letter spacing: -0.04em to -0.035em on hero headings, -0.025em to -0.01em on smaller headings, normal on text.
+Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for buttons (20px on 16px, `.btn` and `.sbtn`), 1.15 to 1.3 for card headings, 1.45 for UI text and labels, 1.5 to 1.65 for body and leads. Letter spacing: -0.04em to -0.035em on hero headings, -0.025em to -0.01em on smaller headings, normal on text.
 
 ## Spacing (4 px base)
 

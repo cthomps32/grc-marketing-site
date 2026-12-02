@@ -101,6 +101,7 @@
   --leading-112: 1.12;
   --leading-115: 1.15;
   --leading-120: 1.2;
+  --leading-125: 1.25;
   --leading-130: 1.3;
   --leading-145: 1.45;
   --leading-150: 1.5;
@@ -174,10 +175,47 @@
 }
 
 @layer base {
+  /* Sticky header height from the canvas: 48px button, vertical padding, 1px border */
+  :root {
+    --header-height: calc(48px + 2 * var(--space-12) + 1px);
+
+    @variant max-nav {
+      --header-height: calc(48px + 2 * var(--space-10) + 1px);
+    }
+  }
+
   html {
+    scroll-padding-top: var(--header-height); /* WCAG 2.4.11 */
     font-size: var(--t-body);
     line-height: 1.55;
     color: var(--p-ink);
     background-color: var(--p-bg);
+  }
+
+  /* Visible focus on every interactive element, never removed (site-stack 8) */
+  :focus-visible {
+    outline: var(--focus-on-paper);
+    outline-offset: 3px;
+  }
+
+  .surface-night :focus-visible {
+    outline: var(--focus-on-night);
+  }
+
+  /* Skip link and route-change targets take focus but aren't controls */
+  main:focus,
+  h1[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
