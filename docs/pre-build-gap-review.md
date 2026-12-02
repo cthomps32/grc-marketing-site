@@ -212,6 +212,8 @@ Items 1 and 2 block starting Phase 4. Items 3 and 4 block specific steps (the fo
 
 **Blocks Phase 4?** The template rules, the hydration approach, and the route rules block the scaffold commit. The protocol, budget numbers, meta copy, and PDFs can run alongside.
 
+**Status (2026-12-01, W-0167 to W-0170): closed as design.** `docs/a11y-protocol.md` written (Connor tests with NVDA and Chrome, and VoiceOver on iPhone); template rules, performance budget and full hydration, SEO rules (no trailing slash), and the tagged PDF plan added to `docs/site-stack.md` sections 8, 12, 13, and 14. Still open: Jorgen's 20 article meta descriptions; the JSON-LD exception to standards 3.6 (Connor); the PDF builder change and rebuild (Claude, before launch); `@lhci/cli` and `sharp` approvals.
+
 ---
 
 ## 3. Considered and Ruled Out
