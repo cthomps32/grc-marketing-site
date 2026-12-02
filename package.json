@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
+    "build:preview": "react-router build --mode preview",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
