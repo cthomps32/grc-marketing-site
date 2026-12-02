@@ -106,6 +106,7 @@
   --leading-145: 1.45;
   --leading-150: 1.5;
   --leading-155: 1.55;
+  --leading-160: 1.6;
   --leading-165: 1.65;
   --tracking-hero: -0.04em;
   --tracking-display: -0.035em;
@@ -137,6 +138,9 @@
   --spacing-112: var(--space-112);
   --spacing-120: var(--space-120);
   --spacing-128: var(--space-128);
+  /* tap targets, for min-h-tap-44 and size-tap-44 (docs/mobile.md) */
+  --spacing-tap-44: var(--tap-44);
+  --spacing-tap-52: var(--tap-52);
 
   --container-content: var(--width-content);
   --container-text: var(--width-text);
@@ -153,6 +157,11 @@
   --radius-pill: var(--r-pill);
 
   --shadow-card: var(--shadow-card);
+}
+
+/* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
+@utility grid-cols-menu {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
 }
 
 /* The two variable font files, latin only, preloaded from root.tsx (WEB-014) */

@@ -60,6 +60,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 **Also in use on the canvas (W-0158), so also tokens:** 2 (tight label gaps), 6, 10 (button and input padding, with 12), 14 (input padding, card gaps), 20 (phone side padding, `docs/mobile.md`), 22 (button side padding), 28 (card padding, with 32), 56 and 80 (section gaps), 104, 112, and 120 (section top and bottom padding, with 96 and 128). Content width: 1200 px; text columns 620 to 960 px. In the build every spacing token is named by its pixel value (`--space-2` up to `--space-128`), replacing the `--s-1` to `--s-10` index names, so a value reads at a glance; no other values.
 
+**Tap targets (sizes, not spacing):** 44 px for the phone menu button and the nav tabs, 52 px for each phone menu row (`docs/mobile.md`); in the build `--tap-44` and `--tap-52`.
+
 ## Radius (soft)
 
 `--r-sm` 8, `--r-md` 12, `--r-lg` 20, `--r-btn` 8 px.
