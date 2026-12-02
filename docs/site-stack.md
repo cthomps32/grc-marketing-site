@@ -38,7 +38,7 @@
 - **Tailwind CSS v4** through its Vite plugin (`@tailwindcss/vite`). No `tailwind.config.js`; the theme lives in CSS.
 - **Tokens are the theme.** `app/styles/tokens.css` holds the values from `docs/design-tokens.md` as CSS variables, and an `@theme` block maps them to Tailwind names (`bg-night`, `text-plum`, `rounded-btn`, `text-h1`). The token doc stays the source of truth; the CSS file copies it word for word.
 - **Only brand values exist.** The theme clears Tailwind's default colors (`--color-*: initial`), and spacing and radius use the token scale only. A class like `bg-blue-500` or `p-[13px]` then doesn't exist, which enforces the contrast rules and ban 8 (inconsistent spacing). Arbitrary values (`[...]`) are blocked by lint, with an `eslint-disable` and a reason as the only way out.
-- **Desktop first, two breakpoints.** The design is desktop first (`docs/mobile.md`): breakpoints `nav` (900px) and `layout` (760px) are theme values used with Tailwind's `max-*` variants (`max-nav:hidden`, `max-layout:px-5`). Confirm the variant names in the scaffold commit.
+- **Desktop first, two breakpoints.** The design is desktop first (`docs/mobile.md`): breakpoints `nav` (900px) and `layout` (760px) are the variants `max-nav:` and `max-layout:` (`max-nav:hidden`, `max-layout:px-20`). **Confirmed at the scaffold (2026-12-02):** they're `@custom-variant`s in `app/styles/base.css` that include their edge (`width <= 900px`), matching the canvas's `max-width` queries, where Tailwind's own `max-*` would stop 1px short. Tailwind's default breakpoints are cleared.
 - **Plain CSS where it reads better:** canvas sizing, the hero timeline, keyframes, and anything with many states go in a small CSS file beside the component. Never inline `style` in markup (see section 10: it keeps the CSP strict).
 - **Class order:** `prettier-plugin-tailwindcss` sorts classes, so diffs stay readable.
 - **shadcn/ui:** not used at launch. If a component is ever copied in, it's rebuilt to our tokens first (ban 16).
@@ -140,6 +140,7 @@ These go in `root.tsx` and the shared components in the scaffold, so no page can
 |---|---|
 | Every change | ESLint and Prettier on the changed files, `tsc --noEmit`, and the unit tests for the touched file |
 | Before a commit you'll build on | Unit tests for the changed area, plus the Playwright and axe check for changed pages |
+| Builds | `npm run build` is the production build and fails while `SITE_URL` is the placeholder (section 13). `npm run build:preview` (Vite mode `preview`) skips that guard; Playwright checks run against it, served by `vite preview` |
 | Before a merge to main or a release | Everything: full unit run, every page's Playwright and axe check, the consent test (5.13), and a production build (which fails on leftover tags) |
 
 Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow `docs/a11y-protocol.md` (W-0167).

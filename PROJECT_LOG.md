@@ -2,7 +2,7 @@
 
 **Purpose:** a short record of where the marketing site stands, so any new chat can pick up where the last one stopped. Read this first in every website session. It's separate from the main `PROJECT_LOG.md`, which covers the app and the rulesets. The plan itself lives in `website/docs/PLAN.md`; this log tracks progress, decisions and next steps.
 
-**Last updated:** 2026-12-01 (graphics and accessibility baseline, W-0165 to W-0170; forms and upload design, W-0161 to W-0164; content pipeline and token audit, W-0157 to W-0159; site stack drafted, W-0154 to W-0156; pre-build gap review, W-0151 to W-0153; Home key and lock hero, W-0141; phone layout, W-0144; design phase closed, build next)
+**Last updated:** 2026-12-02 (Phase 4 scaffold, W-0172 to W-0177); 2026-12-01 (graphics and accessibility baseline, W-0165 to W-0170; forms and upload design, W-0161 to W-0164; content pipeline and token audit, W-0157 to W-0159; site stack drafted, W-0154 to W-0156; pre-build gap review, W-0151 to W-0153; Home key and lock hero, W-0141; phone layout, W-0144; design phase closed, build next)
 
 ---
 
@@ -19,7 +19,7 @@ Paste this into the new chat:
 - **What:** the public marketing site for the company. Placeholder name **Countersign**; no domain yet.
 - **Phase:** 0 (decisions) and 1 (tools) done. Phase 2 (messaging) drafted 2026-11-24 and Connor's answers applied 2026-11-25; written as the launch site with the full tool built (W-0023); open facts listed below. Phase 3 (design) in progress: Design System and Home and Pricing mockups made, waiting on Connor's review; Connor approved C2 Terrain as the home hero for now (W-0040) and it is now on the Home artboard (W-0041); the hero variants stay on the canvas for reference. The six-tab nav and every tab page (Product, How We Map, Solutions, ERP Systems, Resources, Who We Are) are now on the same canvas in a new row, waiting on Connor's review (W-0047).
 - **Stack:** React Router 8 (framework mode) + TypeScript, pages pre-rendered to static HTML; Tailwind v4 from the tokens; npm, Node 26 LTS (`docs/site-stack.md`, W-0154 to W-0156). Hosting not chosen.
-- **Code:** none yet. **Phase 3 (design) closed 2026-12-01:** the canvas is the approved design, desktop and phone (W-0141 to W-0146). Phase 4 (build) starts next; read `docs/home-hero.md` and `docs/mobile.md` first.
+- **Code:** the scaffold (2026-12-02): React Router 8 pre-render, Tailwind v4 from the tokens, page shell, SITE_URL guard, ESLint, Prettier, Vitest, Playwright and axe, git hooks; one placeholder route (`/`). No real pages yet. **Phase 3 (design) closed 2026-12-01:** the canvas is the approved design, desktop and phone (W-0141 to W-0146). Phase 4 (build) starts next; read `docs/home-hero.md` and `docs/mobile.md` first.
 - **Hosting:** likely Vercel (Connor, 2026-11-29); set up only about two weeks before selling starts (W-0147); Daniel makes the hosting and cloud calls with Connor's help (W-0153).
 - **Owner notes:** Jorgen leads the marketing site and brand (main `CLAUDE.md`); Connor is driving the planning. Daniel has moved to a consultant role (Connor, 2026-11-28) and still makes the hosting and cloud calls with Connor's help (W-0153).
 
@@ -294,6 +294,16 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
+**Phase 4 scaffold done (W-0172 to W-0177, 2026-12-02).** Every check passes: format, lint, types, 4 unit tests, 4 page checks on `/`; the preview build pre-renders `/`; the production build fails on the `SITE_URL` placeholder by design. Main JS is about 116 KB gzipped of the 150 KB budget before any page code (React and React Router), CSS 3.6 KB. **Next, in order:**
+
+1. **Connor:** answer the claude-code-setup proposals (none applied; each needs a W- entry).
+2. **Number the claim tags** and write `docs/messaging/claims.md` (content-pipeline section 3), before the first page is ported.
+3. **Port the full nav and footer** from the canvas (W-0173), with the phone menu (`docs/mobile.md`) and the 1.4.13 menu rules (site-stack 8).
+4. **Content loaders:** the markdown pipeline and tag filter (site-stack 5), and `app/content/systems.ts` (W-0159).
+5. **Pages,** each by content-pipeline section 4, Home's hero via the shared `Graphic.tsx` wrapper (`docs/graphics.md`).
+6. **Still to build from the plan:** the consent test (standards 5.13), sitemap and robots scripts, the security header list (waits on Daniel, W-0153), and a small static server for the real 404 status check (`vite preview` answers unknown paths with 200).
+7. **Watch:** move TypeScript to 7 and ESLint to 10 together once typescript-eslint and the React lint plugins support them (W-0177).
+
 **Gap review item 3 closed as design (W-0161 to W-0164, 2026-12-01).** `docs/forms.md`, the upload page copy, and the confirmation emails are written; host and vendor slots stay open. Item 4 done too (W-0165, W-0166, `docs/graphics.md`). Item 5 done too (W-0167 to W-0170). Gap review items 3 to 5 closed as design; open slots are in Waiting on Connor. Dependencies approved (W-0171). Next: Phase 4, starting with the scaffold commit (Node 26 on the PC first, `docs/site-stack.md` section 1).
 
 **Gap review item 1 drafted (W-0154 to W-0156, 2026-12-01).** `docs/site-stack.md` is written; it waits on Connor's dependency approval and Daniel's header review. Item 2 done too (W-0157 to W-0159): `docs/content-pipeline.md`, the L-010 sweep on canvas and builder, and the token audit. Next, in a new chat: gap review items 3 to 5 (forms design note, graphics and motion rule, accessibility and performance baseline).
@@ -325,6 +335,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 *Older sessions (2026-11-24 to the C2 conflict shapes) are in `PROJECT_LOG_ARCHIVE.md`, word for word.*
 
+- **2026-12-02 (Phase 4 scaffold):** Claude Code on the PC (W-0172). Logged the plugins and turned pyright-lsp off here (W-0176); committed `docs/stack-for-review.md`; pinned Node 26 and npm settings; checked every Now package with `npm view` and installed exact versions, with TypeScript 6.0 and ESLint 9 for plugin peer ranges (W-0177); React Router 8 pre-render with a custom server entry, so neither `isbot` nor `@react-router/node` became a direct dependency (W-0175); Tailwind from the tokens with every default cleared and inclusive `max-nav`/`max-layout` variants; bare header and footer from the canvas (W-0173); SITE_URL guard and `build:preview`; ESLint with the arbitrary value rule (W-0174), Prettier, Vitest, Playwright and axe, husky, lint-staged, commitlint; placeholder home route. code-simplifier reviewed each code step. claude-code-setup proposals waiting on Connor.
 - **2026-12-01 (content pipeline, gap review item 2):** Connor picked canvas wins, markdown editing, and per-claim flags; swept the canvas and builder for L-010 variants and fixed 414 places, added the Starter Pack's third extra, published the canvas; compared all 89 artboards to the copy files and fixed the drift found; audited tokens from the canvas; wrote `docs/content-pipeline.md` and `canvas_copy_check.py` (W-0157 to W-0159).
 - **2026-12-01 (site stack, gap review item 1):** Connor picked npm, Tailwind v4, markdown parsed at build, and ESLint, Prettier, and Vitest; checked current versions online; wrote `docs/site-stack.md` with the full dependency list for approval; fixed stale lines in TOOLS, design-resources, and PLAN (W-0154 to W-0156).
 - **2026-12-01 (pre-build gap review):** three review agents read the docs and the canvas (read only); Claude merged and ranked their findings, and a fourth agent checked them against the repo; Connor answered four questions; wrote `docs/pre-build-gap-review.md` (W-0151); logged the PC build (W-0152) and Daniel as hosting decider (W-0153).
