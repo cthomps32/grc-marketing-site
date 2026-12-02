@@ -69,6 +69,21 @@
   --t-small: 14px;
   --t-label: 13px; /* nothing under 13px (W-0160) */
 
+  /* sizes in use on the canvas (W-0158), named by pixel value */
+  --t-76: 76px;
+  --t-64: 64px;
+  --t-56: 56px;
+  --t-52: 52px;
+  --t-44: 44px;
+  --t-40: 40px;
+  --t-36: 36px;
+  --t-32: 32px;
+  --t-26: 26px;
+  --t-22: 22px;
+  --t-19: 19px;
+  --t-17: 17px;
+  --t-15: 15px;
+
   /* spacing: 4px base plus the canvas values (W-0158); only these */
   --space-2: 2px;
   --space-4: 4px;

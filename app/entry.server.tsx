@@ -20,7 +20,7 @@ const handleRequest: HandleDocumentRequestFunction = async (
     <ServerRouter context={routerContext} url={request.url} />,
     {
       signal: request.signal,
-      onError(error: unknown) {
+      onError(error) {
         status = 500;
         console.error(error);
       },

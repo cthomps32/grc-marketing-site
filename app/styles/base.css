@@ -1,0 +1,183 @@
+/*
+ * Tailwind v4 built from the design tokens (docs/site-stack.md section 4).
+ * Default colors, spacing, radius and breakpoints are cleared, so only brand
+ * values exist as classes. Only app/ is scanned: the docs hold mockup HTML.
+ */
+@import "tailwindcss" source(none);
+@import "./tokens.css";
+
+@source "../";
+
+/* Desktop first: both breakpoints include their edge, as on the canvas (docs/mobile.md) */
+@custom-variant max-nav (@media (width <= 900px));
+@custom-variant max-layout (@media (width <= 760px));
+
+@theme inline {
+  --*: initial;
+
+  /* Tailwind defaults that --*: initial would otherwise remove */
+  --default-font-family: var(--font-family-sans);
+  --default-mono-font-family: var(--font-family-mono);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --color-paper: var(--p-bg);
+  --color-surface: var(--p-surface);
+  --color-ink: var(--p-ink);
+  --color-ink-soft: var(--p-ink-soft);
+  --color-plum: var(--p-heading);
+  --color-muted: var(--p-muted);
+  --color-raspberry: var(--p-action);
+  --color-raspberry-hover: var(--p-action-hover);
+  --color-white: var(--p-card);
+  --color-error: var(--p-error);
+  --color-border: var(--p-border);
+  --color-border-soft: var(--p-border-soft);
+  --color-border-card: var(--p-border-card);
+  --color-field-border: var(--p-field-border);
+  --color-hover: var(--p-hover);
+  --color-night: var(--p-inv-bg);
+  --color-night-surface: var(--p-inv-surface);
+  --color-night-muted: var(--p-inv-muted);
+  --color-night-border: var(--p-inv-border);
+  --color-night-hover: var(--p-inv-hover);
+  --color-ochre: var(--p-inv-accent);
+  --color-ochre-soft: var(--p-inv-accent-soft);
+  --color-rank-critical: var(--rank-critical-bg);
+  --color-rank-critical-ink: var(--rank-critical-ink);
+  --color-rank-high: var(--rank-high-bg);
+  --color-rank-high-ink: var(--rank-high-ink);
+  --color-rank-medium: var(--rank-medium-bg);
+  --color-rank-medium-ink: var(--rank-medium-ink);
+  --color-rank-low: var(--rank-low-bg);
+  --color-rank-low-ink: var(--rank-low-ink);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-h1: var(--t-h1);
+  --text-h1--line-height: 1.04;
+  --text-h1-phone: var(--t-h1-phone);
+  --text-h2: var(--t-h2);
+  --text-h2--line-height: 1.1;
+  --text-h2-phone: var(--t-h2-phone);
+  --text-h3: var(--t-h3);
+  --text-h3--line-height: 1.2;
+  --text-h3-wide: var(--t-h3-wide);
+  --text-stat: var(--t-stat);
+  --text-stat--line-height: 1.1;
+  --text-stat-phone: var(--t-stat-phone);
+  --text-lead: var(--t-lead);
+  --text-lead--line-height: 1.5;
+  --text-lead-wide: var(--t-lead-wide);
+  --text-body: var(--t-body);
+  --text-body--line-height: 1.55;
+  --text-small: var(--t-small);
+  --text-small--line-height: 1.5;
+  --text-label: var(--t-label);
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 500;
+  --text-76: var(--t-76);
+  --text-64: var(--t-64);
+  --text-56: var(--t-56);
+  --text-52: var(--t-52);
+  --text-44: var(--t-44);
+  --text-40: var(--t-40);
+  --text-36: var(--t-36);
+  --text-32: var(--t-32);
+  --text-26: var(--t-26);
+  --text-22: var(--t-22);
+  --text-19: var(--t-19);
+  --text-17: var(--t-17);
+  --text-15: var(--t-15);
+
+  /* line heights and tracking in use on the canvas (W-0158) */
+  --leading-104: 1.04;
+  --leading-108: 1.08;
+  --leading-110: 1.1;
+  --leading-112: 1.12;
+  --leading-115: 1.15;
+  --leading-120: 1.2;
+  --leading-130: 1.3;
+  --leading-145: 1.45;
+  --leading-150: 1.5;
+  --leading-155: 1.55;
+  --leading-165: 1.65;
+  --tracking-hero: -0.04em;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.025em;
+  --tracking-wordmark: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0em;
+
+  --spacing-0: 0px;
+  --spacing-2: var(--space-2);
+  --spacing-4: var(--space-4);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-14: var(--space-14);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-22: var(--space-22);
+  --spacing-24: var(--space-24);
+  --spacing-28: var(--space-28);
+  --spacing-32: var(--space-32);
+  --spacing-48: var(--space-48);
+  --spacing-56: var(--space-56);
+  --spacing-64: var(--space-64);
+  --spacing-80: var(--space-80);
+  --spacing-96: var(--space-96);
+  --spacing-104: var(--space-104);
+  --spacing-112: var(--space-112);
+  --spacing-120: var(--space-120);
+  --spacing-128: var(--space-128);
+
+  --container-content: var(--width-content);
+  --container-text: var(--width-text);
+  --container-text-wide: var(--width-text-wide);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-btn: var(--r-btn);
+  --radius-btn-lg: var(--r-btn-lg);
+  --radius-card: var(--r-card);
+  --radius-badge: var(--r-badge);
+  --radius-focus: var(--r-focus);
+  --radius-pill: var(--r-pill);
+
+  --shadow-card: var(--shadow-card);
+}
+
+/* The two variable font files, latin only, preloaded from root.tsx (WEB-014) */
+@font-face {
+  font-family: "Host Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@layer base {
+  html {
+    font-size: var(--t-body);
+    line-height: 1.55;
+    color: var(--p-ink);
+    background-color: var(--p-bg);
+  }
+}
