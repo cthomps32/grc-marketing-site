@@ -184,12 +184,13 @@
 }
 
 @layer base {
-  /* Sticky header height from the canvas: 48px button, vertical padding, 1px border */
+  /* Sticky header height from the canvas: tallest item, vertical padding, 1px border. The 48px
+     Book a Demo button on desktop; the 44px menu button on phones, where Book a Demo hides */
   :root {
     --header-height: calc(48px + 2 * var(--space-12) + 1px);
 
     @variant max-nav {
-      --header-height: calc(48px + 2 * var(--space-10) + 1px);
+      --header-height: calc(var(--tap-44) + 2 * var(--space-10) + 1px);
     }
   }
 

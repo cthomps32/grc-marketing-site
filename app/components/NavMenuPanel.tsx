@@ -59,9 +59,9 @@ export function NavMenuPanel({ menu, open, onNavigate }: NavMenuPanelProps): Rea
     <div
       id={`menu-${menu.id}`}
       hidden={!open}
-      className="absolute inset-x-0 top-full border-b border-night-border bg-night-surface"
+      className="absolute inset-x-0 top-full border-b border-night-border bg-night-surface max-nav:static max-nav:-mx-20 max-nav:border-b-0"
     >
-      <div className="mx-auto grid max-w-content grid-cols-menu gap-32 px-32 py-28">
+      <div className="mx-auto grid max-w-content grid-cols-menu gap-32 px-32 py-28 max-nav:grid-cols-1 max-nav:gap-20 max-nav:px-20 max-nav:pt-4 max-nav:pb-24">
         {menu.columns.map((column) => (
           <MenuColumn key={column.heading} column={column} onNavigate={onNavigate} />
         ))}
