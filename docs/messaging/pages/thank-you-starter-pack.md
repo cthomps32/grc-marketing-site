@@ -3,7 +3,8 @@ Page 11 of sitemap.md. Route /thank-you/starter-pack. noindex, not in the XML si
 Three versions (W-0044, W-0082). While the form lists Ready systems only (W-0100), only the first is used; the other two stay
 for the day a listed system isn't ready. Versions: a system with a ready ruleset (the upload link email is next); a system we map that
 isn't ready yet (../lead-magnet.md section 3a); or Other (the design partner reply, ../lead-magnet.md section 3).
-The page never shows the visitor's email in the URL (WEB-011: no lead data in URLs).
+The page never shows the visitor's email in the URL (WEB-011: no lead data in URLs). One page is pre-rendered per Ready
+system at /thank-you/starter-pack/<system>, so [system name] comes from our own list (docs/forms.md section 8, W-0162).
 ```
 
 Voice: plain (copy-moves.md, microcopy)
@@ -56,5 +57,5 @@ We can't run a check on [system name] yet. We'll email you within one business d
 Button: Book a Demo
 
 ```
-[system name] is the visitor's own text from the form, escaped, read from the server session and never from the URL.
+Unused while the form lists Ready systems only (W-0100). If it returns, it gets its own pre-rendered page and never puts visitor text in the URL (docs/forms.md section 8).
 ```
