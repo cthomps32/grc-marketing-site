@@ -1,0 +1,219 @@
+# Forms and Upload Design: Marketing Website
+
+**Purpose:** how the six site forms and the starter pack upload page work once a small server sits behind the pre-rendered pages. Written before code so the Phase 4 forms step has one spec to build against. Gap review item 3 (`docs/pre-build-gap-review.md`).
+
+**Status:** draft, 2026-12-01 (W-0161 to W-0164). Decided by Connor: the upload page lives on the site, the starter pack thank you page gets the system from a code in its URL, the five other forms send a short confirmation email, and the upload page takes CSV only. **Slots** marked `[HOST]` wait on Daniel, with Connor's help (W-0153); slots marked `[VENDOR]` wait on legal call 10 (`docs/legal-review.md` section 1a). Nothing here needs either to start building: Phase 4 builds against the local mock (section 2).
+
+**Read with:** `docs/site-stack.md` (sections 3, 10, and 11.4), `docs/form-data-retention.md`, `docs/messaging/lead-magnet.md`, `docs/messaging/pages/starter-pack-upload.md`, and the form copy files.
+
+---
+
+## 1. The Six Forms
+
+| Form | Page | Fields (all required unless noted) | Thank you page | Goes to |
+|---|---|---|---|---|
+| Demo | `/demo` | name, work email, company, system (Ready list) | `/thank-you/demo` | sales@ |
+| Starter Pack | `/starter-pack` | name, work email, company, system (Ready list); optional: marketing opt-in, three extras | `/thank-you/starter-pack/<system>` | sales@ |
+| Request a System | `/erp-systems/request` | name, work email, company, system (typed) | `/thank-you/system-request` | sales@ |
+| Partners | `/who-we-are/partners` | name, work email, firm, systems (typed) | `/thank-you/partner` | sales@ |
+| Talk to an Auditor | `/talk-to-an-auditor` | name, work email, company, system (typed) | `/thank-you/auditor-call` | sales@, copied to Connor |
+| Security Documents | `/trust#request` | name, work email, company, documents (typed) | `/thank-you/security-documents` | security@ |
+
+The "Goes to" column is a proposal: `[CONFIRM Connor, routing per form]`. Mailbox names wait on the domain (legal call 2).
+
+Every form stays within ban 12 (four fields), keeps labels visible, and carries the honeypot, the privacy line, and `autocomplete` on name, email, and company (`docs/site-stack.md` section 8).
+
+## 2. One Adapter, One Server Function per Form
+
+- **Pages talk only to the adapter.** Every form component calls `submitForm(formId, values)` in `app/forms/submit.ts`. No page knows where the data goes (standards 1.3).
+- **The adapter returns one result shape:**
+
+  ```ts
+  type SubmitResult =
+    | { kind: "ok"; redirectTo: string }
+    | { kind: "invalid"; fieldErrors: Record<string, string> }
+    | { kind: "rateLimited"; retryAfterSeconds: number }
+    | { kind: "serverError" };
+  ```
+
+- **Two implementations behind it:**
+  - `mock`: runs in the browser, no network. A dev setting (`FORMS_MOCK=ok|invalid|rate|error|slow`) picks the result, so every state on every form can be built and tested before any back end exists. A production build fails if the mock is selected.
+  - `http`: posts to the form's server function and maps the response to `SubmitResult`.
+- **One server function per form,** at `/api/forms/<formId>` (`demo`, `starter-pack`, `system-request`, `partner`, `auditor-call`, `security-documents`), plus the upload functions in section 9. Each is small and does the same steps in the same order (section 5). Pages stay pre-rendered; only these functions need a runtime `[HOST: runtime and React Router adapter, site-stack 11.4]`.
+- **Works without JavaScript.** Each `<form>` has `method="post"` and `action="/api/forms/<formId>"`. With JavaScript, the component intercepts submit and uses the adapter. Without it, the browser posts the form, and the function answers with a `303` redirect to the thank you page on success, or a small server-made error page (the same error copy, plus a Go Back link) on failure.
+
+## 3. Submit Contract
+
+**Request:** `POST`, `Content-Type: application/json` (from the adapter) or `application/x-www-form-urlencoded` (no-JavaScript post). Anything else gets `415`. Body cap 8 KB (`413` above it). Other methods get `405` (standards 4.2).
+
+**Fields:** as in section 1, plus `website` (the honeypot, must be empty). The starter pack adds `optIn`, `extraUarChecklist`, `extraSampleReview`, and `extraSampleRiskReport` (booleans, unticked by default).
+
+**Responses (JSON path):**
+
+| Status | Body | Adapter result | What the visitor sees |
+|---|---|---|---|
+| `200` | `{ "redirectTo": "/thank-you/..." }` | `ok` | The thank you page |
+| `422` | `{ "fieldErrors": { "email": "..." } }` | `invalid` | Field errors and the error summary (standards 3.17) |
+| `429` | `{}` plus a `Retry-After` header | `rateLimited` | "That's a lot of requests from one place..." |
+| `5xx`, timeout after 10 seconds, or no network | any | `serverError` | "The request didn't go through on our side..." |
+
+- Error wording comes from each form's copy file (for example `pages/demo.md` Form Errors). The server sends field keys and the copy's own messages; it never echoes visitor text back (standards 4.7).
+- The submit button is disabled while sending and shows the copy's sending label (standards 3.7). A second click doesn't send twice.
+- `redirectTo` is always a path from our own route list, never built from visitor text, and never carries lead data (WEB-011).
+
+## 4. One Validation Schema, Shared
+
+- `app/forms/schemas.ts` holds one schema per form, using **zod** (site-stack 11.4; waits on Connor's dependency approval). The form imports it for instant checks; the server function imports the same file and checks again. The server's answer is the one that counts.
+- **Rules every form shares:**
+
+  | Field | Rule |
+  |---|---|
+  | name | trimmed, 1 to 100 characters |
+  | work email | trimmed, lowercased domain, valid email shape, at most 254 characters; any domain accepted (Q-15 A) |
+  | company or firm | trimmed, 1 to 120 characters |
+  | system (Ready list) | must be a code in `app/content/systems.ts` (W-0159) |
+  | system, systems, or documents (typed) | trimmed, 1 to 200 characters |
+  | honeypot `website` | must be empty |
+  | booleans | `true` or absent |
+
+- Unknown fields are rejected (`422`), so a crafted post can't add data we never asked for.
+- Visitor text is stored as plain text and escaped wherever it's shown, in email or anywhere else (W-0007, standards 5.8).
+- Vitest covers each schema with good, bad, and edge cases (site-stack section 9).
+
+## 5. What Each Server Function Does, in Order
+
+1. **Check the method, content type, and size** (`405`, `415`, `413`).
+2. **Rate limit** (section 7). Over the limit: `429`, nothing saved.
+3. **Validate** with the shared schema. Fails: `422`, nothing saved.
+4. **Honeypot.** If `website` has anything in it, save the record marked `spam` (kept 30 days, retention doc), send nothing, and answer `200` with the normal `redirectTo`, so a bot learns nothing.
+5. **Save before send.** Write the record with status `received`. If the save fails, answer `5xx` (the visitor sees the server error and can try again, or email sales@). A lead is never emailed without first being saved.
+6. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
+7. **Answer `200`** with `redirectTo`.
+
+**Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
+
+**Fail secure:** if the rate limit store or the database errors, the function answers `5xx` and saves nothing it can't check (standards 1.4). The alert in section 11 makes sure someone hears about it.
+
+## 6. Emails After a Submit
+
+| Form | To the team (notification) | To the visitor (confirmation) |
+|---|---|---|
+| Starter Pack | The request, to sales@ | None at submit; a person sends the upload link email within one business day (`lead-magnet.md` section 4) |
+| The other five | The request, to the mailbox in section 1 | Yes, short and plain (W-0163): copy in `docs/messaging/confirmation-emails.md` |
+
+- Sent through the email provider behind an adapter (`app/forms/email.ts`), with a mock that writes emails to a local folder in dev `[VENDOR: email provider, legal call 10]`.
+- Confirmations are transactional: strictly about the request, no pitch, legal name and postal address in the footer, no tracking pixels (L-016, WEB-014 lean). They come from the routed role mailbox, so a reply reaches a person.
+- Notification emails carry the visitor's text escaped, with a link to nothing outside our systems.
+- **Book a Time:** the two links on `/thank-you/demo` and `/thank-you/auditor-call` stay `#` until the calendar tool is picked `[VENDOR: calendar, legal call 10]`. If launch comes first, Jorgen writes the fallback line (for example, a reply-with-times line) `[TBD Jorgen, Book a Time fallback]`.
+
+## 7. Honeypot and Rate Limits
+
+- **Honeypot:** one text input named `website`, labeled "Leave this empty", inside a wrapper that's off screen and has `aria-hidden="true"`, with `tabindex="-1"` and `autocomplete="off"`, so people and screen readers never meet it (`pages/demo.md`).
+- **Limits** (per source, counted in a key-value store with expiry `[HOST: rate limit store, site-stack 11.4]`):
+
+  | Scope | Limit |
+  |---|---|
+  | One form, one source | 5 submits in 10 minutes |
+  | All forms, one source | 20 submits in 24 hours |
+  | Upload page, one link | 10 upload starts in 1 hour (section 9) |
+
+- **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
+- `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
+
+## 8. Thank You Page: The System Name Without a Session (W-0162)
+
+- The starter pack function redirects to **`/thank-you/starter-pack/<system>`**, where `<system>` is a code from the Ready list (`netsuite`, `fusion-cloud`, `business-central`, `sap-concur`).
+- The build pre-renders one page per Ready system from `app/content/systems.ts`, so the heading ("Your NetSuite Check Is Next", as on the canvas) is real HTML. It needs no JavaScript, no storage, and no server session.
+- The code is our own label, not lead data, so WEB-011 holds. Visitor text never goes in the URL.
+- A missing or unknown code gets the site's 404. The two other versions in `pages/thank-you-starter-pack.md` (not ready yet, Other) stay unused while the form lists Ready systems only (W-0100); if they ever return, they become their own pre-rendered pages the same way (`/thank-you/starter-pack/<system>/waiting`), with the name still from our list. The copy file's "read from the server session" note changes to match.
+- All six thank you pages stay `noindex` and out of `sitemap.xml`.
+
+## 9. Starter Pack Upload Page (W-0161)
+
+**Where:** on the site, at `/starter-pack/upload`, pre-rendered once, `noindex`, out of `sitemap.xml`. Copy and states: `docs/messaging/pages/starter-pack-upload.md`. An artboard follows (canvas wins once it exists, W-0157).
+
+**The link:** the upload link email carries `https://<domain>/starter-pack/upload#t=<token>`. The token sits after `#`, so browsers never send it to the server in the page request, in logs, or in the Referer header.
+
+**Tokens:**
+
+- 32 random bytes, stored only as a hash, tied to one starter pack request.
+- Works for 7 days from issue (retention doc), then shows the link expired state.
+- Single use: once an upload completes, the token is spent and shows the already used state. A spent or expired link is replaced by a new one from the team on reply.
+- Issued by a team member when they send the upload link email, through a small internal step `[HOST: where the team issues links; not a public page]`.
+
+**Flow:**
+
+1. The page reads the token from `#t=` and calls `POST /api/upload/status`. The answer is one of `valid` (with the system name and company, both from our records), `expired`, `used`, or `invalid`. The page shows the matching state.
+2. The visitor ticks "I agree to the Free Access Risk Check Terms on behalf of my company" (unticked by default, L-007), types their name, and picks the CSV files (up to 5, for example users, roles, and role entitlements).
+3. `POST /api/upload/start` records the **terms acceptance** (time in UTC, typed name, company, terms version, token ID) and returns a short-lived, single-use upload URL per file `[VENDOR: upload storage, legal calls 10 and 11]`.
+4. The browser uploads each file straight to private storage, with a progress bar per file.
+5. `POST /api/upload/complete` runs the checks below, then marks the token spent and shows success.
+
+**File checks (server side, the page repeats the cheap ones for quick help):**
+
+| Check | Rule | State shown when it fails |
+|---|---|---|
+| Type | `.csv` name, text content (no binary bytes), UTF-8 with or without BOM | Wrong file type |
+| Size | at most 20 MB per file, 5 files per upload | Too large |
+| Columns | the header row has the columns that system's export guide lists `[TBD per system, with the export guides]`; minimum: user ID, user status, role, and entitlement in some file | Missing columns (names which ones) |
+| Rows | at most 250,000 rows per file | Too large |
+| Malware | scanned before anyone can open it; the file stays in quarantine until clean `[VENDOR: scan service]` | Malware found (the file is deleted, and the team is alerted) |
+
+- Cells are never run as formulas: anything starting with `=`, `+`, `-`, or `@` is kept as text, so a file opened later in Excel can't run code (CSV injection).
+- Storage is private and encrypted, one folder per upload, no public URLs, opened only by the people running the check (`pages/starter-pack-terms.md`). A storage lifecycle rule deletes anything over 60 days old as a backstop to the purge job.
+- The page needs JavaScript to upload (it streams files to storage). Without it, the page says so and offers sales@ (see the copy file).
+- CSP: the storage domain is added to `connect-src` only once the vendor is approved (site-stack section 10).
+
+**The terms acceptance record** is kept as proof of what was agreed. Proposed: kept 12 months after its upload is deleted, holding no data from the upload itself `[CONFIRM counsel, add a row to docs/form-data-retention.md]`.
+
+## 10. Where the Data Lives and the Purge Job
+
+**Store** `[HOST: database]`: proposed, a small managed Postgres, since the purge works by dates and standards section 6 applies to it. Tables:
+
+| Table | Holds |
+|---|---|
+| `submissions` | every form request: form, fields, status, flags (`spam`, `test`), timestamps |
+| `upload_links` | token hash, request ID, issued, expires, spent |
+| `uploads` | files, scan result, check result, deletion date |
+| `terms_acceptances` | the L-007 record (section 9) |
+| `suppression_list` | email addresses that unsubscribed, alone (retention doc) |
+| `purge_log` | per run: date and how many records were deleted per type, never who |
+
+Rate limit counters live in the key-value store, not here (section 7).
+
+**Purge job** `[HOST: scheduler]`: runs on the first business day of each month, as `docs/form-data-retention.md` says, and deletes every record and file past its window in that doc's table. It writes a `purge_log` row and emails Connor and Daniel the counts. If it fails or doesn't run, the same alert as section 11 fires. Each upload's `deletion date` (used in the results email) is computed from these windows, never typed by hand. A daily run would delete closer to each window, if Daniel prefers; it would need the retention doc changed first.
+
+The quarterly and yearly checks in the retention doc stay as they are.
+
+## 11. Form Health Check
+
+Proposed as a headless job (DEV-017):
+
+- **Trigger and schedule:** once a day at 07:13 Mountain, from the host's scheduler `[HOST: scheduler]`.
+- **What it does:** for each of the six forms, posts a real submission marked `test` (email `healthcheck+<form>@<domain>`) to the live function, then checks that the record was saved and that the notification reached a test inbox (via the email provider's delivery events `[VENDOR]`). Test records skip the real mailboxes and are deleted after 24 hours.
+- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, or the rate limit store or database erroring emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
+- **Before hosting exists:** a Playwright test runs the same six submits against the mock on every page commit.
+
+This also belongs in the launch runbook (gap review section 3, flagged follow-up).
+
+## 12. What Phase 4 Builds, in Order
+
+1. `app/content/systems.ts`, the schemas, and their Vitest cases.
+2. The adapter with the mock, and the form components with every state (sending, field errors, summary, rate limited, server error).
+3. The no-JavaScript error page and the per-system thank you pages.
+4. The upload page against a mock status and storage.
+5. Once Daniel picks the host and legal call 10 picks vendors: the six functions, the store, the emails, the scheduler jobs, and the health check.
+
+## 13. Open Slots
+
+| Slot | Who | Blocks |
+|---|---|---|
+| Runtime and React Router adapter | Daniel, with Connor | Step 5 above |
+| Database and rate limit store | Daniel, with Connor | Step 5 |
+| Scheduler and monitoring | Daniel, with Connor | Retry, purge, health check |
+| Email provider, upload storage, malware scan, calendar, CRM | Connor (legal call 10; upload also call 11) | Step 5, upload checks |
+| Routing per form | Connor | Notification setup |
+| Export columns per system | Connor, with each export guide | Upload column check |
+| Book a Time fallback line | Jorgen | Launch without a calendar tool |
+| Terms acceptance retention | Counsel | Retention doc row |
+| zod as a dependency | Connor (dependency approval) | Step 1 |
