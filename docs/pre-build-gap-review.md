@@ -127,6 +127,8 @@ Items 1 and 2 block starting Phase 4. Items 3 and 4 block specific steps (the fo
 
 **Blocks Phase 4?** It blocks the forms step and the starter pack flow. Content pages can go first.
 
+**Status (2026-12-01, W-0161 to W-0164): design closed; slots open.** `docs/forms.md` is written (steps 1, 5, and 6), the upload page copy is drafted (`pages/starter-pack-upload.md`, sitemap 15b), and Connor picked: upload page on the site, CSV only, system code in the thank you URL, and short confirmation emails for the five other forms (`docs/messaging/confirmation-emails.md`). Still open: Daniel's runtime, store, and scheduler picks (W-0153); legal call 10 vendors; routing per form (proposed in `docs/forms.md` section 1); export columns per system; Jorgen's Book a Time fallback; and the upload page artboard. None of these block building the forms against the mock.
+
 ---
 
 ### Item 4: Which Graphics Ship, and One Motion Rule for All of Them
@@ -157,6 +159,8 @@ Items 1 and 2 block starting Phase 4. Items 3 and 4 block specific steps (the fo
 **Who decides:** Connor, with Jorgen on brand; Claude (build note).
 
 **Blocks Phase 4?** It blocks the shared graphics component and the seven pages that carry a graphic. Other pages can go first.
+
+**Status (2026-12-01, W-0165, W-0166): closed.** Every graphic ships. The hero keeps its 5 second rule; the others loop continuously with no pause button (Connor's override of the AA rule for these graphics: they don't meet WCAG 2.2.2, and the accessibility statement must say so). Reduced motion, off screen, and phone rules still apply. Build note: `docs/graphics.md`.
 
 ---
 
