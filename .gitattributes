@@ -1,0 +1,18 @@
+# LF everywhere, so Windows and the device workspace read files the same way (site-stack section 2)
+* text=auto eol=lf
+
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
+*.zip binary
