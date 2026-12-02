@@ -1,0 +1,111 @@
+/*
+ * Design tokens: a word-for-word copy of docs/design-tokens.md (W-0032,
+ * W-0158). The token doc is the source of truth; change it first, then here.
+ * Spacing is named by its pixel value (--space-24 is 24px), replacing the
+ * doc's --s-1 to --s-10 index names.
+ */
+:root {
+  /* light (paper) sections */
+  --p-bg: #FBF1EE; /* paper */
+  --p-surface: #F3E3DF; /* cards and table stripes on paper */
+  --p-ink: #1A0820; /* night: body text */
+  --p-heading: #541740; /* plum: headings */
+  --p-muted: #6B4A5C; /* secondary text: 6.9:1 on paper, 6.1:1 on surface */
+  --p-action: #A63B5B; /* raspberry: Book a Demo only */
+  --p-action-ink: #FFFFFF;
+  --p-link: #541740; /* links are plum and underlined */
+  --p-error: #A8312F; /* red dark: error text */
+  /* dark (night) sections: hero and close (W-0031) */
+  --p-inv-bg: #1A0820;
+  --p-inv-surface: #2B1033;
+  --p-inv-ink: #FBF1EE;
+  --p-inv-muted: #C4ABBB; /* 9.0:1 on night */
+  --p-inv-accent: #B98047; /* ochre rule lines and labels */
+  --p-inv-action: #A63B5B;
+  --p-inv-action-ink: #FFFFFF;
+  /* added from the canvas audit (W-0158) */
+  --p-card: #FFFFFF; /* cards and form fields on paper; white text on raspberry */
+  --p-ink-soft: #3D2433; /* body text on legal pages: 12.6:1 on paper */
+  --p-border: #D9C2BF; /* row and table dividers on paper (decorative, 1.5:1) */
+  --p-border-soft: #EADAD6; /* table cell dividers */
+  --p-border-card: #E3CDCA; /* light card borders */
+  --p-field-border: #6B4A5C; /* input borders: 7.6:1 on white, meets 1.4.11 */
+  --p-hover: #F7E8E4; /* hover fill on paper (tabs, rows) */
+  --p-action-hover: #8E2F4D; /* raspberry hover: white text 7.9:1 */
+  --p-inv-border: #4A2550; /* dividers on night (decorative) */
+  --p-inv-hover: #3A1645; /* menu item hover on night: paper text 13.7:1 */
+  --p-inv-accent-soft: #E8C9A6; /* selected tab number on night: 12.1:1 */
+  --shadow-card: 0 1px 2px rgba(26, 8, 32, 0.06);
+  --focus-on-paper: 2px solid #1A0820; /* also #541740 on some links */
+  --focus-on-night: 2px solid #FBF1EE;
+  /* ranking badges: text color and background (split, W-0158) */
+  --rank-critical-ink: #FFFFFF;
+  --rank-critical-bg: #C64042;
+  --rank-high-ink: #1A0820;
+  --rank-high-bg: #DA5431;
+  --rank-medium-ink: #1A0820;
+  --rank-medium-bg: #B98047;
+  --rank-low-ink: #FFFFFF;
+  --rank-low-bg: #541740;
+  /* the one allowed gradient, dark sections only */
+  --p-inv-gradient: linear-gradient(180deg, #1A0820 0%, #2B1033 60%, #541740 100%);
+
+  /* fonts (W-0028): self-hosted, latin subset only */
+  --font-family-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* type scale: desktop 1440 / phone 390 */
+  --t-h1: 72px;
+  --t-h1-phone: 38px;
+  --t-h2: 48px;
+  --t-h2-phone: 30px;
+  --t-h3: 24px;
+  --t-h3-wide: 28px;
+  --t-stat: 38px;
+  --t-stat-phone: 28px;
+  --t-lead: 18px;
+  --t-lead-wide: 20px;
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 13px; /* nothing under 13px (W-0160) */
+
+  /* spacing: 4px base plus the canvas values (W-0158); only these */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-104: 104px;
+  --space-112: 112px;
+  --space-120: 120px;
+  --space-128: 128px;
+
+  /* widths */
+  --width-content: 1200px;
+  --width-text: 620px;
+  --width-text-wide: 960px;
+
+  /* radius (soft, plus the canvas values) */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px; /* dark cards and the form card */
+  --r-btn: 8px; /* main button and inputs */
+  --r-btn-lg: 12px; /* form submit, outline buttons, tabs */
+  --r-card: 16px; /* light cards */
+  --r-badge: 6px;
+  --r-focus: 4px; /* focus rings on text links */
+  --r-pill: 999px; /* chips */
+}
