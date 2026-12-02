@@ -1,0 +1,7 @@
+import type { RouteConfig } from "@react-router/dev/routes";
+
+/**
+ * Every route in one place. This list is also the pre-render list and,
+ * later, the source for sitemap.xml (docs/site-stack.md sections 6 and 13).
+ */
+export default [] satisfies RouteConfig;
