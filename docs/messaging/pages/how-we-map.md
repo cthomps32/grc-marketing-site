@@ -72,7 +72,7 @@ entitlement mappings, rationale, or mitigation text on the page (Connor, 2026-11
 
 ## From Ruleset to Report
 
-The software compares your ERP's access data to the ruleset and produces a risk report. Each report's audit trail records the ruleset release used, the data read, and how many users, roles, and entitlements that data held, so testers can tie the report back to the ERP. [LAUNCH CHECK]
+The software compares your ERP's access data to the ruleset and produces a risk report. Each report's audit trail records the ruleset release used, the data read, and how many users, roles, and entitlements that data held, so testers can tie the report back to the ERP. [LAUNCH CHECK C-0073]
 
 ```
 RPT-012, with PRD-019 (W-0070, W-0086). Formerly "run record"; renamed "audit trail" (W-0124).
@@ -84,7 +84,7 @@ Each ruleset names the vendor release it covers. For example, NetSuite v1.0 cove
 
 ## Mapping a System We Don't Cover Yet
 
-Design partners help us map their system and get 80% off their first year of the software. [LAUNCH CHECK]
+Design partners help us map their system and get 80% off their first year of the software. [LAUNCH CHECK C-0074]
 
 Link: See the Design Partner Terms
 

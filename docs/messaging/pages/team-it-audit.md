@@ -20,7 +20,7 @@ Layout: D, topic explorer (W-0116)
 
 # Test User Access and SoD Down to the Entitlement
 
-Every finding traces to the user, role, entitlement, and access level behind it, with its ranking and reason clearly documented, so your testing starts from evidence instead of high-level role names. [LAUNCH CHECK]
+Every finding traces to the user, role, entitlement, and access level behind it, with its ranking and reason clearly documented, so your testing starts from evidence instead of high-level role names. [LAUNCH CHECK C-0173]
 
 Button: Book a Demo
 
@@ -34,7 +34,7 @@ Each row is one tab and its panel (layout D). The built site keeps every panel's
 
 ## Findings That Show Their Work
 
-Each finding names the user, the role, the entitlement, and the access level behind it, with its risk ranking and ranking rationale. An SoD finding shows both sides, and every report carries an audit trail you can tie back to the ERP. [LAUNCH CHECK]
+Each finding names the user, the role, the entitlement, and the access level behind it, with its risk ranking and ranking rationale. An SoD finding shows both sides, and every report carries an audit trail you can tie back to the ERP. [LAUNCH CHECK C-0174]
 
 Link: See the Audit Trail
 
@@ -44,7 +44,7 @@ Batch 1 audit trail page; P-04, P-31.
 
 ## Conflicts You Can Act On
 
-You choose which access levels count toward SoD conflicts, so view-only access can stay out, and every ruleset is written for how that ERP actually works, set out in its own access model. Each conflict carries suggested mitigating controls and a place for your own control IDs, and a conflict covered by a documented control can be left out of the report or shown clearly within it. [LAUNCH CHECK]
+You choose which access levels count toward SoD conflicts, so view-only access can stay out, and every ruleset is written for how that ERP actually works, set out in its own access model. Each conflict carries suggested mitigating controls and a place for your own control IDs, and a conflict covered by a documented control can be left out of the report or shown clearly within it. [LAUNCH CHECK C-0175]
 
 Link: See the Access Control Problems We Solve
 
@@ -74,7 +74,7 @@ P-09, P-10. Never promise a date.
 
 ## Access Reviews Reviewers Can Judge
 
-Each approver reviews the users or roles they're responsible for, with every entitlement and access level shown. Sensitive access and SoD risks are clearly marked. Nobody reviews their own access, and every decision is kept as evidence. [LAUNCH CHECK]
+Each approver reviews the users or roles they're responsible for, with every entitlement and access level shown. Sensitive access and SoD risks are clearly marked. Nobody reviews their own access, and every decision is kept as evidence. [LAUNCH CHECK C-0176]
 
 Link: See User Access Reviews
 

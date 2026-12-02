@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for Oracle NetSuite
 
-A full sensitive access and SoD ruleset for NetSuite, mapped to every permission in the vendor's published sources for the release it covers, with every finding traced to the user, role, and permission behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for NetSuite, mapped to every permission in the vendor's published sources for the release it covers, with every finding traced to the user, role, and permission behind it. [LAUNCH CHECK C-0031]
 
 Button: Book a Demo
 
@@ -39,11 +39,11 @@ Summarizes article 1 (Oracle docs: Give Access, permission levels, Change Roles)
 
 ## What the Ruleset Covers
 
-Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, IT administration, and other key business cycles. [LAUNCH CHECK]
+Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, IT administration, and other key business cycles. [LAUNCH CHECK C-0032]
 
 ## One Rule, Explained
 
-Create and Maintain Vendor Master Data vs Process Vendor Payments is ranked Critical: one person could set up a payee and pay it. The ruleset checks every role and global permission a user holds, so a conflict split across two roles still shows. Role analysis also flags any role that holds both sides on its own, so you can clean that role up. [LAUNCH CHECK] [LAUNCH CHECK]
+Create and Maintain Vendor Master Data vs Process Vendor Payments is ranked Critical: one person could set up a payee and pay it. The ruleset checks every role and global permission a user holds, so a conflict split across two roles still shows. Role analysis also flags any role that holds both sides on its own, so you can clean that role up. [LAUNCH CHECK C-0033] [LAUNCH CHECK C-0034]
 
 ```
 Rule, ID, and ranking as named in articles/netsuite/article-1-access-model.md. SoD areas: [CONFIRM against the v1.0 SoD tab's cycles].
@@ -67,7 +67,7 @@ PDF at website/assets/datasheets/netsuite-datasheet.pdf, built from _tools/datas
 
 ## How Your Data Gets In
 
-Connect NetSuite with a read-only integration role, or upload an export of its users, roles, and permissions. Every report's audit trail records which way the data came in. [LAUNCH CHECK]
+Connect NetSuite with a read-only integration role, or upload an export of its users, roles, and permissions. Every report's audit trail records which way the data came in. [LAUNCH CHECK C-0035]
 
 Link: See Integrations
 

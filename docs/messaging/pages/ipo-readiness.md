@@ -50,7 +50,7 @@ Every user, including integration accounts and non-employee users, with every ro
 
 ## Decide What Counts as Sensitive
 
-Write down the access that could change the financial statements or the controls themselves, such as editing vendor bank details, posting journals, or changing permissions. Rank each item and give the reason. We'll help you build out your RACM and map its key controls back to the access controls in each system you connect to Countersign. [LAUNCH CHECK]
+Write down the access that could change the financial statements or the controls themselves, such as editing vendor bank details, posting journals, or changing permissions. Rank each item and give the reason. We'll help you build out your RACM and map its key controls back to the access controls in each system you connect to Countersign. [LAUNCH CHECK C-0082]
 
 ## Finalize the Risks in Scope
 
@@ -58,7 +58,7 @@ Finalize the in-scope population of sensitive access and SoD risks you'll priori
 
 ## Run Access Reviews Approvers Can Judge
 
-Our consulting helps you decide who is responsible for which users and roles, then set up reviews where each approver sees what the access does and why it's risky. Nobody reviews their own access, and every keep or remove decision is recorded with who made it and why, then confirmed on the next run. The goal is access controls that are stable by the end of your first year. [LAUNCH CHECK]
+Our consulting helps you decide who is responsible for which users and roles, then set up reviews where each approver sees what the access does and why it's risky. Nobody reviews their own access, and every keep or remove decision is recorded with who made it and why, then confirmed on the next run. The goal is access controls that are stable by the end of your first year. [LAUNCH CHECK C-0083]
 
 ## Keep the Evidence as You Improve
 
@@ -105,7 +105,7 @@ Shown on the page as a table, plus a download (CSV or PDF) built with the page [
 
 ## How We Help
 
-Each step above maps to something in every report: the complete population, ranked sensitive access risks, SoD conflicts at the entitlement and access level, reviews with a decision on every line, and an audit trail on every report. [LAUNCH CHECK]
+Each step above maps to something in every report: the complete population, ranked sensitive access risks, SoD conflicts at the entitlement and access level, reviews with a decision on every line, and an audit trail on every report. [LAUNCH CHECK C-0084]
 
 Each ruleset sets out how its ERP grants access, and every rule carries its ranking, the reason behind it, and suggested mitigating controls.
 

@@ -23,7 +23,7 @@ Layout: E, editorial (W-0116)
 
 # Access Reports Testers Can Trust
 
-Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP. [LAUNCH CHECK]
+Every risk report carries an audit trail: the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held. Each report is sealed when it runs, so testers can confirm it hasn't changed since it ran and tie its counts back to the ERP. [LAUNCH CHECK C-0133]
 
 Button: Book a Demo
 
@@ -38,7 +38,7 @@ Button: Get a Starter Pack
 - How many findings it raised, by ranking
 - The report's seal, which shows whether anything changed after it ran
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0134]
 
 Margin fact: NetSuite's current ruleset release, v1.0, covers NetSuite 2026.2.
 
@@ -61,7 +61,7 @@ Pulled line: If testers can't be sure a report is complete, accurate, and untouc
 
 ## Sealed When It Runs
 
-Each report and the data it read are sealed with a cryptographic fingerprint the moment it runs. If anyone edits the report or its data afterward, the fingerprint no longer matches, so a tester can confirm the report is exactly what the software produced. [LAUNCH CHECK]
+Each report and the data it read are sealed with a cryptographic fingerprint the moment it runs. If anyone edits the report or its data afterward, the fingerprint no longer matches, so a tester can confirm the report is exactly what the software produced. [LAUNCH CHECK C-0135]
 
 Margin fact: A seal is a fingerprint of the report: change one cell, and it no longer matches.
 
@@ -71,7 +71,7 @@ RPT-013 (W-0124): tamper-evident reports, a launch check. Worded as tamper-evide
 
 ## Every Finding Shows Its Work
 
-Each finding names the user, the role, the entitlement, and the access level behind it, with its risk ranking and ranking rationale. An SoD finding shows both sides. Where a mitigating control covers a risk, you record your own control ID, and the finding is cleared with a reason on record. [LAUNCH CHECK]
+Each finding names the user, the role, the entitlement, and the access level behind it, with its risk ranking and ranking rationale. An SoD finding shows both sides. Where a mitigating control covers a risk, you record your own control ID, and the finding is cleared with a reason on record. [LAUNCH CHECK C-0136]
 
 Margin fact: Every rule carries an Access Description, Risk Description, Risk Rank, and Risk Ranking Rationale.
 
@@ -82,7 +82,7 @@ software is a launch check.
 
 ## Runs Kept Between Quarters
 
-Every run is kept. Compare two runs to see which findings were fixed, which are new, and what changed between quarters. [LAUNCH CHECK]
+Every run is kept. Compare two runs to see which findings were fixed, which are new, and what changed between quarters. [LAUNCH CHECK C-0137]
 
 ```
 Progress between runs: RPT-010 (W-0076).

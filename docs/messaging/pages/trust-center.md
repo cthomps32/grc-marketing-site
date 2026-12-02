@@ -1,6 +1,6 @@
 ```
 Page 7a of sitemap.md. Route /trust. Who We Are dropdown, Trust column (W-0087, W-0111). RSK-008 owns the content;
-WEB-007 the public pages. Written as done (W-0111): every document is a [LAUNCH CHECK] and comes off the page if it
+WEB-007 the public pages. Written as done (W-0111): every document is a [LAUNCH CHECK C-0186] and comes off the page if it
 doesn't exist at launch. Security (/security) says how we protect data; this page holds the documents and links there
 for the controls (W-0112, W-0119, 3A). One request form for every document, the pen test summary under NDA (W-0122,
 item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items only, newest first (W-0122).
@@ -49,7 +49,7 @@ True items only, newest first (W-0122): add an entry the day a document is first
 
 Question: Can we see your security documents before we sign?
 
-We keep a completed Consensus Assessments Initiative Questionnaire (CAIQ) and Standardized Information Gathering (SIG) Lite questionnaire, updated whenever how we run changes, and send them on request. Most security reviews can start with these. [LAUNCH CHECK]
+We keep a completed Consensus Assessments Initiative Questionnaire (CAIQ) and Standardized Information Gathering (SIG) Lite questionnaire, updated whenever how we run changes, and send them on request. Most security reviews can start with these. [LAUNCH CHECK C-0187]
 
 Link: Request Documents
 
@@ -61,7 +61,7 @@ RSK-008 (pre-filled CAIQ and SIG Lite). The link jumps to the request form below
 
 Question: How do you protect our data?
 
-The whitepaper sets out how we keep each customer's data apart, encrypt it, and limit what we collect. The Security page has the short version. [LAUNCH CHECK]
+The whitepaper sets out how we keep each customer's data apart, encrypt it, and limit what we collect. The Security page has the short version. [LAUNCH CHECK C-0188]
 
 Link: See How We Protect Your Data
 
@@ -73,17 +73,17 @@ RSK-008 (security whitepaper). Controls themselves stay on Security (W-0119, 3A)
 
 Question: Has anyone tested the application?
 
-An independent firm has tested the application. We share the summary letter under NDA. [LAUNCH CHECK]
+An independent firm has tested the application. We share the summary letter under NDA. [LAUNCH CHECK C-0189]
 
 ```
-W-0111: pen test summary on request [LAUNCH CHECK]. Proof inventory Not yet: pen tested.
+W-0111: pen test summary on request [LAUNCH CHECK C-0190]. Proof inventory Not yet: pen tested.
 ```
 
 ## SOC 1 and SOC 2: On Our Roadmap
 
 Question: Do you have a SOC 1 or SOC 2 report?
 
-Not yet. A SOC 1 Type II report comes first, since customers may use our reports in their SOX controls, followed by a SOC 2 Type II report for security reviews. We're building toward both sets of controls. Until we have the reports, the questionnaires, whitepaper, and policies answer the same questions. [LAUNCH CHECK]
+Not yet. A SOC 1 Type II report comes first, since customers may use our reports in their SOX controls, followed by a SOC 2 Type II report for security reviews. We're building toward both sets of controls. Until we have the reports, the questionnaires, whitepaper, and policies answer the same questions. [LAUNCH CHECK C-0191]
 
 ```
 Roadmap only (W-0111). Never "SOC 1 or SOC 2 compliant" or "ready" as a status (proof inventory). SOC 1 first (Connor, 2026-11-28, W-0133). The launch check is the documents named in the last sentence.
@@ -93,7 +93,7 @@ Roadmap only (W-0111). Never "SOC 1 or SOC 2 compliant" or "ready" as a status (
 
 Question: What policies do you follow?
 
-Our information security, access control, incident response, vendor management, and data retention policies, sent on request. [LAUNCH CHECK]
+Our information security, access control, incident response, vendor management, and data retention policies, sent on request. [LAUNCH CHECK C-0192]
 
 ```
 RSK-008 (policy set). Data retention: docs/form-data-retention.md and PRV-003.
@@ -103,7 +103,7 @@ RSK-008 (policy set). Data retention: docs/form-data-retention.md and PRV-003.
 
 Question: Who else handles our data?
 
-Every company that processes customer data for us, what it does, and where, kept current on its own page. [LAUNCH CHECK]
+Every company that processes customer data for us, what it does, and where, kept current on its own page. [LAUNCH CHECK C-0193]
 
 Link: See Subprocessors
 
@@ -115,7 +115,7 @@ PRV-004; /subprocessors (W-0020), legal page, no artboard.
 
 Question: Is the software accessible, and how do you use AI?
 
-Our accessibility conformance report (VPAT), and our AI development statement, which sets out that the AI tools we use to write code never see customer data. [LAUNCH CHECK]
+Our accessibility conformance report (VPAT), and our AI development statement, which sets out that the AI tools we use to write code never see customer data. [LAUNCH CHECK C-0194]
 
 ```
 FE-016 (VPAT), PRV-007 (AI statement). The AI line is true today (P-26).
@@ -125,7 +125,7 @@ FE-016 (VPAT), PRV-007 (AI statement). The AI line is true today (P-26).
 
 Question: Where do we check whether the service is up?
 
-Live status and past incidents for the application, on its own page. [LAUNCH CHECK]
+Live status and past incidents for the application, on its own page. [LAUNCH CHECK C-0195]
 
 ```
 OPS-005.
@@ -147,7 +147,7 @@ Matches Security, Reporting a Vulnerability [CONFIRM, OPS-004].
 
 Question: Can we ask for every document at once?
 
-Name the documents your review needs, or ask for all of them. The security team replies within one business day, and the pen test summary goes out once our NDA is signed. [LAUNCH CHECK]
+Name the documents your review needs, or ask for all of them. The security team replies within one business day, and the pen test summary goes out once our NDA is signed. [LAUNCH CHECK C-0196]
 
 Label: Name
 

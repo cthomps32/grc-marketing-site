@@ -65,7 +65,7 @@ Link: Download the SAP Concur Access Guide (PDF)
 - **Mitigating SoD Conflicts in SAP Concur: What Holds Up in Testing** (SAP Concur, `/resources/articles/sap-concur-mitigating-controls`): System versus manual mitigation, and why a reviewer who also approves, or acts as a delegate, breaks the control.
 - **What to Test in an SAP Concur User Access Review** (SAP Concur, `/resources/articles/sap-concur-access-reviews`): Roles, plus who each person approves for, who their delegates are, and which groups their roles reach.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0113]
 
 Link: See the SAP Concur Page
 
@@ -85,7 +85,7 @@ Link: Download the Oracle Fusion Cloud Access Guide (PDF)
 - **Mitigating SoD Conflicts in Oracle Fusion Cloud: What Holds Up in Testing** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-mitigating-controls`): System versus manual mitigation, and why auditing has to be on all year for a bank change review to count.
 - **What to Test in an Oracle Fusion Cloud User Access Review** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-access-reviews`): The duty roles and privileges inside each role, not just its name, and a list the reviewer can read.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0114]
 
 Link: See the Fusion Cloud Page
 
@@ -105,7 +105,7 @@ Link: Download the Business Central Access Guide (PDF)
 - **Mitigating SoD Conflicts in Business Central: What Holds Up in Testing** (Business Central, `/resources/articles/business-central-mitigating-controls`): System versus manual mitigation, and why the change log has to cover vendor bank accounts all year.
 - **What to Test in a Business Central User Access Review** (Business Central, `/resources/articles/business-central-access-reviews`): The objects inside each permission set, not just its name, and a list the reviewer can read.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0115]
 
 Link: See the Business Central Page
 

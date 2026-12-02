@@ -1,7 +1,7 @@
 ```
 Legal page. Route /accessibility. Linked from the footer. No artboard. Draft by Claude from docs/legal-review.md
 section 5.4 (W-0149). Publish only after the W-0147 manual test pass (keyboard, screen reader, contrast, zoom,
-reduced motion) on every page, and claim only what was tested. [LAUNCH CHECK: test pass done and dated, L-037]
+reduced motion) on every page, and claim only what was tested. [LAUNCH CHECK C-0008]
 ```
 
 Voice: plain (copy-moves.md, the plain zone)
@@ -36,4 +36,4 @@ If something on this site doesn't work for you, email accessibility@[TBD domain]
 
 ## The Software
 
-The Countersign software has its own accessibility conformance report (VPAT), sent on request from the [Trust Center](/trust). [LAUNCH CHECK: VPAT written from a real test, FE-016]
+The Countersign software has its own accessibility conformance report (VPAT), sent on request from the [Trust Center](/trust). [LAUNCH CHECK C-0009]

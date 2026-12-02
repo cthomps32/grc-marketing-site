@@ -55,7 +55,7 @@ Referral or joint project terms, in writing, before any client work. Each firm d
 
 ## Work Together
 
-Once the terms are signed, your firm gets its own Countersign tenant, set up under your partner contract, so your team can run reports for your clients. We walk your team through the software and its reports first. [LAUNCH CHECK]
+Once the terms are signed, your firm gets its own Countersign tenant, set up under your partner contract, so your team can run reports for your clients. We walk your team through the software and its reports first. [LAUNCH CHECK C-0085]
 
 ```
 Partner tenant under the partner contract (Connor, 2026-11-28, W-0133); a tenant is one customer organization, hard isolated, so client data stays inside the partner tenant; needs the app (launch check).

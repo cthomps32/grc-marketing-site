@@ -53,7 +53,7 @@ Question: Is this every user who can sign in, and how do you know?
 
 The list has to include integration accounts and non-employee users, and show how, when, and from where it was pulled. Testers check that the report is complete and accurate before they test anything in it.
 
-Every run starts from the full user list, and its audit trail names the source, the date, and the ruleset release it used. [LAUNCH CHECK]
+Every run starts from the full user list, and its audit trail names the source, the date, and the ruleset release it used. [LAUNCH CHECK C-0151]
 
 ```
 Answers say what the company needs; the last line of each says what our report gives, tagged where it waits on the build. PCAOB staff spotlight, April 18, 2024 (testing information produced by the company); RPT-012.
@@ -79,7 +79,7 @@ Question: What exactly does this user hold that makes it a conflict?
 
 A role name isn't enough. The finding has to name the entitlement and access level on both sides, so the tester can trace it back to the ERP.
 
-Every finding names the user, role, entitlement, access level, risk ranking, and risk description. [LAUNCH CHECK]
+Every finding names the user, role, entitlement, access level, risk ranking, and risk description. [LAUNCH CHECK C-0152]
 
 ```
 Audit Trail launch check. View-only sentence cut (W-0128).
@@ -91,7 +91,7 @@ Question: This conflict is still here. What covers it?
 
 Some conflicts can't be removed. The tester then needs the control that covers the risk, and evidence it ran.
 
-Each rule carries suggested mitigating controls and a field for your own control ID. A covered conflict is cleared with its control ID and a reason, and stays on the record. You choose whether mitigated results are left out of the report or reported with clear documentation. [LAUNCH CHECK]
+Each rule carries suggested mitigating controls and a field for your own control ID. A covered conflict is cleared with its control ID and a reason, and stays on the record. You choose whether mitigated results are left out of the report or reported with clear documentation. [LAUNCH CHECK C-0153]
 
 ```
 Fields: P-30, true today. Clearing in the software, and leaving out or showing mitigated results: launch checks (RPT-014, W-0128).
@@ -103,7 +103,7 @@ Question: Who approved this access, and did the removals happen?
 
 A review holds up when every line has a decision, a name, and a reason, and when removed access is gone on the next run.
 
-Access reviews record a keep or remove decision on every line, from the approver responsible for those users or roles and never from the user under review, and reports track progress over time. [LAUNCH CHECK]
+Access reviews record a keep or remove decision on every line, from the approver responsible for those users or roles and never from the user under review, and reports track progress over time. [LAUNCH CHECK C-0154]
 
 ```
 User Access Reviews ships after launch (Q-09 C): cut this row's last paragraph, or relabel "Coming after launch",
@@ -116,7 +116,7 @@ Question: What changed since the last time we tested?
 
 Testers compare periods. That needs each run kept, with the rules it used, so two runs can be set side by side.
 
-Every run is kept, and two runs can be compared. When the ERP vendor ships a release, we offer an updated ruleset to address new risks the release has introduced. [LAUNCH CHECK]
+Every run is kept, and two runs can be compared. When the ERP vendor ships a release, we offer an updated ruleset to address new risks the release has introduced. [LAUNCH CHECK C-0155]
 
 ```
 Run keeping and comparison: RPT-010, launch check. Release per vendor release: P-09, P-10 (no date promised).
@@ -124,7 +124,7 @@ Run keeping and comparison: RPT-010, launch check. Release per vendor release: P
 
 ## What We Don't Claim
 
-Your auditor decides what evidence they rely on. We share our release notes and proof that the software works as intended, such as an administrator's guide and, once complete, our SOC 1 Type II report, so they can judge it. [LAUNCH CHECK]
+Your auditor decides what evidence they rely on. We share our release notes and proof that the software works as intended, such as an administrator's guide and, once complete, our SOC 1 Type II report, so they can judge it. [LAUNCH CHECK C-0156]
 
 Link: See the Release Notes
 

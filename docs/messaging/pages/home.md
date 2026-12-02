@@ -25,7 +25,7 @@ Label: For internal audit, IT audit, and SOX teams
 
 # Sensitive Access and SoD Reporting for ERP Systems
 
-Every finding traces to the exact user, role, and entitlement behind it, with its risk ranking and reason written down for management and auditors. [LAUNCH CHECK]
+Every finding traces to the exact user, role, and entitlement behind it, with its risk ranking and reason written down for management and auditors. [LAUNCH CHECK C-0057]
 
 Button: Book a Demo
 
@@ -40,13 +40,13 @@ h1: sensitive access first (Connor, 2026-11-25, W-0076; changes W-0046's wording
 
 Seven problems that slow down audit, SOX, and security teams, and how we solve each one.
 
-- **Reviewers Approve Access They Can't Judge:** every finding says what the access does, why it's risky, and its ranking. [LAUNCH CHECK]
-- **Auditors Can't Rely on the Report:** every report carries an audit trail of the ruleset release and the data it read. [LAUNCH CHECK]
+- **Reviewers Approve Access They Can't Judge:** every finding says what the access does, why it's risky, and its ranking. [LAUNCH CHECK C-0058]
+- **Auditors Can't Rely on the Report:** every report carries an audit trail of the ruleset release and the data it read. [LAUNCH CHECK C-0059]
 - **Rules Fall Behind the ERP:** a new ruleset release follows each ERP vendor release.
-- **Too Many SoD Conflicts to Work Through:** we help you scope the conflicts that apply and map mitigating controls, so false positives drop out. [LAUNCH CHECK]
-- **Slow Setup and Little Training:** full rulesets, training, and consulting hours from day one. [LAUNCH CHECK]
+- **Too Many SoD Conflicts to Work Through:** we help you scope the conflicts that apply and map mitigating controls, so false positives drop out. [LAUNCH CHECK C-0060]
+- **Slow Setup and Little Training:** full rulesets, training, and consulting hours from day one. [LAUNCH CHECK C-0061]
 - **Every ERP Grants Access Its Own Way:** each ERP mapped from the vendor's own sources.
-- **Software That Finds Risks but Leaves You to Fix Them:** we consult with your team on fixing each risk. [LAUNCH CHECK]
+- **Software That Finds Risks but Leaves You to Fix Them:** we consult with your team on fixing each risk. [LAUNCH CHECK C-0062]
 
 Link: See How We Solve Each One
 
@@ -61,7 +61,7 @@ problems.md (P-04, P-03b, RPT-012, P-09, P-10, P-28 to P-30, P-07, P-13, OPS-006
 
 ## What a Finding Looks Like
 
-Each finding names the user, the role or roles that gave them access, the exact entitlements and access levels, an access description, a risk description, and the risk ranking. Management gets a clear, actionable summary ranked by risk and grouped by owner, so the fix starts with the users, roles, and entitlements that matter most. [LAUNCH CHECK]
+Each finding names the user, the role or roles that gave them access, the exact entitlements and access levels, an access description, a risk description, and the risk ranking. Management gets a clear, actionable summary ranked by risk and grouped by owner, so the fix starts with the users, roles, and entitlements that matter most. [LAUNCH CHECK C-0063]
 
 ```
 T1, T6, T9 (Connor's wording, 2026-11-25). Product screen: one SoD finding from a synthetic tenant (SEC-007). Mockup (W-0041):
@@ -70,7 +70,7 @@ a made-up "Record and Maintain Manual Journal Entries vs Approve Journal Entries
 
 ## What Every Access Report Includes
 
-Every access risk report fits the way that ERP grants access and keeps the same core reporting fields from run to run, so control owners and auditors can compare results run after run. [LAUNCH CHECK]
+Every access risk report fits the way that ERP grants access and keeps the same core reporting fields from run to run, so control owners and auditors can compare results run after run. [LAUNCH CHECK C-0064]
 
 - **Access Description:** what the access lets a person do
 - **Risk Description:** what could go wrong if one person holds it
@@ -104,13 +104,13 @@ vendor master data; journals; credit memos.
 
 Two ways to bring in your data:
 
-- **Connect by API:** Countersign reads users, roles, and entitlements straight from your ERP. [LAUNCH CHECK]
-- **Upload an export:** export your ERP's users, roles, and entitlements and upload the file. [LAUNCH CHECK]
+- **Connect by API:** Countersign reads users, roles, and entitlements straight from your ERP. [LAUNCH CHECK C-0065]
+- **Upload an export:** export your ERP's users, roles, and entitlements and upload the file. [LAUNCH CHECK C-0066]
 
-1. Bring in your users, roles, and entitlements by API or upload. [LAUNCH CHECK]
-2. The software runs that system's ruleset and records the ruleset release and the data it read in the report's audit trail. [LAUNCH CHECK]
+1. Bring in your users, roles, and entitlements by API or upload. [LAUNCH CHECK C-0067]
+2. The software runs that system's ruleset and records the ruleset release and the data it read in the report's audit trail. [LAUNCH CHECK C-0068]
 3. Each sensitive access and SoD finding comes back with its entitlements, role, owner, risk ranking, and reasoning.
-4. Change a user's access, run it again, and track your progress, run after run. Each run is kept with its audit trail, so each quarter's report is on hand when testing starts. [LAUNCH CHECK]
+4. Change a user's access, run it again, and track your progress, run after run. Each run is kept with its audit trail, so each quarter's report is on hand when testing starts. [LAUNCH CHECK C-0069]
 
 Link: See the Report Audit Trail
 
@@ -129,8 +129,8 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 
 ## Built for Every ERP
 
-- **4 ERPs ready:** NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur [LAUNCH CHECK]
-- **Every entitlement** in each vendor's published list reviewed, release by release [LAUNCH CHECK]
+- **4 ERPs ready:** NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur [LAUNCH CHECK C-0070]
+- **Every entitlement** in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
 - **4 more systems** on the way: Sage Intacct, Salesforce, Workday, and Coupa
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
@@ -157,7 +157,7 @@ Proof: P-21, P-08 (the review-log line, P-05, is cut as internal process). The r
 
 ## 20 Key Access Risks, Checked Against Your Data
 
-Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them. Then we walk you through the results on a 30-minute call: how many of your users and roles hold Critical and High risk access, and the users, roles, and entitlements behind 5 key SoD conflicts, with suggestions to clean them up. We delete your reports and results within 60 days. [LAUNCH CHECK]
+Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them. Then we walk you through the results on a 30-minute call: how many of your users and roles hold Critical and High risk access, and the users, roles, and entitlements behind 5 key SoD conflicts, with suggestions to clean them up. We delete your reports and results within 60 days. [LAUNCH CHECK C-0072]
 
 Button: Get a Starter Pack
 

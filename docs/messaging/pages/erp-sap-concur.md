@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for SAP Concur
 
-A full sensitive access and SoD ruleset for SAP Concur, mapped to every entitlement in the vendor's published sources for the release it covers, with every finding traced to the user, role, and entitlement behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for SAP Concur, mapped to every entitlement in the vendor's published sources for the release it covers, with every finding traced to the user, role, and entitlement behind it. [LAUNCH CHECK C-0046]
 
 Button: Book a Demo
 
@@ -39,11 +39,11 @@ Summarizes article 1 (SAP docs: entitlements and base roles, role code definitio
 
 ## What the Ruleset Covers
 
-Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across expense, invoice, payment, IT administration, and other key business processes, in both the Professional and Standard editions. Groups show as the scope of each finding. [LAUNCH CHECK]
+Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across expense, invoice, payment, IT administration, and other key business processes, in both the Professional and Standard editions. Groups show as the scope of each finding. [LAUNCH CHECK C-0047]
 
 ## One Rule, Explained
 
-Create and Maintain Vendor Master Data vs Process Vendor Payments is ranked Critical. A user who holds both Invoice Vendor Manager and Invoice Payment Manager could set up a payee, or change a real vendor's bank details, and send the payment. [LAUNCH CHECK]
+Create and Maintain Vendor Master Data vs Process Vendor Payments is ranked Critical. A user who holds both Invoice Vendor Manager and Invoice Payment Manager could set up a payee, or change a real vendor's bank details, and send the payment. [LAUNCH CHECK C-0048]
 
 ```
 Rule, ID, ranking, and the two roles as named in articles/sap-concur/article-1-access-model.md. Concur has no ledger, treasury, or HR records (W-0103b), so the SoD areas differ from the other three.
@@ -51,7 +51,7 @@ Rule, ID, ranking, and the two roles as named in articles/sap-concur/article-1-a
 
 ## Each Release, Named
 
-The SAP Concur Standard Ruleset v1.0 names the SAP Concur release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each SAP Concur release, with notes on every rule that changed. [LAUNCH CHECK]
+The SAP Concur Standard Ruleset v1.0 names the SAP Concur release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each SAP Concur release, with notes on every rule that changed. [LAUNCH CHECK C-0049]
 
 Link: See the Release Notes
 
@@ -67,7 +67,7 @@ PDF at website/assets/datasheets/sap-concur-datasheet.pdf, built 2026-11-27 from
 
 ## How Your Data Gets In
 
-Connect SAP Concur with a read-only integration role, or upload an export of its users, roles, and entitlements. Every report's audit trail records which way the data came in. [LAUNCH CHECK]
+Connect SAP Concur with a read-only integration role, or upload an export of its users, roles, and entitlements. Every report's audit trail records which way the data came in. [LAUNCH CHECK C-0050]
 
 Link: See Integrations
 

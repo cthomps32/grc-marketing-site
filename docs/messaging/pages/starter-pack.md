@@ -20,18 +20,18 @@ Meta description: Send us user access reports from your ERP, and we'll run 20 ke
 
 # 20 Key Access Risks, Checked Against Your Data
 
-Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, covering both sensitive access and SoD. Then we walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. [LAUNCH CHECK]
+Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, covering both sensitive access and SoD. Then we walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. [LAUNCH CHECK C-0158]
 
 ## How It Works
 
 1. Fill in the short form: your name, work email, company, and system.
-2. Within one business day, we email you a secure upload link, what to export, and a link to book your results call. [LAUNCH CHECK]
+2. Within one business day, we email you a secure upload link, what to export, and a link to book your results call. [LAUNCH CHECK C-0159]
 3. Export your ERP's users, roles, and entitlements and upload the file. The email says exactly what to export.
 4. On the call, we show a summary of how many of your users and roles hold Critical and High risk access across the 20 risks, with the users and roles behind 5 key SoD conflicts, in a walkthrough built for your ERP, and afterward we send you a short summary of the counts.
 
 ## The 20 Key Risks
 
-Twenty high-impact sensitive access and SoD risks that matter in every ERP, such as who can change vendor bank details or create and approve their own journal entries. Each one is ranked and explained the same way as every rule in the full ruleset. On the call, we name the users, roles, and the entitlements triggering the results behind 5 key SoD conflicts and walk through a deck of high-level stats on the rest. Full user-level detail on every risk and suggested mitigating controls come with a plan. [LAUNCH CHECK]
+Twenty high-impact sensitive access and SoD risks that matter in every ERP, such as who can change vendor bank details or create and approve their own journal entries. Each one is ranked and explained the same way as every rule in the full ruleset. On the call, we name the users, roles, and the entitlements triggering the results behind 5 key SoD conflicts and walk through a deck of high-level stats on the rest. Full user-level detail on every risk and suggested mitigating controls come with a plan. [LAUNCH CHECK C-0160]
 
 ```
 Connor, 2026-11-26 (W-0099): 20 key risks that read much the same across ERPs, picked in a separate chat; results are
@@ -43,7 +43,7 @@ risks from the final list.
 
 ## Your Data
 
-We use your reports only to run the check, and we delete the reports and the results within 60 days of the upload. Ask us for an NDA before you send anything, and we'll sign one. The check runs under our Free Access Risk Check Terms, which you accept before you upload. [LAUNCH CHECK: terms page live, L-007] [LAUNCH CHECK]
+We use your reports only to run the check, and we delete the reports and the results within 60 days of the upload. Ask us for an NDA before you send anything, and we'll sign one. The check runs under our Free Access Risk Check Terms, which you accept before you upload. [LAUNCH CHECK C-0161] [LAUNCH CHECK C-0162]
 
 ```
 Retention: docs/form-data-retention.md (prospect export row, W-0082). Launch check: the secure upload (encrypted, expiring

@@ -24,7 +24,7 @@ Button: Get a Starter Pack
 
 ## The Starter Pack: A Free Access Risk Check
 
-Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, then walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. We delete your reports and results within 60 days. [LAUNCH CHECK] (W-0078, W-0082)
+Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, then walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. We delete your reports and results within 60 days. [LAUNCH CHECK C-0127] (W-0078, W-0082)
 
 Button: Get a Starter Pack
 
@@ -34,15 +34,15 @@ Three optional boxes on the starter pack form, sent with your upload link email,
 
 ### Sample Access Risk Report
 
-A sensitive access and SoD report on a made-up company for your ERP, with pivot tables, risk mitigation suggestions, and role clean-up suggestions, so you can see the detail a full report gives you. [LAUNCH CHECK: built per Ready ERP, W-0134]
+A sensitive access and SoD report on a made-up company for your ERP, with pivot tables, risk mitigation suggestions, and role clean-up suggestions, so you can see the detail a full report gives you. [LAUNCH CHECK C-0128]
 
 ### UAR Readiness Checklist
 
-A checklist for getting a user access review ready before reviewers see their first list. [LAUNCH CHECK: built, W-0082]
+A checklist for getting a user access review ready before reviewers see their first list. [LAUNCH CHECK C-0129]
 
 ### Sample Access Review Report
 
-An access review report run on a made-up company, so you can see what reviewers and auditors would get. [LAUNCH CHECK: built, W-0082]
+An access review report run on a made-up company, so you can see what reviewers and auditors would get. [LAUNCH CHECK C-0130]
 
 ```
 W-0134: the sample access risk report is an .xlsx with pivots plus a short PDF: about 30 made-up users, 10 sensitive
@@ -55,7 +55,7 @@ Articles and guides from our rulesets, free to read.
 
 ### Articles
 
-Articles written for each ERP we map, from how it grants access to what to test in a user access review. [LAUNCH CHECK: published, see resources-articles.md]
+Articles written for each ERP we map, from how it grants access to what to test in a user access review. [LAUNCH CHECK C-0131]
 
 Link: Read the Articles
 
@@ -67,7 +67,7 @@ Link: See the ERP Access Guides
 
 ### Training and Docs
 
-Free downloadable guides, such as export steps for each ERP and a mitigating control worksheet, plus what customers get. [LAUNCH CHECK: see resources-training.md]
+Free downloadable guides, such as export steps for each ERP and a mitigating control worksheet, plus what customers get. [LAUNCH CHECK C-0132]
 
 Link: See Training and Docs
 

@@ -22,7 +22,7 @@ Meta description: Countersign plans for SoD and sensitive access reporting, pric
 
 # Pricing for ERP Access Risk Reporting
 
-Four plans, priced per year by the users in scope and the core and secondary ERPs you cover. Every plan includes our premium ruleset for each ERP, every new ruleset release after each ERP vendor release, training and onboarding, and at least 20 hours of consulting. [LAUNCH CHECK]
+Four plans, priced per year by the users in scope and the core and secondary ERPs you cover. Every plan includes our premium ruleset for each ERP, every new ruleset release after each ERP vendor release, training and onboarding, and at least 20 hours of consulting. [LAUNCH CHECK C-0088]
 
 Button: Book a Demo
 
@@ -30,19 +30,19 @@ Button: Book a Demo
 
 ### Essentials, from $24,000 a Year
 
-For one core ERP and up to 500 users in scope, usually a company in its early SOX years. Sensitive access and SoD reporting with an audit trail on every report, a premium sensitive access and SoD ruleset, automated ruleset updates with each vendor release, training and onboarding, and 20 hours of consulting on any ITGC or SOX work you'd like help with. [LAUNCH CHECK: automated ruleset updates]
+For one core ERP and up to 500 users in scope, usually a company in its early SOX years. Sensitive access and SoD reporting with an audit trail on every report, a premium sensitive access and SoD ruleset, automated ruleset updates with each vendor release, training and onboarding, and 20 hours of consulting on any ITGC or SOX work you'd like help with. [LAUNCH CHECK C-0089]
 
 ### Professional, from $54,000 a Year
 
-For one core ERP, one secondary ERP, and up to 2,500 users. Everything in Essentials, plus user access reviews, cross-system SoD between your two systems, and 40 consulting hours. [LAUNCH CHECK: UAR built; cross-system SoD, PRD-024]
+For one core ERP, one secondary ERP, and up to 2,500 users. Everything in Essentials, plus user access reviews, cross-system SoD between your two systems, and 40 consulting hours. [LAUNCH CHECK C-0090]
 
 ### Enterprise, from $110,000 a Year
 
-For two core ERPs, five secondary ERPs, and up to 10,000 users. Everything in Professional, plus custom rule changes to your ruleset, reporting across multiple instances, priority support, and 60 consulting hours. [LAUNCH CHECK]
+For two core ERPs, five secondary ERPs, and up to 10,000 users. Everything in Professional, plus custom rule changes to your ruleset, reporting across multiple instances, priority support, and 60 consulting hours. [LAUNCH CHECK C-0091]
 
 ### Enterprise Intelligence, from $185,000 a Year
 
-For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions your team reviews before any change), a quarterly findings briefing, a named advisor, and 100 consulting hours. [LAUNCH CHECK: AI insights, PRD-008]
+For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions your team reviews before any change), a quarterly findings briefing, a named advisor, and 100 consulting hours. [LAUNCH CHECK C-0092]
 
 ```
 Plan ladder: four full-width rows stacked, each saying what it adds over the one above. No "Most popular" badge.

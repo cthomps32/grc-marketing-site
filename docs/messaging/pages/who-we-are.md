@@ -62,7 +62,7 @@ copy-lint may WARN "Daniel" as a default-cast name: he's real, keep it.
 
 - Every rule we ship has its reasoning written down.
 - Every ruleset release names the vendor release it covers, with notes on what changed.
-- Our team can't open a customer's data unless that customer grants access for a support request, and every access is logged. [LAUNCH CHECK, SEC-014]
+- Our team can't open a customer's data unless that customer grants access for a support request, and every access is logged. [LAUNCH CHECK C-0142]
 - We never show a customer's name, quote, or logo without their written approval.
 
 ## Close

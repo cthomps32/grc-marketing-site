@@ -20,7 +20,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # How Your Access Data Gets into Countersign
 
-Connect your ERP with a read-only API connection, or upload an export of your users, roles, and entitlements. Either way, we read only what the ruleset needs, and every file is checked before a report runs. [LAUNCH CHECK]
+Connect your ERP with a read-only API connection, or upload an export of your users, roles, and entitlements. Either way, we read only what the ruleset needs, and every file is checked before a report runs. [LAUNCH CHECK C-0075]
 
 Button: Book a Demo
 
@@ -35,7 +35,7 @@ Countersign reads users, roles, and entitlements straight from your ERP through 
 - Credentials are kept in a separate secrets vault for each customer and rotated on a schedule.
 - You can switch the connection off at any time from your ERP.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0076]
 
 ```
 SEC-013: per-tenant secrets vault, certificate rotation, OAuth 2.0 (not NetSuite TBA; NetSuite ends support for new TBA
@@ -44,7 +44,7 @@ integrations in 2027.1), and a published read-only, least-privilege integration 
 
 ## Upload an Export
 
-Export your ERP's users, roles, and entitlements and upload the file. Training and Docs has a downloadable export guide for each ERP, the same guides that walk you through pulling reports for the free access risk check. [LAUNCH CHECK: guides built, W-0134]
+Export your ERP's users, roles, and entitlements and upload the file. Training and Docs has a downloadable export guide for each ERP, the same guides that walk you through pulling reports for the free access risk check. [LAUNCH CHECK C-0077]
 
 Before a report runs, every file is checked:
 
@@ -53,7 +53,7 @@ Before a report runs, every file is checked:
 - Size limits and a malware scan apply to every upload.
 - A file that fails tells you which row and column to fix.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0078]
 
 Link: See Training and Docs
 
@@ -65,7 +65,7 @@ Training and Docs page once batch 4 builds it.
 
 ## What We Read, and What We Don't
 
-We read users, their status, the roles they hold, and the entitlements and access levels behind each role, including non-employee and integration users. We never ask for transactions, balances, or your customers' records. [LAUNCH CHECK]
+We read users, their status, the roles they hold, and the entitlements and access levels behind each role, including non-employee and integration users. We never ask for transactions, balances, or your customers' records. [LAUNCH CHECK C-0079]
 
 ```
 Matches Security's "users, roles, and entitlements, never transactions" line. Restrictions are read only where a
@@ -81,7 +81,7 @@ ruleset's access model uses them (P-29).
 | Oracle Fusion Cloud | [TBD] | Yes |
 | Microsoft Dynamics 365 Business Central | [TBD] | Yes |
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0080]
 
 ```
 DB-011 decides upload versus API pull per ERP. Upload is shown as Yes for all four, since the starter pack check already
@@ -91,7 +91,7 @@ only". Same order as the forms' Ready list (W-0100).
 
 ## Every Run Is Recorded
 
-Whichever way your data comes in, the report records where it came from, when, and how many users, roles, and entitlements it held. [LAUNCH CHECK]
+Whichever way your data comes in, the report records where it came from, when, and how many users, roles, and entitlements it held. [LAUNCH CHECK C-0081]
 
 Link: See the Audit Trail
 

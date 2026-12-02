@@ -22,7 +22,7 @@ Layout: B, numbered path (W-0116)
 
 # Request a System We Don't Map Yet
 
-Countersign is built to read any ERP's users, roles, and entitlements. Tell us which system your company runs, and we'll talk through mapping it with you as a design partner. [LAUNCH CHECK]
+Countersign is built to read any ERP's users, roles, and entitlements. Tell us which system your company runs, and we'll talk through mapping it with you as a design partner. [LAUNCH CHECK C-0042]
 
 Button: Book a Demo
 
@@ -50,7 +50,7 @@ Reply time matches the demo form (W-0024).
 
 ## We Map It with You
 
-We build the sensitive access and SoD ruleset and the Risk Analysis engine with you, from the vendor's own published sources. Where a vendor doesn't publish a full entitlement list, we start from your own export. [LAUNCH CHECK]
+We build the sensitive access and SoD ruleset and the Risk Analysis engine with you, from the vendor's own published sources. Where a vendor doesn't publish a full entitlement list, we start from your own export. [LAUNCH CHECK C-0043]
 
 ```
 ERP Systems design partner line (W-0088); P-19 (Workday and Coupa start from an export).
@@ -58,7 +58,7 @@ ERP Systems design partner line (W-0088); P-19 (Workday and Coupa start from an 
 
 ## It Passes Our Acceptance Check
 
-Your system's ruleset and reporting go through the same checks as every release before you rely on them. [LAUNCH CHECK]
+Your system's ruleset and reporting go through the same checks as every release before you rely on them. [LAUNCH CHECK C-0044]
 
 ```
 W-0025: the discount starts once the ruleset and reporting pass our acceptance check.
@@ -66,7 +66,7 @@ W-0025: the discount starts once the ruleset and reporting pass our acceptance c
 
 ## You Get 80% Off Your First Year
 
-As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms. [LAUNCH CHECK]
+As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms. [LAUNCH CHECK C-0045]
 
 Link: See the Design Partner Terms
 

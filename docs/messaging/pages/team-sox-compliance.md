@@ -20,7 +20,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Consistent Access Control Reporting for Your SOX Program
 
-Reports built on the same core fields each run, a written reason for every conflict, and an audit trail your testers can tie back to the ERP. Countersign supports the access control work behind your SOX program. [LAUNCH CHECK]
+Reports built on the same core fields each run, a written reason for every conflict, and an audit trail your testers can tie back to the ERP. Countersign supports the access control work behind your SOX program. [LAUNCH CHECK C-0180]
 
 Button: Book a Demo
 
@@ -28,7 +28,7 @@ Button: Get a Starter Pack
 
 ## Reports You Can Compare, Quarter to Quarter
 
-Every access risk report fits the way that ERP grants access and keeps the same core fields from run to run, so control owners and auditors can compare results quarter after quarter. Some fields differ by ERP, since each system grants access its own way. [LAUNCH CHECK]
+Every access risk report fits the way that ERP grants access and keeps the same core fields from run to run, so control owners and auditors can compare results quarter after quarter. Some fields differ by ERP, since each system grants access its own way. [LAUNCH CHECK C-0181]
 
 ```
 Home's What Every Access Report Includes (W-0077); P-29.
@@ -36,7 +36,7 @@ Home's What Every Access Report Includes (W-0077); P-29.
 
 ## Track Remediation Between Quarters
 
-Change a user's access, run it again, and the conflict drops off the next report. Every run is kept, so you can track your progress toward clean access controls. [LAUNCH CHECK]
+Change a user's access, run it again, and the conflict drops off the next report. Every run is kept, so you can track your progress toward clean access controls. [LAUNCH CHECK C-0182]
 
 ```
 RPT-010 (W-0076). Progress, never a claim the tool makes a company SOX compliant.
@@ -44,7 +44,7 @@ RPT-010 (W-0076). Progress, never a claim the tool makes a company SOX compliant
 
 ## Covered Risks Cleared with a Reason
 
-Each conflict carries suggested mitigating controls and a place for your own control IDs, so a risk your controls already cover is cleared with a reason on record. [LAUNCH CHECK]
+Each conflict carries suggested mitigating controls and a place for your own control IDs, so a risk your controls already cover is cleared with a reason on record. [LAUNCH CHECK C-0183]
 
 ```
 P-30 (the fields are true today); clearing in the software is the launch check.
@@ -52,7 +52,7 @@ P-30 (the fields are true today); clearing in the software is the launch check.
 
 ## Start Without Building Rules from Scratch
 
-Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
+Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK C-0184]
 
 Link: See the Plans
 
@@ -62,7 +62,7 @@ Problems row 5 wording; OPS-006; consulting hours W-0094. No go-live time (buyer
 
 ## Access Reviews on the Same Rules
 
-When your access reviews run in Countersign, each approver reviews the users or roles they're responsible for, against the same rules and rankings. Nobody reviews their own access, and every decision is kept with who made it and when. [LAUNCH CHECK]
+When your access reviews run in Countersign, each approver reviews the users or roles they're responsible for, against the same rules and rankings. Nobody reviews their own access, and every decision is kept with who made it and when. [LAUNCH CHECK C-0185]
 
 Link: See User Access Reviews
 

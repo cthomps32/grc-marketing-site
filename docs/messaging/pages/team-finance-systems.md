@@ -20,7 +20,7 @@ Layout: B, numbered path (W-0116)
 
 # Clean Up ERP Access with a Clear Reason for Every Fix
 
-Findings grouped by role and owner, each with the entitlement behind it and why it's a risk, so you know which role to change first. [LAUNCH CHECK]
+Findings grouped by role and owner, each with the entitlement behind it and why it's a risk, so you know which role to change first. [LAUNCH CHECK C-0164]
 
 Button: Book a Demo
 
@@ -46,7 +46,7 @@ Buyer research theme 11 (positioning.md section 2, Netwrix for NetSuite); soften
 
 ## Findings Grouped by Role and Owner
 
-A summary ranks findings by risk and groups them by role and owner, so you can see which roles cause the most risk and fix those first. [LAUNCH CHECK]
+A summary ranks findings by risk and groups them by role and owner, so you can see which roles cause the most risk and fix those first. [LAUNCH CHECK C-0165]
 
 ```
 Solutions row 2; Product's Reports Management Can Act On.
@@ -54,7 +54,7 @@ Solutions row 2; Product's Reports Management Can Act On.
 
 ## Change the Role, Then Check It
 
-Change a user's access or a role, run the report again, and the conflict drops off. Every run is kept, so you can show the fix held. [LAUNCH CHECK]
+Change a user's access or a role, run the report again, and the conflict drops off. Every run is kept, so you can show the fix held. [LAUNCH CHECK C-0166]
 
 ```
 RPT-010; buyer research theme 9 (fixes don't stick).

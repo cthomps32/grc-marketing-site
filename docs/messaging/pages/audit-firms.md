@@ -59,9 +59,9 @@ P-09, P-10 (no date promised), true today.
 
 ## The Same Report Across Your Clients
 
-Your clients may run different ERPs. Each one gets its own access model and the same core report fields, and every finding names the user, role, entitlement, access level, ranking, and rationale. [LAUNCH CHECK]
+Your clients may run different ERPs. Each one gets its own access model and the same core report fields, and every finding names the user, role, entitlement, access level, ranking, and rationale. [LAUNCH CHECK C-0010]
 
-Margin fact: Four ERPs ready. [LAUNCH CHECK]
+Margin fact: Four ERPs ready. [LAUNCH CHECK C-0011]
 
 ```
 Any-ERP line and four Ready ERPs (W-0084); finding detail repeats the Audit Trail row.

@@ -20,7 +20,7 @@ Layout: C, questions first (W-0116)
 
 # Access Risk Coverage Internal Audit Can Stand Behind
 
-Rules built from each vendor's own sources and approved by a Certified Internal Auditor, reports that tie back to the ERP, and the same reports across every ERP you run. [LAUNCH CHECK]
+Rules built from each vendor's own sources and approved by a Certified Internal Auditor, reports that tie back to the ERP, and the same reports across every ERP you run. [LAUNCH CHECK C-0167]
 
 Button: Book a Demo
 
@@ -36,7 +36,7 @@ Each row opens with the buyer's question in large type; its heading is the small
 
 Question: Can we defend these rules to the audit committee?
 
-Every rule carries an access description, risk description, risk rank, and ranking rationale. Each release is built from the vendor's own published sources and approved by a Certified Internal Auditor. You can also build your own custom rulesets, so reports cover only the risks your team sees as relevant. [LAUNCH CHECK]
+Every rule carries an access description, risk description, risk rank, and ranking rationale. Each release is built from the vendor's own published sources and approved by a Certified Internal Auditor. You can also build your own custom rulesets, so reports cover only the risks your team sees as relevant. [LAUNCH CHECK C-0168]
 
 Link: Read How We Build Rulesets
 
@@ -48,7 +48,7 @@ P-31 (rule fields), P-07 (vendor sources), P-08 (CIA approval). True today for N
 
 Question: Can our testers check the reports are complete and accurate?
 
-Every access risk report carries an audit trail of the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held, so your testers can check it's complete and accurate. [LAUNCH CHECK]
+Every access risk report carries an audit trail of the ruleset release it used, the data it read, and how many users, roles, and entitlements that data held, so your testers can check it's complete and accurate. [LAUNCH CHECK C-0169]
 
 Link: See the Audit Trail
 
@@ -60,7 +60,7 @@ RPT-012, PRD-019 (batch 1 audit trail page).
 
 Question: We run more than one ERP. Will each one report differently?
 
-Each ERP gets its own access model, and every report shares the same core fields, so your team reads each one the same way. Where a system needs more, such as access level columns for an ERP that grants access by level, its report adds those fields. [LAUNCH CHECK]
+Each ERP gets its own access model, and every report shares the same core fields, so your team reads each one the same way. Where a system needs more, such as access level columns for an ERP that grants access by level, its report adds those fields. [LAUNCH CHECK C-0170]
 
 Link: See Every System's Stage
 
@@ -72,7 +72,7 @@ P-13 (one written method), P-29 (access model). Four Ready ERPs is the ERP Syste
 
 Question: Will management know what to fix first?
 
-We help your team decide what matters most for the ERP you run, so findings are ranked by the risks you care about and management gets a clear, actionable view of which roles to fix first. Every run is kept, so you can show what changed between quarters. [LAUNCH CHECK]
+We help your team decide what matters most for the ERP you run, so findings are ranked by the risks you care about and management gets a clear, actionable view of which roles to fix first. Every run is kept, so you can show what changed between quarters. [LAUNCH CHECK C-0171]
 
 ```
 Product's Reports Management Can Act On; RPT-010.
@@ -82,7 +82,7 @@ Product's Reports Management Can Act On; RPT-010.
 
 Question: What will it cost, and can we see the price?
 
-List prices are on the pricing page, set by users in scope and the ERPs you connect, with consulting hours in every plan. [LAUNCH CHECK]
+List prices are on the pricing page, set by users in scope and the ERPs you connect, with consulting hours in every plan. [LAUNCH CHECK C-0172]
 
 Link: See the Plans
 

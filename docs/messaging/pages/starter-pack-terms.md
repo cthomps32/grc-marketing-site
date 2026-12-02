@@ -35,7 +35,7 @@ Upload only what the check needs: user IDs, user status, roles, and entitlements
 
 ## How We Protect It
 
-Uploads go through a secure link that stops working after 7 days. We store them encrypted, limit who on our team can open them to the people running your check, and use only the providers listed on our [Subprocessors](/subprocessors) page. Everyone who works on your check is bound by confidentiality. [LAUNCH CHECK: secure upload and storage built, WEB-020]
+Uploads go through a secure link that stops working after 7 days. We store them encrypted, limit who on our team can open them to the people running your check, and use only the providers listed on our [Subprocessors](/subprocessors) page. Everyone who works on your check is bound by confidentiality. [LAUNCH CHECK C-0157]
 
 ## How Long We Keep It
 

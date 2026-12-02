@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for Microsoft Dynamics 365 Business Central
 
-A full sensitive access and SoD ruleset for Business Central, mapped to every permission in the vendor's published sources for the release it covers, with every finding traced to the user, role, and permission behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for Business Central, mapped to every permission in the vendor's published sources for the release it covers, with every finding traced to the user, role, and permission behind it. [LAUNCH CHECK C-0019]
 
 Button: Book a Demo
 
@@ -39,11 +39,11 @@ Summarizes article 1 (Microsoft docs: granular permissions, licenses and entitle
 
 ## What the Ruleset Covers
 
-Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, IT administration, and other key business cycles. The license caps what a permission set grants, and the company shows as the scope of each finding. [LAUNCH CHECK]
+Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, IT administration, and other key business cycles. The license caps what a permission set grants, and the company shows as the scope of each finding. [LAUNCH CHECK C-0020]
 
 ## One Rule, Explained
 
-Create and Maintain Vendor Banking Detail Master Data is ranked Critical and fires at Read, since Read on the Vendor Bank Account table shows the account numbers vendor payments go to. Reports show the permission sets behind each finding, but matching happens on the objects they reach, so a renamed set can't hide a risk. Role analysis also flags any permission set that holds both sides of an SoD conflict on its own. [LAUNCH CHECK] [LAUNCH CHECK]
+Create and Maintain Vendor Banking Detail Master Data is ranked Critical and fires at Read, since Read on the Vendor Bank Account table shows the account numbers vendor payments go to. Reports show the permission sets behind each finding, but matching happens on the objects they reach, so a renamed set can't hide a risk. Role analysis also flags any permission set that holds both sides of an SoD conflict on its own. [LAUNCH CHECK C-0021] [LAUNCH CHECK C-0022]
 
 ```
 Rule, ID, ranking, and the Read case as named in articles/business-central/article-1-access-model.md. SoD areas: [CONFIRM against the v1.0 SoD tab].
@@ -51,7 +51,7 @@ Rule, ID, ranking, and the Read case as named in articles/business-central/artic
 
 ## Each Release, Named
 
-The Business Central Standard Ruleset v1.0 names the Business Central release it covers [TBD, built from 29.2 (W1)] and was approved by a Certified Internal Auditor. A new ruleset release follows each Business Central release, with notes on every rule that changed. [LAUNCH CHECK]
+The Business Central Standard Ruleset v1.0 names the Business Central release it covers [TBD, built from 29.2 (W1)] and was approved by a Certified Internal Auditor. A new ruleset release follows each Business Central release, with notes on every rule that changed. [LAUNCH CHECK C-0023]
 
 Link: See the Release Notes
 
@@ -67,7 +67,7 @@ PDF at website/assets/datasheets/business-central-datasheet.pdf, built 2026-11-2
 
 ## How Your Data Gets In
 
-Connect Business Central with a read-only integration role, or upload an export of its users, roles, and permissions. Every report's audit trail records which way the data came in. [LAUNCH CHECK]
+Connect Business Central with a read-only integration role, or upload an export of its users, roles, and permissions. Every report's audit trail records which way the data came in. [LAUNCH CHECK C-0024]
 
 Link: See Integrations
 

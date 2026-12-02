@@ -2,7 +2,7 @@
 
 **Purpose:** every open tag in `pages/*.md` in one list, so Connor can clear them in one review. Made by `_tools/launch_sweep.py` over the page files; re-run before launch, since tags move as pages change. The launch gate in `proof-inventory.md` says what clears each [LAUNCH CHECK].
 
-**Status:** re-swept 2026-12-01 after W-0149 (legal review fixes and five legal page drafts). Totals: 149 [TBD], 43 [CONFIRM], 213 [LAUNCH CHECK] across 73 page files.
+**Status:** re-swept 2026-12-02 after W-0180 (claim tags numbered; each claim and its proof is in claims.md). Totals: 151 [TBD], 43 [CONFIRM], 196 [LAUNCH CHECK] claims across 74 page files.
 
 ---
 
@@ -11,7 +11,7 @@
 | Tag | Count | Files |
 |---|---|---|
 | `[TBD]` | 58 | `article-business-central-access-model.md` (2), `article-business-central-access-reviews.md` (2), `article-business-central-four-areas.md` (2), `article-business-central-mitigating-controls.md` (2), `article-business-central-sensitive-access.md` (2), `article-fusion-cloud-access-model.md` (2), `article-fusion-cloud-access-reviews.md` (2), `article-fusion-cloud-four-areas.md` (2), `article-fusion-cloud-mitigating-controls.md` (2), `article-fusion-cloud-sensitive-access.md` (2), `article-netsuite-access-model.md` (2), `article-netsuite-access-reviews.md` (2), `article-netsuite-four-areas.md` (2), `article-netsuite-mitigating-controls.md` (2), `article-netsuite-sensitive-access.md` (2), `article-sap-concur-access-model.md` (2), `article-sap-concur-access-reviews.md` (2), `article-sap-concur-four-areas.md` (2), `article-sap-concur-mitigating-controls.md` (2), `article-sap-concur-sensitive-access.md` (2), `article-sox-access-testing.md` (2), `erp-fusion-cloud.md`, `erp-sap-concur.md`, `home.md`, `integrations.md` (6), `privacy.md`, `resources-articles.md`, `subprocessors.md`, `thank-you-auditor-call.md`, `thank-you-demo.md`, `who-we-are-news.md` (2) |
-| `[TBD domain]` | 23 | `accessibility.md`, `contact.md` (4), `demo.md`, `erp-business-central.md`, `erp-fusion-cloud.md`, `erp-netsuite.md`, `erp-sap-concur.md`, `partners.md`, `privacy.md` (3), `security.md` (2), `starter-pack-terms.md` (2), `subprocessors.md`, `talk-to-an-auditor.md`, `terms.md`, `thank-you-starter-pack.md`, `trust-center.md` |
+| `[TBD domain]` | 26 | `accessibility.md`, `contact.md` (4), `demo.md`, `erp-business-central.md`, `erp-fusion-cloud.md`, `erp-netsuite.md`, `erp-sap-concur.md`, `partners.md`, `privacy.md` (3), `security.md` (2), `starter-pack-terms.md` (2), `starter-pack-upload.md` (3), `subprocessors.md`, `talk-to-an-auditor.md`, `terms.md`, `thank-you-starter-pack.md`, `trust-center.md` |
 | `[TBD date]` | 13 | `accessibility.md`, `privacy.md`, `security.md`, `subprocessors.md` (9), `terms.md` |
 | `[TBD legal entity]` | 10 | `erp-business-central.md`, `erp-fusion-cloud.md`, `erp-netsuite.md`, `erp-sap-concur.md`, `privacy.md` (2), `starter-pack-terms.md`, `terms.md` (2), `who-we-are.md` |
 | `[TBD region]` | 8 | `subprocessors.md` (8) |
@@ -34,7 +34,6 @@
 | `[TBD main business line]` | 1 | `contact.md` |
 | `[TBD prices final for launch, Connor and Jorgen, L-020]` | 1 | `pricing.md` |
 | `[TBD regions]` | 1 | `privacy.md` |
-| `[TBD screen reader and browser]` | 1 | `accessibility.md` |
 | `[TBD status at launch, RSK-008]` | 1 | `security.md` |
 | `[TBD support tool, if any]` | 1 | `subprocessors.md` |
 | `[TBD upload storage]` | 1 | `subprocessors.md` |
@@ -95,45 +94,47 @@ Plain `[TBD]` tags sit next to their fact in the line (a calendar tool, an API c
 
 ## 3. [LAUNCH CHECK]: Claims Waiting on the Build
 
-Each clears with its page's row in the `proof-inventory.md` launch gate, or comes off the page.
+Counted by claim ID: `claims.md` holds each claim, its proof and its status, and a claim on several pages counts once in the total. Each clears with its proof in `proof-inventory.md`, or comes off every page.
 
-| File | Tags |
-|---|---|
-| `home.md` | 17 |
-| `product.md` | 11 |
-| `resources-training.md` | 11 |
-| `trust-center.md` | 11 |
-| `security.md` | 9 |
-| `access-reviews.md` | 8 |
-| `buyers-guide.md` | 8 |
-| `integrations.md` | 8 |
-| `problems.md` | 7 |
-| `run-record.md` | 7 |
-| `team-internal-audit.md` | 7 |
-| `team-sox-compliance.md` | 7 |
-| `erp-business-central.md` | 6 |
-| `erp-fusion-cloud.md` | 6 |
-| `erp-release-notes.md` | 6 |
-| `erp-systems.md` | 6 |
-| `resources-articles.md` | 6 |
-| `resources.md` | 6 |
-| `sox-access-testing.md` | 6 |
-| `erp-netsuite.md` | 5 |
-| `erp-sap-concur.md` | 5 |
-| `pricing.md` | 5 |
-| `solutions.md` | 5 |
-| `starter-pack.md` | 5 |
-| `team-it-audit.md` | 5 |
-| `erp-request-system.md` | 4 |
-| `team-finance-systems.md` | 4 |
-| `team-security-iam.md` | 4 |
-| `ipo-readiness.md` | 3 |
-| `resources-erp-access-guides.md` | 3 |
-| `accessibility.md` | 2 |
-| `audit-firms.md` | 2 |
-| `how-we-map.md` | 2 |
-| `pricing-questions.md` | 2 |
-| `partners.md` | 1 |
-| `starter-pack-terms.md` | 1 |
-| `talk-to-an-auditor.md` | 1 |
-| `who-we-are.md` | 1 |
+Tags without an ID: 14. The 14 legend lines carry none; any more is a new claim to number in `claims.md` by hand.
+
+| File | Claims | IDs |
+|---|---|---|
+| `home.md` | 16 | C-0057, C-0058, C-0059, C-0060, C-0061, C-0062, C-0063, C-0064, C-0065, C-0066, C-0067, C-0068, C-0069, C-0070, C-0071, C-0072 |
+| `resources-training.md` | 11 | C-0116, C-0117, C-0118, C-0119, C-0120, C-0121, C-0122, C-0123, C-0124, C-0125, C-0126 |
+| `trust-center.md` | 11 | C-0186, C-0187, C-0188, C-0189, C-0190, C-0191, C-0192, C-0193, C-0194, C-0195, C-0196 |
+| `product.md` | 10 | C-0065, C-0066, C-0099, C-0100, C-0101, C-0102, C-0103, C-0104, C-0105, C-0106 |
+| `security.md` | 9 | C-0138, C-0139, C-0140, C-0141, C-0142, C-0143, C-0144, C-0145, C-0146 |
+| `access-reviews.md` | 7 | C-0001, C-0002, C-0003, C-0004, C-0005, C-0006, C-0007 |
+| `buyers-guide.md` | 7 | C-0012, C-0013, C-0014, C-0015, C-0016, C-0017, C-0018 |
+| `integrations.md` | 7 | C-0075, C-0076, C-0077, C-0078, C-0079, C-0080, C-0081 |
+| `erp-business-central.md` | 6 | C-0019, C-0020, C-0021, C-0022, C-0023, C-0024 |
+| `erp-fusion-cloud.md` | 6 | C-0025, C-0026, C-0027, C-0028, C-0029, C-0030 |
+| `erp-release-notes.md` | 6 | C-0036, C-0037, C-0038, C-0039, C-0040, C-0041 |
+| `erp-systems.md` | 6 | C-0051, C-0052, C-0053, C-0054, C-0055, C-0056 |
+| `problems.md` | 6 | C-0093, C-0094, C-0095, C-0096, C-0097, C-0098 |
+| `resources-articles.md` | 6 | C-0107, C-0108, C-0109, C-0110, C-0111, C-0112 |
+| `resources.md` | 6 | C-0127, C-0128, C-0129, C-0130, C-0131, C-0132 |
+| `sox-access-testing.md` | 6 | C-0151, C-0152, C-0153, C-0154, C-0155, C-0156 |
+| `team-internal-audit.md` | 6 | C-0167, C-0168, C-0169, C-0170, C-0171, C-0172 |
+| `team-sox-compliance.md` | 6 | C-0180, C-0181, C-0182, C-0183, C-0184, C-0185 |
+| `erp-netsuite.md` | 5 | C-0031, C-0032, C-0033, C-0034, C-0035 |
+| `erp-sap-concur.md` | 5 | C-0046, C-0047, C-0048, C-0049, C-0050 |
+| `pricing.md` | 5 | C-0088, C-0089, C-0090, C-0091, C-0092 |
+| `run-record.md` | 5 | C-0133, C-0134, C-0135, C-0136, C-0137 |
+| `starter-pack.md` | 5 | C-0158, C-0159, C-0160, C-0161, C-0162 |
+| `erp-request-system.md` | 4 | C-0042, C-0043, C-0044, C-0045 |
+| `solutions.md` | 4 | C-0147, C-0148, C-0149, C-0150 |
+| `team-it-audit.md` | 4 | C-0173, C-0174, C-0175, C-0176 |
+| `ipo-readiness.md` | 3 | C-0082, C-0083, C-0084 |
+| `resources-erp-access-guides.md` | 3 | C-0113, C-0114, C-0115 |
+| `team-finance-systems.md` | 3 | C-0164, C-0165, C-0166 |
+| `team-security-iam.md` | 3 | C-0177, C-0178, C-0179 |
+| `accessibility.md` | 2 | C-0008, C-0009 |
+| `audit-firms.md` | 2 | C-0010, C-0011 |
+| `how-we-map.md` | 2 | C-0073, C-0074 |
+| `pricing-questions.md` | 2 | C-0086, C-0087 |
+| `partners.md` | 1 | C-0085 |
+| `starter-pack-terms.md` | 1 | C-0157 |
+| `talk-to-an-auditor.md` | 1 | C-0163 |
+| `who-we-are.md` | 1 | C-0142 |

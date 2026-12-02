@@ -20,7 +20,7 @@ Layout: E, editorial (W-0116)
 
 # Least Privilege for Your ERPs, One Entitlement at a Time
 
-Sensitive access risks in system administration, development, configuration, and sensitive data, not only finance conflicts, in every ERP you run. [LAUNCH CHECK]
+Sensitive access risks in system administration, development, configuration, and sensitive data, not only finance conflicts, in every ERP you run. [LAUNCH CHECK C-0177]
 
 Button: Book a Demo
 
@@ -40,7 +40,7 @@ W-0081 rule areas. Counts moved to each system's datasheet (W-0125). Margin fact
 
 ## The Exact Entitlement Behind Each Finding
 
-A finding names the exact entitlement and access level that put a user there, not just the role, so you know exactly which access to take away. [LAUNCH CHECK]
+A finding names the exact entitlement and access level that put a user there, not just the role, so you know exactly which access to take away. [LAUNCH CHECK C-0178]
 
 Margin fact: Findings show the entitlement and access level, not just the role name.
 
@@ -64,7 +64,7 @@ P-29. Margin fact: P-19.
 
 ## A Read-Only Connection
 
-Countersign reads users, roles, and entitlements through a read-only integration role we publish for each ERP, with credentials kept in a separate vault for each customer. We never ask for transactions. [LAUNCH CHECK]
+Countersign reads users, roles, and entitlements through a read-only integration role we publish for each ERP, with credentials kept in a separate vault for each customer. We never ask for transactions. [LAUNCH CHECK C-0179]
 
 Link: See Integrations
 

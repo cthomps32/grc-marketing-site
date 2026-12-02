@@ -23,7 +23,7 @@ Layout: base (heading left, copy right) (W-0116)
 
 # Sensitive Access and SoD Reporting for Oracle Fusion Cloud
 
-A full sensitive access and SoD ruleset for Fusion Cloud, mapped to every privilege in the vendor's published sources for the release it covers, with every finding traced to the user, role, and privilege behind it. [LAUNCH CHECK]
+A full sensitive access and SoD ruleset for Fusion Cloud, mapped to every privilege in the vendor's published sources for the release it covers, with every finding traced to the user, role, and privilege behind it. [LAUNCH CHECK C-0025]
 
 Button: Book a Demo
 
@@ -39,11 +39,11 @@ Summarizes article 1 (Oracle docs: role types, aggregate privileges, data securi
 
 ## What the Ruleset Covers
 
-Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, treasury, expenses, HR, IT administration, and other key business cycles, written on entitlements that group privileges into one business action each. Data access shows as the scope of each finding. [LAUNCH CHECK]
+Sensitive access risks in system administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data, and SoD conflicts across procure to pay, order to cash, record to report, treasury, expenses, HR, IT administration, and other key business cycles, written on entitlements that group privileges into one business action each. Data access shows as the scope of each finding. [LAUNCH CHECK C-0026]
 
 ## One Rule, Explained
 
-Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments is ranked Critical: one person could change where a supplier's money goes and send it. Reports show the roles behind each finding, but matching happens at the privilege and data security policy level, so a copied or renamed role can't hide a conflict. Role analysis also flags any role that holds both sides on its own. [LAUNCH CHECK] [LAUNCH CHECK]
+Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments is ranked Critical: one person could change where a supplier's money goes and send it. Reports show the roles behind each finding, but matching happens at the privilege and data security policy level, so a copied or renamed role can't hide a conflict. Role analysis also flags any role that holds both sides on its own. [LAUNCH CHECK C-0027] [LAUNCH CHECK C-0028]
 
 ```
 Rule, ID, and ranking as named in articles/fusion-cloud/article-1-access-model.md. Coverage list from the ERP Systems tile (erp-systems.md). W-0130: covers line now uses the six sensitive access areas like the other pages [CONFIRM against the v1.0 SA tab]; role analysis (PRD-011) is a launch check.
@@ -51,7 +51,7 @@ Rule, ID, and ranking as named in articles/fusion-cloud/article-1-access-model.m
 
 ## Each Release, Named
 
-The Oracle Fusion Cloud Standard Ruleset v1.0 names the Fusion release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each Fusion release, with notes on every rule that changed. [LAUNCH CHECK]
+The Oracle Fusion Cloud Standard Ruleset v1.0 names the Fusion release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each Fusion release, with notes on every rule that changed. [LAUNCH CHECK C-0029]
 
 Link: See the Release Notes
 
@@ -67,7 +67,7 @@ PDF at website/assets/datasheets/fusion-cloud-datasheet.pdf, built 2026-11-27 fr
 
 ## How Your Data Gets In
 
-Connect Fusion Cloud with a read-only integration role, or upload an export of its users, roles, and privileges. Every report's audit trail records which way the data came in. [LAUNCH CHECK]
+Connect Fusion Cloud with a read-only integration role, or upload an export of its users, roles, and privileges. Every report's audit trail records which way the data came in. [LAUNCH CHECK C-0030]
 
 Link: See Integrations
 

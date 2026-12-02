@@ -36,7 +36,7 @@ How each ERP grants access: the smallest right, how rights are bundled into role
 - **How Oracle Fusion Cloud Access Works, and Where a Role Review Misses It** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-access-model`): Job and abstract roles inherit duty roles and privileges several levels deep, and data security decides which records they reach.
 - **How Business Central Access Works, and Where a Permission Set Review Misses It** (Business Central, `/resources/articles/business-central-access-model`): A user's access is their license, every permission set that reaches them, and the company on each assignment.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0107]
 
 ```
 Each article: byline "By Connor Thompson, CIA, CISA, CISSP" on its own page; publish date [TBD] in this file only,
@@ -54,7 +54,7 @@ Why some single entitlements are risky on their own, with examples from each rul
 - **Why One Oracle Fusion Cloud Privilege Can Be a Finding on Its Own** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-sensitive-access`): How one privilege can set up an ad hoc payee and pay it from a company bank account.
 - **Why One Business Central Permission Can Be a Finding on Its Own** (Business Central, `/resources/articles/business-central-sensitive-access`): How one permission on the payment file setup can change where every payment it formats is sent.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0108]
 
 ## The Four Areas to Control
 
@@ -65,7 +65,7 @@ Master data, high-risk configuration, high-risk transactions, and sensitive data
 - **The Four Areas of Oracle Fusion Cloud Access to Control** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-four-areas`): Why a clean invoice approval test can miss who is able to change the approval rules.
 - **The Four Areas of Business Central Access to Control** (Business Central, `/resources/articles/business-central-four-areas`): Why a clean journal approval test can miss a posting date window set wider than the company's.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0109]
 
 ## Mitigating Controls for SoD Conflicts
 
@@ -76,7 +76,7 @@ When a conflict can't be removed: system versus manual mitigation, and what hold
 - **Mitigating SoD Conflicts in Oracle Fusion Cloud: What Holds Up in Testing** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-mitigating-controls`): System versus manual mitigation, and why auditing has to be on all year for a bank change review to count.
 - **Mitigating SoD Conflicts in Business Central: What Holds Up in Testing** (Business Central, `/resources/articles/business-central-mitigating-controls`): System versus manual mitigation, and why the change log has to cover vendor bank accounts all year.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0110]
 
 ## What to Test in a User Access Review
 
@@ -87,7 +87,7 @@ What a thorough review checks, at the level each ERP grants access, not just the
 - **What to Test in an Oracle Fusion Cloud User Access Review** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-access-reviews`): The duty roles and privileges inside each role, not just its name, and a list the reviewer can read.
 - **What to Test in a Business Central User Access Review** (Business Central, `/resources/articles/business-central-access-reviews`): The objects inside each permission set, not just its name, and a list the reviewer can read.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0111]
 
 ## SOX Access Testing
 
@@ -95,7 +95,7 @@ What testers ask when they test ERP user access and SoD, and where those tests m
 
 - **SOX Access Testing for ERP Systems: What Testers Ask, and What Fails** (Every ERP, `/resources/articles/sox-access-testing`): The population, rules that explain themselves, testing at the entitlement level, covered conflicts, and reviews a tester can rely on.
 
-[LAUNCH CHECK]
+[LAUNCH CHECK C-0112]
 
 ## Close
 

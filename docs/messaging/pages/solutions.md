@@ -18,7 +18,7 @@ Meta description: How SOX, IT audit, and security teams use Countersign: ITGC ac
 
 # Solutions for Access Risks, ITGCs, and SOX Programs
 
-Countersign supports the access control work behind IT General Control testing and SOX compliance, from detailed access reports and SoD conflict cleanup to least privilege and audit readiness. Our consulting also covers the IT General Controls around access, such as authentication, change management, and key control mapping. Find the job closest to the work in front of you. [LAUNCH CHECK]
+Countersign supports the access control work behind IT General Control testing and SOX compliance, from detailed access reports and SoD conflict cleanup to least privilege and audit readiness. Our consulting also covers the IT General Controls around access, such as authentication, change management, and key control mapping. Find the job closest to the work in front of you. [LAUNCH CHECK C-0147]
 
 Button: Book a Demo
 
@@ -28,7 +28,7 @@ Button: Get a Starter Pack
 
 For IT audit teams testing user access and SoD controls.
 
-Every finding traces to the user, role, and entitlement behind it, with its risk description and risk ranking clearly laid out. Each report's audit trail records the ruleset release it used and the data it read, so testers can show the report is complete and accurate, and its tamper-evident seal shows any change made after it ran. [LAUNCH CHECK]
+Every finding traces to the user, role, and entitlement behind it, with its risk description and risk ranking clearly laid out. Each report's audit trail records the ruleset release it used and the data it read, so testers can show the report is complete and accurate, and its tamper-evident seal shows any change made after it ran. [LAUNCH CHECK C-0148]
 
 Link: See SOX Access Testing
 
@@ -36,7 +36,7 @@ Link: See SOX Access Testing
 
 For upper management, system admins, and the SOX team who fix what the review finds.
 
-Findings are grouped by role and owner, with suggested mitigating controls where access can't be removed. Change a user's access, run it again, and track your progress, with consulting hours in every plan to help you clean up risk as effectively as possible. [LAUNCH CHECK]
+Findings are grouped by role and owner, with suggested mitigating controls where access can't be removed. Change a user's access, run it again, and track your progress, with consulting hours in every plan to help you clean up risk as effectively as possible. [LAUNCH CHECK C-0149]
 
 Link: See the Plans
 
@@ -52,7 +52,7 @@ Link: See the Product
 
 For chief audit executives, SOX program managers, and companies preparing for an IPO.
 
-Each ruleset release names the ERP release it covers, ships with release notes, and is approved by a Certified Internal Auditor. Each run is kept with its audit trail, so you can show testers what changed between quarters. [LAUNCH CHECK]
+Each ruleset release names the ERP release it covers, ships with release notes, and is approved by a Certified Internal Auditor. Each run is kept with its audit trail, so you can show testers what changed between quarters. [LAUNCH CHECK C-0150]
 
 Link: See IPO Readiness
 

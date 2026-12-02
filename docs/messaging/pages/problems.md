@@ -31,7 +31,7 @@ labeled parts, "The problem" and "How we solve it", then one link. Row headings 
 
 **The problem:** reviewers get a list of users and role names with nothing on what the role actually does, so they approve it just to get through the list.
 
-**How we solve it:** every finding is mapped to the most granular entitlement and states what the access lets a person do, why it's a risk, and how it's ranked, so reviewers can make a real decision on each one. [LAUNCH CHECK]
+**How we solve it:** every finding is mapped to the most granular entitlement and states what the access lets a person do, why it's a risk, and how it's ranked, so reviewers can make a real decision on each one. [LAUNCH CHECK C-0093]
 
 Link: See a Finding
 
@@ -44,7 +44,7 @@ the individual entitlement (P-03b). Launch check: the finding screen.
 
 **The problem:** if you can't prove a report is complete and accurate, auditors can't rely on it, and testing starts over.
 
-**How we solve it:** every access risk report carries an audit trail of the sensitive access and SoD ruleset release it used, the data it read, and how many users, roles, and entitlements that data held, so testers can tie each report back to the ERP. [LAUNCH CHECK]
+**How we solve it:** every access risk report carries an audit trail of the sensitive access and SoD ruleset release it used, the data it read, and how many users, roles, and entitlements that data held, so testers can tie each report back to the ERP. [LAUNCH CHECK C-0094]
 
 Link: See the Report Audit Trail
 
@@ -70,7 +70,7 @@ P-10 (no date promised). True today for NetSuite.
 
 **The problem:** false positives pile up when view-only access counts toward SoD conflicts, when justified users and roles can't be excluded, when rules don't match how the ERP actually functions, and when mitigating controls that already cover a risk aren't documented anywhere.
 
-**How we solve it:** we work with your team to decide which SoD conflicts are actually in scope for your company, based on your business processes and how your ERP is set up. Then we help you map the mitigating controls you already run to the conflicts they cover, with your own control IDs, so out-of-scope and covered conflicts are filtered out as false positives, each with its reason on record. Your team works only the conflicts that matter. Our granular reporting model also lets you choose which access levels count toward SoD conflicts, so view-only access can stay out. [LAUNCH CHECK]
+**How we solve it:** we work with your team to decide which SoD conflicts are actually in scope for your company, based on your business processes and how your ERP is set up. Then we help you map the mitigating controls you already run to the conflicts they cover, with your own control IDs, so out-of-scope and covered conflicts are filtered out as false positives, each with its reason on record. Your team works only the conflicts that matter. Our granular reporting model also lets you choose which access levels count toward SoD conflicts, so view-only access can stay out. [LAUNCH CHECK C-0095]
 
 Link: See the Product
 
@@ -85,7 +85,7 @@ W-0128 (Connor, 2026-11-28). Never "fewer false positives" or a number.
 
 **The problem:** setup can take months, the sensitive access and SoD rules a team starts with often need more work before they cover every risk, and teams get little training on how to use it.
 
-**How we solve it:** Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK]
+**How we solve it:** Countersign customers get our full sensitive access and SoD ruleset for every ready system, built and kept current by our team, with every entitlement in the vendor's published sources mapped. Your team gets training guides, on-demand onboarding classes, and consulting hours to get you up and running as soon as possible. [LAUNCH CHECK C-0096]
 
 Link: See the Plans
 
@@ -98,7 +98,7 @@ plan (W-0026). Launch check: training guides and the on-demand onboarding class 
 
 **The problem:** each ERP has its own security model, so rules built for one system miss or overstate risks in the next.
 
-**How we solve it:** we research each ERP from the vendor's own published sources and map every entitlement down to its access level. If we don't cover your system yet, work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK]
+**How we solve it:** we research each ERP from the vendor's own published sources and map every entitlement down to its access level. If we don't cover your system yet, work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK C-0097]
 
 Link: See the Design Partner Terms
 
@@ -111,7 +111,7 @@ terms agreed with Jorgen. No cross-system SoD (PRD-024).
 
 **The problem:** most access control tools hand you a report and stop there. Your team is left with a long list of findings and no plan to fix them, so the same risks show up again at the next audit.
 
-**How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on keeping access clean between reviews. The software finds the risks, and we help you close them. [LAUNCH CHECK]
+**How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on keeping access clean between reviews. The software finds the risks, and we help you close them. [LAUNCH CHECK C-0098]
 
 Link: Talk to an Auditor
 

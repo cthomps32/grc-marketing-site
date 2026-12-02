@@ -58,7 +58,7 @@ P-04, P-05, true today.
 
 Question: Does a finding name the exact entitlement, or only the role?
 
-How we answer: Each rule points at the entitlements and access levels behind it. Every finding names the user, the role, the entitlement, the access level, the ranking, and the rationale. [LAUNCH CHECK]
+How we answer: Each rule points at the entitlements and access levels behind it. Every finding names the user, the role, the entitlement, the access level, the ranking, and the rationale. [LAUNCH CHECK C-0012]
 
 ```
 P-03b true today; re-check the count the day copy goes live. Finding detail repeats the Audit Trail row.
@@ -68,7 +68,7 @@ P-03b true today; re-check the count the day copy goes live. Finding detail repe
 
 Question: Will view-only access fill the report with SoD conflicts?
 
-How we answer: You choose which access levels are reported against, so view-only access can stay out of SoD conflicts. You can also use our rulesets or build your own. [LAUNCH CHECK] [LAUNCH CHECK]
+How we answer: You choose which access levels are reported against, so view-only access can stay out of SoD conflicts. You can also use our rulesets or build your own. [LAUNCH CHECK C-0013] [LAUNCH CHECK C-0014]
 
 ```
 P-32, launch check (W-0128); P-28 stays the default ruleset behavior.
@@ -102,7 +102,7 @@ P-13, P-07, P-08, P-21, true today. Say "a certified internal auditor", never "a
 
 Question: When access can't be removed, can we record the control that covers it?
 
-How we answer: Each rule carries suggested mitigating controls and fields for your own control ID and description. A covered conflict is cleared in the software with your control ID and a reason on record, then left out of the report or shown with its documentation. [LAUNCH CHECK]
+How we answer: Each rule carries suggested mitigating controls and fields for your own control ID and description. A covered conflict is cleared in the software with your control ID and a reason on record, then left out of the report or shown with its documentation. [LAUNCH CHECK C-0015]
 
 ```
 P-30, true today for the fields; clearing a covered conflict in the software is the launch check.
@@ -112,7 +112,7 @@ P-30, true today for the fields; clearing a covered conflict in the software is 
 
 Question: Can we show a tester how each report was produced?
 
-How we answer: Every report carries an audit trail: the ruleset release used, the export read, and its row counts. Every run is kept, so you can compare two runs between quarters. [LAUNCH CHECK] Whether that's enough evidence is your auditor's call, so we publish the method and release notes for them to judge.
+How we answer: Every report carries an audit trail: the ruleset release used, the export read, and its row counts. Every run is kept, so you can compare two runs between quarters. [LAUNCH CHECK C-0016] Whether that's enough evidence is your auditor's call, so we publish the method and release notes for them to judge.
 
 Link: See the Audit Trail
 
@@ -124,7 +124,7 @@ RPT-012, RPT-010, launch check. Never claims auditor acceptance (Not yet, PRD-02
 
 Question: What do you read from our ERP, and who can see it?
 
-How we answer: Data comes in by a read-only connection or an upload. We read users, roles, and entitlements, never transactions, balances, or customer records. [LAUNCH CHECK] AI tools used to write our code never see customer data, and our screenshots and demos use made-up data only.
+How we answer: Data comes in by a read-only connection or an upload. We read users, roles, and entitlements, never transactions, balances, or customer records. [LAUNCH CHECK C-0017] AI tools used to write our code never see customer data, and our screenshots and demos use made-up data only.
 
 Link: See How Your Data Gets In
 
@@ -136,7 +136,7 @@ Integrations page launch check (DB-011, SEC-013); P-26 and P-25, true today.
 
 Question: What does it cost, and what's in the price?
 
-How we answer: Our list prices are on the Pricing page, per year, set by users in scope and the ERPs you cover. Every plan includes our premium ruleset for each ERP, every new ruleset release, training and onboarding, and at least 20 hours of consulting, and add-ons are priced on the same page. [LAUNCH CHECK]
+How we answer: Our list prices are on the Pricing page, per year, set by users in scope and the ERPs you cover. Every plan includes our premium ruleset for each ERP, every new ruleset release, training and onboarding, and at least 20 hours of consulting, and add-ons are priced on the same page. [LAUNCH CHECK C-0018]
 
 Link: See Pricing
 

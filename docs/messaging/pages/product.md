@@ -19,7 +19,7 @@ Meta description: Sensitive access and SoD reporting for ERP systems: every find
 
 # Access Risk Reporting for ERP Systems
 
-Countersign runs our premium rulesets against your users, roles, and entitlements and shows each sensitive access and SoD finding. Management gets a summary of what to fix first, so every report is clear and actionable. [LAUNCH CHECK]
+Countersign runs our premium rulesets against your users, roles, and entitlements and shows each sensitive access and SoD finding. Management gets a summary of what to fix first, so every report is clear and actionable. [LAUNCH CHECK C-0099]
 
 Button: Book a Demo
 
@@ -27,7 +27,7 @@ Button: Get a Starter Pack
 
 ## Sensitive Access Reporting
 
-Lists who holds each sensitive access risk, by user and by role, and names the entitlement and access level that put them there. System administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data each have their own rules, so the key risks in every area are covered. [LAUNCH CHECK]
+Lists who holds each sensitive access risk, by user and by role, and names the entitlement and access level that put them there. System administration, development, configurations that affect controls, high-risk transactions, sensitive data, and master data each have their own rules, so the key risks in every area are covered. [LAUNCH CHECK C-0100]
 
 ```
 Rule areas match Solutions row 3 (Connor, W-0081).
@@ -57,7 +57,7 @@ and How We Map. Rationale, risk text, and mitigating controls stay off the page.
 
 ## SoD Conflict Reporting
 
-Lists each user who holds both sides of a conflict and the role or roles causing it. Each SoD risk carries a clear risk explanation and suggested controls to address it. You can tie your own control IDs to SoD risks, so a covered risk is cleared with a reason on record, removing false positives. [LAUNCH CHECK]
+Lists each user who holds both sides of a conflict and the role or roles causing it. Each SoD risk carries a clear risk explanation and suggested controls to address it. You can tie your own control IDs to SoD risks, so a covered risk is cleared with a reason on record, removing false positives. [LAUNCH CHECK C-0101]
 
 ```
 Proof: P-30 (mitigating control fields), P-31 (risk description). Launch check: clearing a covered conflict in the software. "Removing false positives" (Connor, 2026-11-27) describes what clearing does, a covered conflict no longer shows as open; it is not a measured reduction, which stays on the Not yet list. Animation caption (on the artboard, under the Second Key animation): "A made-up user receives conflicting entitlements from two different roles. Each role is fine on its own, but together they let one person record and approve their own journal entries, so the conflict fires."
@@ -65,11 +65,11 @@ Proof: P-30 (mitigating control fields), P-31 (risk description). Launch check: 
 
 ## Reports Management Can Act On
 
-A summary ranks findings by risk and groups them by owner, so a controller or CIO sees which roles to fix first. Each run is kept as evidence, so you can show auditors what changed between quarters. [LAUNCH CHECK]
+A summary ranks findings by risk and groups them by owner, so a controller or CIO sees which roles to fix first. Each run is kept as evidence, so you can show auditors what changed between quarters. [LAUNCH CHECK C-0102]
 
 ## An Audit Trail on Every Report
 
-Every risk report compares your ERP's access data to the ruleset. Its audit trail records the ruleset release used, the data read, and how many users, roles, and entitlements that data held, and each report is sealed so any change after it runs shows. Testers can tie the report back to the ERP and trust it hasn't been altered. [LAUNCH CHECK]
+Every risk report compares your ERP's access data to the ruleset. Its audit trail records the ruleset release used, the data read, and how many users, roles, and entitlements that data held, and each report is sealed so any change after it runs shows. Testers can tie the report back to the ERP and trust it hasn't been altered. [LAUNCH CHECK C-0103]
 
 ```
 RPT-012, with PRD-019 capturing the metadata (W-0070, W-0086); the seal is RPT-013 (W-0124). Formerly "run record"; renamed "audit trail" site-wide (Connor, 2026-11-27, W-0124). Never "auditors accept our evidence" (PRD-023).
@@ -77,7 +77,7 @@ RPT-012, with PRD-019 capturing the metadata (W-0070, W-0086); the seal is RPT-0
 
 ## User Access Reviews
 
-Shows reviewers who has access to what, flags sensitive access risks and SoD conflicts, and records every decision for audit readiness. [LAUNCH CHECK]
+Shows reviewers who has access to what, flags sensitive access risks and SoD conflicts, and records every decision for audit readiness. [LAUNCH CHECK C-0104]
 
 ```
 Access reviews ship after SA and SoD reporting (Q-09 C): cut this section from the launch page if they aren't built yet.
@@ -88,7 +88,7 @@ Access reviews ship after SA and SoD reporting (Q-09 C): cut this section from t
 - An access description, risk description, risk rank, and ranking rationale for every rule
 - Suggested mitigating controls, compliance mapping, and financial statement assertions
 - An updated ruleset, with release notes, each time your ERP vendor ships a new release, for as long as your contract runs
-- Training guides, on-demand onboarding classes, and consulting hours in every plan [LAUNCH CHECK]
+- Training guides, on-demand onboarding classes, and consulting hours in every plan [LAUNCH CHECK C-0105]
 
 ```
 Field names from the ruleset's Column Guide (P-31, P-30). Training: OPS-006 (W-0075). Consulting hours: W-0094 (20, 40, 60, or 100 a year by plan).
@@ -96,8 +96,8 @@ Field names from the ruleset's Column Guide (P-31, P-30). Training: OPS-006 (W-0
 
 ## How Your Data Gets In
 
-- **Connect by API:** Countersign reads users, roles, and entitlements straight from your ERP. [LAUNCH CHECK]
-- **Upload an export:** export your ERP's users, roles, and entitlements and upload the file. [LAUNCH CHECK]
+- **Connect by API:** Countersign reads users, roles, and entitlements straight from your ERP. [LAUNCH CHECK C-0065]
+- **Upload an export:** export your ERP's users, roles, and entitlements and upload the file. [LAUNCH CHECK C-0066]
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
@@ -109,7 +109,7 @@ Same two options and any-ERP line as Home (W-0074, W-0073). The API option needs
 
 ## Running a System We Don't Cover Yet?
 
-Work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK]
+Work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK C-0106]
 
 Link: See the Design Partner Terms
 

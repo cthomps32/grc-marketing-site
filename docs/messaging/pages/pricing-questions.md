@@ -66,12 +66,12 @@ Question: Which systems can we buy?
 
 Any system at the Ready stage on our ERP Systems page: NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur.
 
-For a system we're still mapping, the design partner terms on the Pricing page apply. [LAUNCH CHECK]
+For a system we're still mapping, the design partner terms on the Pricing page apply. [LAUNCH CHECK C-0086]
 
 Link: See the Design Partner Terms
 
 ```
-The [LAUNCH CHECK] sits on the Ready list (W-0084); it is tagged after the row's last paragraph here.
+The [LAUNCH CHECK C-0087] sits on the Ready list (W-0084); it is tagged after the row's last paragraph here.
 ```
 
 ## Your Data
