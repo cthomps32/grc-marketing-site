@@ -2,7 +2,7 @@
 
 **Purpose:** every skill and tool the website build uses: where it came from, the exact version, what it can do, and what we changed. This is the site's part of the agent and tool registry (DEV-020). Fold it into the main registry once the repo exists.
 
-**Last updated:** 2026-12-02 (Claude Code plugins logged, W-0176; Phase 4 builds on Connor's PC, W-0152; the site's packages are listed in `docs/site-stack.md` section 11)
+**Last updated:** 2026-12-02 (repo hooks, page-critic, and /port-page, W-0179; Claude Code plugins logged, W-0176; Phase 4 builds on Connor's PC, W-0152; the site's packages are listed in `docs/site-stack.md` section 11)
 
 ## Rules
 
@@ -35,6 +35,20 @@ Read from `~/.claude/plugins/installed_plugins.json` on Connor's PC, 2026-12-02.
 - **Third-party:** `claude-notifications-go` is **not** from Anthropic's official marketplace. It comes from its own marketplace (author 777genius, GPL-3.0) and sends desktop notifications. It reads no repo content we rely on; treat its output as untrusted like any tool (rule 2).
 - `claude-plugins-official` is Anthropic's marketplace (github.com/anthropics/claude-plugins-official).
 - Rule 3 applies: adding, removing, or updating a plugin needs Connor's OK and a W- entry.
+
+## Repo Automations (W-0179)
+
+Built in this repo from the claude-code-setup proposals Connor approved on 2026-12-02. They're ours, so rule 1's pinning doesn't apply; changes still need Connor's OK (rule 3).
+
+| Automation | Where | What it does |
+|---|---|---|
+| Edit guard hook | `.claude/hooks/guard-edits.mjs`, PreToolUse in `.claude/settings.json` | Blocks an edit that adds an em dash, hand-edits `package-lock.json`, touches a `.env` file (not `.env.example`), or reaches the other repos or OneDrive. Paths are normalized for Windows. Shell writes aren't seen; commitlint and review still apply |
+| Format-on-edit hook | `.claude/hooks/format-on-edit.mjs`, PostToolUse | Runs Prettier, then ESLint, on each edited file in `app/`, `tests/`, or `scripts/`; lint errors go back to Claude |
+| `page-critic` subagent | `.claude/agents/page-critic.md` | Fresh-context, read-only review of a git range against the project rules (standards 10, step 8). Gets no author summary |
+| `/port-page` skill | `.claude/skills/port-page/SKILL.md` | Content-pipeline section 4 as one user-invoked command |
+| No em dashes in commits | `commitlint.config.js` | Inline `no-em-dash` rule on every commit message |
+| context7 | plugin, signed in 2026-12-02 | Current library docs; it has no React Router 8.5.3 index, so it serves the latest docs |
+| CI (GitHub Actions) | not built yet | Runs the site-stack section 9 tiers on every push. Waits on Daniel and Connor's CI decision (site-stack 11.4) |
 
 ## Installed
 
