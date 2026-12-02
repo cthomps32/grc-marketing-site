@@ -3,12 +3,16 @@
 // .env file, or reaches into the other project repos or OneDrive (CLAUDE.md scope).
 // Exit 2 blocks the edit and shows the reason to Claude. Edits made through the
 // shell aren't seen here; commitlint and review still apply.
-import { basename } from "node:path";
+import { basename, resolve } from "node:path";
 
 const input = JSON.parse(await new Response(process.stdin).text());
 const toolInput = input.tool_input ?? {};
-const filePath = String(toolInput.file_path ?? toolInput.notebook_path ?? "");
-const name = basename(filePath);
+// Windows ignores case, trailing dots and spaces, and ":stream" suffixes, so
+// compare a normalized path: ".ENV." must count as ".env".
+const filePath = resolve(String(toolInput.file_path ?? toolInput.notebook_path ?? "")).toLowerCase();
+const name = basename(filePath)
+  .replace(/:.*$/, "")
+  .replace(/[. ]+$/, "");
 const added = [
   toolInput.content,
   toolInput.new_string,
