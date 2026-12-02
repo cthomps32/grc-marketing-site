@@ -245,14 +245,14 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 - Markdown tools run in loaders at build only and never ship (section 5).
 - Nav links use `prefetch="intent"`, so the next page's code loads on hover or focus, within the budget.
 
-**Budget** (per page, on a production build; fails the check if over):
+**Budget** (per page, on a production build; fails the check if over, except main JavaScript, which warns; W-0178):
 
 | Measure | Budget | How it's measured |
 |---|---|---|
 | LCP (Largest Contentful Paint) | 2.5 seconds or less | Lighthouse mobile preset (mid-range phone, slow 4G), and desktop |
 | INP (Interaction to Next Paint) | 200 ms or less | Lighthouse timespan on menus and forms, then field data once analytics or the host's speed panel exists |
 | CLS (Cumulative Layout Shift) | 0.1 or less | Lighthouse; graphic boxes and images have fixed sizes |
-| Main JavaScript (gzipped) | 150 KB or less, graphics excluded | Build output per route |
+| Main JavaScript (gzipped) | 150 KB target, graphics excluded. **A warning, not a fail (W-0178):** going over is allowed when a page needs it, with a one-line reason in the commit body. The speed results (LCP, INP, CLS, Lighthouse) stay hard limits | Build output per route |
 | Each graphic chunk (gzipped) | 40 KB or less | Build output |
 | CSS (gzipped) | 30 KB or less | Build output |
 | Fonts | the two variable files only, preloaded (section 8) | Network panel |
