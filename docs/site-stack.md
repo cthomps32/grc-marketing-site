@@ -29,7 +29,7 @@
 - **Framework:** React Router 8 in framework mode with TypeScript (W-0003), built with Vite 8.
 - **Now (no server):** `react-router.config.ts` sets `ssr: false` and pre-renders every route to static HTML from one route list (`app/routes.ts`). Every page is real HTML on first load, which is what SEO and the no-JavaScript reader need.
 - **Later (forms, item 3):** forms need a server function. React Router can keep pre-rendered pages and add a runtime for actions (an API-only server mode is available in 8.x, still marked unstable). To keep that switch small, form code talks to one adapter module (`app/forms/submit.ts`) with a local mock until the back end exists. Nothing else changes when the runtime arrives.
-- **Hydration:** React Router hydrates the whole page; there are no partial islands. So the heavy parts stay out of the first load: each canvas graphic is a lazy import that loads after first paint, and only above 900px wide (`docs/mobile.md` hides graphics on phones). Budget numbers come with gap review item 5.
+- **Hydration:** React Router hydrates the whole page; there are no partial islands. So the heavy parts stay out of the first load: each canvas graphic is a lazy import that loads after first paint, and only above 900px wide (`docs/mobile.md` hides graphics on phones). Budget numbers: section 12.
 - **404:** a pre-rendered `404.html`, served with a real 404 status by host config (section 10).
 - **Graphics:** plain 2D canvas with a hand-written 3D projection, no library (`docs/home-hero.md`). No 3D dependency is needed. Three.js stays optional, only if real lighting is ever wanted.
 
@@ -114,7 +114,7 @@ tests/               Playwright and axe page checks; unit tests sit beside the f
 
 ## 8. Template Rules From the First Commit
 
-These go in `root.tsx` and the shared components in the scaffold, so no page can miss them. More come with gap review item 5.
+These go in `root.tsx` and the shared components in the scaffold, so no page can miss them. Completed with gap review item 5 (W-0170).
 
 - `<html lang="en">`, one `<main id="main">` per page, and header, nav, and footer landmarks.
 - A skip link ("Skip to Main Content") as the first focusable item, visible on focus.
@@ -125,6 +125,15 @@ These go in `root.tsx` and the shared components in the scaffold, so no page can
 - Every route sets its title (`Page | Countersign`) and meta description from its copy file.
 - Fonts: the two Fontsource variable files only, preloaded, `font-display: swap` (at most four files, WEB-014).
 
+- **Route changes:** after a client-side navigation, focus moves to the new page's h1 (made focusable with `tabindex="-1"`) and the title updates, so screen readers hear the new page (React Router doesn't do this by default).
+- **Hover menus (WCAG 1.4.13):** desktop menus open on click, Enter, or Space as disclosure buttons; if a menu also opens on hover, it opens on focus too, stays open while the pointer moves onto it, closes on Escape (focus back to its button), and never covers the focused item.
+- **Target size (2.5.8):** buttons, menu items, form controls, and checkboxes are at least 24 by 24 px (the canvas uses 44 to 48 px; keep it). Inline text links follow the inline exception.
+- **Consistent help (3.2.6):** Book a Demo in the header and Contact in the footer sit in the same place on every page, from `root.tsx`.
+- **Forms:** the error summary takes focus on a failed submit and links to each field; status messages (sending, server error, upload progress) go in one polite live region per form (`role="status"`); no field is asked twice (3.3.7).
+- **Self-Check quiz (W-0170):** each question is a native radio group in a `<fieldset>` with its question as the `<legend>`, styled to match the canvas cards; nothing is scored until See My Result, which moves focus to the result heading, so the score is read once. No live score while answering.
+- **Images:** meaningful images carry alt text from the copy file; decorative ones `alt=""`; canvas graphics `aria-hidden="true"` (`docs/graphics.md`).
+- **Test protocol:** every page passes `docs/a11y-protocol.md` before it's marked done (W-0167).
+
 ## 9. Testing and Checks
 
 | When | What runs |
@@ -133,7 +142,7 @@ These go in `root.tsx` and the shared components in the scaffold, so no page can
 | Before a commit you'll build on | Unit tests for the changed area, plus the Playwright and axe check for changed pages |
 | Before a merge to main or a release | Everything: full unit run, every page's Playwright and axe check, the consent test (5.13), and a production build (which fails on leftover tags) |
 
-Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow the protocol from gap review item 5.
+Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow `docs/a11y-protocol.md` (W-0167).
 
 ## 10. Security Headers and CSP Plan
 
@@ -225,3 +234,51 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | Google Fonts, any CDN script | Self-hosted only (WEB-014) |
 | `gray-matter` or other front matter parsers | Copy files keep their notes in fenced blocks, not front matter |
 | Astro | Dropped for React Router (W-0003) |
+
+## 12. Performance Budget and Hydration (W-0168)
+
+**Hydration:** full hydration, React Router's normal mode (Connor, 2026-12-01). Pages are pre-rendered HTML, then React takes over the whole page. To keep that light:
+
+- No client libraries beyond React, React Router, and the Lucide icons each page imports by name.
+- Route code is split per page by default; each graphic is its own lazy chunk, loaded after first paint and only above 900px (`docs/graphics.md`), so phones never download it.
+- Markdown tools run in loaders at build only and never ship (section 5).
+- Nav links use `prefetch="intent"`, so the next page's code loads on hover or focus, within the budget.
+
+**Budget** (per page, on a production build; fails the check if over):
+
+| Measure | Budget | How it's measured |
+|---|---|---|
+| LCP (Largest Contentful Paint) | 2.5 seconds or less | Lighthouse mobile preset (mid-range phone, slow 4G), and desktop |
+| INP (Interaction to Next Paint) | 200 ms or less | Lighthouse timespan on menus and forms, then field data once analytics or the host's speed panel exists |
+| CLS (Cumulative Layout Shift) | 0.1 or less | Lighthouse; graphic boxes and images have fixed sizes |
+| Main JavaScript (gzipped) | 150 KB or less, graphics excluded | Build output per route |
+| Each graphic chunk (gzipped) | 40 KB or less | Build output |
+| CSS (gzipped) | 30 KB or less | Build output |
+| Fonts | the two variable files only, preloaded (section 8) | Network panel |
+| Images | AVIF or WebP, `width` and `height` set, lazy below the fold; team photos 40 KB or less each at 2x (today 160 to 210 KB PNGs) | Build output |
+| Total transfer, first load | 500 KB or less, graphics excluded | Lighthouse |
+| Lighthouse scores | Performance 90 or more on mobile; Accessibility, Best Practices, and SEO 100 | Lighthouse |
+
+- `docs/ux-principles.md` line 45 ("under 0.4 seconds") becomes: any click or key press shows a visible response within 200 ms (the INP budget); line 18's Phase 5 deferral is replaced by this section.
+- **Checked:** by hand with Lighthouse before each merge to main until CI exists; then `@lhci/cli` runs the budget in CI (section 11.4, needs Connor's approval). Image conversion uses `sharp` at build (section 11.4, needs approval).
+
+## 13. SEO Build Rules (W-0169)
+
+- **No trailing slash** (Connor, 2026-12-01): every route and internal link is `/pricing`, as in `docs/messaging/sitemap.md`. Host config sends `/pricing/` to `/pricing` with a 301 (section 10). A Vitest check fails on any internal link ending in `/` (except the home page `/`).
+- **One canonical domain variable:** `SITE_URL` in `app/config/site.ts`, a placeholder (`https://example.invalid`) until the domain is picked (legal call 2). Every indexable page gets an absolute `<link rel="canonical">` and `og:url` built from it. A production build fails while `SITE_URL` is the placeholder.
+- **sitemap.xml, generated:** `scripts/sitemap.ts` builds it from `app/routes.ts` at build time, leaving out every `noindex` route (thank you pages, the upload page, the 404). `lastmod` is the date of the last commit to that page's copy file. No hand-kept sitemap (WEB-018).
+- **robots.txt, generated:** production allows everything and lists the sitemap URL. Any preview or non-production build writes `Disallow: /`, and host config adds `X-Robots-Tag: noindex` there, so previews never get indexed (WEB-019).
+- **Meta:** every indexable page has a unique title (`Page | Countersign`) and a meta description from its copy file. A production build fails if an indexable page has none, and warns above 160 characters. The 20 article pages still need theirs (Jorgen).
+- **Structured data (JSON-LD):** Organization on the home page (name, URL, and later logo and LinkedIn page, once WEB-004 and WEB-005 land); Article on each article page (headline, description, date published and updated, author, publisher). Built by one helper (`app/components/JsonLd.tsx`) from our own build-time data only, with `<` escaped. Rendering JSON inside a `<script type="application/ld+json">` needs raw text in React, which is the one narrow exception to standards 3.6 `[CONFIRM Connor: allow this exception, or skip structured data at launch]`. Data blocks don't run as script, so the CSP needs no change.
+- **Real 404 status:** the pre-rendered `404.html` (the NotFound artboard) is served with HTTP status 404 for any unknown path, by host config (section 10). A Playwright test against the preview server checks the status code, not just the page text.
+- **Other:** `<html lang="en">`; no `hreflang` (English only); Open Graph title, description, and a default share image once WEB-004 lands.
+
+## 14. Tagged PDFs (W-0169)
+
+The eight PDFs (four access guides, four datasheets) are untagged today, so screen readers can't move through them by heading or table.
+
+- **Change:** `docs/messaging/_tools/` `build_guides.py` (line 179) and `build_datasheet.py` (line 22) call Playwright's `page.pdf()`; add `tagged=True` and `outline=True`. Chromium then writes the structure tree from the HTML.
+- **The HTML has to earn the tags:** `<html lang="en">`, a `<title>` matching the PDF's title, one h1 and ordered headings, real `<table>` header cells (`<th scope>`), alt text on every meaningful image and empty alt on decorative ones, and a reading order that follows the source order.
+- **Check:** veraPDF with the PDF/UA-1 profile on every rebuilt PDF, plus PAC (the free Windows PDF checker) once on Connor's PC before launch. Fix what's in our control; log anything Chromium's tagging can't reach as a known gap in the accessibility statement.
+- **Also on every PDF:** the trademark and copyright footer (L-028).
+- **When:** a small builder change in its own commit (Claude), then a rebuild and check of all eight; it can run any time before launch and doesn't block Phase 4.
