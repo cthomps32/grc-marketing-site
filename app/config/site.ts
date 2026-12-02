@@ -12,6 +12,37 @@ export const PLACEHOLDER_SITE_URL = "https://example.invalid";
 export const SITE_URL: string = PLACEHOLDER_SITE_URL;
 
 /**
+ * Business details shown in the footer. Each stays a [bracketed] placeholder until it's decided
+ * (WEB-002, WEB-017); a production build refuses to ship one (ban 27, Connor 2026-12-02).
+ */
+export const BUSINESS_INFO = {
+  legalEntity: "[Legal entity]",
+  mailingAddress: "[Mailing address]",
+} as const;
+
+/**
+ * Stops a production build that would ship placeholder business details (ban 27).
+ *
+ * Preconditions: none. Postconditions: returns only when the build is not a production build, or
+ * when no value is a [bracketed] placeholder; otherwise throws naming each one left.
+ */
+export function assertBusinessInfoReady(
+  info: Readonly<Record<string, string>>,
+  isProductionBuild: boolean,
+): void {
+  if (!isProductionBuild) return;
+  const placeholders = Object.entries(info)
+    .filter(([, value]) => /^\[.*\]$/.test(value.trim()))
+    .map(([key]) => key);
+  if (placeholders.length > 0) {
+    throw new Error(
+      `BUSINESS_INFO in app/config/site.ts still has placeholders: ${placeholders.join(", ")}. ` +
+        "Fill them in before a production build (ban 27), or run npm run build:preview.",
+    );
+  }
+}
+
+/**
  * Stops a production build that would ship the wrong canonical domain.
  *
  * Preconditions: none. Postconditions: returns only when the build is not a

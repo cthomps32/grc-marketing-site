@@ -1,6 +1,31 @@
 import { describe, expect, it } from "vitest";
 
-import { assertSiteUrlReady, PLACEHOLDER_SITE_URL } from "./site";
+import {
+  assertBusinessInfoReady,
+  assertSiteUrlReady,
+  BUSINESS_INFO,
+  PLACEHOLDER_SITE_URL,
+} from "./site";
+
+describe("assertBusinessInfoReady", () => {
+  it("lets a preview build show the placeholders", () => {
+    expect(() => {
+      assertBusinessInfoReady(BUSINESS_INFO, false);
+    }).not.toThrow();
+  });
+
+  it("fails a production build and names each placeholder left", () => {
+    expect(() => {
+      assertBusinessInfoReady({ legalEntity: "Countersign LLC", mailingAddress: "[TBD]" }, true);
+    }).toThrow(/placeholders: mailingAddress\./);
+  });
+
+  it("passes a production build once every value is real", () => {
+    expect(() => {
+      assertBusinessInfoReady({ legalEntity: "Countersign LLC", mailingAddress: "PO Box 1" }, true);
+    }).not.toThrow();
+  });
+});
 
 describe("assertSiteUrlReady", () => {
   it("lets a preview build use the placeholder", () => {
