@@ -2,7 +2,7 @@
 
 **Purpose:** the rulebook for the coded site, written before any code so the first commit starts right. It covers where the build runs, the toolchain, how pages render, styling, how copy gets in, folder layout, which coding standards apply, the template rules every page gets from day one, the security header plan, and every dependency the site will have, now and later. Gap review item 1 (`docs/pre-build-gap-review.md`).
 
-**Status:** draft, 2026-12-01 (W-0154 to W-0156). Decided: npm, Tailwind v4 built from the tokens, markdown parsed at build, and ESLint, Prettier, and Vitest (Connor, 2026-12-01). **The dependency list in section 11 waits on Connor's approval** (`CLAUDE.md`: every new dependency needs his OK). The security header plan (section 10) waits on Daniel, with Connor's help (W-0153).
+**Status:** draft, 2026-12-01 (W-0154 to W-0156). Decided: npm, Tailwind v4 built from the tokens, markdown parsed at build, and ESLint, Prettier, and Vitest (Connor, 2026-12-01). **Dependency list approved** (Connor, 2026-12-01, W-0171): every "Now" row in section 11, plus `zod`, `sharp`, and `@lhci/cli` from 11.4. The security header plan (section 10) waits on Daniel, with Connor's help (W-0153).
 
 **Versions:** majors below were current on 2026-12-01. Exact versions are fixed by `package-lock.json` at scaffold time (`npm view <package> version` first). Upgrading a major later needs a W- decision.
 
@@ -210,7 +210,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 
 | Slot | Likely options | Why | Who decides | Blocked by |
 |---|---|---|---|---|
-| Form schema validation | `zod` (MIT) | One schema shared by the form and the server check (W-0007) | Claude proposes, Connor approves | Gap review item 3 (or item 2, if copy data needs a schema first) |
+| Form schema validation | `zod` (MIT) | One schema shared by the form and the server check (W-0007, `docs/forms.md`) | Approved (W-0171): install with the forms step | None |
 | Host adapter for the form runtime | the host's React Router adapter | Runs form actions as server functions | Daniel, with Connor | Item 3, host choice (W-0153) |
 | Rate limit store | a host key-value store or a small Redis service | Rate limits on serverless (W-0007) | Daniel, with Connor | Item 3 |
 | Email sending | Resend or Postmark SDK | Form notifications, upload link and confirmation emails | Connor | Legal call 10 |
@@ -218,8 +218,8 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | CRM | to be chosen | Where leads live | Connor, with Jorgen | Legal call 10 |
 | Calendar booking | to be chosen (link out, not an embed, if possible) | The two Book a Time links | Connor, with Jorgen | Legal call 10 |
 | Analytics | self-hosted Plausible or Umami script, or none | WEB-026, after consent rules (standards 5.13) | Connor | Legal call 7 |
-| Image conversion | `sharp` (Apache 2.0), dev only | Team photos and assets to AVIF or WebP | Claude proposes, Connor approves | Item 5 budget |
-| Performance checks in CI | `@lhci/cli` (Apache 2.0) | Lighthouse budget checks | Claude proposes, Connor approves | Item 5 budget, CI setup |
+| Image conversion | `sharp` (Apache 2.0), dev only | Team photos and assets to AVIF or WebP | Approved (W-0171): install with the first image step | None |
+| Performance checks in CI | `@lhci/cli` (Apache 2.0) | Lighthouse budget checks (section 12) | Approved (W-0171) | CI setup |
 | Uptime and form health monitoring | a monitoring service | Alerts if the site or a form stops working | Daniel, with Connor | Hosting, launch runbook |
 | CI | GitHub Actions (no package) | Runs the checks in section 9 on every push | Daniel, with Connor | Hosting decision |
 

@@ -201,6 +201,7 @@ Newest at the bottom. Each one names the checklist item it settles or feeds.
 | W-0168 | **Full hydration with a tight performance budget** (Connor, 2026-12-01; gap review item 5). LCP 2.5 s, INP 200 ms, CLS 0.1, main JS 150 KB gzipped (graphics separate, 40 KB each), CSS 30 KB, first load 500 KB, Lighthouse mobile 90 and 100 on the rest; images AVIF or WebP. `docs/site-stack.md` section 12. | WEB-012, WEB-014 | 2026-12-01 |
 | W-0169 | **SEO build rules and tagged PDFs** (Connor, 2026-12-01; gap review item 5). No trailing slash (301 from the slash form); `SITE_URL` placeholder that fails a production build; generated sitemap.xml and robots.txt (previews noindex); meta checks; Organization and Article JSON-LD pending Connor's OK on a narrow standards 3.6 exception; real 404 status. PDF builders get `tagged=True`, checked with veraPDF and PAC (`site-stack.md` sections 13 and 14). | WEB-013, WEB-018, WEB-019 | 2026-12-01 |
 | W-0170 | **Scaffold template rules completed** (Connor, 2026-12-01; gap review item 5): focus moves to the h1 on route change, 1.4.13 menu behavior, 24px targets, consistent help, form live regions, and the Self-Check as native radio groups scored once on See My Result (no live score). `docs/site-stack.md` section 8. | WEB-014 | 2026-12-01 |
+| W-0171 | **Dependency list approved** (Connor, 2026-12-01): every "Now" row in `docs/site-stack.md` section 11 (11.1 to 11.3) is cleared to install at the scaffold, plus `zod` (with the forms step), `sharp` (with the first image step), and `@lhci/cli` (when CI exists). Exact versions and licenses are rechecked with `npm view` before install. Other 11.4 slots still need their own decisions. | WEB-001 | 2026-12-01 |
 
 ## Checklist items
 
@@ -236,10 +237,10 @@ Status here is the site's view; the checklist stays the source of truth. Update 
 
 ## Waiting on Connor
 
-- **Site stack (W-0156):** approve the dependency list in `docs/site-stack.md` section 11 (nothing installs until then), and take section 10 (security headers and CSP) to Daniel.
+- **Site stack (W-0156):** ~~approve the dependency list~~ done (W-0171); take section 10 (security headers and CSP) to Daniel.
 - **SEO (W-0169):** allow the JSON-LD exception to standards 3.6, or skip structured data at launch. Jorgen writes the 20 missing article meta descriptions.
 - **Graphics (W-0166):** approve the accessibility statement line naming WCAG 2.2.2 as a known gap on the graphic pages (`pages/accessibility.md`, with counsel), or add a pause control later.
-- **Forms (W-0164):** confirm routing per form (`docs/forms.md` section 1), approve zod, and take the runtime, database, and scheduler slots to Daniel.
+- **Forms (W-0164):** confirm routing per form (`docs/forms.md` section 1), and take the runtime, database, and scheduler slots to Daniel.
 - **Pre-launch legal calls (W-0149):** the twelve calls in `docs/legal-review.md` section 1a (name, entity, Daniel, prices, design partner and partner terms, WEB-026, renewal clause, E&O, vendors, EU and UK, counsel review). Each blocks launch.
 
 1. **Review the canvas** (link in W-0033): this session changed the Starter Pack, three thank you, Resources, Product, How We Map, ERP Systems, Pricing, Demo, and nav artboards (W-0082 to W-0085), on top of the Home review and the Design System. Leave comments on the canvas or tell Claude what to change. Approval closes Phase 3's mockup step (PLAN section 8).
@@ -287,7 +288,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 
 ## Next steps
 
-**Gap review item 3 closed as design (W-0161 to W-0164, 2026-12-01).** `docs/forms.md`, the upload page copy, and the confirmation emails are written; host and vendor slots stay open. Item 4 done too (W-0165, W-0166, `docs/graphics.md`). Item 5 done too (W-0167 to W-0170). Gap review items 3 to 5 closed as design; open slots are in Waiting on Connor. Next: Connor approves the dependency list (W-0156), then Phase 4.
+**Gap review item 3 closed as design (W-0161 to W-0164, 2026-12-01).** `docs/forms.md`, the upload page copy, and the confirmation emails are written; host and vendor slots stay open. Item 4 done too (W-0165, W-0166, `docs/graphics.md`). Item 5 done too (W-0167 to W-0170). Gap review items 3 to 5 closed as design; open slots are in Waiting on Connor. Dependencies approved (W-0171). Next: Phase 4, starting with the scaffold commit (Node 26 on the PC first, `docs/site-stack.md` section 1).
 
 **Gap review item 1 drafted (W-0154 to W-0156, 2026-12-01).** `docs/site-stack.md` is written; it waits on Connor's dependency approval and Daniel's header review. Item 2 done too (W-0157 to W-0159): `docs/content-pipeline.md`, the L-010 sweep on canvas and builder, and the token audit. Next, in a new chat: gap review items 3 to 5 (forms design note, graphics and motion rule, accessibility and performance baseline).
 
