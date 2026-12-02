@@ -2,7 +2,7 @@
 
 **Purpose:** every skill and tool the website build uses: where it came from, the exact version, what it can do, and what we changed. This is the site's part of the agent and tool registry (DEV-020). Fold it into the main registry once the repo exists.
 
-**Last updated:** 2026-12-01 (Phase 4 builds on Connor's PC, W-0152; the site's packages are listed in `docs/site-stack.md` section 11)
+**Last updated:** 2026-12-02 (Claude Code plugins logged, W-0176; Phase 4 builds on Connor's PC, W-0152; the site's packages are listed in `docs/site-stack.md` section 11)
 
 ## Rules
 
@@ -13,6 +13,28 @@
 ## Where Phase 4 Runs (W-0152)
 
 The coded site is built in Claude Code on Connor's Windows PC, in the repo folder: installs, dev server, builds, unit tests, and Playwright checks all run there. The device workspace is no longer used for builds (its disk is full and it keeps no global installs). Node version, package manager, and every npm package the site uses are in `docs/site-stack.md`; this file covers the skills and agent tools.
+
+## Claude Code Plugins (W-0176)
+
+Read from `~/.claude/plugins/installed_plugins.json` on Connor's PC, 2026-12-02. All are installed at **user scope** (every repo on the PC). `pyright-lsp` is turned off for this repo only, in the repo's `.claude/settings.json` (`enabledPlugins`); the site has no Python that ships.
+
+| Plugin | Marketplace | Version | Commit | State in this repo |
+|---|---|---|---|---|
+| `claude-code-setup` | claude-plugins-official | 1.0.0 | `0fbfda5` | On |
+| `claude-security` | claude-plugins-official | 0.13.1 | `0fbfda5` | On |
+| `code-review` | claude-plugins-official | 1.0.1 | `0fbfda5` | On |
+| `code-simplifier` | claude-plugins-official | 1.0.0 | `0fbfda5` | On |
+| `commit-commands` | claude-plugins-official | 1.0.1 | `0fbfda5` | On |
+| `context7` | claude-plugins-official | `9555ab2ea7f8` | `9555ab2` | On (its MCP server needs sign-in via `/mcp` before use) |
+| `pr-review-toolkit` | claude-plugins-official | 1.0.1 | `0fbfda5` | On |
+| `security-guidance` | claude-plugins-official | 2.0.21 | `0fbfda5` | On |
+| `typescript-lsp` | claude-plugins-official | 1.0.0 | `0fbfda5` | On |
+| `pyright-lsp` | claude-plugins-official | 1.0.0 | `0fbfda5` | **Off for this repo** |
+| `claude-notifications-go` | claude-notifications-go (github.com/777genius/agent-notifications) | 1.45.16 | `ed281d7` | On |
+
+- **Third-party:** `claude-notifications-go` is **not** from Anthropic's official marketplace. It comes from its own marketplace (author 777genius, GPL-3.0) and sends desktop notifications. It reads no repo content we rely on; treat its output as untrusted like any tool (rule 2).
+- `claude-plugins-official` is Anthropic's marketplace (github.com/anthropics/claude-plugins-official).
+- Rule 3 applies: adding, removing, or updating a plugin needs Connor's OK and a W- entry.
 
 ## Installed
 
