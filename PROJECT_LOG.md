@@ -292,7 +292,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 - **Builds:** WEB-027 (auditor proof pack), WEB-022 (Sample Access Risk Report per ERP, Sample UAR Report, UAR Readiness Checklist), WEB-024 (free check export guides), WEB-025 (Training and Docs articles, including What Does a Finding Tell Us), WEB-021 (Talk to an Auditor call script).
 - **Decisions:** WEB-026 analytics (Plausible, Umami, or none); design partner year two 20% with Jorgen; ~~a new owner for hosting and cloud calls~~ settled: Daniel makes them with Connor's help (W-0153) (the root `CLAUDE.md` and main `PROJECT_LOG.md` still list Daniel as co-owner: update them in a main-project session).
 - **Facts to supply:** main phone line, sales@ sender names, team titles and photos, Jorgen's background (and whether Daniel stays on Who We Are as a consultant), a read of "Why we started", final prices, company name and trademark, domain, and legal entity.
-- **Launch gate:** about 200 [LAUNCH CHECK] tags, each proven or cut before launch (`launch-sweep.md`).
+- **Launch gate:** 196 numbered claims, each proven or cut before launch (`docs/messaging/claims.md`, W-0180).
 - **Housekeeping:** commit the Commits owed list in small batches once the repo exists; delete `_tools/page-builder/_to_delete/`; ~~3D graphics stay paused~~ every graphic ships (W-0165).
 
 ## Next steps
@@ -300,7 +300,7 @@ Connor will come back to these. Nothing here blocks the canvas.
 **Phase 4 scaffold done (W-0172 to W-0177, 2026-12-02).** Every check passes: format, lint, types, 4 unit tests, 4 page checks on `/`; the preview build pre-renders `/`; the production build fails on the `SITE_URL` placeholder by design. Main JS is about 116 KB gzipped before any page code (React and React Router); the 150 KB target is now a warning (W-0178). CSS 3.6 KB. **Next, in order:**
 
 1. ~~**Connor:** answer the claude-code-setup proposals~~ Done: all six (W-0179).
-2. **Number the claim tags** and write `docs/messaging/claims.md` (content-pipeline section 3), before the first page is ported. Approach decided (W-0180); next action: build the `number` mode, run it once, show Connor the register, then commit the script and the result separately.
+2. ~~**Number the claim tags**~~ Done (W-0180, 2026-12-02): 196 claims, each tag now `[LAUNCH CHECK C-0001]` and so on; `docs/messaging/claims.md` lists each with its proof needed (151 pre-filled as rough guesses, 45 to fill in), status open, Connor to close. Only exact wording shares an ID (3 shared); merge rows by hand if wanted. 14 legend lines skipped. New claims get the next free ID by hand; `launch-sweep.md` flags any tag without one.
 3. **Port the full nav and footer** from the canvas (W-0173), with the phone menu (`docs/mobile.md`) and the 1.4.13 menu rules (site-stack 8).
 4. **Content loaders:** the markdown pipeline and tag filter (site-stack 5), and `app/content/systems.ts` (W-0159).
 5. **Pages,** each by content-pipeline section 4, Home's hero via the shared `Graphic.tsx` wrapper (`docs/graphics.md`).
