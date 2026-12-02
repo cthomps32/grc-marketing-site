@@ -1,0 +1,10 @@
+# Format only the site code and its config; docs, mockups, and tools keep their own style
+/*
+!/app
+!/tests
+!/scripts
+!/*.ts
+!/*.js
+!/*.json
+!/.prettierrc.json
+package-lock.json

@@ -1,54 +1,55 @@
 /*
  * Design tokens: a word-for-word copy of docs/design-tokens.md (W-0032,
- * W-0158). The token doc is the source of truth; change it first, then here.
+ * W-0158), with hex codes lowercased by Prettier. The token doc is the source
+ * of truth; change it first, then here.
  * Spacing is named by its pixel value (--space-24 is 24px), replacing the
  * doc's --s-1 to --s-10 index names.
  */
 :root {
   /* light (paper) sections */
-  --p-bg: #FBF1EE; /* paper */
-  --p-surface: #F3E3DF; /* cards and table stripes on paper */
-  --p-ink: #1A0820; /* night: body text */
+  --p-bg: #fbf1ee; /* paper */
+  --p-surface: #f3e3df; /* cards and table stripes on paper */
+  --p-ink: #1a0820; /* night: body text */
   --p-heading: #541740; /* plum: headings */
-  --p-muted: #6B4A5C; /* secondary text: 6.9:1 on paper, 6.1:1 on surface */
-  --p-action: #A63B5B; /* raspberry: Book a Demo only */
-  --p-action-ink: #FFFFFF;
+  --p-muted: #6b4a5c; /* secondary text: 6.9:1 on paper, 6.1:1 on surface */
+  --p-action: #a63b5b; /* raspberry: Book a Demo only */
+  --p-action-ink: #ffffff;
   --p-link: #541740; /* links are plum and underlined */
-  --p-error: #A8312F; /* red dark: error text */
+  --p-error: #a8312f; /* red dark: error text */
   /* dark (night) sections: hero and close (W-0031) */
-  --p-inv-bg: #1A0820;
-  --p-inv-surface: #2B1033;
-  --p-inv-ink: #FBF1EE;
-  --p-inv-muted: #C4ABBB; /* 9.0:1 on night */
-  --p-inv-accent: #B98047; /* ochre rule lines and labels */
-  --p-inv-action: #A63B5B;
-  --p-inv-action-ink: #FFFFFF;
+  --p-inv-bg: #1a0820;
+  --p-inv-surface: #2b1033;
+  --p-inv-ink: #fbf1ee;
+  --p-inv-muted: #c4abbb; /* 9.0:1 on night */
+  --p-inv-accent: #b98047; /* ochre rule lines and labels */
+  --p-inv-action: #a63b5b;
+  --p-inv-action-ink: #ffffff;
   /* added from the canvas audit (W-0158) */
-  --p-card: #FFFFFF; /* cards and form fields on paper; white text on raspberry */
-  --p-ink-soft: #3D2433; /* body text on legal pages: 12.6:1 on paper */
-  --p-border: #D9C2BF; /* row and table dividers on paper (decorative, 1.5:1) */
-  --p-border-soft: #EADAD6; /* table cell dividers */
-  --p-border-card: #E3CDCA; /* light card borders */
-  --p-field-border: #6B4A5C; /* input borders: 7.6:1 on white, meets 1.4.11 */
-  --p-hover: #F7E8E4; /* hover fill on paper (tabs, rows) */
-  --p-action-hover: #8E2F4D; /* raspberry hover: white text 7.9:1 */
-  --p-inv-border: #4A2550; /* dividers on night (decorative) */
-  --p-inv-hover: #3A1645; /* menu item hover on night: paper text 13.7:1 */
-  --p-inv-accent-soft: #E8C9A6; /* selected tab number on night: 12.1:1 */
+  --p-card: #ffffff; /* cards and form fields on paper; white text on raspberry */
+  --p-ink-soft: #3d2433; /* body text on legal pages: 12.6:1 on paper */
+  --p-border: #d9c2bf; /* row and table dividers on paper (decorative, 1.5:1) */
+  --p-border-soft: #eadad6; /* table cell dividers */
+  --p-border-card: #e3cdca; /* light card borders */
+  --p-field-border: #6b4a5c; /* input borders: 7.6:1 on white, meets 1.4.11 */
+  --p-hover: #f7e8e4; /* hover fill on paper (tabs, rows) */
+  --p-action-hover: #8e2f4d; /* raspberry hover: white text 7.9:1 */
+  --p-inv-border: #4a2550; /* dividers on night (decorative) */
+  --p-inv-hover: #3a1645; /* menu item hover on night: paper text 13.7:1 */
+  --p-inv-accent-soft: #e8c9a6; /* selected tab number on night: 12.1:1 */
   --shadow-card: 0 1px 2px rgba(26, 8, 32, 0.06);
-  --focus-on-paper: 2px solid #1A0820; /* also #541740 on some links */
-  --focus-on-night: 2px solid #FBF1EE;
+  --focus-on-paper: 2px solid #1a0820; /* also #541740 on some links */
+  --focus-on-night: 2px solid #fbf1ee;
   /* ranking badges: text color and background (split, W-0158) */
-  --rank-critical-ink: #FFFFFF;
-  --rank-critical-bg: #C64042;
-  --rank-high-ink: #1A0820;
-  --rank-high-bg: #DA5431;
-  --rank-medium-ink: #1A0820;
-  --rank-medium-bg: #B98047;
-  --rank-low-ink: #FFFFFF;
+  --rank-critical-ink: #ffffff;
+  --rank-critical-bg: #c64042;
+  --rank-high-ink: #1a0820;
+  --rank-high-bg: #da5431;
+  --rank-medium-ink: #1a0820;
+  --rank-medium-bg: #b98047;
+  --rank-low-ink: #ffffff;
   --rank-low-bg: #541740;
   /* the one allowed gradient, dark sections only */
-  --p-inv-gradient: linear-gradient(180deg, #1A0820 0%, #2B1033 60%, #541740 100%);
+  --p-inv-gradient: linear-gradient(180deg, #1a0820 0%, #2b1033 60%, #541740 100%);
 
   /* fonts (W-0028): self-hosted, latin subset only */
   --font-family-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
