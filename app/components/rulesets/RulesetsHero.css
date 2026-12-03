@@ -1,0 +1,29 @@
+/*
+ * How We Build Rulesets hero (canvas HowWeMap artboard): the copy in the left 5 columns, the cycle
+ * clock in a fixed 520px box in the right 7, so nothing shifts when its code loads. At 900px and
+ * under the clock is hidden and never loaded (docs/graphics.md section 3), so the copy takes the
+ * full width. Plain CSS: the canvas sizing reads better here than as utilities (site-stack 4).
+ */
+.rulesets-clock {
+  position: relative;
+  width: 100%;
+  height: 520px;
+}
+
+.rulesets-clock-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width <= 900px) {
+  .rulesets-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rulesets-clock {
+    display: none;
+  }
+}
