@@ -29,8 +29,8 @@ export function ProductHero({ hero }: { hero: CopySection }): ReactElement {
   return (
     <section className="product-hero surface-night bg-night-gradient text-paper">
       <Graphic className="product-hero-canvas" load={loadConstellation} />
-      <div className="product-hero-grid mx-auto max-w-content px-32 pt-112 pb-96 max-layout:gap-24 max-layout:px-20 max-layout:py-56">
-        <div className="flex flex-col items-start gap-22">
+      <div className="product-hero-grid mx-auto max-w-content px-32 hero-pt-112 hero-pb-96 max-layout:gap-24 max-layout:px-20 max-layout:py-56">
+        <div className="flex flex-col items-start hero-gap-22">
           <h1 className="text-64 leading-104 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
             <Copy nodes={getBlock(hero, "h1")} />
           </h1>

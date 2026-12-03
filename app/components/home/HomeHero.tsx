@@ -53,7 +53,7 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
         stillOnPhones
         onEvent={onSceneEvent}
       />
-      <div className="home-hero-copy mx-auto flex max-w-content flex-col gap-24 px-32 max-layout:px-20">
+      <div className="home-hero-copy mx-auto flex max-w-content flex-col hero-gap-24 px-32 hero-py-56 max-layout:px-20">
         <p className="text-label text-night-muted">
           <Copy nodes={getField(hero, "Label")} />
         </p>

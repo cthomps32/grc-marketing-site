@@ -32,8 +32,8 @@ export function RulesetsHero({ hero }: { hero: CopySection }): ReactElement {
   }
   return (
     <section className="surface-night bg-night-gradient text-paper">
-      <div className="rulesets-hero-grid mx-auto grid max-w-content grid-cols-split items-center gap-32 px-32 py-88 max-layout:px-20 max-layout:py-56">
-        <div className="flex flex-col items-start gap-22">
+      <div className="rulesets-hero-grid mx-auto grid max-w-content grid-cols-split items-center gap-32 px-32 hero-py-88 max-layout:px-20 max-layout:py-56">
+        <div className="flex flex-col items-start hero-gap-22">
           <h1 className="text-56 leading-104 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
             <Copy nodes={getBlock(hero, "h1")} />
           </h1>
@@ -44,7 +44,7 @@ export function RulesetsHero({ hero }: { hero: CopySection }): ReactElement {
             <DemoButton />
           </div>
         </div>
-        <div className="rulesets-clock">
+        <div className="rulesets-clock hero-h-520">
           <Graphic className="rulesets-clock-canvas" load={loadClock} />
           <p className="sr-only">{CLOCK_DESCRIPTION}</p>
         </div>

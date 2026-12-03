@@ -20,7 +20,8 @@
 .product-hero-grid {
   position: relative;
   z-index: 1;
-  min-height: 720px;
+  /* The canvas's 720px, or the first screen under the header if shorter (W-0198) */
+  min-height: min(720px, calc(100svh - var(--header-height)));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-64);

@@ -8,8 +8,9 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  /* The first screen under the header, within limits; a minimum, so zoomed text never clips. */
-  min-height: clamp(620px, calc(100svh - var(--header-height)), 860px);
+  /* The first screen under the header, up to 860px (W-0198: no floor, so it fits a 587px
+     window); a minimum, so zoomed text never clips. */
+  min-height: min(calc(100svh - var(--header-height)), 860px);
   display: flex;
   align-items: center;
 }
@@ -32,7 +33,6 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-block: var(--space-56);
   align-items: flex-start;
   text-align: left;
 }
