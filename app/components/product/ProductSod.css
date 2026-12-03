@@ -1,7 +1,7 @@
 /*
  * The Second Key SoD animation (W-0106, W-0107), ported from the canvas Product artboard. The
  * default styles are the final frame, so with reduced motion, or before the script runs, the whole
- * story shows still. Once the script runs (data-reveal), one 6 second run plays the first time half
+ * story shows still. Once the script runs (data-reveal), one 5 second run plays the first time half
  * of it is on screen (Connor's written exception to standards 3.18): chip A docks, chip B docks,
  * the links turn ochre, the status flips, the finding writes in, then it holds.
  * Token values where the canvas is a pixel off (10px radius, 20px initials, 5px badge padding).
@@ -9,11 +9,11 @@
  */
 .sod-figure {
   position: relative;
-  padding: var(--space-40) var(--space-28) 84px;
+  padding: var(--space-40) var(--space-28);
 }
 
 .sod {
-  --sod-run: 6s;
+  --sod-run: 5s;
 }
 
 .sod-row {
@@ -148,33 +148,7 @@
   white-space: nowrap;
 }
 
-/* The button shows only once the script runs, and never with reduced motion. */
-.sod-button {
-  position: absolute;
-  right: var(--space-16);
-  bottom: var(--space-16);
-  display: none;
-  min-height: var(--tap-44);
-  padding: 0 var(--space-16);
-  border: 1px solid var(--p-heading);
-  border-radius: var(--r-sm);
-  background: var(--p-card);
-  color: var(--p-heading);
-  font-size: var(--t-small);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.sod-button:hover {
-  background: var(--p-surface);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .sod-figure[data-reveal] .sod-button {
-    display: inline-flex;
-    align-items: center;
-  }
-
   .sod-figure[data-reveal] .sod-a {
     animation: sodA var(--sod-run) 1 both;
   }
@@ -212,7 +186,7 @@
     animation: sodBadge var(--sod-run) 1 both;
   }
 
-  /* Waiting to be seen, paused, or done: hold the current frame. */
+  /* Waiting to be seen, or done: hold the current frame. */
   .sod-figure[data-reveal]:not(.is-playing) .sod * {
     animation-play-state: paused;
   }

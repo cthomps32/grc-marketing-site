@@ -36,14 +36,7 @@ const STORY = {
   finding: "R. Okafor holds Create Journals + Post Journals through GL Clerk and Period Close",
 };
 
-type Status = "waiting" | "playing" | "paused" | "done";
-
-/** No button once it's done: it plays once and holds (Connor, 2026-12-03, replaces W-0107's Replay). */
-const BUTTON: Record<Exclude<Status, "done">, { text: string; label: string }> = {
-  waiting: { text: "Play", label: "Play the SoD animation" },
-  playing: { text: "Pause", label: "Pause the SoD animation" },
-  paused: { text: "Play", label: "Play the SoD animation" },
-};
+type Status = "waiting" | "playing" | "done";
 
 function Chip({ side, className }: { side: typeof STORY.sideA; className: string }) {
   return (
@@ -57,8 +50,8 @@ function Chip({ side, className }: { side: typeof STORY.sideA; className: string
 
 /**
  * The animation in its white frame. Plays once, the first time half of it is on screen, then holds
- * the final frame for good. While it runs, one button pauses and plays it (a run over 5 seconds,
- * WCAG 2.2.2); before it starts, the same button starts it early. No Replay (Connor, 2026-12-03).
+ * the final frame for good. A 5 second run with no button: motion that stops on its own within 5
+ * seconds needs no pause control (WCAG 2.2.2). Connor, 2026-12-03, replaces W-0107's button.
  */
 function SecondKey(): ReactElement {
   const figureRef = useRef<HTMLElement>(null);
@@ -91,9 +84,6 @@ function SecondKey(): ReactElement {
   // The badge lands last, so its animation ending means the story is done.
   const onAnimationEnd = (event: AnimationEvent) => {
     if (event.animationName === "sodBadge") setStatus("done");
-  };
-  const onButton = () => {
-    setStatus(status === "playing" ? "paused" : "playing");
   };
 
   return (
@@ -128,16 +118,6 @@ function SecondKey(): ReactElement {
           <span className="sod-badge">Critical</span>
         </div>
       </div>
-      {status !== "done" && (
-        <button
-          type="button"
-          className="sod-button"
-          aria-label={BUTTON[status].label}
-          onClick={onButton}
-        >
-          {BUTTON[status].text}
-        </button>
-      )}
     </figure>
   );
 }

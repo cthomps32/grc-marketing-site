@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const opacity = (locator: import("@playwright/test").Locator) =>
   locator.evaluate((element) => getComputedStyle(element).opacity);
 
-test.describe("Second Key animation (W-0106, W-0107; no Replay, 2026-12-03)", () => {
+test.describe("Second Key animation (W-0106, W-0107; 5 seconds, no button, 2026-12-03)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test("plays once when seen, then holds the final frame with no button", async ({ page }) => {
@@ -12,18 +12,9 @@ test.describe("Second Key animation (W-0106, W-0107; no Replay, 2026-12-03)", ()
     await expect(figure).not.toHaveClass(/is-playing/);
     await figure.scrollIntoViewIfNeeded();
     await expect(figure).toHaveClass(/is-playing/);
-    await expect(figure).not.toHaveClass(/is-playing/, { timeout: 10_000 });
+    await expect(figure).not.toHaveClass(/is-playing/, { timeout: 8_000 });
     await expect(page.locator(".sod-button")).toHaveCount(0);
     await expect.poll(() => opacity(page.locator(".sod-badge"))).toBe("1");
-  });
-
-  test("pauses and plays from the button", async ({ page }) => {
-    await page.goto("/product", { waitUntil: "networkidle" });
-    await page.locator(".sod-figure").scrollIntoViewIfNeeded();
-    const button = page.getByRole("button", { name: "Pause the SoD animation" });
-    await button.click();
-    await expect(page.getByRole("button", { name: "Play the SoD animation" })).toBeVisible();
-    await expect(page.locator(".sod-figure")).not.toHaveClass(/is-playing/);
   });
 
   test("starts when it fills half a short screen, even if half of it never fits", async ({
@@ -35,16 +26,7 @@ test.describe("Second Key animation (W-0106, W-0107; no Replay, 2026-12-03)", ()
     await expect(page.locator(".sod-figure")).toHaveClass(/is-playing/);
   });
 
-  test("offers Play before it starts, which starts it", async ({ page }) => {
-    await page.goto("/product", { waitUntil: "networkidle" });
-    const play = page.getByRole("button", { name: "Play the SoD animation" });
-    await play.evaluate((button: HTMLButtonElement) => {
-      button.click();
-    });
-    await expect(page.locator(".sod-figure")).toHaveClass(/is-playing/);
-  });
-
-  test("shows the final frame still, with no button, under reduced motion", async ({ page }) => {
+  test("shows the final frame still under reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/product", { waitUntil: "networkidle" });
     await page.locator(".sod-figure").scrollIntoViewIfNeeded();
