@@ -28,7 +28,7 @@ export function SiteFooter(): ReactElement {
         </nav>
         <div className="flex flex-wrap gap-24 border-t border-night-border pt-20">
           <span>
-            © {new Date().getFullYear()} {BUSINESS_INFO.legalEntity}
+            © {__BUILD_YEAR__} {BUSINESS_INFO.legalEntity}
           </span>
           <span>{BUSINESS_INFO.mailingAddress}</span>
           {FOOTER_LEGAL_LINKS.map((link) => (
