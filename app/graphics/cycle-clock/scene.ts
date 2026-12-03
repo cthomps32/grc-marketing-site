@@ -1,7 +1,7 @@
 /**
  * How We Build Rulesets hero: the business cycle clock (W-0056, W-0057). Ten cycles sit around a
  * flat dial, each a small cluster of points with its name outside the ring, and an ochre hand
- * sweeps past them, lighting each cluster as it passes (one turn in about 29 seconds). Loops while
+ * sweeps past them, lighting each cluster as it passes (one turn in 10 seconds). Loops while
  * on screen, no pause button (W-0166); the still under reduced motion has the hand at twelve.
  * Ported from the canvas HowWeMap artboard's CLOCK script. Labels are 13px, not the canvas's 12px,
  * to keep the build's 13px minimum (W-0160).
@@ -18,25 +18,25 @@ const COLORS = {
 
 /**
  * Ten of the most recognizable cycles from the ruleset tracker's Business Cycles tab (W-0057).
- * Access Administration is the IT cycle, drawn in ochre, since access is what we sell.
+ * Every cluster is drawn alike; the canvas's ochre IT cluster was dropped (Connor, W-0197).
  */
-const CYCLES: readonly { name: string; it: boolean }[] = [
-  { name: "Order to Cash", it: false },
-  { name: "Procure to Pay", it: false },
-  { name: "Record to Report", it: false },
-  { name: "Hire to Retire", it: false },
-  { name: "Expense to Reimburse", it: false },
-  { name: "Treasury and Cash", it: false },
-  { name: "Acquire to Retire", it: false },
-  { name: "Inventory to Fulfill", it: false },
-  { name: "Lead to Quote", it: false },
-  { name: "IT: Access Administration", it: true },
+const CYCLES: readonly { name: string }[] = [
+  { name: "Order to Cash" },
+  { name: "Procure to Pay" },
+  { name: "Record to Report" },
+  { name: "Hire to Retire" },
+  { name: "Expense to Reimburse" },
+  { name: "Treasury and Cash" },
+  { name: "Acquire to Retire" },
+  { name: "Inventory to Fulfill" },
+  { name: "Lead to Quote" },
+  { name: "IT: Access Administration" },
 ];
 const SEED = 53;
 const POINTS_PER_CLUSTER = 22;
 const CLUSTER_SPREAD = 9;
-/** Radians a second: one full turn takes about 29 seconds. */
-const HAND_SPEED = 0.22;
+/** Radians a second: one full turn takes 10 seconds (Connor, W-0197; the canvas takes about 29). */
+const HAND_SPEED = (Math.PI * 2) / 10;
 /** How far past a cluster, in radians, its glow lasts after the hand passes. */
 const GLOW = 1.2;
 const DIAL_SHARE = 0.3;
@@ -44,7 +44,7 @@ const LABEL_GAP = 26;
 const LABEL_WRAP = 18;
 const LINE_HEIGHT = 16;
 const FONT = '500 13px "Host Grotesk Variable", system-ui, sans-serif';
-/** About 30 frames a second is plenty for a slow sweep. */
+/** About 30 frames a second is plenty for the sweep. */
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
 const TWELVE = -Math.PI / 2;
@@ -183,8 +183,7 @@ export const createScene: SceneFactory = (context): Scene => {
       context.moveTo(centerX, centerY);
       context.lineTo(x, y);
       context.stroke();
-      const base = cluster.it ? COLORS.ochre : COLORS.pink;
-      context.fillStyle = rgba(lit > 0.05 ? COLORS.paper : base, 0.55 + 0.45 * lit);
+      context.fillStyle = rgba(lit > 0.05 ? COLORS.paper : COLORS.pink, 0.55 + 0.45 * lit);
       for (const [u, v] of cluster.points) {
         context.beginPath();
         context.arc(x + u * CLUSTER_SPREAD, y + v * CLUSTER_SPREAD, 1.5 + lit * 0.8, 0, TURN);
