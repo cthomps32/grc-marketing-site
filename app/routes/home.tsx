@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
+import { CloseSection } from "../components/CloseSection";
 import { HomeAuditor } from "../components/home/HomeAuditor";
-import { HomeClose } from "../components/home/HomeClose";
 import { HomeErps } from "../components/home/HomeErps";
 import { HomeFinding } from "../components/home/HomeFinding";
 import { HomeHero } from "../components/home/HomeHero";
@@ -44,7 +44,7 @@ export default function Home({ loaderData }: Route.ComponentProps): ReactElement
       <HomeStarterPack
         section={getSection(copy, "20 Key Access Risks, Checked Against Your Data")}
       />
-      <HomeClose section={getSection(copy, "See Your ERP's Access Risk in One Report")} />
+      <CloseSection section={getSection(copy, "See Your ERP's Access Risk in One Report")} />
     </>
   );
 }

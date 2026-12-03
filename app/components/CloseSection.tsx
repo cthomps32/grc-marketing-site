@@ -1,17 +1,18 @@
 import type { ReactElement } from "react";
 
-import type { CopySection } from "../../content/copyTree";
-import { getBlock, getField, textOf } from "../../content/copyTree";
-import { Copy } from "../Copy";
-import { DemoButton } from "../DemoButton";
+import type { CopySection } from "../content/copyTree";
+import { getBlock, getField, textOf } from "../content/copyTree";
+import { Copy } from "./Copy";
+import { DemoButton } from "./DemoButton";
 
 /**
- * Home's closing section on the night gradient: heading, the 30-minute demo line, and Book a Demo.
+ * The closing section on the night gradient, shared by Home and Product: heading, the 30-minute
+ * demo line, and Book a Demo.
  * Precondition: the section's Button line says Book a Demo, the label fixed site-wide (WCAG 3.2.6).
  */
-export function HomeClose({ section }: { section: CopySection }): ReactElement {
+export function CloseSection({ section }: { section: CopySection }): ReactElement {
   if (textOf(getField(section, "Button")) !== "Book a Demo") {
-    throw new Error('home.md close: expected "Button: Book a Demo"');
+    throw new Error(`close section "${section.heading}": expected "Button: Book a Demo"`);
   }
   return (
     <section className="surface-night bg-night-gradient text-paper">
