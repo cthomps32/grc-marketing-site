@@ -57,6 +57,42 @@ describe("BaseRows", () => {
     expect(within(card).getByText("Yes").tagName).toBe("DD");
   });
 
+  it("keeps a Link line where the copy file puts it", async () => {
+    const section: CopySection = {
+      heading: "Get Ready",
+      fields: [
+        { key: "Link", value: ["See the Free Tools"], at: 1 },
+        { key: "Link", value: ["See the Plans"], at: 2 },
+      ],
+      blocks: [
+        { tag: "p", children: ["Free tools."] },
+        { tag: "p", children: ["From Professional up."] },
+      ],
+    };
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <BaseRows
+            sections={[section]}
+            links={{ "See the Free Tools": "/a", "See the Plans": "/b" }}
+          />
+        ),
+      },
+    ]);
+    const { container } = render(<Stub />);
+    await screen.findByRole("heading", { name: "Get Ready" });
+    const order = [...(container.querySelector(".section-copy")?.children ?? [])].map(
+      (element) => element.textContent,
+    );
+    expect(order).toEqual([
+      "Free tools.",
+      "See the Free Tools",
+      "From Professional up.",
+      "See the Plans",
+    ]);
+  });
+
   it("fails when a Link line has no path", () => {
     expect(() => linkTo({}, "See the Audit Trail")).toThrow(
       'No path given for the link "See the Audit Trail"',

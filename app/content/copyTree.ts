@@ -45,6 +45,8 @@ export interface CopyElement {
 export interface CopyField {
   key: string;
   value: CopyNode[];
+  /** How many of the section's blocks come before the line, so a page can keep it in place. */
+  at?: number;
 }
 
 /** Everything under one `##` heading of a copy file. */

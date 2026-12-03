@@ -154,7 +154,7 @@ function toSections(blocks: readonly CopyNode[], file: string): CopySection[] {
     const section = sections.at(-1);
     if (!section) continue;
     const field = asField(block, file);
-    if (field) section.fields.push(field);
+    if (field) section.fields.push({ ...field, at: section.blocks.length });
     else section.blocks.push(block);
   }
   return sections;
