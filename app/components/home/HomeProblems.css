@@ -2,7 +2,7 @@
  * Cross out and countersign (W-0103, W-0104), from the canvas Main artboard. The final state is
  * the default: the problem struck through in dark orange, the fix beside it, and the ochre
  * countersign stroke. Only devices that hover, with motion allowed, start unsigned, and only once
- * the script runs (data-reveal); a row's first hover or focus adds is-signed and it stays signed.
+ * the script runs (data-reveal, useRevealReady); a row's first hover or focus adds is-signed and it stays signed.
  * The fix is in the page the whole time, so screen readers and search always read it.
  * Plain CSS: the grid and the strike line read better here than as utilities (site-stack 4).
  */
@@ -32,19 +32,19 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  [data-reveal] .problem-title {
+  [data-reveal="on"] .problem-title {
     transition: color 0.35s ease;
   }
 
-  [data-reveal] .problem-strike {
+  [data-reveal="on"] .problem-strike {
     transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  [data-reveal] .problem-fixtext {
+  [data-reveal="on"] .problem-fixtext {
     transition: clip-path 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
   }
 
-  [data-reveal] .problem-sig path {
+  [data-reveal="on"] .problem-sig path {
     transition: stroke-dashoffset 0.5s ease 0.55s;
   }
 

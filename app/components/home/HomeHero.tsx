@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getFields, textOf } from "../../content/copyTree";
+import { useRevealReady } from "../../hooks/useRevealReady";
 import { Copy } from "../Copy";
 import { DemoButton } from "../DemoButton";
 import { Graphic } from "../Graphic";
@@ -31,10 +32,17 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
   const subLine = getBlock(hero, "p");
   const lines = getFields(hero, "Graphic line").map(textOf);
   const heroRef = useRef<HTMLElement>(null);
+  const linesRef = useRef<HTMLDivElement>(null);
+  useRevealReady(linesRef);
   const [linesShown, setLinesShown] = useState(0);
-  const onSceneEvent = useCallback((name: string, value: number) => {
-    if (name === "words") setLinesShown(value);
-  }, []);
+  const onSceneEvent = useCallback(
+    (name: string, value: number) => {
+      if (name === "words") setLinesShown(value);
+      // If the scene can't load, the lines still show.
+      if (name === "failed") setLinesShown(lines.length);
+    },
+    [lines.length],
+  );
   return (
     <section ref={heroRef} className="home-hero surface-night bg-night-gradient text-paper">
       <Graphic
@@ -61,7 +69,7 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
           </TextLink>
         </div>
       </div>
-      <div className="home-hero-lines">
+      <div ref={linesRef} className="home-hero-lines">
         {lines.map((line, index) => (
           <p key={line} className={index < linesShown ? "home-hero-line is-on" : "home-hero-line"}>
             {line}

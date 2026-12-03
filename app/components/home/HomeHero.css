@@ -7,7 +7,8 @@
 .home-hero {
   position: relative;
   overflow: hidden;
-  height: 1010px;
+  /* A minimum, so 200% text or a short window never clips the copy (WCAG 1.4.4, 1.4.10). */
+  min-height: 1010px;
 }
 
 .home-hero-canvas {
@@ -18,15 +19,10 @@
   height: 100%;
 }
 
-/* The copy sits over the scene; only its links take the pointer, so the lock's hover still works. */
+/* The copy sits over the scene; pointer moves reach the section either way, for the lock's hover. */
 .home-hero-copy {
   position: relative;
   z-index: 1;
-  pointer-events: none;
-}
-
-.home-hero-copy a {
-  pointer-events: auto;
 }
 
 .home-hero-lines {
@@ -37,7 +33,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 26px;
+  gap: var(--space-26);
   pointer-events: none;
 }
 
@@ -50,16 +46,18 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--p-inv-ink);
+}
+
+/* Visible without JavaScript; hidden until the scene shows them only once the script runs. */
+[data-reveal] .home-hero-line:not(.is-on) {
   opacity: 0;
   transform: translateX(-14px);
+}
+
+[data-reveal="on"] .home-hero-line {
   transition:
     opacity 0.9s ease,
     transform 0.9s ease;
-}
-
-.home-hero-line.is-on {
-  opacity: 1;
-  transform: none;
 }
 
 .home-hero-rule {
@@ -70,7 +68,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-line {
+  [data-reveal="on"] .home-hero-line {
     transition: none;
   }
 }
@@ -85,7 +83,7 @@
   .home-hero {
     display: flex;
     flex-direction: column;
-    height: auto;
+    min-height: 0;
   }
 
   .home-hero-canvas {

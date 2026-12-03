@@ -81,3 +81,13 @@ test.describe("key and lock hero (W-0141)", () => {
     });
   });
 });
+
+test.describe("without JavaScript (standards 3.18)", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1440, height: 1010 } });
+
+  test("shows the hero lines and every problem's fix", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".home-hero-line").first()).toHaveCSS("opacity", "1");
+    for (const row of [2, 5, 7]) expect(await clipPath(fixText(page, row))).toBe("none");
+  });
+});

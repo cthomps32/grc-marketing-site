@@ -1,11 +1,12 @@
 import "./HomeProblems.css";
 
 import type { ReactElement } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
+import { useRevealReady } from "../../hooks/useRevealReady";
 import { Copy } from "../Copy";
 import { TextLink } from "../TextLink";
 
@@ -46,11 +47,9 @@ export function HomeProblems({ section }: { section: CopySection }): ReactElemen
   const [signed, setSigned] = useState<ReadonlySet<number>>(() => new Set([0]));
   // The unsigned look waits for the script, so without JavaScript every fix stays in view.
   const listRef = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    listRef.current?.setAttribute("data-reveal", "");
-  }, []);
+  useRevealReady(listRef);
   const sign = (index: number) => {
-    if (!signed.has(index)) setSigned(new Set(signed).add(index));
+    setSigned((current) => (current.has(index) ? current : new Set(current).add(index)));
   };
   return (
     <section className="mx-auto flex max-w-content flex-col gap-40 px-32 py-96 max-layout:gap-24 max-layout:px-20 max-layout:py-56">

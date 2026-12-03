@@ -42,7 +42,7 @@ None of these is a button, so W-0146 holds:
 
 ## 4. How Every Graphic Is Built
 
-- **One shared wrapper,** `app/components/Graphic.tsx`: it lazy-loads the graphic's code after first paint and only above 900px, sizes the canvas for the screen's pixel ratio, watches visibility (an IntersectionObserver plus `visibilitychange`), applies the reduced motion rule, and gives each graphic `play()`, `pause()`, and `drawFinalFrame()`.
+- **One shared wrapper,** `app/components/Graphic.tsx`: it lazy-loads the graphic's code after first paint and only above 900px, sizes the canvas for the screen's pixel ratio, watches visibility (an IntersectionObserver plus `visibilitychange`), applies the reduced motion rule, and drives each graphic through a small contract (`app/graphics/types.ts`): `resize()`, `frame(seconds)` while it runs, `drawFinalFrame()` for the still, and `pointer()` for hover. Running and stopping live in the wrapper (`app/hooks/useGraphicScene.ts`), so a pause control, if ever added, goes there once. Built 2026-12-03 with the Home hero.
 - **One folder per graphic** in `app/graphics/<name>/`, holding the drawing code ported from the canvas reference and its small CSS file (`docs/site-stack.md` section 6). Plain 2D canvas, no library (site-stack 11.5).
 - **Text alternatives:** each canvas is `aria-hidden="true"`, and the copy beside it carries the meaning, as on the canvas. A graphic that shows something the copy doesn't say gets a short visually hidden sentence in the copy file `[check per page when it's ported]`.
 - **Reserved space:** the box has a fixed size before the code loads, so nothing shifts (CLS, item 5 budget).

@@ -69,60 +69,69 @@ export function useGraphicScene(
       }
     };
 
-    void loadRef.current().then(({ createScene }) => {
-      const context = canvas.getContext("2d");
-      if (stopped || !context) return;
-      const created = createScene(context, {
-        phone,
-        onEvent: (name, value) => eventRef.current?.(name, value),
-      });
-      scene = created;
-
-      const resize = () => {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        const { clientWidth: width, clientHeight: height } = canvas;
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        created.resize(width, height);
-        if (still) created.drawFinalFrame();
-      };
-      const resizeObserver = new ResizeObserver(resize);
-      resizeObserver.observe(canvas);
-      cleanups.push(() => {
-        resizeObserver.disconnect();
-      });
-      resize();
-      if (still) return;
-
-      const viewObserver = new IntersectionObserver(([entry]) => {
-        onScreen = entry?.isIntersecting ?? false;
-        sync();
-      });
-      viewObserver.observe(canvas);
-      document.addEventListener("visibilitychange", sync);
-      cleanups.push(() => {
-        viewObserver.disconnect();
-        document.removeEventListener("visibilitychange", sync);
-      });
-
-      const target = pointerTarget?.current;
-      if (target) {
-        const onMove = (event: PointerEvent) => {
-          const box = canvas.getBoundingClientRect();
-          created.pointer({ x: event.clientX - box.left, y: event.clientY - box.top });
-        };
-        const onLeave = () => {
-          created.pointer(null);
-        };
-        target.addEventListener("pointermove", onMove);
-        target.addEventListener("pointerleave", onLeave);
-        cleanups.push(() => {
-          target.removeEventListener("pointermove", onMove);
-          target.removeEventListener("pointerleave", onLeave);
+    void loadRef
+      .current()
+      .catch(() => {
+        // The page reads fine without its graphic; tell it, so anything waiting on the scene shows.
+        eventRef.current?.("failed", 1);
+        return undefined;
+      })
+      .then((module) => {
+        if (module === undefined) return;
+        const { createScene } = module;
+        const context = canvas.getContext("2d");
+        if (stopped || !context) return;
+        const created = createScene(context, {
+          phone,
+          onEvent: (name, value) => eventRef.current?.(name, value),
         });
-      }
-    });
+        scene = created;
+
+        const resize = () => {
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          const { clientWidth: width, clientHeight: height } = canvas;
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          created.resize(width, height);
+          if (still) created.drawFinalFrame();
+        };
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(canvas);
+        cleanups.push(() => {
+          resizeObserver.disconnect();
+        });
+        resize();
+        if (still) return;
+
+        const viewObserver = new IntersectionObserver(([entry]) => {
+          onScreen = entry?.isIntersecting ?? false;
+          sync();
+        });
+        viewObserver.observe(canvas);
+        document.addEventListener("visibilitychange", sync);
+        cleanups.push(() => {
+          viewObserver.disconnect();
+          document.removeEventListener("visibilitychange", sync);
+        });
+
+        const target = pointerTarget?.current;
+        if (target) {
+          const onMove = (event: PointerEvent) => {
+            const box = canvas.getBoundingClientRect();
+            created.pointer({ x: event.clientX - box.left, y: event.clientY - box.top });
+          };
+          const onLeave = () => {
+            created.pointer(null);
+          };
+          target.addEventListener("pointermove", onMove);
+          target.addEventListener("pointerleave", onLeave);
+          cleanups.push(() => {
+            target.removeEventListener("pointermove", onMove);
+            target.removeEventListener("pointerleave", onLeave);
+          });
+        }
+      });
 
     return () => {
       stopped = true;
