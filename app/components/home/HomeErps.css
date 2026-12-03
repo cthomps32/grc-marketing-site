@@ -1,0 +1,20 @@
+/*
+ * The systems hub panel beside Home's "Built for Every ERP" (W-0188). A fixed height, so nothing
+ * shifts when the graphic loads; hidden at 900px and under, like every graphic but Home's hero
+ * (docs/graphics.md section 3).
+ */
+.systems-hub {
+  height: 320px;
+}
+
+.systems-hub-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width <= 900px) {
+  .systems-hub {
+    display: none;
+  }
+}
