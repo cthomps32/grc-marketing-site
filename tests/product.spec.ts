@@ -30,6 +30,24 @@ test.describe("Second Key animation (W-0106, W-0107)", () => {
     await expect(page.locator(".sod-figure")).not.toHaveClass(/is-playing/);
   });
 
+  test("starts when it fills half a short screen, even if half of it never fits", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 250 });
+    await page.goto("/product", { waitUntil: "networkidle" });
+    await page.locator(".sod-badge").scrollIntoViewIfNeeded();
+    await expect(page.locator(".sod-figure")).toHaveClass(/is-playing/);
+  });
+
+  test("offers Play before it starts, which starts it", async ({ page }) => {
+    await page.goto("/product", { waitUntil: "networkidle" });
+    const play = page.getByRole("button", { name: "Play the SoD animation" });
+    await play.evaluate((button: HTMLButtonElement) => {
+      button.click();
+    });
+    await expect(page.locator(".sod-figure")).toHaveClass(/is-playing/);
+  });
+
   test("shows the final frame still, with no button, under reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/product", { waitUntil: "networkidle" });
@@ -62,12 +80,10 @@ test.describe("sample sensitive access report", () => {
   test("becomes labeled cards at 900px and under, with no sideways scroll", async ({ page }) => {
     await page.setViewportSize({ width: 820, height: 900 });
     await page.goto("/product");
-    await expect(page.getByRole("columnheader", { name: "Ranking" })).not.toBeInViewport();
-    const label = await page
-      .locator('.report-table td[data-label="Role"]')
-      .first()
-      .evaluate((cell) => getComputedStyle(cell, "::before").content);
-    expect(label).toBe('"Role"');
+    await expect(page.getByRole("table")).toBeHidden();
+    const card = page.locator(".report-card").filter({ hasText: "Administer Users" });
+    await expect(card.getByRole("term").filter({ hasText: "Role" })).toBeVisible();
+    await expect(card.getByRole("definition").filter({ hasText: "Administrator" })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
