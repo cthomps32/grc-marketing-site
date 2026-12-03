@@ -23,7 +23,7 @@ function Step({
       {!last && (
         <span
           aria-hidden="true"
-          className="absolute top-48 -bottom-8 left-22 mt-4 w-2 bg-border-card"
+          className="absolute top-48 -bottom-8 left-24 mt-4 w-2 -translate-x-1/2 bg-border-card"
         />
       )}
       {/* The list already gives the order to screen readers, so the number is for the eye only. */}
@@ -60,7 +60,7 @@ export function NumberedPath({
 }): ReactElement {
   const introId = useId();
   return (
-    <section className="mx-auto grid max-w-content grid-cols-row items-start gap-64 px-32 py-104 max-layout:grid-cols-1 max-layout:gap-40 max-layout:px-20 max-layout:py-56">
+    <section className="mx-auto grid max-w-content grid-cols-row items-start gap-64 px-32 py-104 max-layout:grid-cols-1 max-layout:gap-24 max-layout:px-20 max-layout:py-56">
       <div className="sticky top-112 flex flex-col items-start gap-18 text-17 leading-160 text-muted max-layout:static">
         <h2
           id={introId}
@@ -70,7 +70,10 @@ export function NumberedPath({
         </h2>
         <SectionCopy section={intro} links={links} headingId={introId} />
       </div>
-      <ol aria-labelledby={introId}>
+      {/* role="list" because Safari drops list semantics from a list with no bullets, and the
+          step numbers are hidden from screen readers on the strength of the list. */}
+      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- reason: Safari and VoiceOver, above */}
+      <ol role="list" aria-labelledby={introId}>
         {steps.map((step, index) => (
           <Step
             key={step.heading}
