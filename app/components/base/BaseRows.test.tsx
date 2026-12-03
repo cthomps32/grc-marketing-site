@@ -50,10 +50,9 @@ describe("BaseRows", () => {
 
   it("labels each table row by its first cell and repeats the rows as labeled cards", async () => {
     renderRows({ "See the Audit Trail": "/product/audit-trail" });
-    const table = await screen.findByRole("table");
+    const table = await screen.findByRole("table", { name: "By ERP" });
     expect(within(table).getByRole("rowheader", { name: "Example ERP" })).toBeTruthy();
-    const card = screen.getAllByRole("listitem").at(-1);
-    if (!card) throw new Error("expected a card");
+    const card = within(screen.getByRole("list", { name: "By ERP" })).getByRole("listitem");
     expect(within(card).getByText("Upload").tagName).toBe("DT");
     expect(within(card).getByText("Yes").tagName).toBe("DD");
   });

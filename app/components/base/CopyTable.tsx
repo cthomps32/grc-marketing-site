@@ -22,16 +22,30 @@ function rowsOf(table: CopyElement, part: "thead" | "tbody"): CopyNode[][][] {
  * column labels each row; at 760px and under the same rows as cards, the first cell as the title
  * and each other column as a labeled line, from the canvas's phone v1 rule. Two real structures
  * rather than a restyled table, as on Product (ProductSensitiveAccess.css).
- * Precondition: the table has a header row with a heading for every column.
+ * Preconditions: the table has a header row, every row has one cell per heading, and no two rows
+ * share a first cell.
  */
-export function CopyTable({ table }: { table: CopyElement }): ReactElement {
+export function CopyTable({
+  table,
+  labelledBy,
+}: {
+  table: CopyElement;
+  /** The id of the heading that names the table, for screen readers. */
+  labelledBy: string;
+}): ReactElement {
   const [headings] = rowsOf(table, "thead");
   const rows = rowsOf(table, "tbody");
   if (!headings || headings.length === 0) throw new Error("A copy table needs a header row");
   const labels = headings.map(textOf);
+  const firsts = rows.map((row) => textOf(row[0] ?? []));
+  if (rows.some((row) => row.length !== labels.length) || new Set(firsts).size !== rows.length) {
+    throw new Error(
+      `Copy table "${labels.join(", ")}": each row needs one cell per heading and its own first cell`,
+    );
+  }
   return (
     <>
-      <table className="copy-table w-full border-collapse text-body">
+      <table aria-labelledby={labelledBy} className="copy-table w-full border-collapse text-body">
         <thead>
           <tr>
             {labels.map((label) => (
@@ -66,7 +80,7 @@ export function CopyTable({ table }: { table: CopyElement }): ReactElement {
           ))}
         </tbody>
       </table>
-      <ul className="copy-table-cards">
+      <ul aria-labelledby={labelledBy} className="copy-table-cards">
         {rows.map(([first = [], ...rest]) => (
           <li
             key={textOf(first)}

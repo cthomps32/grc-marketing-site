@@ -1,6 +1,7 @@
 import "./BaseRows.css";
 
 import type { ReactElement } from "react";
+import { useId } from "react";
 
 import type { CopyNode, CopySection } from "../../content/copyTree";
 import { getFields, textOf } from "../../content/copyTree";
@@ -18,16 +19,17 @@ const isEmptyParagraph = (block: CopyNode) =>
 
 /** One row: the heading on the left, the section's copy in file order on the right, then its links. */
 function BaseRow({ section, links }: { section: CopySection; links: PageLinks }): ReactElement {
+  const headingId = useId();
   return (
-    <li className="grid grid-cols-row gap-48 border-t border-border py-40 max-layout:grid-cols-1 max-layout:gap-16">
-      <h2 className="text-h3-wide leading-120 font-medium tracking-tight text-plum">
+    <div className="grid grid-cols-row gap-48 border-t border-border py-40 max-layout:grid-cols-1 max-layout:gap-16">
+      <h2 id={headingId} className="text-h3-wide leading-120 font-medium tracking-tight text-plum">
         {section.heading}
       </h2>
       <div className="base-row-body flex flex-col gap-16 text-17 leading-160">
         {section.blocks.map((block, index) => {
           if (isEmptyParagraph(block)) return null;
           if (typeof block !== "string" && block.tag === "table") {
-            return <CopyTable key={index} table={block} />;
+            return <CopyTable key={index} table={block} labelledBy={headingId} />;
           }
           return <Copy key={index} nodes={[block]} />;
         })}
@@ -39,7 +41,7 @@ function BaseRow({ section, links }: { section: CopySection; links: PageLinks })
             </TextLink>
           ))}
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -57,11 +59,12 @@ export function BaseRows({
 }): ReactElement {
   return (
     <section className="mx-auto max-w-content px-32 py-96 max-layout:px-20 max-layout:py-56">
-      <ul className="border-b border-border">
+      {/* Plain divs, not a list: each row is a headed section, and a list would only add noise. */}
+      <div className="border-b border-border">
         {sections.map((section) => (
           <BaseRow key={section.heading} section={section} links={links} />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
