@@ -86,6 +86,7 @@
   --t-26: 26px;
   --t-22: 22px;
   --t-21: 21px; /* editorial hero sub-line (W-0116, layout E) */
+  --t-20: 20px; /* ERP Systems flip tile names */
   --t-19: 19px;
   --t-17: 17px;
   --t-15: 15px;
@@ -135,6 +136,13 @@
   --tap-52: 52px; /* phone menu rows */
   --tap-56: 56px; /* layout D topic tabs */
   --panel-300: 300px; /* layout D panel minimum height, so the page doesn't jump */
+
+  /* ERP Systems flip tiles (W-0090) */
+  --tile-300: 300px;
+  --tile-240: 240px; /* at 760px and under */
+  --perspective-900: 900px;
+  --turn-600: 600ms;
+  --ease-turn: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* radius (soft, plus the canvas values) */
   --r-sm: 8px;

@@ -47,7 +47,7 @@ The scale above is the base; the approved canvas uses these sizes per role. The 
 | Hero h1, short page | 56 | Demo, Contact, Starter Pack, ERP Systems, How We Build Rulesets, Resources, Solutions, legal pages |
 | Hero h1, Solutions hero options | 52 | the three Solutions hero boards |
 | Section h2 | 52, 46, 40, 32 (30 and 28 in builder layouts) | 52 on closing sections, 46 on Home's sections (`--t-46`), 40 and 32 inside pages |
-| Card and row h3 | 32, 30, 26, 24 | plan names, Home's problem rows (30, `--t-30`), cards |
+| Card and row h3 | 32, 30, 26, 24, 20 | plan names, Home's problem rows (30, `--t-30`), cards; ERP Systems' flip tile names (20, `--t-20`, added at the ERP Systems port) |
 | Big numbers | 48, 44, 36 | stats and the self-check score |
 | Lead and sub-lines | 21, 19 (17 in builder layouts) | hero sub-lines, section leads; 21 on the editorial layout's hero (`--t-21`, added at the Audit Trail port) |
 | Nav menu links | 22 (link), 15 to 17 (tabs, back link) | the dropdown menus |
@@ -65,6 +65,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 **Tap targets (sizes, not spacing):** 44 px for the phone menu button and the nav tabs, 52 px for each phone menu row (`docs/mobile.md`), 56 px for each topic tab in layout D (added at the IT Audit port); in the build `--tap-44`, `--tap-52`, and `--tap-56`.
 
 **Layout D, topic explorer (added at the IT Audit port, canvas TeamItAudit):** the tab list and panel split 4fr to 8fr (`grid-cols-topic`), and the panel keeps a 300 px minimum height (`--panel-300`) so the close doesn't jump when a shorter topic is picked.
+
+**ERP Systems flip tiles (added at the ERP Systems port, canvas ErpSystems, W-0090):** each tile is 300 px tall, 240 px at 760 px and under (`--tile-300`, `--tile-240`), seen through 900 px of perspective (`--perspective-900`); the turn takes 600 ms (`--turn-600`) on the canvas's ease-out curve, `cubic-bezier(0.2, 0.7, 0.2, 1)` (`--ease-turn`), the same curve as Home's problem rows. The back is night with an `--p-inv-border` edge; its ochre name line is 5.7:1 on night.
 
 ## Radius (soft)
 
