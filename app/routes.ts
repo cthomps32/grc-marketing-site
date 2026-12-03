@@ -13,4 +13,5 @@ export default [
   route("product/how-we-build-rulesets", "routes/how-we-build-rulesets.tsx"),
   route("solutions", "routes/solutions.tsx"),
   route("solutions/problems", "routes/problems.tsx"),
+  route("solutions/ipo-readiness", "routes/ipo-readiness.tsx"),
 ] satisfies RouteConfig;
