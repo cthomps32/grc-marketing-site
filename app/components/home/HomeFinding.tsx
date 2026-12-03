@@ -75,11 +75,15 @@ function ExampleFinding(): ReactElement {
 
 /**
  * Home's "What a Finding Looks Like": the heading and copy from home.md beside the example
- * finding, two columns on desktop, stacked on phones (docs/mobile.md).
+ * finding, two columns on desktop, stacked on phones (docs/mobile.md). Its id is the target of the
+ * Problems page's "See a Finding" link.
  */
 export function HomeFinding({ section }: { section: CopySection }): ReactElement {
   return (
-    <section className="mx-auto max-w-content px-32 pb-96 max-layout:px-20 max-layout:pb-56">
+    <section
+      id="finding"
+      className="mx-auto max-w-content px-32 pb-96 max-layout:px-20 max-layout:pb-56"
+    >
       <div className="grid grid-cols-2 items-center gap-64 max-layout:grid-cols-1 max-layout:gap-24">
         <div className="flex flex-col gap-16">
           <h2 className="text-46 leading-110 font-medium tracking-display text-plum max-layout:text-32">
