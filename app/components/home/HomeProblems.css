@@ -1,7 +1,9 @@
 /*
- * Cross out and countersign (W-0103, W-0104), from the canvas Main artboard. This is the final
- * state, which every visitor gets for now: the problem struck through in dark orange, the fix
- * beside it, and the ochre countersign stroke. The hover reveal follows in its own step.
+ * Cross out and countersign (W-0103, W-0104), from the canvas Main artboard. The final state is
+ * the default: the problem struck through in dark orange, the fix beside it, and the ochre
+ * countersign stroke. Only devices that hover, with motion allowed, start unsigned, and only once
+ * the script runs (data-reveal); a row's first hover or focus adds is-signed and it stays signed.
+ * The fix is in the page the whole time, so screen readers and search always read it.
  * Plain CSS: the grid and the strike line read better here than as utilities (site-stack 4).
  */
 .problem-row {
@@ -22,6 +24,45 @@
 .problem-strike {
   background: linear-gradient(var(--p-orange-ink), var(--p-orange-ink)) no-repeat 0 58% / 100% 3px;
   box-decoration-break: clone;
+}
+
+.problem-sig path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] .problem-title {
+    transition: color 0.35s ease;
+  }
+
+  [data-reveal] .problem-strike {
+    transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-reveal] .problem-fixtext {
+    transition: clip-path 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+  }
+
+  [data-reveal] .problem-sig path {
+    transition: stroke-dashoffset 0.5s ease 0.55s;
+  }
+
+  [data-reveal] .problem-row:not(.is-signed) .problem-title {
+    color: var(--p-heading);
+  }
+
+  [data-reveal] .problem-row:not(.is-signed) .problem-strike {
+    background-size: 0% 3px;
+  }
+
+  [data-reveal] .problem-row:not(.is-signed) .problem-fixtext {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  [data-reveal] .problem-row:not(.is-signed) .problem-sig path {
+    stroke-dashoffset: 100;
+  }
 }
 
 @media (width <= 760px) {
