@@ -23,14 +23,21 @@ function QuestionRow({
   const headingId = useId();
   return (
     <div className={tinted ? "bg-hover" : ""}>
-      <div className="mx-auto grid max-w-content grid-cols-question items-start gap-64 px-32 py-64 max-layout:grid-cols-1 max-layout:gap-24 max-layout:px-20">
-        <p className="text-36 leading-118 font-medium tracking-heading text-plum max-layout:text-h3-wide">
+      {/* The label comes first in the source, so moving by headings reaches the question right
+          after it; grid placement puts the question on the left, as on the canvas. */}
+      <div className="mx-auto grid max-w-content grid-cols-question items-start gap-x-64 gap-y-14 px-32 py-64 max-layout:grid-cols-1 max-layout:px-20">
+        <h3
+          id={headingId}
+          className="col-start-2 row-start-1 pt-6 text-small font-semibold text-ochre-ink max-layout:col-start-1 max-layout:row-start-2 max-layout:pt-0"
+        >
+          {section.heading}
+        </h3>
+        <p className="col-start-1 row-span-2 row-start-1 text-36 leading-118 font-medium tracking-heading text-plum max-layout:row-span-1 max-layout:mb-10 max-layout:text-h3-wide">
           <Copy nodes={getField(section, "Question")} />
         </p>
-        <div className={`${SECTION_COPY} flex flex-col gap-14 pt-6 text-17 leading-160`}>
-          <h3 id={headingId} className="text-small font-semibold text-ochre-ink">
-            {section.heading}
-          </h3>
+        <div
+          className={`${SECTION_COPY} col-start-2 row-start-2 flex flex-col gap-14 text-17 leading-160 max-layout:col-start-1 max-layout:row-start-3`}
+        >
           <SectionCopy section={section} links={links} headingId={headingId} />
         </div>
       </div>

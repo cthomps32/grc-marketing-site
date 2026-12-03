@@ -18,7 +18,7 @@
 - At most four font files. Never a Google Fonts link (WEB-014).
 - [CONFIRM in Phase 4] Host Grotesk's tabular figures; if it has none, number columns use JetBrains Mono.
 
-**Dark accents for text on paper (CLAUDE.md brand):** ochre `#8A5A2B` (`--p-ochre-ink`: row numbers, the countersign stroke) and orange `#B03E1C` (`--p-orange-ink`: the strike line on Home's problem rows). Added at the Home port, 2026-12-02.
+**Dark accents for text on paper (CLAUDE.md brand):** ochre `#8A5A2B` (`--p-ochre-ink`: row numbers, the countersign stroke, and small labels such as layout C's question labels and table headings; 4.9:1 on the `--p-hover` tint, AA for text) and orange `#B03E1C` (`--p-orange-ink`: the strike line on Home's problem rows). Added at the Home port, 2026-12-02.
 
 ## Type scale (desktop 1440 / phone 390)
 
