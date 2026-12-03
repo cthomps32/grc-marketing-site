@@ -12,4 +12,5 @@ export default [
   route("product/access-reviews", "routes/access-reviews.tsx"),
   route("product/how-we-build-rulesets", "routes/how-we-build-rulesets.tsx"),
   route("solutions", "routes/solutions.tsx"),
+  route("solutions/problems", "routes/problems.tsx"),
 ] satisfies RouteConfig;
