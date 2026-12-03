@@ -137,7 +137,7 @@ export function splitTitledItem(item: CopyNode): TitledItem {
   }
   const [title, first, ...rest] = item.children;
   if (title === undefined || typeof title === "string" || title.tag !== "strong") {
-    throw new Error(`List item "${textOf(item.children)}" doesn't start with a bold title`);
+    throw new Error(`Item "${textOf(item.children)}" doesn't start with a bold title`);
   }
   const lead = typeof first === "string" ? first.trimStart() : "";
   const after =

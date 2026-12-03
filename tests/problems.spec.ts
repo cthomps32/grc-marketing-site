@@ -25,3 +25,13 @@ test.describe("Access Control Problems We Solve (sitemap 3b)", () => {
     await expect(page.locator("#finding h2")).toHaveText("What a Finding Looks Like");
   });
 });
+
+test("clicking See a Finding lands on and focuses Home's finding section", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(PATH);
+  await page.getByRole("link", { name: "See a Finding" }).click();
+  await expect(page).toHaveURL(/\/#finding$/);
+  const finding = page.locator("#finding");
+  await expect(finding).toBeFocused();
+  await expect(finding).toBeInViewport();
+});
