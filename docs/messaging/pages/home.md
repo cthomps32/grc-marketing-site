@@ -48,7 +48,7 @@ h1: sensitive access first (Connor, 2026-11-25, W-0076; changes W-0046's wording
 
 Seven problems that slow down audit, SOX, and security teams, and how we solve each one.
 
-- **Reviewers Approve Access They Can't Judge:** every finding says what the access does, why it's risky, and its ranking. [LAUNCH CHECK C-0058]
+- **Reviewers Approve Access They Can't Judge:** every finding explains what the access allows, why it poses a risk, and its risk ranking. [LAUNCH CHECK C-0058]
 - **Auditors Can't Rely on the Report:** every report carries an audit trail of the ruleset release and the data it read. [LAUNCH CHECK C-0059]
 - **Rules Fall Behind the ERP:** a new ruleset release follows each ERP vendor release.
 - **Too Many SoD Conflicts to Work Through:** we help you scope the conflicts that apply and map mitigating controls, so false positives drop out. [LAUNCH CHECK C-0060]
@@ -89,7 +89,7 @@ Every access risk report fits the way that ERP grants access and keeps the same 
 
 A few rules from our NetSuite ruleset:
 
-- Administer Users vs Administer Roles
+- Create and Maintain Purchase Orders vs Approve Purchase Orders
 - Set Up and Maintain Workflows
 - Set Up and Maintain Enabled Features
 - Create and Maintain Vendor Master Data vs Process Vendor Payments
