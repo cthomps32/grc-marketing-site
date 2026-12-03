@@ -1,0 +1,104 @@
+import type { ReactElement } from "react";
+
+import type { PageLinks } from "../components/base/pageLinks";
+import { SECTION_COPY, SectionCopy } from "../components/base/SectionCopy";
+import { CloseSection } from "../components/CloseSection";
+import { Copy } from "../components/Copy";
+import { SystemTiles } from "../components/erp/SystemTiles";
+import { PRODUCT_FRAME, PRODUCT_H2 } from "../components/product/productStyles";
+import { SplitHero } from "../components/SplitHero";
+import { loadCopy } from "../content/copy.server";
+import type { CopyElement } from "../content/copyTree";
+import { getBlock, getSection } from "../content/copyTree";
+import { pageMeta } from "../content/pageMeta";
+import type { Route } from "./+types/erp-systems";
+
+const loadFunnel = () => import("../graphics/funnel/scene");
+
+/**
+ * The canvas's hidden line for the graphic. Kept here, not in erp-systems.md, as W-0189 did for
+ * the findings landscape: the copy files have no Graphic field.
+ */
+const FUNNEL_DESCRIPTION =
+  "Graphic: the eight systems we map, NetSuite, SAP Concur, Fusion Cloud, Business Central, " +
+  "Sage Intacct, Salesforce, Workday, and Coupa, split across both sides, each line curving into " +
+  "one point in the middle labeled one method, one report.";
+
+/** The line the copy note says this page adds; the canvas puts it under the tiles. */
+const TRADEMARK_LINE = "Product names are trademarks of their owners.";
+
+const SYSTEMS = "Systems";
+const DESIGN_PARTNERS = "Systems Not on This List";
+const CLOSE = "Start with the System You Run Today";
+
+/** Where the page's buttons and links go (erp-systems.md notes, W-0100). */
+const LINKS: PageLinks = {
+  "Become a Design Partner": "/demo",
+  "See the Design Partner Offer": "#design-partners",
+};
+
+/** Runs only in the pre-render: reads docs/messaging/pages/erp-systems.md (site-stack 5). */
+export function loader() {
+  return { copy: loadCopy("erp-systems") };
+}
+
+/** Title, description, canonical, and share tags from erp-systems.md's Meta section. */
+export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescriptors {
+  return pageMeta(loaderData.copy.meta, location.pathname);
+}
+
+/**
+ * ERP Systems (sitemap 4), from the canvas ErpSystems artboard: the split hero with the funnel,
+ * the Ready systems as flip tiles on the pink band (W-0090), the design partner offer (the ERP
+ * Systems menu links to its #design-partners), then the close. Every word comes from
+ * erp-systems.md but the graphic's hidden line and the trademark line, from its notes.
+ */
+export default function ErpSystems({ loaderData }: Route.ComponentProps): ReactElement {
+  const { copy } = loaderData;
+  const systems = getSection(copy, SYSTEMS);
+  const table = systems.blocks.find(
+    (block): block is CopyElement => typeof block !== "string" && block.tag === "table",
+  );
+  if (!table) throw new Error(`"## ${SYSTEMS}" has no table`);
+  const partners = getSection(copy, DESIGN_PARTNERS);
+  return (
+    <>
+      <SplitHero
+        hero={getSection(copy, "Hero")}
+        load={loadFunnel}
+        description={FUNNEL_DESCRIPTION}
+        graphicHeight="hero-h-460"
+      />
+      <section aria-labelledby="systems" className="bg-surface">
+        <div className={`${PRODUCT_FRAME} gap-32`}>
+          <div className="flex max-w-sub-wide flex-col gap-12">
+            <h2 id="systems" className={PRODUCT_H2}>
+              {SYSTEMS}
+            </h2>
+            <p className="text-17 leading-155 text-muted">
+              <Copy nodes={getBlock(systems, "p")} />
+            </p>
+          </div>
+          <SystemTiles table={table} labelledBy="systems" />
+          <p className="text-small text-muted">{TRADEMARK_LINE}</p>
+        </div>
+      </section>
+      <section aria-labelledby="design-partners-heading">
+        <div className={PRODUCT_FRAME}>
+          <div
+            id="design-partners"
+            className="grid grid-cols-split items-start gap-64 max-layout:grid-cols-1 max-layout:gap-24"
+          >
+            <h2 id="design-partners-heading" className={PRODUCT_H2}>
+              {DESIGN_PARTNERS}
+            </h2>
+            <div className={`${SECTION_COPY} flex flex-col items-start gap-20 text-17 leading-155`}>
+              <SectionCopy section={partners} links={LINKS} headingId="design-partners-heading" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <CloseSection section={getSection(copy, CLOSE)} links={LINKS} />
+    </>
+  );
+}

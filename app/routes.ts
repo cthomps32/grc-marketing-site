@@ -21,4 +21,5 @@ export default [
   route("solutions/sox-compliance", "routes/sox-compliance.tsx"),
   route("solutions/security-iam", "routes/security-iam.tsx"),
   route("solutions/finance-systems", "routes/finance-systems.tsx"),
+  route("erp-systems", "routes/erp-systems.tsx"),
 ] satisfies RouteConfig;

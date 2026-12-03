@@ -1,0 +1,73 @@
+import { expect, test } from "@playwright/test";
+
+const PATH = "/erp-systems";
+const SYSTEMS = [
+  "Oracle NetSuite",
+  "SAP Concur",
+  "Oracle Fusion Cloud",
+  "Microsoft Dynamics 365 Business Central",
+];
+
+test.describe("ERP Systems (sitemap 4)", () => {
+  test("shows the title, the hero, every section, and the four Ready systems", async ({ page }) => {
+    await page.goto(PATH);
+    await expect(page).toHaveTitle("ERP Systems | Countersign");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /^Which ERP systems Countersign covers/,
+    );
+    await expect(page.locator("h1")).toHaveText("ERP Systems We Map, and Each One's Stage");
+    await expect(page.locator("main h2")).toHaveText([
+      "Systems",
+      "Systems Not on This List",
+      "Start with the System You Run Today",
+    ]);
+    const tiles = page.getByRole("list", { name: "Systems" }).getByRole("group");
+    await expect(tiles).toHaveCount(4);
+    for (const name of SYSTEMS) {
+      await expect(page.getByRole("group", { name, exact: true })).toBeVisible();
+    }
+    await expect(
+      page.getByText("Product names are trademarks of their owners.", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("turns a tile over on keyboard focus to show its fact", async ({ page }) => {
+    await page.goto(PATH);
+    const tile = page.getByRole("group", { name: "Oracle NetSuite" });
+    const inner = tile.locator(".system-tile-inner");
+    await expect(inner).toHaveCSS("transform", "none");
+    await tile.focus();
+    // rotateY(180deg) computes to a matrix that mirrors the x axis.
+    await expect(inner).toHaveCSS("transform", /^matrix3d\(-1,/);
+    await expect(tile).toHaveAccessibleDescription(/^Release v1\.0 covers NetSuite/);
+  });
+
+  test("sends Become a Design Partner to the demo form, and the close link to the offer", async ({
+    page,
+  }) => {
+    await page.goto(PATH);
+    const main = page.locator("main");
+    await expect(main.getByRole("link", { name: "Become a Design Partner" })).toHaveAttribute(
+      "href",
+      "/demo",
+    );
+    await main.getByRole("link", { name: "See the Design Partner Offer" }).click();
+    await expect(page).toHaveURL(/\/erp-systems#design-partners$/);
+    await expect(page.locator("#design-partners")).toBeInViewport();
+  });
+});
+
+test.describe("ERP Systems with reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("shows the back at once, with no turn", async ({ page }) => {
+    await page.goto(PATH);
+    const inner = page
+      .getByRole("group", { name: "Oracle NetSuite" })
+      .locator(".system-tile-inner");
+    // The site-wide reduced motion rule leaves 0.01ms, so check for under a frame.
+    const seconds = await inner.evaluate((element) => getComputedStyle(element).transitionDuration);
+    expect(Number.parseFloat(seconds)).toBeLessThan(0.016);
+  });
+});
