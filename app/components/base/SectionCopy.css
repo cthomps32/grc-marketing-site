@@ -1,8 +1,8 @@
 /*
- * The base layout's row copy (canvas ProductIntegrations artboard, `.body`). The copy renders as
- * plain elements (Copy.tsx), so its lists are styled here rather than with classes.
+ * A section's copy in the base and editorial layouts (canvas `.body`). The copy renders as plain
+ * elements (Copy.tsx), so its lists are styled here rather than with classes.
  */
-.base-row-body ul:not(.copy-table-cards) {
+.section-copy ul:not(.copy-table-cards) {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);

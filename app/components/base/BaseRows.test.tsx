@@ -42,7 +42,7 @@ describe("BaseRows", () => {
   it("shows the heading, the copy, and the link, and skips an emptied paragraph", async () => {
     const { container } = renderRows({ "See the Audit Trail": "/product/audit-trail" });
     expect(await screen.findByRole("heading", { level: 2, name: "By ERP" })).toBeTruthy();
-    expect(container.querySelectorAll(".base-row-body > p")).toHaveLength(1);
+    expect(container.querySelectorAll(".section-copy > p")).toHaveLength(1);
     expect(screen.getByRole("link", { name: "See the Audit Trail" }).getAttribute("href")).toBe(
       "/product/audit-trail",
     );

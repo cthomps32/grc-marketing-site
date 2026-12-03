@@ -1,21 +1,9 @@
-import "./BaseRows.css";
-
 import type { ReactElement } from "react";
 import { useId } from "react";
 
-import type { CopyNode, CopySection } from "../../content/copyTree";
-import { getFields, textOf } from "../../content/copyTree";
-import { Copy } from "../Copy";
-import { TextLink } from "../TextLink";
-import { CopyTable } from "./CopyTable";
-import { linkTo, type PageLinks } from "./pageLinks";
-
-/**
- * A paragraph left empty once its claim tag is proven: the tag stood alone, so nothing is left to
- * show (copyTags.server.ts).
- */
-const isEmptyParagraph = (block: CopyNode) =>
-  typeof block !== "string" && block.tag === "p" && textOf(block.children).trim() === "";
+import type { CopySection } from "../../content/copyTree";
+import type { PageLinks } from "./pageLinks";
+import { SECTION_COPY, SectionCopy } from "./SectionCopy";
 
 /** One row: the heading on the left, the section's copy in file order on the right, then its links. */
 function BaseRow({ section, links }: { section: CopySection; links: PageLinks }): ReactElement {
@@ -25,21 +13,8 @@ function BaseRow({ section, links }: { section: CopySection; links: PageLinks })
       <h2 id={headingId} className="text-h3-wide leading-120 font-medium tracking-tight text-plum">
         {section.heading}
       </h2>
-      <div className="base-row-body flex flex-col gap-16 text-17 leading-160">
-        {section.blocks.map((block, index) => {
-          if (isEmptyParagraph(block)) return null;
-          if (typeof block !== "string" && block.tag === "table") {
-            return <CopyTable key={index} table={block} labelledBy={headingId} />;
-          }
-          return <Copy key={index} nodes={[block]} />;
-        })}
-        {getFields(section, "Link")
-          .map(textOf)
-          .map((label) => (
-            <TextLink key={label} to={linkTo(links, label)} tone="paper" className="self-start">
-              {label}
-            </TextLink>
-          ))}
+      <div className={`${SECTION_COPY} flex flex-col gap-16 text-17 leading-160`}>
+        <SectionCopy section={section} links={links} headingId={headingId} />
       </div>
     </div>
   );
