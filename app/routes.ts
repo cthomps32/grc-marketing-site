@@ -8,4 +8,5 @@ export default [
   index("routes/home.tsx"),
   route("product", "routes/product.tsx"),
   route("product/integrations", "routes/integrations.tsx"),
+  route("product/audit-trail", "routes/audit-trail.tsx"),
 ] satisfies RouteConfig;
