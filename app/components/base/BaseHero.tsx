@@ -8,19 +8,28 @@ import { TextLink } from "../TextLink";
 import { linkTo, type PageLinks } from "./pageLinks";
 
 /**
- * Type and spacing per layout (W-0116): the base layout (canvas ProductIntegrations) and the
- * editorial layout E (canvas ProductRunRecord), whose larger headline has a short ochre rule under it.
+ * Type and spacing per layout (W-0116): the base layout (canvas ProductIntegrations), the
+ * editorial layout E (canvas ProductRunRecord), whose larger headline has a short ochre rule under
+ * it, and the numbered path layout B (canvas ProductAccessReviews), centered.
  */
 const LAYOUTS = {
   base: {
-    frame: "gap-22 pt-112 pb-96",
+    frame: "items-start gap-22 pt-112 pb-96",
     headline: "max-w-hero text-64 max-layout:text-40",
     sub: "max-w-lead text-19",
+    actions: "",
   },
   editorial: {
-    frame: "gap-26 pt-128 pb-88",
+    frame: "items-start gap-26 pt-128 pb-88",
     headline: "max-w-hero-wide text-76 max-layout:text-44",
     sub: "max-w-sub-wide text-21",
+    actions: "",
+  },
+  centered: {
+    frame: "items-center gap-22 pt-120 pb-104 text-center",
+    headline: "max-w-hero text-64 max-layout:text-40",
+    sub: "max-w-lead text-19",
+    actions: "justify-center",
   },
 };
 
@@ -52,7 +61,7 @@ export function BaseHero({
   return (
     <section className="surface-night bg-night-gradient text-paper">
       <div
-        className={`mx-auto flex max-w-content flex-col items-start px-32 ${styles.frame} max-layout:px-20 max-layout:py-56`}
+        className={`mx-auto flex max-w-content flex-col px-32 ${styles.frame} max-layout:px-20 max-layout:py-56`}
       >
         <p className="font-mono text-label font-normal text-ochre">{eyebrow}</p>
         <h1
@@ -64,7 +73,7 @@ export function BaseHero({
         <p className={`${styles.sub} leading-150 text-night-muted`}>
           <Copy nodes={getBlock(hero, "p")} />
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-28">
+        <div className={`mt-8 flex flex-wrap items-center gap-28 ${styles.actions}`}>
           <DemoButton />
           {others.map((label) => (
             <TextLink key={label} to={linkTo(links, label)} tone="night">

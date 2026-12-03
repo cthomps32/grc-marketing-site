@@ -28,12 +28,17 @@ function BaseRow({ section, links }: { section: CopySection; links: PageLinks })
 export function BaseRows({
   sections,
   links,
+  follows = false,
 }: {
   sections: readonly CopySection[];
   links: PageLinks;
+  /** True when the rows sit right under another body section, which already gives the space above. */
+  follows?: boolean;
 }): ReactElement {
   return (
-    <section className="mx-auto max-w-content px-32 py-96 max-layout:px-20 max-layout:py-56">
+    <section
+      className={`mx-auto max-w-content px-32 pb-96 max-layout:px-20 max-layout:pb-56 ${follows ? "" : "pt-96 max-layout:pt-56"}`}
+    >
       {/* Plain divs, not a list: each row is a headed section, and a list would only add noise. */}
       <div className="border-b border-border">
         {sections.map((section) => (

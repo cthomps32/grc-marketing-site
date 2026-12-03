@@ -200,6 +200,11 @@
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
 }
 
+/* A numbered step: the 48px number beside its copy (W-0116, layout B; canvas ProductAccessReviews artboard) */
+@utility grid-cols-step {
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
 /* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
 @utility grid-cols-menu {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
