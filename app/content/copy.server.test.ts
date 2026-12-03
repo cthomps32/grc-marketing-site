@@ -85,6 +85,10 @@ describe("parseCopy", () => {
 
   it("refuses unsafe links, raw HTML, and fields that run onto a second line", () => {
     expect(() => parse("## Body\n\n[Click](javascript:alert(1))")).toThrow(/unsafe link/);
+    expect(() => parse("## Body\n\n[Away](//other.example)")).toThrow(/unsafe link/);
+    expect(() => parse("## Body\n\n[Plans](/pricing/)")).toThrow(/ends in a slash/);
+    expect(() => parse("## Body\n\n[Plans](/pricing/#faq)")).toThrow(/ends in a slash/);
+    expect(parse("## Body\n\n[Home](/) and [FAQ](/pricing#faq)").sections).toHaveLength(1);
     expect(() => parse("## Body\n\n<div>hi</div>")).toThrow(/raw HTML/);
     expect(() => parse("## Body\n\nButton: One\nmore words")).toThrow(/second line/);
   });

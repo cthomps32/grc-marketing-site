@@ -36,8 +36,10 @@ const FIELD_KEYS = [
   "Main line",
 ];
 const FIELD_LINE = new RegExp(`^(${FIELD_KEYS.join("|")}): `);
-/** Links stay on the site, jump within a page, go to an https page, or open an email. */
-const SAFE_HREF = /^(\/|#|https:\/\/|mailto:)/;
+/** Links stay on the site (never `//host`), jump within a page, go to an https page, or open an email. */
+const SAFE_HREF = /^(\/(?!\/)|#|https:\/\/|mailto:)/;
+/** Our own paths never end in a slash, except the home page (site-stack 13). */
+const TRAILING_SLASH = /^\/.*\/(?:[?#].*)?$/;
 const PAGE_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Containers whose whitespace-only text is markup layout, not copy (React rejects it in tables). */
 const BLOCK_CONTAINERS = new Set([
@@ -113,6 +115,7 @@ function toCopyNodes(
       if (node.tagName === "a") {
         const href = node.properties.href ?? "";
         if (!SAFE_HREF.test(href)) throw new Error(`${file}: unsafe link "${href}"`);
+        if (TRAILING_SLASH.test(href)) throw new Error(`${file}: "${href}" ends in a slash`);
         element.href = href;
       }
       copy.push(element);
