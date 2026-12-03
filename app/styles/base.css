@@ -155,6 +155,8 @@
   /* tap targets, for min-h-tap-44 and size-tap-44 (docs/mobile.md) */
   --spacing-tap-44: var(--tap-44);
   --spacing-tap-52: var(--tap-52);
+  --spacing-tap-56: var(--tap-56);
+  --spacing-panel-300: var(--panel-300);
 
   --container-content: var(--width-content);
   --container-text: var(--width-text);
@@ -201,6 +203,11 @@
 /* The editorial layout's copy beside its margin facts (W-0116, layout E; canvas ProductRunRecord artboard) */
 @utility grid-cols-editorial {
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+
+/* Layout D's topic tabs beside their panel (W-0116; canvas TeamItAudit artboard) */
+@utility grid-cols-topic {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 }
 
 /* Layout C's question rows: the large question beside its answer (W-0116; canvas SoxAccessTesting artboard) */

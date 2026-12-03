@@ -133,6 +133,8 @@
   /* tap targets: sizes, not spacing (docs/mobile.md, site-stack 8) */
   --tap-44: 44px; /* menu button and nav tabs */
   --tap-52: 52px; /* phone menu rows */
+  --tap-56: 56px; /* layout D topic tabs */
+  --panel-300: 300px; /* layout D panel minimum height, so the page doesn't jump */
 
   /* radius (soft, plus the canvas values) */
   --r-sm: 8px;
