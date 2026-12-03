@@ -8,8 +8,11 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
+import type { ClaimStatus } from "./claims.server";
+import { loadClaimsRegister } from "./claims.server";
+import { applyClaimTags } from "./copyTags.server";
 import type { CopyElement, CopyField, CopyNode, CopyPage, CopySection, CopyTag } from "./copyTree";
-import { COPY_TAGS, getField, textOf } from "./copyTree";
+import { COPY_TAGS, textOf } from "./copyTree";
 
 /** The `Key:` lines pages place by hand, from a sweep of every copy file (2026-12-02). */
 const FIELD_KEYS = [
@@ -53,6 +56,10 @@ const processor = unified().use(remarkParse).use(remarkGfm).use(remarkRehype);
 export interface CopyOptions {
   /** Text for a copy file's slots, such as `{ "system name": "NetSuite" }` for `[system name]`. */
   fill?: Readonly<Record<string, string>>;
+  /** Claim statuses by ID; loadCopy reads docs/messaging/claims.md. */
+  claims?: ReadonlyMap<string, ClaimStatus>;
+  /** Fail on anything still open: true only for the production build (L-008, ban 27). */
+  blockOpen?: boolean;
 }
 
 function isCopyTag(tag: string): tag is CopyTag {
@@ -134,7 +141,9 @@ function toSections(blocks: readonly CopyNode[], file: string): CopySection[] {
   const sections: CopySection[] = [];
   for (const block of blocks) {
     if (typeof block !== "string" && block.tag === "h2") {
-      sections.push({ heading: textOf(block.children), fields: [], blocks: [] });
+      // A highlighted tag in a heading isn't part of its name.
+      const name = block.children.filter((node) => typeof node === "string" || node.tag !== "mark");
+      sections.push({ heading: textOf(name).trim(), fields: [], blocks: [] });
       continue;
     }
     const section = sections.at(-1);
@@ -150,22 +159,30 @@ function toSections(blocks: readonly CopyNode[], file: string): CopySection[] {
  * Reads one copy file into page data (site-stack 5, content-pipeline section 2).
  * Precondition: the file follows the copy file layout: notes in fenced blocks, a `## Meta` section
  * with `Title:` and `Meta description:`, then one `##` heading per section.
- * Postcondition: notes stripped, slots filled, and only allowed elements and safe links left;
+ * Postcondition: notes stripped, slots filled, claims applied (copyTags.server.ts), and only
+ * allowed elements and safe links left;
  * throws with the file name on anything else, which fails the pre-render.
  */
 export function parseCopy(markdown: string, file: string, options: CopyOptions = {}): CopyPage {
   const tree = processor.parse(markdown.replaceAll("\r\n", "\n"));
   stripNotes(tree, file);
   fillSlots(tree, options.fill ?? {}, file);
+  applyClaimTags(tree, {
+    claims: options.claims ?? new Map(),
+    blockOpen: options.blockOpen ?? false,
+    file,
+  });
   const hast = processor.runSync(tree);
   const sections = toSections(toCopyNodes(hast.children, "root", file), file);
   const metaSection = sections.find((section) => section.heading === "Meta");
   if (!metaSection) throw new Error(`${file}: no "## Meta" section`);
+  const metaText = (key: string) => {
+    const value = metaSection.fields.find((field) => field.key === key)?.value;
+    if (!value) throw new Error(`${file}: "## Meta" has no "${key}:" line`);
+    return textOf(value);
+  };
   return {
-    meta: {
-      title: textOf(getField(metaSection, "Title")),
-      description: textOf(getField(metaSection, "Meta description")),
-    },
+    meta: { title: metaText("Title"), description: metaText("Meta description") },
     sections: sections.filter((section) => section !== metaSection),
   };
 }
@@ -177,5 +194,9 @@ export function parseCopy(markdown: string, file: string, options: CopyOptions =
 export function loadCopy(name: string, options: CopyOptions = {}): CopyPage {
   if (!PAGE_NAME.test(name)) throw new Error(`"${name}" isn't a copy file name`);
   const file = `pages/${name}.md`;
-  return parseCopy(readFileSync(resolve("docs/messaging", file), "utf-8"), file, options);
+  return parseCopy(readFileSync(resolve("docs/messaging", file), "utf-8"), file, {
+    claims: loadClaimsRegister(),
+    blockOpen: import.meta.env.MODE === "production",
+    ...options,
+  });
 }
