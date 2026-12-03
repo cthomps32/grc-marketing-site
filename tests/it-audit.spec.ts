@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const PATH = "/solutions/it-audit";
 const TOPICS = [
@@ -8,6 +8,14 @@ const TOPICS = [
   "Rules That Keep Up with Each Release",
   "Access Reviews Reviewers Can Judge",
 ];
+
+/** Waits until React has hydrated the first tab, so key presses reach its handler. */
+async function waitForTabs(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const tab = document.querySelector('[role="tab"]');
+    return tab !== null && Object.keys(tab).some((key) => key.startsWith("__reactFiber"));
+  });
+}
 
 test.describe("IT Audit, layout D topic explorer (W-0116)", () => {
   test("shows the title, the team label, and one tab per topic", async ({ page }) => {
@@ -21,6 +29,14 @@ test.describe("IT Audit, layout D topic explorer (W-0116)", () => {
 
   test("moves between topics with the keyboard", async ({ page }) => {
     await page.goto(PATH);
+    await expect
+      .poll(() =>
+        waitForTabs(page).then(
+          () => true,
+          () => false,
+        ),
+      )
+      .toBe(true);
     const first = page.getByRole("tab", { name: TOPICS[0] });
     await first.focus();
     await page.keyboard.press("ArrowDown");
@@ -28,6 +44,8 @@ test.describe("IT Audit, layout D topic explorer (W-0116)", () => {
     await expect(page.getByRole("tabpanel")).toContainText("You choose which access levels count");
     await page.keyboard.press("End");
     await expect(page.getByRole("tabpanel")).toContainText("See User Access Reviews");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("tabpanel")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "See User Access Reviews" })).toBeFocused();
   });

@@ -20,7 +20,9 @@ function nextIndex(key: string, current: number, count: number): number | undefi
  * move between tabs, and the panel follows. Every panel stays in the page (the copy file's note).
  * The pre-rendered HTML is already the tabbed layout, so nothing moves when the script runs; where
  * scripting is off, CSS (the script-off and script-on variants) hides the tabs and shows every
- * panel, one after another, so nothing is lost without JavaScript (standards 3.18).
+ * panel, one after another (standards 3.18). Known gap, accepted like the nav menus: where
+ * scripting is on but the page's script fails to load, or before it hydrates, the tabs don't
+ * switch, so only the first topic can be read (W-0205).
  * Precondition: topics is not empty; every Link and Button label in them is in links.
  */
 export function TopicTabs({
@@ -46,7 +48,10 @@ export function TopicTabs({
   };
 
   return (
-    <section className="mx-auto flex max-w-content flex-col gap-36 px-32 pt-96 pb-104 max-layout:gap-24 max-layout:px-20 max-layout:py-56">
+    <section
+      aria-labelledby={`${baseId}-intro`}
+      className="mx-auto flex max-w-content flex-col gap-36 px-32 pt-96 pb-104 max-layout:gap-24 max-layout:px-20 max-layout:py-56"
+    >
       <h2
         id={`${baseId}-intro`}
         className="text-40 leading-120 font-medium tracking-wordmark text-plum max-layout:text-h3-wide"
@@ -97,6 +102,10 @@ export function TopicTabs({
                 key={topic.heading}
                 id={`${baseId}-panel-${String(index)}`}
                 role="tabpanel"
+                // A tab stop on the panel, so Tab from a tab reaches the topic's text, not only its
+                // last link; the WAI-ARIA tabs pattern makes tab panels focusable.
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- see above
+                tabIndex={0}
                 aria-labelledby={`${baseId}-tab-${String(index)}`}
                 data-picked={index === selected}
                 // Not the hidden attribute: it would hide the panel where scripting is off too.

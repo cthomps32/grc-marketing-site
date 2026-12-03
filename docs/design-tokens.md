@@ -121,6 +121,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 The `--rank-*` pairs are now split into `-ink` and `-bg` variables (W-0158). Borders at 1.5:1 (`--p-border`, `--p-inv-border`) are decorative dividers only; anything a user must see to use a control (input edges, focus) uses `--p-field-border` or a focus token.
 
+**Layout D's picked tab:** paper text and the `--p-inv-accent-soft` number (`#E8C9A6`, 8.5:1) on plum (`#541740`), measured at the IT Audit port.
+
 **Rules learned from the contrast checks:** on any dark section (night, night surface or the gradient) a raspberry button carries a 1 px paper ring (`box-shadow: 0 0 0 1px #FBF1EE`), since raspberry alone falls to 2.2:1 against the gradient's plum end; orange text on the night surface is large text only (4.3:1); small ochre labels stay off the gradient's lower half (4.0:1 on plum), so hero labels use `--p-inv-muted`.
 
 ## Wordmark
