@@ -129,9 +129,9 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 
 ## Built for Every ERP
 
-- **4 ERPs ready:** NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur [LAUNCH CHECK C-0070]
-- **Every entitlement** in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
-- **4 more systems** on the way: Sage Intacct, Salesforce, Workday, and Coupa
+- **4** ERPs ready: NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur [LAUNCH CHECK C-0070]
+- **Every** entitlement in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
+- **4 more** systems on the way: Sage Intacct, Salesforce, Workday, and Coupa
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
