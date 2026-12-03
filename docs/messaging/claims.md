@@ -2,7 +2,7 @@
 
 **Purpose:** one row per claim the site makes before it's true (W-0180). Each tag in `pages/*.md` carries its ID, as `[LAUNCH CHECK C-0042]`; the same claim on several pages shares one ID. A row closes when its proof is in the "Can claim" tables of `proof-inventory.md`, or the claim comes off every page it's on. Nothing is published while a row is open (launch gate, ban 11).
 
-**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 196 claims; 14 legend lines in the file notes explain the tag and carry no ID.
+**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 197 claims (C-0197 added by hand, 2026-12-03); 14 legend lines in the file notes explain the tag and carry no ID.
 
 | ID | Pages | Claim | Proof needed | Status | Closes it |
 |---|---|---|---|---|---|
@@ -202,3 +202,4 @@
 | C-0194 | `trust-center` | Our accessibility conformance report (VPAT), and our AI development statement, which... | To fill in | open | Connor |
 | C-0195 | `trust-center` | Live status and past incidents for the application, on its own page | To fill in | open | Connor |
 | C-0196 | `trust-center` | The security team replies within one business day, and the pen test summary goes out... | To fill in | open | Connor |
+| C-0197 | `home` | Reach SOX Compliance Faster (hero graphic line) | Evidence that customers reach SOX readiness faster with the software, or the line reworded or cut (critic review, 2026-12-03) | open | Connor |

@@ -35,7 +35,7 @@ Graphic line: Secure Your ERP
 
 Graphic line: Better IT General Controls
 
-Graphic line: Reach SOX Compliance Faster
+Graphic line: Reach SOX Compliance Faster [LAUNCH CHECK C-0197]
 
 ```
 Graphic lines: the three lines that fade in beside the settled lock (W-0141, docs/home-hero.md); real text, hidden at 900px and under.

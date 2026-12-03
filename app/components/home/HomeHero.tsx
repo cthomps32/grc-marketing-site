@@ -30,7 +30,7 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
     throw new Error('home.md Hero: expected "Button: Book a Demo" then the Starter Pack button');
   }
   const subLine = getBlock(hero, "p");
-  const lines = getFields(hero, "Graphic line").map(textOf);
+  const lines = getFields(hero, "Graphic line");
   const heroRef = useRef<HTMLElement>(null);
   const linesRef = useRef<HTMLDivElement>(null);
   useRevealReady(linesRef);
@@ -71,8 +71,11 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
       </div>
       <div ref={linesRef} className="home-hero-lines">
         {lines.map((line, index) => (
-          <p key={line} className={index < linesShown ? "home-hero-line is-on" : "home-hero-line"}>
-            {line}
+          <p
+            key={textOf(line)}
+            className={index < linesShown ? "home-hero-line is-on" : "home-hero-line"}
+          >
+            <Copy nodes={line} />
             <span className="home-hero-rule" aria-hidden="true" />
           </p>
         ))}
