@@ -93,6 +93,26 @@ describe("BaseRows", () => {
     ]);
   });
 
+  it("shows a section's Button line as a link styled as the outline button", async () => {
+    const section: CopySection = {
+      heading: "Talk It Through",
+      fields: [{ key: "Button", value: ["Talk to an Auditor"], at: 1 }],
+      blocks: [{ tag: "p", children: ["A 30-minute call."] }],
+    };
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <BaseRows sections={[section]} links={{ "Talk to an Auditor": "/talk-to-an-auditor" }} />
+        ),
+      },
+    ]);
+    render(<Stub />);
+    const button = await screen.findByRole("link", { name: "Talk to an Auditor" });
+    expect(button.getAttribute("href")).toBe("/talk-to-an-auditor");
+    expect(button.className).toContain("border-plum");
+  });
+
   it("fails when a Link line has no path", () => {
     expect(() => linkTo({}, "See the Audit Trail")).toThrow(
       'No path given for the link "See the Audit Trail"',
