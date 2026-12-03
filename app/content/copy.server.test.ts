@@ -1,0 +1,113 @@
+import { describe, expect, it } from "vitest";
+
+import { loadCopy, parseCopy } from "./copy.server";
+import { getBlock, getField, getFields, getSection, textOf } from "./copyTree";
+
+const meta = "## Meta\n\nTitle: A Page | Countersign\n\nMeta description: What the page says.\n";
+
+function parse(body: string, fill?: Record<string, string>) {
+  return parseCopy(`${meta}\n${body}`, "test.md", { fill });
+}
+
+describe("parseCopy", () => {
+  it("reads the title and description from the Meta section", () => {
+    const page = parse("## Hero\n\nHello.");
+    expect(page.meta).toEqual({
+      title: "A Page | Countersign",
+      description: "What the page says.",
+    });
+    expect(page.sections.map((section) => section.heading)).toEqual(["Hero"]);
+  });
+
+  it("drops the notes above the first section and every fenced note block", () => {
+    const page = parseCopy(
+      "```\nFile notes.\n```\n\nVoice: dry\n\n" +
+        meta +
+        "\n## Hero\n\nShown.\n\n```\nA note.\n```\n",
+      "test.md",
+    );
+    expect(page.sections).toEqual([
+      { heading: "Hero", fields: [], blocks: [{ tag: "p", children: ["Shown."] }] },
+    ]);
+  });
+
+  it("pulls Key: lines out as fields, keeping repeats in order", () => {
+    const hero = getSection(
+      parse(
+        "## Hero\n\nLabel: For audit teams\n\n# Big Headline\n\nButton: Book a Demo\n\nButton: Get a Starter Pack",
+      ),
+      "Hero",
+    );
+    expect(textOf(getField(hero, "Label"))).toBe("For audit teams");
+    expect(getFields(hero, "Button").map(textOf)).toEqual(["Book a Demo", "Get a Starter Pack"]);
+    expect(textOf(getBlock(hero, "h1"))).toBe("Big Headline");
+  });
+
+  it("keeps formatting and links inside copy", () => {
+    const section = getSection(parse("## Body\n\n- **Bold:** see [the plans](/pricing)."), "Body");
+    expect(section.blocks).toEqual([
+      {
+        tag: "ul",
+        children: [
+          {
+            tag: "li",
+            children: [
+              { tag: "strong", children: ["Bold:"] },
+              " see ",
+              { tag: "a", href: "/pricing", children: ["the plans"] },
+              ".",
+            ],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it("drops layout whitespace inside tables", () => {
+    const section = getSection(
+      parse("## Compare\n\n| Plan | Users |\n|---|---|\n| Essentials | 50 |"),
+      "Compare",
+    );
+    const json = JSON.stringify(section.blocks);
+    expect(json).not.toContain('"\\n"');
+    expect(json).toContain('"Essentials"');
+  });
+
+  it("fills slots, and rejects a fill with no slot", () => {
+    const page = parse("## Hero\n\n# Your [system name] Check Is Next", {
+      "system name": "NetSuite",
+    });
+    expect(textOf(getBlock(getSection(page, "Hero"), "h1"))).toBe("Your NetSuite Check Is Next");
+    expect(() => parse("## Hero\n\nNo slot.", { "system name": "NetSuite" })).toThrow(
+      /no \[system name\]/,
+    );
+  });
+
+  it("refuses unsafe links, raw HTML, and fields that run onto a second line", () => {
+    expect(() => parse("## Body\n\n[Click](javascript:alert(1))")).toThrow(/unsafe link/);
+    expect(() => parse("## Body\n\n<div>hi</div>")).toThrow(/raw HTML/);
+    expect(() => parse("## Body\n\nButton: One\nmore words")).toThrow(/second line/);
+  });
+
+  it("requires a Meta section with a title and description", () => {
+    expect(() => parseCopy("## Hero\n\nHi.", "test.md")).toThrow(/no "## Meta"/);
+    expect(() => parseCopy("## Meta\n\nTitle: Only a title", "test.md")).toThrow(
+      /Meta description/,
+    );
+  });
+});
+
+describe("loadCopy", () => {
+  it("reads a real copy file", () => {
+    const home = loadCopy("home");
+    expect(home.meta.title).toContain("| Countersign");
+    expect(textOf(getBlock(getSection(home, "Hero"), "h1"))).toBe(
+      "Sensitive Access and SoD Reporting for ERP Systems",
+    );
+  });
+
+  it("refuses names that could leave the pages folder", () => {
+    expect(() => loadCopy("../claims")).toThrow(/isn't a copy file name/);
+    expect(() => loadCopy("Home")).toThrow(/isn't a copy file name/);
+  });
+});
