@@ -39,7 +39,7 @@ const STORY = {
 type Status = "waiting" | "playing" | "paused" | "done";
 
 const BUTTON: Record<Status, { text: string; label: string }> = {
-  waiting: { text: "Pause", label: "Pause the SoD animation" },
+  waiting: { text: "Play", label: "Play the SoD animation" },
   playing: { text: "Pause", label: "Pause the SoD animation" },
   paused: { text: "Play", label: "Play the SoD animation" },
   done: { text: "Replay", label: "Replay the SoD animation" },
@@ -57,7 +57,7 @@ function Chip({ side, className }: { side: typeof STORY.sideA; className: string
 
 /**
  * The animation in its white frame. Plays once, the first time half of it is on screen, then holds
- * the final frame; one button pauses and plays it, then replays it (W-0107). Replay remounts the
+ * the final frame; one button plays it early, pauses and plays it, then replays it (W-0107). Replay remounts the
  * story, which restarts its CSS animations from the start.
  */
 function SecondKey(): ReactElement {
@@ -69,13 +69,19 @@ function SecondKey(): ReactElement {
   useEffect(() => {
     const figure = figureRef.current;
     if (!figure) return;
+    // Half of it on screen starts the run, or half the screen filled by it when it's taller than
+    // that (stacked, zoomed, or a short window), so the story never waits hidden (WCAG 1.4.10).
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
+        const screenHeight = entry.rootBounds?.height ?? window.innerHeight;
+        const seen =
+          entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= screenHeight / 2;
+        if (!seen) return;
         setStatus((current) => (current === "waiting" ? "playing" : current));
         observer.disconnect();
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5] },
     );
     observer.observe(figure);
     return () => {
@@ -92,7 +98,7 @@ function SecondKey(): ReactElement {
       setRun((count) => count + 1);
       setStatus("playing");
     } else {
-      setStatus(status === "paused" ? "playing" : "paused");
+      setStatus(status === "playing" ? "paused" : "playing");
     }
   };
 
@@ -142,14 +148,15 @@ function SecondKey(): ReactElement {
 
 /**
  * "SoD Conflict Reporting" on the pink band: heading, paragraph, and the animation's caption on
- * the left, the Second Key animation on the right, stacked on phones.
+ * the left, the Second Key animation on the right; stacked at 1040px and under, so the story's
+ * row keeps room for both roles and the user until it stacks too, at 760px.
  * Precondition: the section has one paragraph and a Caption line.
  */
 export function ProductSod({ section }: { section: CopySection }): ReactElement {
   return (
     <section className="bg-surface">
       <div className={PRODUCT_FRAME}>
-        <div className="grid grid-cols-split items-center gap-56 max-layout:grid-cols-1 max-layout:gap-24">
+        <div className="grid grid-cols-split items-center gap-56 max-nav:grid-cols-1 max-nav:gap-40 max-layout:gap-24">
           <div className="flex flex-col gap-16">
             <h2 className={PRODUCT_H2}>{section.heading}</h2>
             <p className={PRODUCT_BODY}>
