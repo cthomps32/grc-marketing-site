@@ -58,7 +58,8 @@ function JobRow({
 
 /**
  * Solutions' four jobs as full-width ruled rows, never cards (ban 2), from the canvas Solutions
- * artboard. Each row has the id the Solutions menu links to, such as #sox-itgc.
+ * artboard. Each row has the anchor id solutions.md names, such as #sox-itgc, so other pages can
+ * link to one job; the menu itself links one page per item (W-0120).
  * Precondition: every section's first block is its audience line, every heading is in ids, and
  * every Link label is in links.
  */

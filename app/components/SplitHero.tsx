@@ -13,7 +13,7 @@ import { TextLink } from "./TextLink";
 
 /**
  * A hero on the night gradient with the copy on the left and a looping canvas graphic on the right,
- * in the canvas's 5:7 split (How We Build Rulesets' clock, Solutions' Assemble): headline, sub-line,
+ * in the canvas's 5:7 split or an even one (How We Build Rulesets' clock, Solutions' Assemble): headline, sub-line,
  * Book a Demo, and any further buttons as text links. The graphic's code loads after first paint,
  * above 900px only; with reduced motion it draws one still. No pause button (W-0166, W-0192).
  * Precondition: the Hero section has an h1, a paragraph, and "Button: Book a Demo" first; every
