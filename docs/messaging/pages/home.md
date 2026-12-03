@@ -56,7 +56,7 @@ Seven problems that slow down audit, SOX, and security teams, and how we solve e
 - **Every ERP Grants Access Its Own Way:** each ERP mapped from the vendor's own sources.
 - **Software That Finds Risks but Leaves You to Fix Them:** we consult with your team on fixing each risk. [LAUNCH CHECK C-0062]
 
-Link: See How We Solve Each One
+Link: See More Details on the Problems We Solve
 
 ```
 Summary of `pages/problems.md` (Connor, 2026-11-26, W-0103): the full rows, links, and proof notes moved there. Design:
@@ -69,7 +69,7 @@ problems.md (P-04, P-03b, RPT-012, P-09, P-10, P-28 to P-30, P-07, P-13, OPS-006
 
 ## What a Finding Looks Like
 
-Each finding names the user, the role or roles that gave them access, the exact entitlements and access levels, an access description, a risk description, and the risk ranking. Management gets a clear, actionable summary ranked by risk and grouped by owner, so the fix starts with the users, roles, and entitlements that matter most. [LAUNCH CHECK C-0063]
+Each finding names the user, the role or roles that gave them access, the exact entitlements and access levels, an access description, a risk description, risk ranking, and more. Supportive analytics and clear reporting give management the ability to take action on the users, roles, and entitlements that matter most. [LAUNCH CHECK C-0063]
 
 ```
 T1, T6, T9 (Connor's wording, 2026-11-25). Product screen: one SoD finding from a synthetic tenant (SEC-007). Mockup (W-0041):
@@ -118,7 +118,7 @@ Two ways to bring in your data:
 1. Bring in your users, roles, and entitlements by API or upload. [LAUNCH CHECK C-0067]
 2. The software runs that system's ruleset and records the ruleset release and the data it read in the report's audit trail. [LAUNCH CHECK C-0068]
 3. Each sensitive access and SoD finding comes back with its entitlements, role, owner, risk ranking, and reasoning.
-4. Change a user's access, run it again, and track your progress, run after run. Each run is kept with its audit trail, so each quarter's report is on hand when testing starts. [LAUNCH CHECK C-0069]
+4. Change a user's access, run it again, and track your progress, run after run. Every risk report and audit trail is preserved, giving you a clear record of remediation over time and the documentation to confidently address auditor requests. [LAUNCH CHECK C-0069]
 
 Link: See the Report Audit Trail
 
@@ -137,15 +137,16 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 
 ## Built for Every ERP
 
-- **4** ERPs ready: NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur [LAUNCH CHECK C-0070]
+- **Ready** major ERPs mapped and ready to run, with new systems added each quarter [LAUNCH CHECK C-0070]
 - **Every** entitlement in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
-- **4 more** systems on the way: Sage Intacct, Salesforce, Workday, and Coupa
+- **Next** your system, mapped with design partners. [Become a Design Partner](/erp-systems#design-partners)
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
 Link: See Every System's Stage
 
 ```
+Generic wording (Connor, 2026-12-03, W-0188): no counts or system names, since more systems may be mapped by launch; the third figure links the Design Partner Offer. A systems hub graphic loops beside the row (W-0166 rules).
 W-0073. Numbers are where we'll be at launch (W-0023). The 20,000+ entitlements stat is cut (W-0125): counts live on each
 system's datasheet. Heading changed from "One Method for Every ERP" (the site sells the software). Product and ERP Systems drop "NetSuite's ruleset is ready today" too (W-0084).
 Stat row: three plain figures with top rules, never cards (ban 2).

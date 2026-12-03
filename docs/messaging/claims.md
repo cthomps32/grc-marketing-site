@@ -68,14 +68,14 @@
 | C-0060 | `home` | Too Many SoD Conflicts to Work Through: we help you scope the conflicts that apply and... | Clearing a covered conflict built (RPT-014) | open | Connor |
 | C-0061 | `home` | Slow Setup and Little Training: full rulesets, training, and consulting hours from day one | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0062 | `home` | Software That Finds Risks but Leaves You to Fix Them: we consult with your team on... | To fill in | open | Connor |
-| C-0063 | `home` | Management gets a clear, actionable summary ranked by risk and grouped by owner, so... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
+| C-0063 | `home` | Supportive analytics and clear reporting give management the ability to take action on the users, roles, and entitlements that matter most | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0064 | `home` | Every access risk report fits the way that ERP grants access and keeps the same core... | To fill in | open | Connor |
 | C-0065 | `home`, `product` | Connect by API: Countersign reads users, roles, and entitlements straight from your ERP | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
 | C-0066 | `home`, `product` | Upload an export: export your ERP's users, roles, and entitlements and upload the file | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
 | C-0067 | `home` | Bring in your users, roles, and entitlements by API or upload | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
 | C-0068 | `home` | The software runs that system's ruleset and records the ruleset release and the data... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
-| C-0069 | `home` | Each run is kept with its audit trail, so each quarter's report is on hand when... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
-| C-0070 | `home` | 4 ERPs ready: NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central,... | Each ruleset signed off, with its release (W-0084) | open | Connor |
+| C-0069 | `home` | Every risk report and audit trail is preserved, giving a clear record of remediation over time | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
+| C-0070 | `home` | Major ERPs mapped and ready to run, with new systems added each quarter | Each ruleset signed off, with its release (W-0084), and a quarterly cadence of new systems | open | Connor |
 | C-0071 | `home` | Every entitlement in each vendor's published list reviewed, release by release | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0072 | `home` | We delete your reports and results within 60 days | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0073 | `how-we-map` | Each report's audit trail records the ruleset release used, the data read, and how... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
