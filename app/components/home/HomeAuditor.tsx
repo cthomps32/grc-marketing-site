@@ -14,7 +14,7 @@ const TEAM_PATH = "/who-we-are";
 export function HomeAuditor({ section }: { section: CopySection }): ReactElement {
   return (
     <section className="mx-auto max-w-content px-32 pt-48 pb-96 max-layout:px-20 max-layout:pt-24 max-layout:pb-56">
-      <div className="flex max-w-intro flex-col gap-12 border-t border-border pt-48 max-layout:pt-24">
+      <div className="flex max-w-intro flex-col gap-12">
         <h2 className="text-h3-wide leading-120 font-medium tracking-tight text-plum">
           {section.heading}
         </h2>
