@@ -30,6 +30,9 @@ function cleanUrlsInPreview(): Plugin {
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), cleanUrlsInPreview()],
+  // The datasheets, access guides, and team photos, served as they are from the root, where the
+  // canvas links them (assets/datasheets/netsuite-datasheet.pdf is /datasheets/netsuite-datasheet.pdf)
+  publicDir: "assets",
   // The footer's copyright year, fixed at build time so pre-rendered HTML and the browser agree
   define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
 });
