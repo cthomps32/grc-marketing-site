@@ -38,11 +38,11 @@ const STORY = {
 
 type Status = "waiting" | "playing" | "paused" | "done";
 
-const BUTTON: Record<Status, { text: string; label: string }> = {
+/** No button once it's done: it plays once and holds (Connor, 2026-12-03, replaces W-0107's Replay). */
+const BUTTON: Record<Exclude<Status, "done">, { text: string; label: string }> = {
   waiting: { text: "Play", label: "Play the SoD animation" },
   playing: { text: "Pause", label: "Pause the SoD animation" },
   paused: { text: "Play", label: "Play the SoD animation" },
-  done: { text: "Replay", label: "Replay the SoD animation" },
 };
 
 function Chip({ side, className }: { side: typeof STORY.sideA; className: string }) {
@@ -57,14 +57,13 @@ function Chip({ side, className }: { side: typeof STORY.sideA; className: string
 
 /**
  * The animation in its white frame. Plays once, the first time half of it is on screen, then holds
- * the final frame; one button plays it early, pauses and plays it, then replays it (W-0107). Replay remounts the
- * story, which restarts its CSS animations from the start.
+ * the final frame for good. While it runs, one button pauses and plays it (a run over 5 seconds,
+ * WCAG 2.2.2); before it starts, the same button starts it early. No Replay (Connor, 2026-12-03).
  */
 function SecondKey(): ReactElement {
   const figureRef = useRef<HTMLElement>(null);
   useRevealReady(figureRef);
   const [status, setStatus] = useState<Status>("waiting");
-  const [run, setRun] = useState(0);
 
   useEffect(() => {
     const figure = figureRef.current;
@@ -94,12 +93,7 @@ function SecondKey(): ReactElement {
     if (event.animationName === "sodBadge") setStatus("done");
   };
   const onButton = () => {
-    if (status === "done") {
-      setRun((count) => count + 1);
-      setStatus("playing");
-    } else {
-      setStatus(status === "playing" ? "paused" : "playing");
-    }
+    setStatus(status === "playing" ? "paused" : "playing");
   };
 
   return (
@@ -108,7 +102,7 @@ function SecondKey(): ReactElement {
       className={`sod-figure rounded-md border border-border bg-white ${status === "playing" ? "is-playing" : ""}`}
     >
       <figcaption className="sr-only">{STORY.description}</figcaption>
-      <div key={run} className="sod" aria-hidden="true" onAnimationEnd={onAnimationEnd}>
+      <div className="sod" aria-hidden="true" onAnimationEnd={onAnimationEnd}>
         <div className="sod-row">
           <Chip side={STORY.sideA} className="sod-a" />
           <div className="sod-line">
@@ -134,14 +128,16 @@ function SecondKey(): ReactElement {
           <span className="sod-badge">Critical</span>
         </div>
       </div>
-      <button
-        type="button"
-        className="sod-button"
-        aria-label={BUTTON[status].label}
-        onClick={onButton}
-      >
-        {BUTTON[status].text}
-      </button>
+      {status !== "done" && (
+        <button
+          type="button"
+          className="sod-button"
+          aria-label={BUTTON[status].label}
+          onClick={onButton}
+        >
+          {BUTTON[status].text}
+        </button>
+      )}
     </figure>
   );
 }

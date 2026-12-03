@@ -16,7 +16,7 @@
 | Book | Resources | Ships (W-0059) | Loops continuously |
 | Gem | Pricing | Ships (W-0066) | Loops continuously |
 | Assemble | Solutions | Ships (W-0098) | Loops continuously |
-| Second Key | Product, SoD Conflict Reporting (W-0106) | Ships, HTML and CSS (built W-0189) | Plays once when half on screen, then holds; Pause, Play, and Replay button (W-0107) |
+| Second Key | Product, SoD Conflict Reporting (W-0106) | Ships, HTML and CSS (built W-0189) | Plays once when seen, then holds for good; Pause and Play while it runs, no Replay (Connor, 2026-12-03, replaces W-0107's Replay) |
 | Findings landscape | Product, Reports Management Can Act On (W-0053) | Ships (built W-0189) | Still until hovered, then a gentle sway, as on the canvas |
 | Clock | How We Build Rulesets | Ships as drawn (W-0053) | Loops continuously |
 | Signature | Who We Are | Ships as drawn (W-0160) | As on the canvas, same rules |

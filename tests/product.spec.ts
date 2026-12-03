@@ -3,22 +3,18 @@ import { expect, test } from "@playwright/test";
 const opacity = (locator: import("@playwright/test").Locator) =>
   locator.evaluate((element) => getComputedStyle(element).opacity);
 
-test.describe("Second Key animation (W-0106, W-0107)", () => {
+test.describe("Second Key animation (W-0106, W-0107; no Replay, 2026-12-03)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("plays once when seen, holds, then replays", async ({ page }) => {
+  test("plays once when seen, then holds the final frame with no button", async ({ page }) => {
     await page.goto("/product", { waitUntil: "networkidle" });
     const figure = page.locator(".sod-figure");
-    const button = page.locator(".sod-button");
     await expect(figure).not.toHaveClass(/is-playing/);
     await figure.scrollIntoViewIfNeeded();
     await expect(figure).toHaveClass(/is-playing/);
-    await expect(button).toHaveText("Replay", { timeout: 10_000 });
-    await expect(figure).not.toHaveClass(/is-playing/);
+    await expect(figure).not.toHaveClass(/is-playing/, { timeout: 10_000 });
+    await expect(page.locator(".sod-button")).toHaveCount(0);
     await expect.poll(() => opacity(page.locator(".sod-badge"))).toBe("1");
-    await button.click();
-    await expect(button).toHaveText("Pause");
-    await expect(figure).toHaveClass(/is-playing/);
   });
 
   test("pauses and plays from the button", async ({ page }) => {
