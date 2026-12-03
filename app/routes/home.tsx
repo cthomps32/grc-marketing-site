@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 
+import { HomeFinding } from "../components/home/HomeFinding";
 import { HomeHero } from "../components/home/HomeHero";
 import { HomeProblems } from "../components/home/HomeProblems";
 import { loadCopy } from "../content/copy.server";
@@ -29,6 +30,7 @@ export default function Home({ loaderData }: Route.ComponentProps): ReactElement
     <>
       <HomeHero hero={getSection(copy, "Hero")} />
       <HomeProblems section={getSection(copy, "The Access Control Problems We Solve")} />
+      <HomeFinding section={getSection(copy, "What a Finding Looks Like")} />
     </>
   );
 }
