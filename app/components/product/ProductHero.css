@@ -1,0 +1,39 @@
+/*
+ * Product hero (canvas Product artboard): copy in the left half, the constellation drawn across the
+ * whole hero behind it, weighted to the right. At 900px and under the graphic is hidden and never
+ * loaded (docs/graphics.md section 3), so the copy takes the full width.
+ * Plain CSS: the canvas sizing reads better here than as utilities (site-stack 4).
+ */
+.product-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-hero-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-hero-grid {
+  position: relative;
+  z-index: 1;
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-64);
+  align-items: center;
+}
+
+@media (width <= 900px) {
+  .product-hero-canvas {
+    display: none;
+  }
+
+  .product-hero-grid {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

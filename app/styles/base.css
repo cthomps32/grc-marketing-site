@@ -179,6 +179,11 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
+/* Product's heading-and-copy rows: a narrow heading column beside the copy (canvas Product artboard) */
+@utility grid-cols-split {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
 /* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
 @utility grid-cols-menu {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
@@ -230,6 +235,11 @@
 
   .surface-night :focus-visible {
     outline: var(--focus-on-night);
+  }
+
+  /* Bold in copy is the canvas's medium weight, not the browser's bold (canvas artboards) */
+  strong {
+    font-weight: 500;
   }
 
   /* Links written into copy (Copy.tsx): plum and underlined on paper, paper on night (PLAN 5) */
