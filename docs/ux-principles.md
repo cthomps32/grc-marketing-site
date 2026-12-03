@@ -49,3 +49,4 @@ For each page, answer yes to each line or fix it:
 8. Forms: four fields, liberal input, nothing cleared on error, errors say what's left (11, 16, 18)
 9. Buttons, links and badges look the same everywhere (13)
 10. Nothing on the page that doesn't help a buyer decide (19)
+11. The whole hero, graphic included, is on screen at 100% zoom in a 1280 x 587 window (a 1920 x 1080 laptop at Windows 150% scaling). Build it with the `hero-pt-*`, `hero-pb-*`, `hero-py-*`, `hero-gap-*` and `hero-h-*` utilities in `app/styles/base.css`, which shrink spacing and graphics on short windows and keep the canvas sizes from 947px tall up. Never shrink text to fit: headlines stay at canvas size so browser zoom still enlarges them fully (WCAG 1.4.4). `tests/hero-fit.spec.ts` checks every page (W-0198, Connor)
