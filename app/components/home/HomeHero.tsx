@@ -16,9 +16,10 @@ const STARTER_PACK_PATH = "/starter-pack";
 const loadKeyLock = () => import("../../graphics/key-lock/scene");
 
 /**
- * Home's hero from the canvas (Main artboard): label, headline, sub-line, Book a Demo, and the
- * Starter Pack link, centered on the night gradient over the key and lock scene (W-0141,
- * docs/home-hero.md), with the three Graphic lines fading in beside the settled lock. The scene's
+ * Home's hero (W-0141, docs/home-hero.md): label, headline, sub-line, Book a Demo, and the Starter
+ * Pack link on the left, and the key and lock scene on the right, so the lock is in the first view
+ * at 100% zoom (Connor, 2026-12-03, W-0187); the three Graphic lines fade in under the settled
+ * lock. At 900px and under the copy is centered with the lock under it. The scene's
  * code loads after first paint; with reduced motion, and on phones, it draws the finished lock.
  * Precondition: home.md's Hero has a Label, an h1, one paragraph, two Button lines, and three
  * Graphic lines.
@@ -52,17 +53,17 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
         stillOnPhones
         onEvent={onSceneEvent}
       />
-      <div className="home-hero-copy mx-auto flex max-w-content flex-col items-center gap-24 px-32 pt-104 text-center max-layout:px-20 max-layout:pt-56 max-layout:pb-56">
+      <div className="home-hero-copy mx-auto flex max-w-content flex-col gap-24 px-32 max-layout:px-20">
         <p className="text-label text-night-muted">
           <Copy nodes={getField(hero, "Label")} />
         </p>
-        <h1 className="max-w-hero text-h1 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
+        <h1 className="text-64 leading-104 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
           <Copy nodes={getBlock(hero, "h1")} />
         </h1>
-        <p className="max-w-lead text-19 leading-150 text-night-muted">
+        <p className="text-19 leading-150 text-night-muted">
           <Copy nodes={subLine} />
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-28">
+        <div className="home-hero-actions mt-8 flex flex-wrap items-center gap-28">
           <DemoButton />
           <TextLink to={STARTER_PACK_PATH} tone="night">
             {packLabel}

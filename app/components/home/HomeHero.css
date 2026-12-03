@@ -1,14 +1,17 @@
 /*
- * Home hero layout from the canvas Main artboard (W-0141, docs/home-hero.md): a 1010px section with
- * the key and lock scene behind the centered copy, and the three lines that fade in on the lock's
- * left. At 760px and under the still lock sits in a 360px box under the copy. Plain CSS: the
- * canvas's fixed sizes and the lines' fade read better here than as utilities (site-stack 4).
+ * Home hero (W-0141, docs/home-hero.md; split layout, Connor, 2026-12-03, W-0187). Above 900px the
+ * copy sits left and the key and lock scene right, in a hero sized to the first screen, so the lock
+ * is seen at 100% zoom. At 900px and under the copy is centered with the lock in a box under it
+ * (a still at 760px and under). The scene reads its framing from the --scene-* properties.
+ * Plain CSS: the canvas sizing and the lines' fade read better here than as utilities (site-stack 4).
  */
 .home-hero {
   position: relative;
   overflow: hidden;
-  /* A minimum, so 200% text or a short window never clips the copy (WCAG 1.4.4, 1.4.10). */
-  min-height: 1010px;
+  /* The first screen under the 73px header, within limits; a minimum, so zoomed text never clips. */
+  min-height: clamp(620px, calc(100svh - 73px), 860px);
+  display: flex;
+  align-items: center;
 }
 
 .home-hero-canvas {
@@ -17,35 +20,52 @@
   display: block;
   width: 100%;
   height: 100%;
+  --scene-center-x: 0.72;
+  --scene-top: 0.47;
+  --scene-scale-width: 0.15;
+  --scene-scale-height: 0.32;
+  /* Points gather from the right side, so nothing crowds the headline. */
+  --scene-spread: 0.45;
 }
 
-/* The copy sits over the scene; pointer moves reach the section either way, for the lock's hover. */
 .home-hero-copy {
   position: relative;
   z-index: 1;
+  width: 100%;
+  padding-block: var(--space-56);
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* The copy keeps to the left half, clear of the lock. */
+.home-hero-copy > * {
+  max-width: 540px;
 }
 
 .home-hero-lines {
   position: absolute;
   z-index: 1;
-  top: 760px;
-  right: calc(50% + 205px);
+  left: 72%;
+  bottom: 8%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-26);
+  align-items: flex-start;
+  gap: var(--space-16);
   pointer-events: none;
 }
 
 .home-hero-line {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: var(--space-16);
-  font-size: var(--t-22);
+  font-size: var(--t-19);
   line-height: 1.3;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--p-inv-ink);
+  white-space: nowrap;
 }
 
 /* Visible without JavaScript; hidden until the scene shows them only once the script runs. */
@@ -62,7 +82,7 @@
 
 .home-hero-rule {
   display: block;
-  width: 44px;
+  width: 28px;
   height: 1px;
   background: var(--p-inv-accent);
 }
@@ -73,23 +93,63 @@
   }
 }
 
+/* Between the nav breakpoint and the stacked layout, a smaller headline keeps the split. */
+@media (900px < width <= 1040px) {
+  .home-hero-copy h1 {
+    font-size: var(--t-56);
+  }
+
+  .home-hero-copy > * {
+    max-width: 460px;
+  }
+
+  .home-hero-lines {
+    display: none;
+  }
+}
+
 @media (width <= 900px) {
+  .home-hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .home-hero-copy {
+    align-items: center;
+    text-align: center;
+    padding-block: var(--space-56) 0;
+  }
+
+  .home-hero-copy > * {
+    max-width: var(--width-lead);
+  }
+
+  .home-hero-actions {
+    justify-content: center;
+  }
+
+  .home-hero-canvas {
+    position: relative;
+    order: 2;
+    height: 440px;
+    flex: none;
+    --scene-center-x: 0.5;
+    --scene-top: 0.58;
+    --scene-scale-width: 0.55;
+    --scene-scale-height: 0.5;
+    --scene-spread: 1;
+  }
+
   .home-hero-lines {
     display: none;
   }
 }
 
 @media (width <= 760px) {
-  .home-hero {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
   .home-hero-canvas {
-    position: relative;
-    order: 2;
     height: 360px;
-    flex: none;
+    --scene-scale-height: 0.56;
+    --scene-top: 0.59;
   }
 }

@@ -365,11 +365,41 @@ function target(node: Node, pose: Pose): Point3 {
   return [LOCK.x + x, LOCK.y + y, z];
 }
 
-export const createScene: SceneFactory = (context, { phone, onEvent }): Scene => {
+/**
+ * Where the scene sits in its canvas, read from CSS custom properties on the canvas, so the page's
+ * CSS sets it per breakpoint (W-0187): the lock's center as fractions of the canvas's width and
+ * height, and its size as the smaller of two fractions of the canvas's width and height.
+ */
+interface Framing {
+  centerX: number;
+  top: number;
+  scaleWidth: number;
+  scaleHeight: number;
+  /** How far across the scene the points and dust start, as a fraction of the canvas design. */
+  spread: number;
+}
+
+function readFraming(canvas: HTMLCanvasElement): Framing {
+  const style = getComputedStyle(canvas);
+  const read = (name: string, fallback: number) => {
+    const value = Number.parseFloat(style.getPropertyValue(name));
+    return Number.isFinite(value) ? value : fallback;
+  };
+  return {
+    centerX: read("--scene-center-x", 0.5),
+    top: read("--scene-top", 0.6),
+    scaleWidth: read("--scene-scale-width", 0.2),
+    scaleHeight: read("--scene-scale-height", 0.55),
+    spread: read("--scene-spread", 1),
+  };
+}
+
+export const createScene: SceneFactory = (context, { onEvent }): Scene => {
   const { nodes, edges, dust } = buildShape(seeded(41));
   let width = 0;
   let height = 0;
   let scale = 280;
+  let framing = readFraming(context.canvas);
   /** Time on the canvas timeline; it stops at idleStart, so the finished scene holds still. */
   let t = 0;
   /** The hover scan's own clock: it only runs while the pointer is over the lock. */
@@ -403,7 +433,7 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
       sp: Math.sin(pitch),
       fx: 0.12 + (LOCK.x - 0.12) * c,
       zoom: 1 + 0.08 * c,
-      top: phone ? 0.59 : 0.813 - 0.018 * c,
+      top: framing.top,
     };
   };
 
@@ -416,7 +446,7 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
     const z2 = p[1] * cam.sp + z1 * cam.cp;
     const distance = 3.3;
     const k = (scale * cam.zoom * distance) / Math.max(distance - z2, 0.4);
-    return { x: width * 0.5 + x1 * k, y: height * cam.top - y1 * k, k: k / scale };
+    return { x: width * framing.centerX + x1 * k, y: height * cam.top - y1 * k, k: k / scale };
   };
 
   const syncWords = () => {
@@ -429,7 +459,7 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
 
   const draw = () => {
     if (width === 0) return;
-    scale = phone ? 200 : Math.min(width / 1440, 1) * 280;
+    scale = Math.min(width * framing.scaleWidth, height * framing.scaleHeight);
     context.clearRect(0, 0, width, height);
     context.globalCompositeOperation = "lighter";
     const cam = camera();
@@ -453,7 +483,7 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
     for (const speck of dust) {
       const s = project(
         [
-          speck.p[0] + Math.sin(t * 0.15 + speck.ph) * 0.08,
+          LOCK.x + (speck.p[0] - LOCK.x) * framing.spread + Math.sin(t * 0.15 + speck.ph) * 0.08,
           speck.p[1] + Math.cos(t * 0.12 + speck.ph) * 0.06,
           speck.p[2],
         ],
@@ -496,8 +526,9 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
       const g = easeInOut(clamp((t - BEATS.gatherStart - node.delay) / span));
       const goal = target(node, currentPose);
       const bend = Math.sin(Math.PI * g);
+      const startX = LOCK.x + (node.start[0] - LOCK.x) * framing.spread;
       const p: Point3 = [
-        node.start[0] + (goal[0] - node.start[0]) * g + node.swirl[0] * bend,
+        startX + (goal[0] - startX) * g + node.swirl[0] * bend,
         node.start[1] + (goal[1] - node.start[1]) * g + node.swirl[1] * bend,
         node.start[2] + (goal[2] - node.start[2]) * g + node.swirl[2] * bend,
       ];
@@ -628,6 +659,7 @@ export const createScene: SceneFactory = (context, { phone, onEvent }): Scene =>
 
   return {
     resize: (newWidth, newHeight) => {
+      framing = readFraming(context.canvas);
       width = newWidth;
       height = newHeight;
       draw();
