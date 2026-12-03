@@ -24,6 +24,7 @@ export function SiteHeader(): ReactElement {
     navOpen,
     toggleMenu,
     hoverMenu,
+    leaveTab,
     toggleNav,
     backToMenus,
     closeMenus,
@@ -89,6 +90,7 @@ export function SiteHeader(): ReactElement {
                     onPointerEnter={(event) => {
                       hoverMenu(menu.id, event);
                     }}
+                    onPointerLeave={leaveTab}
                     className={`inline-flex min-h-tap-44 cursor-pointer items-center gap-6 rounded-focus text-15 hover:text-paper aria-expanded:text-paper max-nav:min-h-tap-52 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-night-border max-nav:text-17 ${here ? "text-paper" : "text-night-muted"} ${phoneMenuOpen ? "max-nav:hidden" : ""}`}
                   >
                     {menu.label}

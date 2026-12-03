@@ -13,7 +13,7 @@ test.describe("desktop nav", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
   test("renders every menu closed, each tab controlling its panel", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     for (const menu of NAV_MENUS) {
       await expect(tab(page, menu.label)).toHaveAttribute("aria-expanded", "false");
       await expect(tab(page, menu.label)).toHaveAttribute("aria-controls", `menu-${menu.id}`);
@@ -22,7 +22,7 @@ test.describe("desktop nav", () => {
   });
 
   test("opens one menu at a time from the keyboard", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Product").focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#menu-product")).toBeVisible();
@@ -33,7 +33,7 @@ test.describe("desktop nav", () => {
   });
 
   test("closes on Escape and returns focus to the tab (site-stack 8)", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Solutions").click();
     await page.getByRole("link", { name: /Solutions Overview/ }).focus();
     await page.keyboard.press("Escape");
@@ -42,7 +42,7 @@ test.describe("desktop nav", () => {
   });
 
   test("closes when focus leaves the header", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Who We Are").click();
     await page.getByRole("link", { name: /Trust Center/ }).focus();
     await page.keyboard.press("Tab"); // the card's Book a Demo
@@ -54,7 +54,7 @@ test.describe("desktop nav", () => {
   test("opens on mouse hover, stays open on click, and closes when the mouse leaves", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Resources").hover();
     await expect(page.locator("#menu-resources")).toBeVisible();
     await tab(page, "Resources").click();
@@ -63,8 +63,20 @@ test.describe("desktop nav", () => {
     await expect(page.locator("#menu-resources")).toBeHidden();
   });
 
+  test("closes a hover-opened menu on Escape with focus outside the header (1.4.13)", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
+    await page.locator("main").focus();
+    await tab(page, "Pricing").hover();
+    await expect(page.locator("#menu-pricing")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#menu-pricing")).toBeHidden();
+    await expect(page.locator("main")).toBeFocused();
+  });
+
   test("has no axe violations with a menu open", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Product").click();
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
     expect(results.violations).toEqual([]);
@@ -75,14 +87,15 @@ test.describe("phone nav", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
   test("hides the tabs behind the menu button", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
   });
 
   test("opens a menu, moves focus to All menus, and steps back on Escape", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await page.getByRole("button", { name: "Open menu" }).tap();
+    await expect(tab(page, "Product")).toBeFocused(); // a11y-protocol 5: focus moves into it
     await tab(page, "ERP Systems").tap();
     await expect(page.getByRole("link", { name: /Oracle NetSuite/ })).toBeVisible();
     await expect(page.getByRole("button", { name: "All menus" })).toBeFocused();
@@ -95,7 +108,7 @@ test.describe("phone nav", () => {
 
   test("has no axe violations or sideways scroll with the menu open at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await page.getByRole("button", { name: "Open menu" }).tap();
     await tab(page, "Solutions").tap();
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();

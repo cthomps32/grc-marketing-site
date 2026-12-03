@@ -1,4 +1,4 @@
-import type { FocusEvent, KeyboardEvent, PointerEvent, RefObject } from "react";
+import type { FocusEvent, PointerEvent, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
@@ -11,12 +11,13 @@ export interface SiteMenus {
   toggleMenu: (id: string) => void;
   /** Opens a dropdown on mouse hover only; a tap would fire this and then the click (docs/mobile.md). */
   hoverMenu: (id: string, event: PointerEvent) => void;
+  /** The mouse left a tab, so a later click on it toggles as usual. */
+  leaveTab: () => void;
   toggleNav: () => void;
   /** The phone menu's "All menus" button: back from a dropdown to the list of six. */
   backToMenus: () => void;
   closeMenus: () => void;
   headerHandlers: {
-    onKeyDown: (event: KeyboardEvent) => void;
     onBlur: (event: FocusEvent) => void;
     onPointerLeave: (event: PointerEvent) => void;
   };
@@ -24,18 +25,21 @@ export interface SiteMenus {
 
 /** CSS selectors for the elements focus moves to; they only show once React has rendered. */
 const tabFor = (id: string) => `[aria-controls="menu-${id}"]`;
+const FIRST_TAB = '#site-nav [aria-controls^="menu-"]';
 const BACK_BUTTON = "[data-nav-back]";
 const MENU_BUTTON = '[aria-controls="site-nav"]';
+const PHONE_NAV = "(width <= 900px)"; // the max-nav breakpoint in base.css
 
 /**
- * Nav state for the header (W-0109, W-0144, site-stack 8, WCAG 1.4.13).
+ * Nav state for the header (W-0109, W-0144, site-stack 8, WCAG 1.4.13, a11y-protocol 3).
  *
  * Desktop: one dropdown at a time; a tab opens on click, Enter, or Space, and on mouse hover. Escape
- * closes it and returns focus to its tab; tabbing out of the header, the mouse leaving it, a click
- * outside it, or a page change closes it.
+ * closes it from anywhere on the page, returning focus to its tab if focus was in the header; tabbing
+ * out of the header, the mouse leaving it, a click outside it, or a page change closes it.
  *
- * Phone: the menu button opens the list of six; a tab swaps the list for its dropdown and focus moves
- * to "All menus"; Escape steps back one level, returning focus to where it came from. Hover is off.
+ * Phone: the menu button opens the list of six and focus moves to the first tab; a tab swaps the list
+ * for its dropdown and focus moves to "All menus"; Escape steps back one level, returning focus to
+ * where it came from. Hover is off. Widening past 900px closes the phone menu.
  *
  * Preconditions: headerRef is attached to the header element. Postconditions: at most one dropdown
  * is open, and nothing is open after a navigation.
@@ -62,18 +66,6 @@ export function useSiteMenus(): SiteMenus {
     pendingFocus.current = null;
   });
 
-  // Safari doesn't focus a clicked button, so blur alone can't catch a click outside the header.
-  useEffect(() => {
-    if (openMenu === null || navOpen) return;
-    const closeOnOutsidePointer = (event: globalThis.PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
-    };
-    document.addEventListener("pointerdown", closeOnOutsidePointer);
-    return () => {
-      document.removeEventListener("pointerdown", closeOnOutsidePointer);
-    };
-  }, [openMenu, navOpen]);
-
   // The menu that mouse hover just opened. Moving onto a tab opens it, so the click that follows
   // must keep it open rather than toggle it shut; a second click closes it.
   const openedByHover = useRef<string | null>(null);
@@ -87,6 +79,57 @@ export function useSiteMenus(): SiteMenus {
     if (openMenu !== null) pendingFocus.current = tabFor(openMenu);
     closeMenus();
   };
+
+  // Escape works from anywhere: a hover-opened menu can cover the focused item (WCAG 1.4.13).
+  useEffect(() => {
+    if (openMenu === null && !navOpen) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const focusInHeader = headerRef.current?.contains(document.activeElement) ?? false;
+      openedByHover.current = null;
+      if (openMenu !== null) {
+        if (focusInHeader) pendingFocus.current = tabFor(openMenu);
+        setOpenMenu(null);
+      } else {
+        pendingFocus.current = MENU_BUTTON;
+        setNavOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, [openMenu, navOpen]);
+
+  // Safari doesn't focus a clicked button, so blur alone can't catch a click outside the header.
+  useEffect(() => {
+    if (openMenu === null || navOpen) return;
+    const closeOnOutsidePointer = (event: globalThis.PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    };
+  }, [openMenu, navOpen]);
+
+  // The phone menu only exists at 900px and under; widening past it would leave desktop menus
+  // unable to close on blur, outside click, or mouse leave.
+  useEffect(() => {
+    if (!navOpen) return;
+    const query = window.matchMedia(PHONE_NAV);
+    const closeOnDesktop = () => {
+      if (!query.matches) {
+        openedByHover.current = null;
+        setOpenMenu(null);
+        setNavOpen(false);
+      }
+    };
+    query.addEventListener("change", closeOnDesktop);
+    return () => {
+      query.removeEventListener("change", closeOnDesktop);
+    };
+  }, [navOpen]);
 
   return {
     headerRef,
@@ -103,22 +146,17 @@ export function useSiteMenus(): SiteMenus {
       openedByHover.current = id;
       setOpenMenu(id);
     },
+    leaveTab: () => {
+      openedByHover.current = null;
+    },
     toggleNav: () => {
       closeMenus();
-      setNavOpen((open) => !open);
+      if (!navOpen) pendingFocus.current = FIRST_TAB;
+      setNavOpen(!navOpen);
     },
     backToMenus,
     closeMenus,
     headerHandlers: {
-      onKeyDown: (event) => {
-        if (event.key !== "Escape") return;
-        if (openMenu !== null) {
-          backToMenus();
-        } else if (navOpen) {
-          pendingFocus.current = MENU_BUTTON;
-          setNavOpen(false);
-        }
-      },
       onBlur: (event) => {
         if (!navOpen && !event.currentTarget.contains(event.relatedTarget)) closeMenus();
       },
