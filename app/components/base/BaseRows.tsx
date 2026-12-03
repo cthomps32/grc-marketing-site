@@ -23,7 +23,7 @@ function BaseRow({ section, links }: { section: CopySection; links: PageLinks })
 /**
  * The base layout's body (W-0116): every section between the hero and the close as a ruled row,
  * heading left and copy right, stacked on phones (canvas ProductIntegrations artboard).
- * Precondition: every Link label in the sections is in links.
+ * Precondition: every Link and Button label in the sections is in links.
  */
 export function BaseRows({
   sections,

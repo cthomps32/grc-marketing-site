@@ -49,11 +49,16 @@ export function SectionCopy({
       .map((field) => {
         const label = textOf(field.value);
         return field.key === "Button" ? (
-          <OutlineButton key={label} to={linkTo(links, label)}>
+          <OutlineButton key={`Button:${label}`} to={linkTo(links, label)}>
             {label}
           </OutlineButton>
         ) : (
-          <TextLink key={label} to={linkTo(links, label)} tone="paper" className="self-start">
+          <TextLink
+            key={`Link:${label}`}
+            to={linkTo(links, label)}
+            tone="paper"
+            className="self-start"
+          >
             {label}
           </TextLink>
         );

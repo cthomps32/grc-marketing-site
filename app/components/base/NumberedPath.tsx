@@ -47,7 +47,7 @@ function Step({
  * The numbered path layout B (W-0116; canvas ProductAccessReviews artboard): the intro section's
  * heading and copy pinned on the left while its steps, numbered from 01, run down the right. Stacked,
  * and not pinned, on phones. A cut claim can remove a step; the rest renumber.
- * Precondition: every Link label in the sections is in links.
+ * Precondition: every Link and Button label in the sections is in links.
  */
 export function NumberedPath({
   intro,
