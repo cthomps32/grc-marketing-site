@@ -31,7 +31,6 @@ test("clicking See a Finding lands on and focuses Home's finding section", async
   await page.goto(PATH);
   await page.getByRole("link", { name: "See a Finding" }).click();
   await expect(page).toHaveURL(/\/#finding$/);
-  const finding = page.locator("#finding");
-  await expect(finding).toBeFocused();
-  await expect(finding).toBeInViewport();
+  await expect(page.locator("#finding h2")).toBeFocused();
+  await expect(page.locator("#finding")).toBeInViewport();
 });

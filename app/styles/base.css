@@ -336,7 +336,7 @@
 
   /* Skip link and route-change targets take focus but aren't controls */
   main:focus,
-  h1[tabindex="-1"]:focus {
+  :is(h1, h2, h3)[tabindex="-1"]:focus {
     outline: none;
   }
 
