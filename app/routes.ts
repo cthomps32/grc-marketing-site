@@ -10,4 +10,5 @@ export default [
   route("product/integrations", "routes/integrations.tsx"),
   route("product/audit-trail", "routes/audit-trail.tsx"),
   route("product/access-reviews", "routes/access-reviews.tsx"),
+  route("product/how-we-build-rulesets", "routes/how-we-build-rulesets.tsx"),
 ] satisfies RouteConfig;
