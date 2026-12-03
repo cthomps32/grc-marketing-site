@@ -94,6 +94,7 @@
   --text-30: var(--t-30);
   --text-26: var(--t-26);
   --text-22: var(--t-22);
+  --text-21: var(--t-21);
   --text-19: var(--t-19);
   --text-17: var(--t-17);
   --text-15: var(--t-15);
@@ -114,6 +115,7 @@
   --leading-165: 1.65;
   --tracking-hero: -0.04em;
   --tracking-display: -0.035em;
+  --tracking-pull: -0.03em;
   --tracking-heading: -0.025em;
   --tracking-wordmark: -0.02em;
   --tracking-tight: -0.01em;
@@ -128,6 +130,7 @@
   --spacing-12: var(--space-12);
   --spacing-14: var(--space-14);
   --spacing-16: var(--space-16);
+  --spacing-18: var(--space-18);
   --spacing-20: var(--space-20);
   --spacing-22: var(--space-22);
   --spacing-24: var(--space-24);
@@ -140,6 +143,7 @@
   --spacing-56: var(--space-56);
   --spacing-64: var(--space-64);
   --spacing-80: var(--space-80);
+  --spacing-88: var(--space-88);
   --spacing-96: var(--space-96);
   --spacing-104: var(--space-104);
   --spacing-112: var(--space-112);
@@ -155,6 +159,8 @@
   --container-intro: var(--width-intro);
   --container-hero: var(--width-hero);
   --container-lead: var(--width-lead);
+  --container-hero-wide: var(--width-hero-wide);
+  --container-sub-wide: var(--width-sub-wide);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
