@@ -107,6 +107,10 @@ Link: See Every System's Stage
 Same two options and any-ERP line as Home (W-0074, W-0073). The API option needs DB-011 and SEC-013 for each ERP the page implies.
 ```
 
+## What the Software Doesn't Do
+
+It doesn't provision users, take access requests, or manage privileged accounts. Our software uncovers access risks, explains them, and tracks the fixes.
+
 ## Running a System We Don't Cover Yet?
 
 Work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK C-0106]
@@ -116,10 +120,6 @@ Link: See the Design Partner Terms
 ```
 W-0025; terms agreed with Jorgen before launch. Link goes to /pricing#design-partners.
 ```
-
-## What the Software Doesn't Do
-
-It doesn't provision users, take access requests, or manage privileged accounts. Our software uncovers access risks, explains them, and tracks the fixes.
 
 ## Close
 
