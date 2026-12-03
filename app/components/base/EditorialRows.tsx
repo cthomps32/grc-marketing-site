@@ -51,7 +51,7 @@ function EditorialSection({
         )}
       </div>
       {pulledLine && (
-        <p className="my-8 max-w-hero text-44 leading-115 font-medium tracking-pull text-plum max-layout:text-32">
+        <p className="my-8 max-w-hero text-44 leading-115 font-medium tracking-pull text-plum max-layout:text-32 max-layout:leading-112">
           <Copy nodes={pulledLine} />
         </p>
       )}
@@ -73,7 +73,7 @@ export function EditorialRows({
   links: PageLinks;
 }): ReactElement {
   return (
-    <section className="mx-auto flex max-w-content flex-col gap-64 px-32 pt-104 pb-112 max-layout:gap-40 max-layout:px-20 max-layout:py-56">
+    <section className="mx-auto flex max-w-content flex-col gap-64 px-32 pt-104 pb-112 max-layout:gap-24 max-layout:px-20 max-layout:py-56">
       {sections.map((section) => (
         <EditorialSection key={section.heading} section={section} links={links} />
       ))}
