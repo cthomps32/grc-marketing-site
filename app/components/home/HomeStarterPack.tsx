@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
-import { Link } from "react-router";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { OutlineButton } from "../OutlineButton";
 
 const STARTER_PACK_PATH = "/starter-pack";
 
@@ -23,13 +23,7 @@ export function HomeStarterPack({ section }: { section: CopySection }): ReactEle
             <Copy nodes={getBlock(section, "p")} />
           </p>
         </div>
-        <Link
-          to={STARTER_PACK_PATH}
-          prefetch="intent"
-          className="rounded-btn border border-plum px-20 py-12 text-body font-medium text-plum no-underline hover:bg-hover"
-        >
-          {textOf(getField(section, "Button"))}
-        </Link>
+        <OutlineButton to={STARTER_PACK_PATH}>{textOf(getField(section, "Button"))}</OutlineButton>
       </div>
     </section>
   );

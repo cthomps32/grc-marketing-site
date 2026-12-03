@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
-import { Link } from "react-router";
 
 import type { CopySection } from "../../content/copyTree";
 import { getField, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { TextLink } from "../TextLink";
 
 const TEAM_PATH = "/who-we-are";
 
@@ -26,13 +26,9 @@ export function HomeAuditor({ section }: { section: CopySection }): ReactElement
             </p>
           ) : null,
         )}
-        <Link
-          to={TEAM_PATH}
-          prefetch="intent"
-          className="self-start font-medium text-plum underline underline-offset-3"
-        >
+        <TextLink to={TEAM_PATH} tone="paper" className="self-start">
           {textOf(getField(section, "Link"))}
-        </Link>
+        </TextLink>
       </div>
     </section>
   );

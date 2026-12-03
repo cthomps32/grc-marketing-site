@@ -35,7 +35,9 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-28">
           <DemoButton />
-          <TextLink to={STARTER_PACK_PATH}>{packLabel}</TextLink>
+          <TextLink to={STARTER_PACK_PATH} tone="night">
+            {packLabel}
+          </TextLink>
         </div>
       </div>
     </section>

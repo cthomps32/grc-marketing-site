@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { TextLink } from "../TextLink";
 
 const PROBLEMS_PATH = "/solutions/problems";
 
@@ -47,7 +48,7 @@ export function HomeProblems({ section }: { section: CopySection }): ReactElemen
         {rows.map((row, index) => (
           <li key={row.title}>
             <Link to={PROBLEMS_PATH} prefetch="intent" className="problem-row">
-              <span className="font-mono text-label text-ochre-ink">
+              <span className="font-mono text-label text-ochre-ink" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="text-30 leading-120 font-medium tracking-wordmark text-muted max-layout:text-h3">
@@ -63,13 +64,9 @@ export function HomeProblems({ section }: { section: CopySection }): ReactElemen
           </li>
         ))}
       </ul>
-      <Link
-        to={PROBLEMS_PATH}
-        prefetch="intent"
-        className="self-start text-17 font-medium text-plum underline underline-offset-3"
-      >
+      <TextLink to={PROBLEMS_PATH} tone="paper" className="self-start text-17">
         {textOf(getField(section, "Link"))}
-      </Link>
+      </TextLink>
     </section>
   );
 }

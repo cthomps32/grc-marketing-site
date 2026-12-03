@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
-import { Link } from "react-router";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { TextLink } from "../TextLink";
 
 const AUDIT_TRAIL_PATH = "/product/audit-trail";
 
@@ -50,13 +50,9 @@ export function HomeHowItWorks({ section }: { section: CopySection }): ReactElem
             </li>
           ))}
         </ol>
-        <Link
-          to={AUDIT_TRAIL_PATH}
-          prefetch="intent"
-          className="self-start font-medium text-plum underline underline-offset-3"
-        >
+        <TextLink to={AUDIT_TRAIL_PATH} tone="paper" className="self-start">
           {textOf(getField(section, "Link"))}
-        </Link>
+        </TextLink>
       </div>
     </section>
   );

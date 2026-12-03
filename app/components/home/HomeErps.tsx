@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
-import { Link } from "react-router";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { TextLink } from "../TextLink";
 
 const ERP_SYSTEMS_PATH = "/erp-systems";
 
@@ -37,13 +37,9 @@ export function HomeErps({ section }: { section: CopySection }): ReactElement {
         <p className="text-17 leading-155">
           <Copy nodes={getBlock(section, "p")} />
         </p>
-        <Link
-          to={ERP_SYSTEMS_PATH}
-          prefetch="intent"
-          className="self-start font-medium text-plum underline underline-offset-3"
-        >
+        <TextLink to={ERP_SYSTEMS_PATH} tone="paper" className="self-start">
           {textOf(getField(section, "Link"))}
-        </Link>
+        </TextLink>
       </div>
     </section>
   );
