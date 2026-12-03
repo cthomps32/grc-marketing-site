@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import { HomeFinding } from "../components/home/HomeFinding";
 import { HomeHero } from "../components/home/HomeHero";
+import { HomeHowItWorks } from "../components/home/HomeHowItWorks";
 import { HomeProblems } from "../components/home/HomeProblems";
 import { HomeReport } from "../components/home/HomeReport";
 import { loadCopy } from "../content/copy.server";
@@ -33,6 +34,7 @@ export default function Home({ loaderData }: Route.ComponentProps): ReactElement
       <HomeProblems section={getSection(copy, "The Access Control Problems We Solve")} />
       <HomeFinding section={getSection(copy, "What a Finding Looks Like")} />
       <HomeReport section={getSection(copy, "What Every Access Report Includes")} />
+      <HomeHowItWorks section={getSection(copy, "How It Works")} />
     </>
   );
 }
