@@ -75,6 +75,15 @@ export function getSection(page: CopyPage, heading: string): CopySection {
   return section;
 }
 
+/**
+ * Finds a section a cut claim can remove whole (copyTags.server.ts), such as one for a feature
+ * that may not ship at launch. Returns undefined when it's gone, so the page leaves it out. Use
+ * getSection for every other section, so a renamed heading still fails the build.
+ */
+export function findSection(page: CopyPage, heading: string): CopySection | undefined {
+  return page.sections.find((candidate) => candidate.heading === heading);
+}
+
 /** Every value of a field, in file order (a section can have several `Button:` lines). */
 export function getFields(section: CopySection, key: string): CopyNode[][] {
   return section.fields.filter((field) => field.key === key).map((field) => field.value);

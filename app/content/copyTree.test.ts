@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { splitTitledItem } from "./copyTree";
+import type { CopyPage } from "./copyTree";
+import { findSection, getSection, splitTitledItem } from "./copyTree";
 
 describe("splitTitledItem", () => {
   it("splits the bold title from its text, capitalizing the text", () => {
@@ -28,5 +29,18 @@ describe("splitTitledItem", () => {
 
   it("throws on an item without a bold title", () => {
     expect(() => splitTitledItem({ tag: "li", children: ["plain"] })).toThrow(/bold title/);
+  });
+});
+
+describe("findSection", () => {
+  const page: CopyPage = {
+    meta: { title: "T", description: "D" },
+    sections: [{ heading: "Kept", fields: [], blocks: [] }],
+  };
+
+  it("returns undefined for a section a cut removed, where getSection throws", () => {
+    expect(findSection(page, "Kept")?.heading).toBe("Kept");
+    expect(findSection(page, "Cut")).toBeUndefined();
+    expect(() => getSection(page, "Cut")).toThrow(/no "## Cut" section/);
   });
 });
