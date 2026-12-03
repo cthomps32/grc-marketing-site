@@ -9,14 +9,14 @@ function renderNode(node: CopyNode, key: number): ReactNode {
   const children = node.children.map(renderNode);
   if (node.tag === "a" && node.href?.startsWith("/")) {
     return (
-      <Link key={key} to={node.href} prefetch="intent">
+      <Link key={key} to={node.href} prefetch="intent" className="copy-link">
         {children}
       </Link>
     );
   }
   if (node.tag === "a") {
     return (
-      <a key={key} href={node.href}>
+      <a key={key} href={node.href} className="copy-link">
         {children}
       </a>
     );

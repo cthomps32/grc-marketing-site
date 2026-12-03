@@ -232,6 +232,26 @@
     outline: var(--focus-on-night);
   }
 
+  /* Links written into copy (Copy.tsx): plum and underlined on paper, paper on night (PLAN 5) */
+  .copy-link {
+    color: var(--p-link);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .copy-link:hover {
+    color: var(--p-ink);
+  }
+
+  .surface-night .copy-link {
+    color: var(--p-inv-ink);
+  }
+
+  .surface-night .copy-link:hover {
+    color: var(--p-inv-accent);
+  }
+
   /* Skip link and route-change targets take focus but aren't controls */
   main:focus,
   h1[tabindex="-1"]:focus {
