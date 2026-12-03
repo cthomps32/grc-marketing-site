@@ -121,18 +121,20 @@ export function getBlock(section: CopySection, tag: CopyTag): CopyNode[] {
   return block.children;
 }
 
-/** A list item written `**Title:** text`, split for pages that place the two parts apart. */
+/** A list item or paragraph written `**Title:** text`, split for pages that place the two parts apart. */
 export interface TitledItem {
   title: string;
   text: CopyNode[];
 }
 
 /**
- * Splits a `**Title:** text` list item, dropping the title's colon and capitalizing the text's
+ * Splits a `**Title:** text` list item or paragraph, dropping the title's colon and capitalizing the text's
  * first letter, as the canvas shows these rows. Throws when the item doesn't start in bold.
  */
 export function splitTitledItem(item: CopyNode): TitledItem {
-  if (typeof item === "string" || item.tag !== "li") throw new Error("Expected a list item");
+  if (typeof item === "string" || (item.tag !== "li" && item.tag !== "p")) {
+    throw new Error("Expected a list item or paragraph");
+  }
   const [title, first, ...rest] = item.children;
   if (title === undefined || typeof title === "string" || title.tag !== "strong") {
     throw new Error(`List item "${textOf(item.children)}" doesn't start with a bold title`);

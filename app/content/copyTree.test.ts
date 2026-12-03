@@ -27,6 +27,17 @@ describe("splitTitledItem", () => {
     expect(splitTitledItem(item).text).toEqual(["B. ", mark]);
   });
 
+  it("splits a paragraph that starts with a bold label, as Problems' rows do", () => {
+    const paragraph = {
+      tag: "p" as const,
+      children: [{ tag: "strong" as const, children: ["The problem:"] }, " reviewers approve"],
+    };
+    expect(splitTitledItem(paragraph)).toEqual({
+      title: "The problem",
+      text: ["Reviewers approve"],
+    });
+  });
+
   it("throws on an item without a bold title", () => {
     expect(() => splitTitledItem({ tag: "li", children: ["plain"] })).toThrow(/bold title/);
   });

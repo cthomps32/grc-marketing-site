@@ -117,6 +117,7 @@
   --tracking-display: -0.035em;
   --tracking-pull: -0.03em;
   --tracking-heading: -0.025em;
+  --tracking-row: -0.015em;
   --tracking-wordmark: -0.02em;
   --tracking-tight: -0.01em;
   --tracking-normal: 0em;
@@ -138,6 +139,7 @@
   --spacing-28: var(--space-28);
   --spacing-30: var(--space-30);
   --spacing-32: var(--space-32);
+  --spacing-36: var(--space-36);
   --spacing-40: var(--space-40);
   --spacing-48: var(--space-48);
   --spacing-56: var(--space-56);
