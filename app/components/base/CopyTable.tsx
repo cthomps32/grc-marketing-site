@@ -1,21 +1,8 @@
 import type { ReactElement } from "react";
 
-import type { CopyElement, CopyNode } from "../../content/copyTree";
-import { textOf } from "../../content/copyTree";
+import type { CopyElement } from "../../content/copyTree";
+import { tableRows, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
-
-const isElement = (node: CopyNode, tag: string): node is CopyElement =>
-  typeof node !== "string" && node.tag === tag;
-
-/** The cells of each row under a table part (thead or tbody), as copy. */
-function rowsOf(table: CopyElement, part: "thead" | "tbody"): CopyNode[][][] {
-  const section = table.children.find((node) => isElement(node, part));
-  if (section === undefined || typeof section === "string") return [];
-  return section.children
-    .filter((row) => isElement(row, "tr"))
-    .map((row) => (typeof row === "string" ? [] : row.children))
-    .map((cells) => cells.flatMap((cell) => (typeof cell === "string" ? [] : [cell.children])));
-}
 
 /**
  * A table from a copy file, as the base layout shows it (W-0116): above 760px a table whose first
@@ -33,8 +20,8 @@ export function CopyTable({
   /** The id of the heading that names the table, for screen readers. */
   labelledBy: string;
 }): ReactElement {
-  const [headings] = rowsOf(table, "thead");
-  const rows = rowsOf(table, "tbody");
+  const [headings] = tableRows(table, "thead");
+  const rows = tableRows(table, "tbody");
   if (!headings || headings.length === 0) throw new Error("A copy table needs a header row");
   const labels = headings.map(textOf);
   const firsts = rows.map((row) => textOf(row[0] ?? []));

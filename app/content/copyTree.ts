@@ -148,6 +148,19 @@ export function splitTitledItem(item: CopyNode): TitledItem {
   };
 }
 
+const isElement = (node: CopyNode, tag: string): node is CopyElement =>
+  typeof node !== "string" && node.tag === tag;
+
+/** The cells of each row under a table part (thead or tbody), as copy; none when it has no such part. */
+export function tableRows(table: CopyElement, part: "thead" | "tbody"): CopyNode[][][] {
+  const rows = table.children.find((node) => isElement(node, part));
+  if (rows === undefined || typeof rows === "string") return [];
+  return rows.children
+    .filter((row) => isElement(row, "tr"))
+    .map((row) => (typeof row === "string" ? [] : row.children))
+    .map((cells) => cells.flatMap((cell) => (typeof cell === "string" ? [] : [cell.children])));
+}
+
 /** The list items of every list in a section, in order (a section can hold several lists). */
 export function getLists(section: CopySection): CopyNode[][] {
   return section.blocks
