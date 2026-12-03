@@ -13,6 +13,7 @@ import {
 } from "../components/product/ProductTextSections";
 import { loadCopy } from "../content/copy.server";
 import { findSection, getSection } from "../content/copyTree";
+import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/product";
 
 /** Runs only in the pre-render: reads docs/messaging/pages/product.md (site-stack 5). */
@@ -20,12 +21,9 @@ export function loader() {
   return { copy: loadCopy("product") };
 }
 
-/** Title and description from product.md's Meta section (standards 3.15, 3.16). */
-export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
-  return [
-    { title: loaderData.copy.meta.title },
-    { name: "description", content: loaderData.copy.meta.description },
-  ];
+/** Title, description, canonical, and share tags from product.md's Meta section (site-stack 13). */
+export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescriptors {
+  return pageMeta(loaderData.copy.meta, location.pathname);
 }
 
 /**

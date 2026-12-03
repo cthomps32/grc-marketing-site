@@ -11,6 +11,7 @@ import { HomeReport } from "../components/home/HomeReport";
 import { HomeStarterPack } from "../components/home/HomeStarterPack";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
+import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/home";
 
 /** Runs only in the pre-render: reads docs/messaging/pages/home.md (site-stack 5). */
@@ -18,12 +19,9 @@ export function loader() {
   return { copy: loadCopy("home") };
 }
 
-/** Title and description from home.md's Meta section (standards 3.15, 3.16). */
-export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
-  return [
-    { title: loaderData.copy.meta.title },
-    { name: "description", content: loaderData.copy.meta.description },
-  ];
+/** Title, description, canonical, and share tags from home.md's Meta section (site-stack 13). */
+export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescriptors {
+  return pageMeta(loaderData.copy.meta, location.pathname);
 }
 
 /**
