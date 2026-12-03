@@ -27,6 +27,7 @@ Connor shipped every graphic offered (2026-12-01). If one is cut later, it becom
 
 - **The Home hero:** 5 second intro, then still (W-0146). Unchanged.
 - **Every other graphic loops continuously** while it's on screen (Connor, 2026-12-01). **No pause or play buttons** (W-0146 still holds: the canvas's Pause buttons are left out of the build).
+- **Site-wide motion rule (Connor, 2026-12-03, W-0192):** no animation anywhere on the site gets a play, pause, or replay button. New animations aim for about 5 seconds and then hold, so a visitor is more likely to watch the whole thing; a run that ends within 5 seconds also meets WCAG 2.2.2 on its own. The looping graphics above stay as drawn (W-0166).
 - **Connor's override, logged:** a loop longer than 5 seconds with no way to pause it doesn't meet WCAG 2.2.2 (Pause, Stop, Hide, Level A). Connor chose this knowingly and overrode, for these graphics only, the `CLAUDE.md` rule "WCAG 2.2 AA on every page", W-0147's "AA is the floor", and `CODING_STANDARDS.md` 3.18. What this means:
   - The accessibility statement can't claim full WCAG 2.2 AA conformance while the loops ship. `pages/accessibility.md` names 2.2.2 as a known gap on these pages (L-037, counsel reviews the wording) `[CONFIRM Connor and counsel: statement wording]`.
   - The W-0147 test pass records 2.2.2 as a known fail on these pages, not a new bug.
