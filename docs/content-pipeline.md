@@ -35,9 +35,10 @@ Every `[LAUNCH CHECK]` claim gets an ID and a status in one register, so a claim
 - **The register:** `docs/messaging/claims.md`, one row per claim: ID, page, the claim in a few words, the proof needed, status (open, proven, or cut), and who closes it.
 - **What the build does:**
   - **proven:** the tag is stripped and the sentence ships
-  - **cut:** the sentence is dropped
+  - **cut:** the smallest piece holding it is dropped: its sentence in a paragraph, its item in a list, its row in a table, or the whole section for a tag on its own line or in a heading (W-0186)
   - **open:** a development build shows it highlighted; a production build fails
-- `[TBD]` and `[CONFIRM]` stay as they are. A production build fails on either (L-008); they're facts to fill in, not claims to prove.
+- `[TBD]`, `[CONFIRM]`, and any other square-bracket text (a canvas placeholder like `[domain]`) count as open: highlighted while developing, and a production build fails on them (L-008, W-0186). They're facts to fill in, not claims to prove. Slots a page fills itself, like `[system name]`, are filled by the loader first.
+- **Code:** `app/content/claims.server.ts` reads the register; `copyTags.server.ts` applies it; an ID missing from the register fails any build.
 - **Setting it up:** a one-time script step numbers the existing tags (213 as of the last sweep) and writes the register. `launch_sweep.py` already finds every tag, so it's extended rather than replaced. This runs at the start of Phase 4, before the first page is ported, so IDs don't shift while pages are being built.
 
 ## 4. Porting a Page

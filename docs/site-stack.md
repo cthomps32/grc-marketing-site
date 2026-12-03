@@ -48,9 +48,9 @@
 
 Full pipeline and the which-source-wins rule are gap review item 2. What's decided now:
 
-- **Markdown parsed at build.** Copy files stay markdown. At build time, route loaders read them and turn them into React elements with the unified tools (`remark-parse`, `remark-gfm`, `remark-rehype`, then `hast-util-to-jsx-runtime`). No HTML strings and no `dangerouslySetInnerHTML` (standards 3.6).
+- **Markdown parsed at build.** Copy files stay markdown. At build time, route loaders read them and turn them into plain JSON with the unified tools (`remark-parse`, `remark-gfm`, `remark-rehype`), keeping only allowed elements and safe links; a small renderer of our own (`app/components/Copy.tsx`) turns that into React elements in the page (W-0186). No HTML strings and no `dangerouslySetInnerHTML` (standards 3.6).
 - **Build only.** The parsing runs in loaders, which only run during the pre-render, so none of the markdown tools ship to the browser.
-- **Notes and tags never ship.** Fenced note blocks are stripped. A production build fails if any `[TBD]`, `[CONFIRM]`, or `[LAUNCH CHECK]` survives (L-008). A development build shows them highlighted instead, so pages can be built before every fact is in.
+- **Notes and tags never ship.** Fenced note blocks are stripped. A production build fails if any `[TBD]`, `[CONFIRM]`, open `[LAUNCH CHECK]`, or other square-bracket text survives (L-008, W-0186). A development build shows them highlighted instead, so pages can be built before every fact is in.
 
 ## 6. Folder Layout
 
@@ -189,7 +189,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | `typescript` | current | Type checking, strict mode (standards 3.1) | Apache 2.0 | Now |
 | `@types/react`, `@types/react-dom`, `@types/node` | current | Types for the above | MIT | Now |
 | `tailwindcss`, `@tailwindcss/vite` | 4 | Styling (W-0154) | MIT | Now |
-| `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `hast-util-to-jsx-runtime`, `unist-util-visit` | current | Markdown copy to React elements at build, no HTML strings (section 5) | MIT | Now |
+| `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `unist-util-visit` | current | Markdown copy to page data at build, no HTML strings (section 5). `hast-util-to-jsx-runtime` removed: our own renderer replaces it (W-0186) | MIT | Now |
 
 ### 11.3 Code Quality and Tests
 
