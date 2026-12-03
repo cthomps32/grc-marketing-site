@@ -1,16 +1,16 @@
 /*
- * How We Build Rulesets hero (canvas HowWeMap artboard): the copy and the cycle clock in a 5:7
- * split, the clock in a fixed box (520px tall, less on short windows, W-0198), so nothing shifts
- * when its code loads. At 900px and under the clock is hidden and never loaded (docs/graphics.md
- * section 3), so the copy takes the full width. Plain CSS: the canvas sizing reads better here
- * than as utilities (site-stack 4).
+ * The split hero (SplitHero.tsx, canvas HowWeMap and Solutions artboards): the copy and the graphic
+ * in a 5:7 split, the graphic in a fixed box (its hero-h-* height, less on short windows, W-0198),
+ * so nothing shifts when its code loads. At 900px and under the graphic is hidden and never loaded
+ * (docs/graphics.md section 3), so the copy takes the full width. Plain CSS: the canvas sizing
+ * reads better here than as utilities (site-stack 4).
  */
-.rulesets-clock {
+.split-hero-graphic {
   position: relative;
   width: 100%;
 }
 
-.rulesets-clock-canvas {
+.split-hero-canvas {
   position: absolute;
   inset: 0;
   display: block;
@@ -19,11 +19,11 @@
 }
 
 @media (width <= 900px) {
-  .rulesets-hero-grid {
+  .split-hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rulesets-clock {
+  .split-hero-graphic {
     display: none;
   }
 }

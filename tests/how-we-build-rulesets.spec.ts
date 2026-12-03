@@ -46,8 +46,8 @@ test.describe("How We Build Rulesets (sitemap 3)", () => {
   test("shows the clock on desktop and hides it on phones", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(PATH);
-    await expect(page.locator(".rulesets-clock canvas")).toBeVisible();
+    await expect(page.locator(".split-hero-graphic canvas")).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator(".rulesets-clock")).toBeHidden();
+    await expect(page.locator(".split-hero-graphic")).toBeHidden();
   });
 });
