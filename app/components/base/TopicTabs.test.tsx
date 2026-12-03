@@ -19,6 +19,14 @@ const TOPICS = [
   topic("Sensitive Access Beyond SoD", "One entitlement at a time."),
 ];
 
+/** jsdom applies no CSS, so the shown panel is the one marked picked. */
+function pickedPanel(): Element {
+  const panels = document.querySelectorAll('[role="tabpanel"][data-picked="true"]');
+  const [panel] = panels;
+  if (panels.length !== 1 || !panel) throw new Error("expected exactly one picked panel");
+  return panel;
+}
+
 function renderTabs() {
   const Stub = createRoutesStub([
     { path: "/", Component: () => <TopicTabs intro={INTRO} topics={TOPICS} links={{}} /> },
@@ -29,15 +37,13 @@ function renderTabs() {
 describe("TopicTabs", () => {
   afterEach(cleanup);
 
-  it("shows the first topic and keeps the others in the page, hidden", async () => {
+  it("shows the first topic and keeps every panel in the page", async () => {
     renderTabs();
     expect(await screen.findByRole("tablist", { name: "What IT Audit Gets" })).toBeTruthy();
     const tab = screen.getByRole("tab", { name: "Findings That Show Their Work" });
     expect(tab.getAttribute("aria-selected")).toBe("true");
-    expect(screen.getByRole("tabpanel").textContent).toContain("Each finding names the user.");
-    expect(
-      screen.getByText("One entitlement at a time.", { selector: "p" }).closest("[hidden]"),
-    ).toBeTruthy();
+    expect(pickedPanel().textContent).toContain("Each finding names the user.");
+    expect(document.querySelectorAll('[role="tabpanel"]')).toHaveLength(3);
   });
 
   it("moves with the arrow keys, wraps, and jumps with Home and End", async () => {
@@ -57,12 +63,12 @@ describe("TopicTabs", () => {
     fireEvent.keyDown(first, { key: "ArrowUp" });
     expect(document.activeElement).toBe(last);
     fireEvent.keyDown(last, { key: "Home" });
-    expect(screen.getByRole("tabpanel").textContent).toContain("Each finding names the user.");
+    expect(pickedPanel().textContent).toContain("Each finding names the user.");
   });
 
   it("opens a topic on click", async () => {
     renderTabs();
     fireEvent.click(await screen.findByRole("tab", { name: "Sensitive Access Beyond SoD" }));
-    expect(screen.getByRole("tabpanel").textContent).toContain("One entitlement at a time.");
+    expect(pickedPanel().textContent).toContain("One entitlement at a time.");
   });
 });

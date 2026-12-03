@@ -1,23 +1,9 @@
 import type { KeyboardEvent, ReactElement } from "react";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { useId, useRef, useState } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import type { PageLinks } from "./pageLinks";
 import { SECTION_COPY, SectionCopy } from "./SectionCopy";
-
-const subscribeNever = () => () => undefined;
-
-/**
- * False in the pre-rendered HTML and while it hydrates, true once the page's script runs, without
- * a second render pass from an effect.
- */
-function useScriptRunning(): boolean {
-  return useSyncExternalStore(
-    subscribeNever,
-    () => true,
-    () => false,
-  );
-}
 
 /** Where each key moves the selection in a list of count tabs (WAI-ARIA tabs pattern). */
 function nextIndex(key: string, current: number, count: number): number | undefined {
@@ -31,9 +17,10 @@ function nextIndex(key: string, current: number, count: number): number | undefi
 /**
  * Layout D, the topic explorer (W-0116), from the canvas TeamItAudit artboard: the intro's heading,
  * then a vertical list of numbered tabs beside the picked topic's panel. Arrow keys, Home, and End
- * move between tabs, and the panel follows. Every panel stays in the page (the copy file's note);
- * until the page's script runs there are no tabs and every panel shows, one after another, so
- * nothing is lost without JavaScript (standards 3.18).
+ * move between tabs, and the panel follows. Every panel stays in the page (the copy file's note).
+ * The pre-rendered HTML is already the tabbed layout, so nothing moves when the script runs; where
+ * scripting is off, CSS (the script-off and script-on variants) hides the tabs and shows every
+ * panel, one after another, so nothing is lost without JavaScript (standards 3.18).
  * Precondition: topics is not empty; every Link and Button label in them is in links.
  */
 export function TopicTabs({
@@ -48,7 +35,6 @@ export function TopicTabs({
 }): ReactElement {
   if (topics.length === 0) throw new Error(`"## ${intro.heading}" has no topics after it`);
   const baseId = useId();
-  const ready = useScriptRunning();
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -67,61 +53,54 @@ export function TopicTabs({
       >
         {intro.heading}
       </h2>
-      <div
-        className={
-          ready
-            ? "grid grid-cols-topic items-start gap-56 max-layout:grid-cols-1 max-layout:gap-24"
-            : "flex flex-col gap-40"
-        }
-      >
-        {ready && (
-          <div
-            role="tablist"
-            aria-labelledby={`${baseId}-intro`}
-            aria-orientation="vertical"
-            className="flex flex-col gap-4 border-r border-border-card pr-24 max-layout:border-r-0 max-layout:border-b max-layout:pr-0 max-layout:pb-16"
-          >
-            {topics.map((topic, index) => (
-              <button
-                key={topic.heading}
-                ref={(element) => {
-                  tabs.current[index] = element;
-                }}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${String(index)}`}
-                aria-controls={`${baseId}-panel-${String(index)}`}
-                aria-selected={index === selected}
-                tabIndex={index === selected ? 0 : -1}
-                onClick={() => {
-                  setSelected(index);
-                }}
-                onKeyDown={onKeyDown}
-                className="group flex min-h-tap-56 items-center gap-12 rounded-btn-lg px-16 py-12 text-left text-body font-medium text-plum hover:bg-hover aria-selected:bg-plum aria-selected:text-paper"
+      <div className="grid grid-cols-topic items-start gap-56 max-layout:grid-cols-1 max-layout:gap-24 script-off:flex script-off:flex-col">
+        <div
+          role="tablist"
+          aria-labelledby={`${baseId}-intro`}
+          aria-orientation="vertical"
+          className="flex flex-col gap-4 border-r border-border-card pr-24 max-layout:border-r-0 max-layout:border-b max-layout:pr-0 max-layout:pb-16 script-off:hidden"
+        >
+          {topics.map((topic, index) => (
+            <button
+              key={topic.heading}
+              ref={(element) => {
+                tabs.current[index] = element;
+              }}
+              type="button"
+              role="tab"
+              id={`${baseId}-tab-${String(index)}`}
+              aria-controls={`${baseId}-panel-${String(index)}`}
+              aria-selected={index === selected}
+              tabIndex={index === selected ? 0 : -1}
+              onClick={() => {
+                setSelected(index);
+              }}
+              onKeyDown={onKeyDown}
+              className="group flex min-h-tap-56 items-center gap-12 rounded-btn-lg px-16 py-12 text-left text-body font-medium text-plum hover:bg-hover aria-selected:bg-plum aria-selected:text-paper"
+            >
+              {/* The tab list already says "1 of 5", so the number is for the eye only. */}
+              <span
+                aria-hidden="true"
+                className="font-mono text-label font-normal text-ochre-ink group-aria-selected:text-ochre-soft"
               >
-                {/* The tab list already says "1 of 5", so the number is for the eye only. */}
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-label font-normal text-ochre-ink group-aria-selected:text-ochre-soft"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {topic.heading}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className={ready ? "min-h-panel-300" : "contents"}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {topic.heading}
+            </button>
+          ))}
+        </div>
+        <div className="min-h-panel-300 script-off:flex script-off:flex-col script-off:gap-40">
           {topics.map((topic, index) => {
             const headingId = `${baseId}-heading-${String(index)}`;
             return (
               <div
                 key={topic.heading}
                 id={`${baseId}-panel-${String(index)}`}
-                role={ready ? "tabpanel" : undefined}
-                aria-labelledby={ready ? `${baseId}-tab-${String(index)}` : undefined}
-                hidden={ready && index !== selected}
-                className={`${SECTION_COPY} flex max-w-lead flex-col gap-16 text-19 leading-160`}
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-${String(index)}`}
+                data-picked={index === selected}
+                // Not the hidden attribute: it would hide the panel where scripting is off too.
+                className={`${SECTION_COPY} flex max-w-lead flex-col gap-16 text-19 leading-160 ${index === selected ? "" : "script-on:hidden"}`}
               >
                 <h3
                   id={headingId}

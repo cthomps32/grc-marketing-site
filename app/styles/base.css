@@ -11,6 +11,9 @@
 /* Desktop first: both breakpoints include their edge, as on the canvas (docs/mobile.md) */
 @custom-variant max-nav (@media (width <= 1040px)); /* W-0181: the six tabs fit from 1041px */
 @custom-variant max-layout (@media (width <= 760px));
+/* Layout D: tabs where the page's script can run, every panel stacked where it can't (TopicTabs) */
+@custom-variant script-on (@media (scripting: enabled));
+@custom-variant script-off (@media (scripting: none));
 
 @theme inline {
   --*: initial;
