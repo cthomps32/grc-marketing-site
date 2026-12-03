@@ -31,7 +31,14 @@ Button: Book a Demo
 
 Button: Get a Starter Pack
 
+Graphic line: Secure Your ERP
+
+Graphic line: Better IT General Controls
+
+Graphic line: Reach SOX Compliance Faster
+
 ```
+Graphic lines: the three lines that fade in beside the settled lock (W-0141, docs/home-hero.md); real text, hidden at 900px and under.
 h1: sensitive access first (Connor, 2026-11-25, W-0076; changes W-0046's wording). Sub-line: Connor's line, tightened (W-0069); answers T1 and T2. Proof: the finding screen and the rule fields further down.
 "Get a Starter Pack" is in Title Case on every button and link (Connor, 2026-11-25, W-0074; changes W-0046's sentence case).
 ```

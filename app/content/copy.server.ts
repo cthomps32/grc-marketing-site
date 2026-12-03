@@ -34,6 +34,7 @@ const FIELD_KEYS = [
   "Margin fact",
   "Pulled line",
   "Main line",
+  "Graphic line",
 ];
 const FIELD_LINE = new RegExp(`^(${FIELD_KEYS.join("|")}): `);
 /** Links stay on the site (never `//host`), jump within a page, go to an https page, or open an email. */
