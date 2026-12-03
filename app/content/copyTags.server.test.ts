@@ -173,5 +173,7 @@ describe("every copy file", () => {
     const missingArticleMeta =
       /^Error: pages\/article-[a-z0-9-]+\.md: "## Meta" has no "Meta description:" line$/;
     expect(failures.filter((failure) => !missingArticleMeta.test(failure))).toEqual([]);
-  });
+    // Parsing every copy file takes about 5 seconds when the pre-commit runs many test files at
+    // once, so the default 5 second limit failed commits that changed nothing here.
+  }, 30_000);
 });
