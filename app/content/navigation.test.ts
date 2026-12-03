@@ -8,6 +8,7 @@ import {
   FOOTER_LINKS,
   isWithin,
   menuHolds,
+  linkLabelFor,
   menuLabelFor,
   NAV_MENUS,
 } from "./navigation";
@@ -71,5 +72,15 @@ describe("menuLabelFor", () => {
 
   it("throws for a page no menu holds", () => {
     expect(() => menuLabelFor("/not-a-page")).toThrow("No nav menu holds /not-a-page");
+  });
+});
+
+describe("linkLabelFor", () => {
+  it("names the menu link that goes to a page", () => {
+    expect(linkLabelFor("/solutions/internal-audit")).toBe("Internal Audit");
+  });
+
+  it("throws for a page no link goes to", () => {
+    expect(() => linkLabelFor("/not-a-page")).toThrow("No nav link goes to /not-a-page");
   });
 });

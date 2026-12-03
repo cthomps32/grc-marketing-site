@@ -371,3 +371,16 @@ export function menuLabelFor(pathname: string): string {
   if (!menu) throw new Error(`No nav menu holds ${pathname}`);
   return menu.label;
 }
+
+/**
+ * The menu link's own label for a page, such as "Internal Audit" for /solutions/internal-audit.
+ * The By Team pages read "Solutions for Internal Audit" above the headline (canvas Team artboards,
+ * W-0136). Throws when no menu links straight to the page.
+ */
+export function linkLabelFor(pathname: string): string {
+  const link = NAV_MENUS.flatMap((menu) => menu.columns.flatMap((column) => column.links)).find(
+    (candidate) => candidate.to === pathname,
+  );
+  if (!link) throw new Error(`No nav link goes to ${pathname}`);
+  return link.label;
+}
