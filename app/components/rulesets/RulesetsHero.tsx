@@ -10,7 +10,10 @@ import { Graphic } from "../Graphic";
 
 const loadClock = () => import("../../graphics/cycle-clock/scene");
 
-/** The canvas's hidden line for the clock, which shows cycles the copy doesn't name. */
+/**
+ * The canvas's hidden line for the clock, which shows cycles the copy doesn't name. Kept here, not
+ * in how-we-map.md, as W-0189 did for the findings landscape: the copy files have no Graphic field.
+ */
 const CLOCK_DESCRIPTION =
   "Graphic: a clock face of ten business cycles, such as Order to Cash, Procure to Pay, and Record to Report, with a hand sweeping past each one.";
 

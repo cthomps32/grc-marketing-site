@@ -106,9 +106,14 @@ export const createScene: SceneFactory = (context): Scene => {
   const layout = () => {
     centerX = width / 2;
     centerY = height / 2;
-    radius = Math.min(width, height) * DIAL_SHARE;
-    const reach = radius + LABEL_GAP;
     context.font = FONT;
+    // The canvas's share of the box, made smaller in a narrow box so the widest label still fits
+    // beside the dial instead of being pushed onto its cluster (the box is 450px wide at 901px).
+    const widest = Math.max(
+      ...clusters.flatMap(({ name }) => wrap(name).map((line) => context.measureText(line).width)),
+    );
+    radius = Math.min(Math.min(width, height) * DIAL_SHARE, width / 2 - LABEL_GAP - widest - 12);
+    const reach = radius + LABEL_GAP;
     labels = clusters.map(({ name, angle }) => {
       const lines = wrap(name);
       const labelWidth = Math.max(...lines.map((line) => context.measureText(line).width)) + 6;
@@ -147,11 +152,12 @@ export const createScene: SceneFactory = (context): Scene => {
           }
         }
       }
+      // Keep every label inside the box on each pass, so the next pass can fix any new overlap.
+      for (const label of labels) {
+        label.x = Math.max(2, Math.min(width - label.width - 2, label.x));
+        label.y = Math.max(2, Math.min(height - label.height - 2, label.y));
+      }
       if (!moved) break;
-    }
-    for (const label of labels) {
-      label.x = Math.max(2, Math.min(width - label.width - 2, label.x));
-      label.y = Math.max(2, Math.min(height - label.height - 2, label.y));
     }
   };
 
