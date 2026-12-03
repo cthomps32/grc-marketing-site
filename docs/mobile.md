@@ -2,15 +2,15 @@
 
 **Status:** applied to every page on the canvas and checked by Connor on his iPhone, 2026-12-01.
 **Goal:** a desktop-first site that still looks professional for the occasional phone visitor.
-**Breakpoints:** 900px (nav) and 760px (page layout). Nothing changes above 900px.
+**Breakpoints:** 1040px (nav; 900px on the canvas, moved in the build so the six tabs never wrap, W-0181) and 760px (page layout). Nothing changes above 1040px.
 
 ## What a phone visitor gets
 
-### Nav (900px and under)
+### Nav (1040px and under)
 
 - The six tabs and Book a Demo hide behind a menu button (44px tap target, top right).
 - Tapping it opens the six menus as a full-width list, each row 52px tall, with Book a Demo full width at the bottom.
-- Tapping a menu swaps the list for that menu's links in one column, with an "All menus" button to go back.
+- Tapping a menu swaps the list for that menu's links in one column, with an "All Menus" button to go back (Title Case, W-0083).
 - Hover never opens a menu on phones (a tap fired hover then click, which opened and closed the menu in one go).
 
 ### Page layout (760px and under)

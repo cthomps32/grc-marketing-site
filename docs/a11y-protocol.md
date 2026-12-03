@@ -22,7 +22,7 @@ A page isn't done until its row in section 8 passes, apart from logged known gap
 | Pair | Covers | Use |
 |---|---|---|
 | NVDA (latest) + Chrome (latest), Windows | Desktop layout | Main pair, every page |
-| VoiceOver + Safari, iOS (latest) | Phone layout (900px and under) | Every page, a quicker pass: headings, menu, forms, links |
+| VoiceOver + Safari, iOS (latest) | Phone menu (1040px and under) and phone layout (760px and under) | Every page, a quicker pass: headings, menu, forms, links |
 | VoiceOver + Safari, macOS | Desktop, second engine | Before launch only, if a Mac is available |
 
 The accessibility statement names the pairs actually used (`pages/accessibility.md` line 27).
@@ -35,7 +35,7 @@ Mouse unplugged or untouched. Start with the address bar focused, then press Tab
 2. Tab through the whole page: every link, button, and field is reached, in reading order, and nothing hidden gets focus.
 3. Focus is always visible (the token focus ring), and never hidden under the sticky header (2.4.11).
 4. **Nav:** each tab's button opens its menu with Enter or Space, the arrow keys or Tab move through the menu, Escape closes it and returns focus to its button, and Tab past the last link closes it.
-5. **Phone menu** (at 900px and under, keyboard too): the menu button opens it, focus moves into it, Escape closes it and returns focus.
+5. **Phone menu** (at 1040px and under, keyboard too): the menu button opens it, focus moves into it, Escape closes it and returns focus.
 6. **Forms:** each field's label is right and its hint and error are read (`aria-describedby`); submit with empty fields shows the error summary, which takes focus and links to each field; Enter submits; nothing is lost when an error shows (3.3.7).
 7. **Self-Check:** each question is a radio group (arrow keys change the answer), See My Result moves focus to the result heading, and the score is read once.
 8. **Hover-only content:** anything that shows on hover also shows on focus, can be dismissed with Escape, and stays while the pointer moves onto it (1.4.13).
