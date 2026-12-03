@@ -6,7 +6,7 @@ import type { PageLinks } from "../components/base/pageLinks";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
 import { getSection, sectionsBetween } from "../content/copyTree";
-import { linkLabelFor, menuLabelFor } from "../content/navigation";
+import { teamLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/sox-compliance";
 
@@ -39,11 +39,7 @@ export default function SoxCompliance({ loaderData }: Route.ComponentProps): Rea
   const { copy } = loaderData;
   return (
     <>
-      <BaseHero
-        hero={getSection(copy, "Hero")}
-        eyebrow={`${menuLabelFor(PATH)} for ${linkLabelFor(PATH)}`}
-        links={LINKS}
-      />
+      <BaseHero hero={getSection(copy, "Hero")} eyebrow={teamLabelFor(PATH)} links={LINKS} />
       <BaseRows sections={sectionsBetween(copy, "Hero", "Close")} links={LINKS} />
       <CloseSection section={getSection(copy, CLOSE)} />
     </>

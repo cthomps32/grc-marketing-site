@@ -6,7 +6,7 @@ import type { PageLinks } from "../components/base/pageLinks";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
 import { getSection, sectionsBetween } from "../content/copyTree";
-import { linkLabelFor, menuLabelFor } from "../content/navigation";
+import { teamLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/security-iam";
 
@@ -43,7 +43,7 @@ export default function SecurityIam({ loaderData }: Route.ComponentProps): React
     <>
       <BaseHero
         hero={getSection(copy, "Hero")}
-        eyebrow={`${menuLabelFor(PATH)} for ${linkLabelFor(PATH)}`}
+        eyebrow={teamLabelFor(PATH)}
         links={LINKS}
         layout="editorial"
       />

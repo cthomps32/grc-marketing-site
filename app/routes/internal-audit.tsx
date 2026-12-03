@@ -6,7 +6,7 @@ import { QuestionRows } from "../components/base/QuestionRows";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
 import { getSection, sectionsBetween } from "../content/copyTree";
-import { linkLabelFor, menuLabelFor } from "../content/navigation";
+import { teamLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/internal-audit";
 
@@ -44,11 +44,7 @@ export default function InternalAudit({ loaderData }: Route.ComponentProps): Rea
   const { copy } = loaderData;
   return (
     <>
-      <BaseHero
-        hero={getSection(copy, "Hero")}
-        eyebrow={`${menuLabelFor(PATH)} for ${linkLabelFor(PATH)}`}
-        links={LINKS}
-      />
+      <BaseHero hero={getSection(copy, "Hero")} eyebrow={teamLabelFor(PATH)} links={LINKS} />
       <QuestionRows
         intro={getSection(copy, QUESTIONS_INTRO)}
         rows={sectionsBetween(copy, QUESTIONS_INTRO, "Close")}

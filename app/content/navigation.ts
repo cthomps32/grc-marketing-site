@@ -384,3 +384,12 @@ export function linkLabelFor(pathname: string): string {
   if (!link) throw new Error(`No nav link goes to ${pathname}`);
   return link.label;
 }
+
+/**
+ * The label above a By Team page's headline: its menu, "for", and its own link label, such as
+ * "Solutions for Internal Audit" (the canvas Team artboards). Throws as menuLabelFor and
+ * linkLabelFor do when the nav doesn't hold the page.
+ */
+export function teamLabelFor(pathname: string): string {
+  return `${menuLabelFor(pathname)} for ${linkLabelFor(pathname)}`;
+}

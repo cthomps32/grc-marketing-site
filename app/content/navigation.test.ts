@@ -11,6 +11,7 @@ import {
   linkLabelFor,
   menuLabelFor,
   NAV_MENUS,
+  teamLabelFor,
 } from "./navigation";
 
 const menuLinks = NAV_MENUS.flatMap((menu) => menu.columns.flatMap((column) => column.links));
@@ -82,5 +83,13 @@ describe("linkLabelFor", () => {
 
   it("throws for a page no link goes to", () => {
     expect(() => linkLabelFor("/not-a-page")).toThrow("No nav link goes to /not-a-page");
+  });
+});
+
+describe("teamLabelFor", () => {
+  it("joins the menu and the page's own link label", () => {
+    expect(teamLabelFor("/solutions/finance-systems")).toBe(
+      "Solutions for ERP and Finance Systems Teams",
+    );
   });
 });

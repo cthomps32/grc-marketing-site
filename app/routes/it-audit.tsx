@@ -6,7 +6,7 @@ import { TopicTabs } from "../components/base/TopicTabs";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
 import { getSection, sectionsBetween } from "../content/copyTree";
-import { linkLabelFor, menuLabelFor } from "../content/navigation";
+import { teamLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/it-audit";
 
@@ -45,11 +45,7 @@ export default function ItAudit({ loaderData }: Route.ComponentProps): ReactElem
   const { copy } = loaderData;
   return (
     <>
-      <BaseHero
-        hero={getSection(copy, "Hero")}
-        eyebrow={`${menuLabelFor(PATH)} for ${linkLabelFor(PATH)}`}
-        links={LINKS}
-      />
+      <BaseHero hero={getSection(copy, "Hero")} eyebrow={teamLabelFor(PATH)} links={LINKS} />
       <TopicTabs
         intro={getSection(copy, TOPICS_INTRO)}
         topics={sectionsBetween(copy, TOPICS_INTRO, "Close")}
