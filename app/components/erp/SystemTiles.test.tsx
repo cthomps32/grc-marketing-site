@@ -1,0 +1,60 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+
+import type { CopyElement } from "../../content/copyTree";
+import { SystemTiles } from "./SystemTiles";
+
+const row = (...cells: string[]): CopyElement => ({
+  tag: "tr",
+  children: cells.map((text) => ({ tag: "td", children: [text] })),
+});
+
+const table = (...rows: CopyElement[]): CopyElement => ({
+  tag: "table",
+  children: [
+    { tag: "thead", children: [row("System", "Stage", "Back of the tile")] },
+    { tag: "tbody", children: rows },
+  ],
+});
+
+const NETSUITE = row("Oracle NetSuite", "Ready", "Release v1.0 covers an example release.");
+const CONCUR = row("SAP Concur", "Ready", "Another fact.");
+
+function renderTiles(tiles: CopyElement) {
+  return render(
+    <>
+      <h2 id="systems">Systems</h2>
+      <SystemTiles table={tiles} labelledBy="systems" />
+    </>,
+  );
+}
+
+describe("SystemTiles", () => {
+  afterEach(cleanup);
+
+  it("names each tile by its system, describes it by its fact, and makes it a tab stop", () => {
+    renderTiles(table(NETSUITE, CONCUR));
+    const list = screen.getByRole("list", { name: "Systems" });
+    const tile = within(list).getByRole("group", { name: "Oracle NetSuite" });
+    expect(tile.getAttribute("tabindex")).toBe("0");
+    expect(tile.getAttribute("aria-describedby")).toBe(
+      screen.getByText("Release v1.0 covers an example release.").id,
+    );
+    expect(within(tile).getByText("Ready")).toBeTruthy();
+    expect(within(list).getAllByRole("group")).toHaveLength(2);
+  });
+
+  it("hides the back's repeat of the name from screen readers", () => {
+    renderTiles(table(NETSUITE));
+    const names = screen.getAllByText("Oracle NetSuite");
+    expect(names.map((name) => name.getAttribute("aria-hidden"))).toEqual([null, "true"]);
+  });
+
+  it("refuses a system that is not Ready, and a row of three", () => {
+    expect(() => renderTiles(table(row("Example ERP", "Planned", "Not yet.")))).toThrow(
+      /not a Ready system/,
+    );
+    expect(() => renderTiles(table(NETSUITE, CONCUR, NETSUITE))).toThrow(/row of three/);
+  });
+});

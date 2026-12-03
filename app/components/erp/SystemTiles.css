@@ -1,0 +1,84 @@
+/*
+ * ERP Systems' flip tiles (W-0090), from the canvas ErpSystems artboard: four in a row, one column
+ * at 760px and under. Each tile turns over in 3D on hover (devices that hover) or focus, a tap
+ * included, to show its back. Under reduced motion the back shows at once, with no turn. Plain CSS:
+ * the 3D faces read better here than as utilities (site-stack 4).
+ */
+.system-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-20);
+}
+
+.system-tile {
+  height: var(--tile-300);
+  border-radius: var(--r-lg);
+  perspective: var(--perspective-900);
+  outline: none;
+}
+
+.system-tile:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: var(--space-4);
+}
+
+.system-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--turn-600) var(--ease-turn);
+}
+
+/* :focus, not :focus-visible, so a tap turns the tile on touch screens too. */
+.system-tile:focus .system-tile-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .system-tile:hover .system-tile-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.system-tile-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-24);
+  border-radius: var(--r-lg);
+  backface-visibility: hidden;
+}
+
+.system-tile-front {
+  border: 1px solid var(--p-border);
+  background: var(--p-card);
+}
+
+.system-tile-back {
+  justify-content: flex-start;
+  gap: var(--space-10);
+  border: 1px solid var(--p-inv-border);
+  background: var(--p-inv-bg);
+  color: var(--p-inv-ink);
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-tile-inner {
+    transition: none;
+  }
+}
+
+@media (width <= 760px) {
+  .system-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .system-tile {
+    height: var(--tile-240);
+  }
+}
