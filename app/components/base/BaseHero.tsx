@@ -8,25 +8,26 @@ import { TextLink } from "../TextLink";
 import { linkTo, type PageLinks } from "./pageLinks";
 
 /**
- * Type and spacing per layout (W-0116): the base layout (canvas ProductIntegrations), the
- * editorial layout E (canvas ProductRunRecord), whose larger headline has a short ochre rule under
- * it, and the numbered path layout B (canvas ProductAccessReviews), centered.
+ * Type and spacing per layout (W-0116), scaled down on short windows (W-0198): the base layout
+ * (canvas ProductIntegrations), the editorial layout E (canvas ProductRunRecord), whose larger
+ * headline has a short ochre rule under it, and the numbered path layout B (canvas
+ * ProductAccessReviews), centered.
  */
 const LAYOUTS = {
   base: {
-    frame: "items-start gap-22 pt-112 pb-96",
+    frame: "items-start hero-gap-22 hero-pt-112 hero-pb-96",
     headline: "max-w-hero text-64 max-layout:text-40",
     sub: "max-w-lead text-19",
     actions: "",
   },
   editorial: {
-    frame: "items-start gap-26 pt-128 pb-88",
+    frame: "items-start hero-gap-26 hero-pt-128 hero-pb-88",
     headline: "max-w-hero-wide text-76 max-layout:text-44",
     sub: "max-w-sub-wide text-21",
     actions: "",
   },
   centered: {
-    frame: "items-center gap-22 pt-120 pb-104 text-center",
+    frame: "items-center hero-gap-22 hero-pt-120 hero-pb-104 text-center",
     headline: "max-w-hero text-64 max-layout:text-40",
     sub: "max-w-lead text-19",
     actions: "justify-center",

@@ -220,6 +220,37 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
 }
 
+/*
+ * Hero fit (W-0198): every hero is fully on screen at 100% zoom down to a 587px tall window (a
+ * 1920 x 1080 laptop at 150% scaling). Each utility scales a canvas value with --hero-grow: a
+ * share of it on a 587px window, all of it from 947px up, so tall screens match the canvas.
+ * Headlines never scale (WCAG 1.4.4: text sized from the window height won't grow fully with
+ * zoom). Phones keep their own max-layout sizes, which come later in the cascade.
+ */
+
+/* Padding: a quarter of the spacing token on a 587px window; only spacing scale keys build */
+@utility hero-pt-* {
+  padding-top: calc(--value(--spacing-*) * 0.25 + var(--hero-grow) * --value(integer) / 480);
+}
+
+@utility hero-pb-* {
+  padding-bottom: calc(--value(--spacing-*) * 0.25 + var(--hero-grow) * --value(integer) / 480);
+}
+
+@utility hero-py-* {
+  padding-block: calc(--value(--spacing-*) * 0.25 + var(--hero-grow) * --value(integer) / 480);
+}
+
+/* Gaps between hero items: half the spacing token on a 587px window */
+@utility hero-gap-* {
+  gap: calc(--value(--spacing-*) * 0.5 + var(--hero-grow) * --value(integer) / 720);
+}
+
+/* A graphic's box height in px: four fifths of it on a 587px window */
+@utility hero-h-* {
+  height: calc(--value(integer) * 0.8px + var(--hero-grow) * --value(integer) / 1800);
+}
+
 /* The two variable font files, latin only, preloaded from root.tsx (WEB-014) */
 @font-face {
   font-family: "Host Grotesk Variable";
@@ -247,6 +278,14 @@
 
     @variant max-nav {
       --header-height: calc(var(--tap-44) + 2 * var(--space-10) + 1px);
+    }
+
+    /* How much taller the window is than the shortest laptop's 587px, up to 360px (W-0198).
+       Phones always get the full value, so their heroes keep the canvas spacing */
+    --hero-grow: clamp(0px, calc(100svh - 587px), 360px);
+
+    @variant max-layout {
+      --hero-grow: 360px;
     }
   }
 
