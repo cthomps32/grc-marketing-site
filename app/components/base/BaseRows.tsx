@@ -29,15 +29,18 @@ export function BaseRows({
   sections,
   links,
   follows = false,
+  leads = false,
 }: {
   sections: readonly CopySection[];
   links: PageLinks;
   /** True when the rows sit right under another body section, which already gives the space above. */
   follows?: boolean;
+  /** True when another body section comes right under the rows and gives the space between. */
+  leads?: boolean;
 }): ReactElement {
   return (
     <section
-      className={`mx-auto max-w-content px-32 pb-96 max-layout:px-20 max-layout:pb-56 ${follows ? "" : "pt-96 max-layout:pt-56"}`}
+      className={`mx-auto max-w-content px-32 max-layout:px-20 ${follows ? "" : "pt-96 max-layout:pt-56"} ${leads ? "" : "pb-96 max-layout:pb-56"}`}
     >
       {/* Plain divs, not a list: each row is a headed section, and a list would only add noise. */}
       <div className="border-b border-border">

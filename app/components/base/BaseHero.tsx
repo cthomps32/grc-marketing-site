@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getBlock, getFields, textOf } from "../../content/copyTree";
+import { getBlock, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { DemoButton } from "../DemoButton";
 import { TextLink } from "../TextLink";
@@ -39,7 +39,7 @@ const LAYOUTS = {
  * headline, one sub-line, Book a Demo, and any further buttons as text links, as on the canvas.
  * No graphic.
  * Precondition: the Hero section has an h1, a paragraph, and "Button: Book a Demo" first; every
- * other Button label is in links.
+ * other Button or Second button label is in links.
  */
 export function BaseHero({
   hero,
@@ -54,7 +54,10 @@ export function BaseHero({
   layout?: keyof typeof LAYOUTS;
 }): ReactElement {
   const styles = LAYOUTS[layout];
-  const [demoLabel, ...others] = getFields(hero, "Button").map(textOf);
+  // The page builder writes a hero's later buttons as "Second button:" lines; keep file order.
+  const [demoLabel, ...others] = hero.fields
+    .filter((field) => field.key === "Button" || field.key === "Second button")
+    .map((field) => textOf(field.value));
   // The demo button's label is fixed site-wide (WCAG 3.2.6); copy that says otherwise fails the build.
   if (demoLabel !== "Book a Demo") {
     throw new Error(`"## ${hero.heading}": expected "Button: Book a Demo" first`);
