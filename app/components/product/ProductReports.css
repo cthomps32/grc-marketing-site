@@ -1,0 +1,34 @@
+/*
+ * Product's "Reports Management Can Act On" (canvas Product artboard): copy beside the findings
+ * landscape in a 440px box. At 900px and under the graphic is hidden and never loaded
+ * (docs/graphics.md section 3), so the copy takes the full width.
+ */
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-64);
+  align-items: center;
+}
+
+.reports-graphic {
+  position: relative;
+  height: 440px;
+}
+
+.reports-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (width <= 900px) {
+  .reports-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reports-graphic {
+    display: none;
+  }
+}

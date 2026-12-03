@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 
 import { CloseSection } from "../components/CloseSection";
 import { ProductHero } from "../components/product/ProductHero";
+import { ProductReports } from "../components/product/ProductReports";
 import { ProductSensitiveAccess } from "../components/product/ProductSensitiveAccess";
 import { ProductSod } from "../components/product/ProductSod";
 import {
@@ -40,6 +41,10 @@ export default function Product({ loaderData }: Route.ComponentProps): ReactElem
       <ProductHero hero={getSection(copy, "Hero")} />
       <ProductSensitiveAccess section={getSection(copy, "Sensitive Access Reporting")} />
       <ProductSod section={getSection(copy, "SoD Conflict Reporting")} />
+      <ProductReports
+        reports={getSection(copy, "Reports Management Can Act On")}
+        auditTrail={getSection(copy, "An Audit Trail on Every Report")}
+      />
       {accessReviews && <ProductAccessReviews section={accessReviews} />}
       <ProductRuleset section={getSection(copy, "Every Ruleset Comes With")} />
       <ProductDataIn section={getSection(copy, "How Your Data Gets In")} />
