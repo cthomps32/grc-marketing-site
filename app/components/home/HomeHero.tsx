@@ -1,18 +1,26 @@
+import "./HomeHero.css";
+
 import type { ReactElement } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import { getBlock, getField, getFields, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { DemoButton } from "../DemoButton";
+import { Graphic } from "../Graphic";
 import { TextLink } from "../TextLink";
 
 const STARTER_PACK_PATH = "/starter-pack";
 
+const loadKeyLock = () => import("../../graphics/key-lock/scene");
+
 /**
  * Home's hero from the canvas (Main artboard): label, headline, sub-line, Book a Demo, and the
- * Starter Pack link, centered on the night gradient. The key and lock graphic (docs/home-hero.md)
- * is added in its own step; until then the section ends below the buttons.
- * Precondition: home.md's Hero has a Label, an h1, one paragraph, and two Button lines.
+ * Starter Pack link, centered on the night gradient over the key and lock scene (W-0141,
+ * docs/home-hero.md), with the three Graphic lines fading in beside the settled lock. The scene's
+ * code loads after first paint; with reduced motion, and on phones, it draws the finished lock.
+ * Precondition: home.md's Hero has a Label, an h1, one paragraph, two Button lines, and three
+ * Graphic lines.
  */
 export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
   const [demoLabel, packLabel] = getFields(hero, "Button").map(textOf);
@@ -21,9 +29,22 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
     throw new Error('home.md Hero: expected "Button: Book a Demo" then the Starter Pack button');
   }
   const subLine = getBlock(hero, "p");
+  const lines = getFields(hero, "Graphic line").map(textOf);
+  const heroRef = useRef<HTMLElement>(null);
+  const [linesShown, setLinesShown] = useState(0);
+  const onSceneEvent = useCallback((name: string, value: number) => {
+    if (name === "words") setLinesShown(value);
+  }, []);
   return (
-    <section className="surface-night bg-night-gradient text-paper">
-      <div className="mx-auto flex max-w-content flex-col items-center gap-24 px-32 pt-104 pb-96 text-center max-layout:px-20 max-layout:pt-56 max-layout:pb-56">
+    <section ref={heroRef} className="home-hero surface-night bg-night-gradient text-paper">
+      <Graphic
+        className="home-hero-canvas"
+        load={loadKeyLock}
+        pointerTarget={heroRef}
+        stillOnPhones
+        onEvent={onSceneEvent}
+      />
+      <div className="home-hero-copy mx-auto flex max-w-content flex-col items-center gap-24 px-32 pt-104 text-center max-layout:px-20 max-layout:pt-56 max-layout:pb-56">
         <p className="text-label text-night-muted">
           <Copy nodes={getField(hero, "Label")} />
         </p>
@@ -39,6 +60,14 @@ export function HomeHero({ hero }: { hero: CopySection }): ReactElement {
             {packLabel}
           </TextLink>
         </div>
+      </div>
+      <div className="home-hero-lines">
+        {lines.map((line, index) => (
+          <p key={line} className={index < linesShown ? "home-hero-line is-on" : "home-hero-line"}>
+            {line}
+            <span className="home-hero-rule" aria-hidden="true" />
+          </p>
+        ))}
       </div>
     </section>
   );

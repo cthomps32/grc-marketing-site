@@ -51,3 +51,33 @@ test.describe("problems show signed without the reveal", () => {
     });
   });
 });
+
+test.describe("key and lock hero (W-0141)", () => {
+  test.use({ viewport: { width: 1440, height: 1010 } });
+
+  test("shows the three lines once the intro settles, in about 5 seconds", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator(".home-hero-line.is-on")).toHaveCount(3, { timeout: 8000 });
+  });
+
+  test("keeps the canvas out of the accessibility tree", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator(".home-hero-canvas")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  test("draws the finished lock at once with reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator(".home-hero-line.is-on")).toHaveCount(3, { timeout: 1500 });
+  });
+
+  test.describe("on phones", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test("shows the still lock under the copy and hides the lines", async ({ page }) => {
+      await page.goto("/", { waitUntil: "networkidle" });
+      await expect(page.locator(".home-hero-canvas")).toBeVisible();
+      await expect(page.locator(".home-hero-lines")).toBeHidden();
+    });
+  });
+});

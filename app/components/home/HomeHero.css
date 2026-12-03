@@ -1,0 +1,97 @@
+/*
+ * Home hero layout from the canvas Main artboard (W-0141, docs/home-hero.md): a 1010px section with
+ * the key and lock scene behind the centered copy, and the three lines that fade in on the lock's
+ * left. At 760px and under the still lock sits in a 360px box under the copy. Plain CSS: the
+ * canvas's fixed sizes and the lines' fade read better here than as utilities (site-stack 4).
+ */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  height: 1010px;
+}
+
+.home-hero-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The copy sits over the scene; only its links take the pointer, so the lock's hover still works. */
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.home-hero-copy a {
+  pointer-events: auto;
+}
+
+.home-hero-lines {
+  position: absolute;
+  z-index: 1;
+  top: 760px;
+  right: calc(50% + 205px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 26px;
+  pointer-events: none;
+}
+
+.home-hero-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  font-size: var(--t-22);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--p-inv-ink);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+
+.home-hero-line.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.home-hero-rule {
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--p-inv-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-line {
+    transition: none;
+  }
+}
+
+@media (width <= 900px) {
+  .home-hero-lines {
+    display: none;
+  }
+}
+
+@media (width <= 760px) {
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .home-hero-canvas {
+    position: relative;
+    order: 2;
+    height: 360px;
+    flex: none;
+  }
+}
