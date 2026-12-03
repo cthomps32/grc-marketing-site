@@ -6,6 +6,10 @@ test.describe("SOX and Compliance (sitemap 3e)", () => {
   test("shows the title, the team label, every row, and the close", async ({ page }) => {
     await page.goto(PATH);
     await expect(page).toHaveTitle("SOX and Compliance | Countersign");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /^For SOX program and compliance managers:/,
+    );
     await expect(page.getByText("Solutions for SOX and Compliance")).toBeVisible();
     await expect(page.locator("h1")).toHaveText(
       "Consistent Access Control Reporting for Your SOX Program",
