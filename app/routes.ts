@@ -15,4 +15,5 @@ export default [
   route("solutions/problems", "routes/problems.tsx"),
   route("solutions/ipo-readiness", "routes/ipo-readiness.tsx"),
   route("solutions/sox-access-testing", "routes/sox-access-testing.tsx"),
+  route("solutions/audit-firms", "routes/audit-firms.tsx"),
 ] satisfies RouteConfig;
