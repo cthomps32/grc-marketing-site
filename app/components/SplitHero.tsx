@@ -25,6 +25,7 @@ export function SplitHero({
   load,
   description,
   graphicHeight,
+  columns = "grid-cols-split",
 }: {
   hero: CopySection;
   links?: PageLinks;
@@ -34,6 +35,11 @@ export function SplitHero({
   description: string;
   /** The graphic box's height as a hero-h-* class, such as "hero-h-520" (shrinks on short windows, W-0198). */
   graphicHeight: string;
+  /**
+   * The copy and graphic columns: the canvas's 5:7 by default, or "grid-cols-2" where long copy
+   * would push the hero past a short window (W-0198).
+   */
+  columns?: "grid-cols-split" | "grid-cols-2";
 }): ReactElement {
   const [demoLabel, ...others] = getFields(hero, "Button").map(textOf);
   // The demo button's label is fixed site-wide (WCAG 3.2.6); copy that says otherwise fails the build.
@@ -42,7 +48,9 @@ export function SplitHero({
   }
   return (
     <section className="surface-night bg-night-gradient text-paper">
-      <div className="split-hero-grid mx-auto grid max-w-content grid-cols-split items-center gap-32 px-32 hero-py-88 max-layout:px-20 max-layout:py-56">
+      <div
+        className={`split-hero-grid mx-auto grid max-w-content ${columns} items-center gap-32 px-32 hero-py-88 max-layout:px-20 max-layout:py-56`}
+      >
         <div className="flex flex-col items-start hero-gap-22">
           <h1 className="text-56 leading-104 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
             <Copy nodes={getBlock(hero, "h1")} />
