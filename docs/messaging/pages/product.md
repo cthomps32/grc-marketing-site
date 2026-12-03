@@ -60,8 +60,10 @@ and How We Map. Rationale, risk text, and mitigating controls stay off the page.
 Lists each user who holds both sides of a conflict and the role or roles causing it. Each SoD risk carries a clear risk explanation and suggested controls to address it. You can tie your own control IDs to SoD risks, so a covered risk is cleared with a reason on record, removing false positives. [LAUNCH CHECK C-0101]
 
 ```
-Proof: P-30 (mitigating control fields), P-31 (risk description). Launch check: clearing a covered conflict in the software. "Removing false positives" (Connor, 2026-11-27) describes what clearing does, a covered conflict no longer shows as open; it is not a measured reduction, which stays on the Not yet list. Animation caption (on the artboard, under the Second Key animation): "A made-up user receives conflicting entitlements from two different roles. Each role is fine on its own, but together they let one person record and approve their own journal entries, so the conflict fires."
+Proof: P-30 (mitigating control fields), P-31 (risk description). Launch check: clearing a covered conflict in the software. "Removing false positives" (Connor, 2026-11-27) describes what clearing does, a covered conflict no longer shows as open; it is not a measured reduction, which stays on the Not yet list. The Caption line sits under the Second Key animation's paragraph, as on the artboard.
 ```
+
+Caption: In the animation, a made-up user receives conflicting entitlements from two different roles. Each role is fine on its own, but together they let one person record and approve their own journal entries, so the conflict fires.
 
 ## Reports Management Can Act On
 
