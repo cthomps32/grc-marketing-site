@@ -95,3 +95,35 @@ export function getBlock(section: CopySection, tag: CopyTag): CopyNode[] {
   }
   return block.children;
 }
+
+/** A list item written `**Title:** text`, split for pages that place the two parts apart. */
+export interface TitledItem {
+  title: string;
+  text: CopyNode[];
+}
+
+/**
+ * Splits a `**Title:** text` list item, dropping the title's colon and capitalizing the text's
+ * first letter, as the canvas shows these rows. Throws when the item doesn't start in bold.
+ */
+export function splitTitledItem(item: CopyNode): TitledItem {
+  if (typeof item === "string" || item.tag !== "li") throw new Error("Expected a list item");
+  const [title, first, ...rest] = item.children;
+  if (title === undefined || typeof title === "string" || title.tag !== "strong") {
+    throw new Error(`List item "${textOf(item.children)}" doesn't start with a bold title`);
+  }
+  const lead = typeof first === "string" ? first.trimStart() : "";
+  const after =
+    typeof first === "string" ? rest : [first, ...rest].filter((node) => node !== undefined);
+  return {
+    title: textOf(title.children).replace(/:$/, ""),
+    text: lead === "" ? after : [lead.charAt(0).toUpperCase() + lead.slice(1), ...after],
+  };
+}
+
+/** The list items of every list in a section, in order (a section can hold several lists). */
+export function getLists(section: CopySection): CopyNode[][] {
+  return section.blocks
+    .filter((block) => typeof block !== "string" && (block.tag === "ul" || block.tag === "ol"))
+    .map((block) => (typeof block === "string" ? [] : block.children));
+}

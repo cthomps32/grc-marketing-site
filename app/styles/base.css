@@ -173,6 +173,11 @@
   background-image: var(--p-inv-gradient);
 }
 
+/* Home's report section: the fields wider than the rules beside them (canvas Main artboard) */
+@utility grid-cols-report {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
 /* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
 @utility grid-cols-menu {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
