@@ -32,6 +32,19 @@ test.describe("desktop nav", () => {
     await expect(page.locator("#menu-product")).toBeHidden();
   });
 
+  test("opens a menu when its tab takes focus, and Escape back to it doesn't reopen", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
+    await tab(page, "ERP Systems").focus();
+    await expect(page.locator("#menu-erp")).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: /Oracle NetSuite/ })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(tab(page, "ERP Systems")).toBeFocused();
+    await expect(page.locator("#menu-erp")).toBeHidden();
+  });
+
   test("closes on Escape and returns focus to the tab (site-stack 8)", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
     await tab(page, "Solutions").click();
@@ -88,28 +101,28 @@ test.describe("phone nav", () => {
 
   test("hides the tabs behind the menu button", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
-    await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Open Menu" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
   });
 
-  test("opens a menu, moves focus to All menus, and steps back on Escape", async ({ page }) => {
+  test("opens a menu, moves focus to All Menus, and steps back on Escape", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
-    await page.getByRole("button", { name: "Open menu" }).tap();
+    await page.getByRole("button", { name: "Open Menu" }).tap();
     await expect(tab(page, "Product")).toBeFocused(); // a11y-protocol 5: focus moves into it
     await tab(page, "ERP Systems").tap();
     await expect(page.getByRole("link", { name: /Oracle NetSuite/ })).toBeVisible();
-    await expect(page.getByRole("button", { name: "All menus" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "All Menus" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(tab(page, "ERP Systems")).toBeFocused();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Open Menu" })).toBeFocused();
     await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
   });
 
   test("has no axe violations or sideways scroll with the menu open at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/", { waitUntil: "networkidle" }); // React must be running first
-    await page.getByRole("button", { name: "Open menu" }).tap();
+    await page.getByRole("button", { name: "Open Menu" }).tap();
     await tab(page, "Solutions").tap();
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
     expect(results.violations).toEqual([]);

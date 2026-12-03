@@ -10,9 +10,10 @@ import { NavMenuPanel } from "./NavMenuPanel";
 /**
  * The sticky night header from the canvas (W-0024, W-0043, W-0109): wordmark, six tabs that each
  * open a dropdown, and Book a Demo in the same place on every page (WCAG 3.2.6). Each tab is a
- * real disclosure button; the tab for the section you're in shows in paper, like an open one.
+ * real disclosure button; the tab for the section you're in shows in paper with a 2px underline,
+ * so color isn't the only cue (WCAG 1.4.1), and carries aria-current for screen readers (W-0183).
  *
- * At 900px and under the tabs and Book a Demo sit behind a menu button (docs/mobile.md, W-0144):
+ * At 1040px and under the tabs and Book a Demo sit behind a menu button (docs/mobile.md, W-0144, W-0181):
  * the list of six as full-width rows with Book a Demo under them, and a tab swaps the list for its
  * dropdown with an "All menus" button back. The max-nav classes below apply only there.
  */
@@ -24,6 +25,7 @@ export function SiteHeader(): ReactElement {
     navOpen,
     toggleMenu,
     hoverMenu,
+    focusMenu,
     leaveTab,
     toggleNav,
     backToMenus,
@@ -38,7 +40,7 @@ export function SiteHeader(): ReactElement {
       {...headerHandlers}
       className={`surface-night sticky top-0 z-10 border-b border-night-border bg-night ${navOpen ? "max-nav:max-h-dvh max-nav:overflow-y-auto" : ""}`}
     >
-      <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-24 px-32 py-12 max-nav:gap-0 max-nav:px-20 max-nav:py-10">
+      <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-24 px-32 py-12 max-nav:gap-0 max-nav:py-10 max-layout:px-20">
         <Link
           to="/"
           prefetch="intent"
@@ -48,7 +50,7 @@ export function SiteHeader(): ReactElement {
         </Link>
         <button
           type="button"
-          aria-label={navOpen ? "Close menu" : "Open menu"}
+          aria-label={navOpen ? "Close Menu" : "Open Menu"}
           aria-expanded={navOpen}
           aria-controls="site-nav"
           onClick={toggleNav}
@@ -72,7 +74,7 @@ export function SiteHeader(): ReactElement {
             className={`hidden min-h-48 w-full cursor-pointer items-center gap-8 text-15 text-night-muted hover:text-paper ${phoneMenuOpen ? "max-nav:inline-flex" : ""}`}
           >
             <ChevronLeft aria-hidden="true" size={16} strokeWidth={2} />
-            All menus
+            All Menus
           </button>
           <ul className="flex flex-wrap items-center gap-28 max-nav:flex-col max-nav:items-stretch max-nav:gap-0">
             {NAV_MENUS.map((menu) => {
@@ -91,7 +93,11 @@ export function SiteHeader(): ReactElement {
                       hoverMenu(menu.id, event);
                     }}
                     onPointerLeave={leaveTab}
-                    className={`inline-flex min-h-tap-44 cursor-pointer items-center gap-6 rounded-focus text-15 hover:text-paper aria-expanded:text-paper max-nav:min-h-tap-52 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-night-border max-nav:text-17 ${here ? "text-paper" : "text-night-muted"} ${phoneMenuOpen ? "max-nav:hidden" : ""}`}
+                    onFocus={() => {
+                      focusMenu(menu.id);
+                    }}
+                    aria-current={here ? "true" : undefined}
+                    className={`inline-flex min-h-tap-44 cursor-pointer items-center gap-6 rounded-focus text-15 hover:text-paper aria-expanded:text-paper max-nav:min-h-tap-52 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-night-border max-nav:text-17 ${here ? "text-paper underline decoration-2 underline-offset-8" : "text-night-muted"} ${phoneMenuOpen ? "max-nav:hidden" : ""}`}
                   >
                     {menu.label}
                     <ChevronDown aria-hidden="true" size={14} strokeWidth={2} />

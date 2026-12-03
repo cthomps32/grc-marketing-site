@@ -9,7 +9,7 @@
 @source "../";
 
 /* Desktop first: both breakpoints include their edge, as on the canvas (docs/mobile.md) */
-@custom-variant max-nav (@media (width <= 900px));
+@custom-variant max-nav (@media (width <= 1040px)); /* W-0181: the six tabs fit from 1041px */
 @custom-variant max-layout (@media (width <= 760px));
 
 @theme inline {
