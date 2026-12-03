@@ -2,7 +2,7 @@
 
 **Purpose:** one row per claim the site makes before it's true (W-0180). Each tag in `pages/*.md` carries its ID, as `[LAUNCH CHECK C-0042]`; the same claim on several pages shares one ID. A row closes when its proof is in the "Can claim" tables of `proof-inventory.md`, or the claim comes off every page it's on. Nothing is published while a row is open (launch gate, ban 11).
 
-**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 197 claims (C-0197 added by hand, 2026-12-03); 14 legend lines in the file notes explain the tag and carry no ID.
+**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 198 claims (C-0197 and C-0198 added by hand, 2026-12-03); 14 legend lines in the file notes explain the tag and carry no ID.
 
 | ID | Pages | Claim | Proof needed | Status | Closes it |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@
 | C-0054 | `erp-systems` | Oracle Fusion Cloud: Ready | Each ruleset signed off, with its release (W-0084) | open | Connor |
 | C-0055 | `erp-systems` | Microsoft Dynamics 365 Business Central: Ready | Each ruleset signed off, with its release (W-0084) | open | Connor |
 | C-0056 | `erp-systems` | Pricing has the full terms | Design partner terms agreed (W-0025) | open | Connor |
-| C-0057 | `home` | Every finding traces to the exact user, role, and entitlement behind it, with its risk... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
+| C-0057 | `home` | Every finding traces to the exact user, role, and entitlement behind it | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0058 | `home` | Reviewers Approve Access They Can't Judge: every finding says what the access does,... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0059 | `home` | Auditors Can't Rely on the Report: every report carries an audit trail of the ruleset... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0060 | `home` | Too Many SoD Conflicts to Work Through: we help you scope the conflicts that apply and... | Clearing a covered conflict built (RPT-014) | open | Connor |
@@ -203,3 +203,4 @@
 | C-0195 | `trust-center` | Live status and past incidents for the application, on its own page | To fill in | open | Connor |
 | C-0196 | `trust-center` | The security team replies within one business day, and the pen test summary goes out... | To fill in | open | Connor |
 | C-0197 | `home` | Reach SOX Compliance Faster (hero graphic line) | Evidence that customers reach SOX readiness faster with the software, or the line reworded or cut (critic review, 2026-12-03) | open | Connor |
+| C-0198 | `home` | Our software and consulting services turn insights into action, helping you achieve SOX compliance and build more effective internal controls | Consulting services offered at launch, and customer evidence the software and consulting help reach SOX compliance; or the sentence reworded (W-0187) | open | Connor |
