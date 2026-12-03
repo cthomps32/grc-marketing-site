@@ -11,12 +11,13 @@
 | Graphic | Page | Decision | Motion |
 |---|---|---|---|
 | Key and lock hero | Home | Ships (W-0141) | 5 second intro, then still; hover effects stay (W-0146, unchanged) |
-| Constellation | Product | Ships (W-0051) | Loops continuously |
+| Constellation | Product | Ships (W-0051, built W-0189) | Loops continuously |
 | Funnel | ERP Systems | Ships (W-0055) | Loops continuously |
 | Book | Resources | Ships (W-0059) | Loops continuously |
 | Gem | Pricing | Ships (W-0066) | Loops continuously |
 | Assemble | Solutions | Ships (W-0098) | Loops continuously |
-| Second Key | Solutions page row (W-0107) | Ships | Loops continuously |
+| Second Key | Product, SoD Conflict Reporting (W-0106) | Ships, HTML and CSS (built W-0189) | Plays once when half on screen, then holds; Pause, Play, and Replay button (W-0107) |
+| Findings landscape | Product, Reports Management Can Act On (W-0053) | Ships (built W-0189) | Still until hovered, then a gentle sway, as on the canvas |
 | Clock | How We Build Rulesets | Ships as drawn (W-0053) | Loops continuously |
 | Signature | Who We Are | Ships as drawn (W-0160) | As on the canvas, same rules |
 
