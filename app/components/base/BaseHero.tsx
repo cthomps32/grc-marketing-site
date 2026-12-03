@@ -48,7 +48,10 @@ export function BaseHero({
   layout = "base",
 }: {
   hero: CopySection;
-  /** The menu the page sits in, from menuLabelFor. */
+  /**
+   * The small label above the headline: the menu the page sits in (menuLabelFor), or for a By
+   * Team page that menu plus the page's own link label, such as "Solutions for Internal Audit".
+   */
   eyebrow: string;
   links: PageLinks;
   layout?: keyof typeof LAYOUTS;

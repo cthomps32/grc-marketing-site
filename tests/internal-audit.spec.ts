@@ -5,6 +5,11 @@ const PATH = "/solutions/internal-audit";
 test.describe("Internal Audit (sitemap 3c)", () => {
   test("labels the page for its team and opens each row with a question", async ({ page }) => {
     await page.goto(PATH);
+    await expect(page).toHaveTitle("Internal Audit | Countersign");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /^For chief audit executives and internal audit directors:/,
+    );
     await expect(page.getByText("Solutions for Internal Audit")).toBeVisible();
     await expect(page.locator("h1")).toHaveText(
       "Access Risk Coverage Internal Audit Can Stand Behind",

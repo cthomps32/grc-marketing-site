@@ -62,8 +62,8 @@ function EditorialSection({
 /**
  * The editorial layout's body (W-0116, layout E; canvas ProductRunRecord artboard): every section
  * between the hero and the close, each with its margin fact beside it and any pulled line after it.
- * Precondition: every Link and Button label in the sections is in links; a section has at most one margin
- * fact and one pulled line.
+ * Precondition: every Link and Button label in the sections is in links; a section has at most
+ * one margin fact and one pulled line.
  */
 export function EditorialRows({
   sections,

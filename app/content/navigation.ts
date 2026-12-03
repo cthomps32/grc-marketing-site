@@ -374,8 +374,8 @@ export function menuLabelFor(pathname: string): string {
 
 /**
  * The menu link's own label for a page, such as "Internal Audit" for /solutions/internal-audit.
- * The By Team pages read "Solutions for Internal Audit" above the headline (canvas Team artboards,
- * W-0136). Throws when no menu links straight to the page.
+ * The By Team pages read "Solutions for Internal Audit" above the headline (the canvas Team
+ * artboards, from the page builder's batch2.py). Throws when no menu links straight to the page.
  */
 export function linkLabelFor(pathname: string): string {
   const link = NAV_MENUS.flatMap((menu) => menu.columns.flatMap((column) => column.links)).find(
