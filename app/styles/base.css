@@ -32,6 +32,8 @@
   --color-white: var(--p-card);
   --color-error: var(--p-error);
   --color-border: var(--p-border);
+  --color-ochre-ink: var(--p-ochre-ink);
+  --color-orange-ink: var(--p-orange-ink);
   --color-border-soft: var(--p-border-soft);
   --color-border-card: var(--p-border-card);
   --color-field-border: var(--p-field-border);
@@ -87,7 +89,9 @@
   --text-44: var(--t-44);
   --text-40: var(--t-40);
   --text-36: var(--t-36);
+  --text-46: var(--t-46);
   --text-32: var(--t-32);
+  --text-30: var(--t-30);
   --text-26: var(--t-26);
   --text-22: var(--t-22);
   --text-19: var(--t-19);
@@ -128,7 +132,9 @@
   --spacing-22: var(--space-22);
   --spacing-24: var(--space-24);
   --spacing-28: var(--space-28);
+  --spacing-30: var(--space-30);
   --spacing-32: var(--space-32);
+  --spacing-40: var(--space-40);
   --spacing-48: var(--space-48);
   --spacing-56: var(--space-56);
   --spacing-64: var(--space-64);
@@ -145,6 +151,7 @@
   --container-content: var(--width-content);
   --container-text: var(--width-text);
   --container-text-wide: var(--width-text-wide);
+  --container-intro: var(--width-intro);
   --container-hero: var(--width-hero);
   --container-lead: var(--width-lead);
 

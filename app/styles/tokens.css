@@ -27,6 +27,8 @@
   /* added from the canvas audit (W-0158) */
   --p-card: #ffffff; /* cards and form fields on paper; white text on raspberry */
   --p-ink-soft: #3d2433; /* body text on legal pages: 12.6:1 on paper */
+  --p-ochre-ink: #8a5a2b; /* dark ochre for text on paper (CLAUDE.md brand) */
+  --p-orange-ink: #b03e1c; /* dark orange for text and marks on paper (CLAUDE.md brand) */
   --p-border: #d9c2bf; /* row and table dividers on paper (decorative, 1.5:1) */
   --p-border-soft: #eadad6; /* table cell dividers */
   --p-border-card: #e3cdca; /* light card borders */
@@ -78,7 +80,9 @@
   --t-44: 44px;
   --t-40: 40px;
   --t-36: 36px;
+  --t-46: 46px; /* Home section headings */
   --t-32: 32px;
+  --t-30: 30px; /* Home problem rows */
   --t-26: 26px;
   --t-22: 22px;
   --t-19: 19px;
@@ -98,7 +102,9 @@
   --space-22: 22px;
   --space-24: 24px;
   --space-28: 28px;
+  --space-30: 30px; /* Home problem rows, top and bottom */
   --space-32: 32px;
+  --space-40: 40px; /* Home section gaps */
   --space-48: 48px;
   --space-56: 56px;
   --space-64: 64px;
@@ -113,6 +119,7 @@
   --width-content: 1200px;
   --width-text: 620px;
   --width-text-wide: 960px;
+  --width-intro: 760px; /* Home section heading and intro */
   --width-hero: 900px; /* Home hero headline */
   --width-lead: 640px; /* Home hero sub-line */
 

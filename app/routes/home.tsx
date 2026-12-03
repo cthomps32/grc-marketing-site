@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { HomeHero } from "../components/home/HomeHero";
+import { HomeProblems } from "../components/home/HomeProblems";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
 import type { Route } from "./+types/home";
@@ -23,5 +24,11 @@ export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
  * Every word comes from home.md.
  */
 export default function Home({ loaderData }: Route.ComponentProps): ReactElement {
-  return <HomeHero hero={getSection(loaderData.copy, "Hero")} />;
+  const { copy } = loaderData;
+  return (
+    <>
+      <HomeHero hero={getSection(copy, "Hero")} />
+      <HomeProblems section={getSection(copy, "The Access Control Problems We Solve")} />
+    </>
+  );
 }

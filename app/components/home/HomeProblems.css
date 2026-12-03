@@ -1,0 +1,36 @@
+/*
+ * Cross out and countersign (W-0103, W-0104), from the canvas Main artboard. This is the final
+ * state, which every visitor gets for now: the problem struck through in dark orange, the fix
+ * beside it, and the ochre countersign stroke. The hover reveal follows in its own step.
+ * Plain CSS: the grid and the strike line read better here than as utilities (site-stack 4).
+ */
+.problem-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-32);
+  align-items: baseline;
+  padding: var(--space-30) var(--space-4);
+  border-top: 1px solid var(--p-border);
+  color: var(--p-ink);
+  text-decoration: none;
+}
+
+.problem-row:hover {
+  background: var(--p-hover);
+}
+
+.problem-strike {
+  background: linear-gradient(var(--p-orange-ink), var(--p-orange-ink)) no-repeat 0 58% / 100% 3px;
+  box-decoration-break: clone;
+}
+
+@media (width <= 760px) {
+  .problem-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-12) var(--space-16);
+  }
+
+  .problem-fix {
+    grid-column: 2;
+  }
+}

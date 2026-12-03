@@ -18,6 +18,8 @@
 - At most four font files. Never a Google Fonts link (WEB-014).
 - [CONFIRM in Phase 4] Host Grotesk's tabular figures; if it has none, number columns use JetBrains Mono.
 
+**Dark accents for text on paper (CLAUDE.md brand):** ochre `#8A5A2B` (`--p-ochre-ink`: row numbers, the countersign stroke) and orange `#B03E1C` (`--p-orange-ink`: the strike line on Home's problem rows). Added at the Home port, 2026-12-02.
+
 ## Type scale (desktop 1440 / phone 390)
 
 | Token | Size | Line height | Use |
@@ -44,8 +46,8 @@ The scale above is the base; the approved canvas uses these sizes per role. The 
 | Hero h1, page | 64 | ERP pages, Pricing, Problems, Product, Integrations, Security, the 404, article pages (`.h1`) |
 | Hero h1, short page | 56 | Demo, Contact, Starter Pack, ERP Systems, How We Build Rulesets, Resources, Solutions, legal pages |
 | Hero h1, Solutions hero options | 52 | the three Solutions hero boards |
-| Section h2 | 52, 40, 32 (30 and 28 in builder layouts) | 52 on closing sections, 40 and 32 inside pages |
-| Card and row h3 | 32, 26, 24 | plan names, problem rows, cards |
+| Section h2 | 52, 46, 40, 32 (30 and 28 in builder layouts) | 52 on closing sections, 46 on Home's sections (`--t-46`), 40 and 32 inside pages |
+| Card and row h3 | 32, 30, 26, 24 | plan names, Home's problem rows (30, `--t-30`), cards |
 | Big numbers | 48, 44, 36 | stats and the self-check score |
 | Lead and sub-lines | 19 (17 in builder layouts) | hero sub-lines, section leads |
 | Nav menu links | 22 (link), 15 to 17 (tabs, back link) | the dropdown menus |
@@ -58,7 +60,7 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 `--s-1` 4, `--s-2` 8, `--s-3` 12, `--s-4` 16, `--s-5` 24, `--s-6` 32, `--s-7` 48, `--s-8` 64, `--s-9` 96, `--s-10` 128 px. Only these values; never an in-between number (ban 8).
 
-**Also in use on the canvas (W-0158), so also tokens:** 2 (tight label gaps), 6, 10 (button and input padding, with 12), 14 (input padding, card gaps), 20 (phone side padding, `docs/mobile.md`), 22 (button side padding), 28 (card padding, with 32), 56 and 80 (section gaps), 104, 112, and 120 (section top and bottom padding, with 96 and 128). Content width: 1200 px; text columns 620 to 960 px; Home's hero headline 900 px and sub-line 640 px (in the build `--width-hero` and `--width-lead`). In the build every spacing token is named by its pixel value (`--space-2` up to `--space-128`), replacing the `--s-1` to `--s-10` index names, so a value reads at a glance; no other values.
+**Also in use on the canvas (W-0158), so also tokens:** 2 (tight label gaps), 6, 10 (button and input padding, with 12), 14 (input padding, card gaps), 20 (phone side padding, `docs/mobile.md`), 22 (button side padding), 28 (card padding, with 32), 56 and 80 (section gaps), 104, 112, and 120 (section top and bottom padding, with 96 and 128); 30 and 40 (Home's problem rows and section gaps, added at the Home port). Content width: 1200 px; text columns 620 to 960 px; Home's hero headline 900 px, sub-line 640 px, and section intros 760 px (in the build `--width-hero`, `--width-lead`, and `--width-intro`). In the build every spacing token is named by its pixel value (`--space-2` up to `--space-128`), replacing the `--s-1` to `--s-10` index names, so a value reads at a glance; no other values.
 
 **Tap targets (sizes, not spacing):** 44 px for the phone menu button and the nav tabs, 52 px for each phone menu row (`docs/mobile.md`); in the build `--tap-44` and `--tap-52`.
 
