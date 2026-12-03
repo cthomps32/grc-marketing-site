@@ -138,15 +138,15 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 ## Built for Every ERP
 
 - **Ready** major ERPs mapped and ready to run, with new systems added each quarter [LAUNCH CHECK C-0070]
-- **Every** entitlement in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
-- **Next** your system, mapped with design partners. [Become a Design Partner](/erp-systems#design-partners)
+- **Complete** every entitlement in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
+- **Next** running a system we haven't mapped? We'll onboard it with you as a design partner, with the software at a discounted rate. [Become a Design Partner](/erp-systems#design-partners)
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
 Link: See Every System's Stage
 
 ```
-Generic wording (Connor, 2026-12-03, W-0188): no counts or system names, since more systems may be mapped by launch; the third figure links the Design Partner Offer. A systems hub graphic loops beside the row (W-0166 rules).
+Generic wording (Connor, 2026-12-03, W-0188): no counts or system names, since more systems may be mapped by launch; the second figure is Complete (full coverage), and the third pitches the Design Partner Offer: we onboard an unmapped system with the reader, software at a discount (Connor, 2026-12-03; terms in pricing.md, L-034). A systems hub graphic loops beside the row (W-0166 rules).
 W-0073. Numbers are where we'll be at launch (W-0023). The 20,000+ entitlements stat is cut (W-0125): counts live on each
 system's datasheet. Heading changed from "One Method for Every ERP" (the site sells the software). Product and ERP Systems drop "NetSuite's ruleset is ready today" too (W-0084).
 Stat row: three plain figures with top rules, never cards (ban 2).
