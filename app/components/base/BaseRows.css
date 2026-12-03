@@ -1,0 +1,26 @@
+/*
+ * The base layout's row copy (canvas ProductIntegrations artboard, `.body`). The copy renders as
+ * plain elements (Copy.tsx), so its lists are styled here rather than with classes.
+ */
+.base-row-body ul:not(.copy-table-cards) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-left: var(--space-22);
+  list-style: disc;
+}
+
+/* A copy table: the table above 760px, the cards at 760px and under (CopyTable.tsx). */
+.copy-table-cards {
+  display: none;
+}
+
+@media (width <= 760px) {
+  .copy-table {
+    display: none;
+  }
+
+  .copy-table-cards {
+    display: block;
+  }
+}

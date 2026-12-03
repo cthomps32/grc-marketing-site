@@ -360,3 +360,14 @@ export function isWithin(pathname: string, to: string): boolean {
 export function menuHolds(menu: NavMenu, pathname: string): boolean {
   return menu.columns.some((column) => column.links.some((link) => isWithin(pathname, link.to)));
 }
+
+/**
+ * The label of the menu a page sits in, such as "Product" for /product/integrations: the small
+ * label above a base layout page's headline (W-0116). Throws when no menu holds the page, so a
+ * page missing from the nav fails the build instead of showing no label.
+ */
+export function menuLabelFor(pathname: string): string {
+  const menu = NAV_MENUS.find((candidate) => menuHolds(candidate, pathname));
+  if (!menu) throw new Error(`No nav menu holds ${pathname}`);
+  return menu.label;
+}

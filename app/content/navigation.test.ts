@@ -8,6 +8,7 @@ import {
   FOOTER_LINKS,
   isWithin,
   menuHolds,
+  menuLabelFor,
   NAV_MENUS,
 } from "./navigation";
 
@@ -60,5 +61,15 @@ describe("menuHolds", () => {
 
   it("does not claim pages outside its links", () => {
     expect(productMenu && menuHolds(productMenu, "/pricing")).toBe(false);
+  });
+});
+
+describe("menuLabelFor", () => {
+  it("names the menu a page sits in", () => {
+    expect(menuLabelFor("/product/integrations")).toBe("Product");
+  });
+
+  it("throws for a page no menu holds", () => {
+    expect(() => menuLabelFor("/not-a-page")).toThrow("No nav menu holds /not-a-page");
   });
 });

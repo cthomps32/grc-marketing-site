@@ -184,6 +184,11 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 }
 
+/* The base layout's ruled rows (W-0116): the heading column beside the copy (canvas ProductIntegrations artboard) */
+@utility grid-cols-row {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+
 /* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
 @utility grid-cols-menu {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
