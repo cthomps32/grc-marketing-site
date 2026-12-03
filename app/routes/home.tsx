@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
 
-import { Copy } from "../components/Copy";
+import { HomeHero } from "../components/home/HomeHero";
 import { loadCopy } from "../content/copy.server";
-import { getBlock, getSection } from "../content/copyTree";
+import { getSection } from "../content/copyTree";
 import type { Route } from "./+types/home";
 
 /** Runs only in the pre-render: reads docs/messaging/pages/home.md (site-stack 5). */
@@ -19,18 +19,9 @@ export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
 }
 
 /**
- * Placeholder home page for the scaffold: the canvas headline only, read from home.md. The full
- * Home page, hero included, is ported from the canvas in its own step.
+ * Home, ported from the canvas Main artboard one section at a time (content-pipeline section 4).
+ * Every word comes from home.md.
  */
 export default function Home({ loaderData }: Route.ComponentProps): ReactElement {
-  const hero = getSection(loaderData.copy, "Hero");
-  return (
-    <section className="surface-night bg-night text-paper">
-      <div className="mx-auto max-w-content px-32 py-96 max-layout:px-20 max-layout:py-56">
-        <h1 className="max-w-text-wide text-h1 font-medium tracking-hero max-layout:text-40 max-layout:leading-108">
-          <Copy nodes={getBlock(hero, "h1")} />
-        </h1>
-      </div>
-    </section>
-  );
+  return <HomeHero hero={getSection(loaderData.copy, "Hero")} />;
 }

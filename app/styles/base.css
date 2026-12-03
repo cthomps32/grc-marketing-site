@@ -145,6 +145,8 @@
   --container-content: var(--width-content);
   --container-text: var(--width-text);
   --container-text-wide: var(--width-text-wide);
+  --container-hero: var(--width-hero);
+  --container-lead: var(--width-lead);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);
@@ -157,6 +159,11 @@
   --radius-pill: var(--r-pill);
 
   --shadow-card: var(--shadow-card);
+}
+
+/* The one allowed gradient, dark sections only (design-tokens.md) */
+@utility bg-night-gradient {
+  background-image: var(--p-inv-gradient);
 }
 
 /* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */

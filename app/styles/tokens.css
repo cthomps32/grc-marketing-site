@@ -113,6 +113,8 @@
   --width-content: 1200px;
   --width-text: 620px;
   --width-text-wide: 960px;
+  --width-hero: 900px; /* Home hero headline */
+  --width-lead: 640px; /* Home hero sub-line */
 
   /* tap targets: sizes, not spacing (docs/mobile.md, site-stack 8) */
   --tap-44: 44px; /* menu button and nav tabs */
