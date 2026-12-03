@@ -1,0 +1,74 @@
+/*
+ * The sample sensitive access report (canvas Product artboard, phone v1). A table above 900px,
+ * where it always fits. At 900px and under (earlier than the canvas's 760px, so it never scrolls)
+ * each row becomes a card, with the rule as its title and each cell labeled from data-label,
+ * since the column headings are hidden there (still read by screen readers).
+ */
+.report-table {
+  min-width: 820px;
+}
+
+@media (width <= 900px) {
+  .report-table,
+  .report-table tbody,
+  .report-table tr,
+  .report-table th[scope="row"],
+  .report-table td {
+    display: block;
+    width: auto;
+  }
+
+  .report-table {
+    min-width: 0;
+  }
+
+  .report-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .report-table tr {
+    margin-bottom: var(--space-12);
+    padding: var(--space-14) var(--space-16);
+    border: 1px solid var(--p-border);
+    border-radius: var(--r-md);
+    background: var(--p-card);
+  }
+
+  .report-table th[scope="row"] {
+    padding: 0 0 var(--space-8);
+    border: 0;
+    font-size: var(--t-17);
+    line-height: 1.35;
+  }
+
+  .report-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-6) 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .report-table td::before {
+    content: attr(data-label);
+    flex: 0 0 45%;
+    color: var(--p-muted);
+    text-align: left;
+  }
+
+  .report-frame {
+    border: 0;
+    background: transparent;
+  }
+
+  .report-frame-label {
+    padding-inline: 0;
+    border: 0;
+  }
+}
