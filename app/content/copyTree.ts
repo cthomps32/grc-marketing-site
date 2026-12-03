@@ -84,6 +84,20 @@ export function findSection(page: CopyPage, heading: string): CopySection | unde
   return page.sections.find((candidate) => candidate.heading === heading);
 }
 
+/**
+ * The sections between two headings, in file order, such as a base layout page's rows between
+ * "Hero" and the "Close" marker. A cut claim can remove a row whole, so rows are taken by place,
+ * not by name. Throws when either heading is missing or they're out of order.
+ */
+export function sectionsBetween(page: CopyPage, after: string, before: string): CopySection[] {
+  const start = page.sections.findIndex((section) => section.heading === after);
+  const end = page.sections.findIndex((section) => section.heading === before);
+  if (start < 0 || end < 0 || end < start) {
+    throw new Error(`Copy needs "## ${after}" before "## ${before}"`);
+  }
+  return page.sections.slice(start + 1, end);
+}
+
 /** Every value of a field, in file order (a section can have several `Button:` lines). */
 export function getFields(section: CopySection, key: string): CopyNode[][] {
   return section.fields.filter((field) => field.key === key).map((field) => field.value);

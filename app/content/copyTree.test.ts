@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { CopyPage } from "./copyTree";
-import { findSection, getSection, splitTitledItem } from "./copyTree";
+import { findSection, getSection, sectionsBetween, splitTitledItem } from "./copyTree";
 
 describe("splitTitledItem", () => {
   it("splits the bold title from its text, capitalizing the text", () => {
@@ -42,5 +42,28 @@ describe("findSection", () => {
     expect(findSection(page, "Kept")?.heading).toBe("Kept");
     expect(findSection(page, "Cut")).toBeUndefined();
     expect(() => getSection(page, "Cut")).toThrow(/no "## Cut" section/);
+  });
+});
+
+describe("sectionsBetween", () => {
+  const page: CopyPage = {
+    meta: { title: "T", description: "D" },
+    sections: ["Hero", "One", "Two", "Close", "End"].map((heading) => ({
+      heading,
+      fields: [],
+      blocks: [],
+    })),
+  };
+
+  it("returns the sections between two headings, in file order", () => {
+    expect(sectionsBetween(page, "Hero", "Close").map((section) => section.heading)).toEqual([
+      "One",
+      "Two",
+    ]);
+  });
+
+  it("throws when a heading is missing or out of order", () => {
+    expect(() => sectionsBetween(page, "Hero", "Missing")).toThrow('"## Hero" before "## Missing"');
+    expect(() => sectionsBetween(page, "Close", "Hero")).toThrow('"## Close" before "## Hero"');
   });
 });
