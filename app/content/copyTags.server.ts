@@ -107,7 +107,13 @@ function dropSection(root: Root, headingIndex: number): void {
 interface Spot {
   child: number;
   offset: number;
+  /** A character inside bold text or a link, after its first: a cut can't start there. */
+  inside?: boolean;
 }
+
+const TAGS = new RegExp(BRACKET.source, "g");
+const lastSentenceEnd = (text: string): number =>
+  Math.max(...[...text.matchAll(/[.!?]\s/g)].map((match) => match.index), -1);
 
 /**
  * Removes the sentence a tag belongs to from its paragraph: back to the previous sentence end, and
@@ -121,7 +127,7 @@ function dropSentence(paragraph: Paragraph, found: FoundTag): void {
   const k = kids.indexOf(holder);
   const holderIsText = holder === found.text;
 
-  // The paragraph's text before the tag, one character per inline element, with where each sits.
+  // The paragraph's text before the tag, with where each character sits; a mark is one character.
   let prefix = "";
   const spots: Spot[] = [];
   kids.slice(0, k).forEach((kid, child) => {
@@ -129,8 +135,10 @@ function dropSentence(paragraph: Paragraph, found: FoundTag): void {
       for (let offset = 0; offset < kid.value.length; offset += 1) spots.push({ child, offset });
       prefix += kid.value;
     } else {
-      spots.push({ child, offset: 0 });
-      prefix += isMark(kid) ? MARK_CHAR : ELEMENT_CHAR;
+      const text = isMark(kid) ? MARK_CHAR : plainText(kid) || ELEMENT_CHAR;
+      for (let offset = 0; offset < text.length; offset += 1)
+        spots.push({ child, offset: 0, inside: offset > 0 });
+      prefix += text;
     }
   });
   if (holderIsText) {
@@ -140,18 +148,35 @@ function dropSentence(paragraph: Paragraph, found: FoundTag): void {
   spots.push({ child: k, offset: holderIsText ? found.start : 0 });
 
   const body = prefix.replace(TRAILING_TAGS, "");
-  const endsSentence = body === "" || /[.!?]$/.test(body);
-  const searchIn = endsSentence ? body.slice(0, -1) : body;
-  const boundary = Math.max(...[...searchIn.matchAll(/[.!?]\s/g)].map((match) => match.index), -1);
-  const from = spots[boundary + 1] ?? { child: k, offset: 0 };
+  let endsSentence: boolean;
+  let boundary: number;
+  if (holderIsText) {
+    // "Claim. [TAG]": the punctuation before the tag ends the claim itself, not the sentence before.
+    endsSentence = body === "" || /[.!?]$/.test(body);
+    boundary = lastSentenceEnd(endsSentence ? body.slice(0, -1) : body);
+  } else {
+    // "**Claim [TAG].**": the claim starts after the last sentence end before the element.
+    endsSentence = /[.!?]$/.test(plainText(holder).replace(TAGS, "").trim());
+    boundary = /[.!?]$/.test(body) ? body.length - 1 : lastSentenceEnd(body);
+  }
+  const start = spots[boundary + 1] ?? { child: k, offset: 0 };
+  const from: Spot = start.inside ? { child: start.child + 1, offset: 0 } : start;
 
+  // A tag inside bold text or a link takes that element whole; the next child is kept.
   let to: Spot = { child: k, offset: holderIsText ? found.end : 0 };
-  if (!holderIsText) to = { child: k + 1, offset: 0 };
-  else if (!endsSentence) {
-    const sentenceEnd = /[.!?]/.exec(found.text.value.slice(found.end));
-    to = sentenceEnd
-      ? { child: k, offset: found.end + sentenceEnd.index + 1 }
-      : { child: kids.length, offset: 0 };
+  if (!endsSentence) {
+    // Mid-sentence: the sentence runs on to its own end, which may sit in a later text node.
+    to = { child: kids.length, offset: 0 };
+    for (let child = k; child < kids.length; child += 1) {
+      const kid = kids[child];
+      if (kid?.type !== "text") continue;
+      const startAt = child === k ? found.end : 0;
+      const sentenceEnd = /[.!?]/.exec(kid.value.slice(startAt));
+      if (sentenceEnd) {
+        to = { child, offset: startAt + sentenceEnd.index + 1 };
+        break;
+      }
+    }
   }
 
   const kept: PhrasingContent[] = [];
@@ -163,6 +188,15 @@ function dropSentence(paragraph: Paragraph, found: FoundTag): void {
       if (head + tail !== "") kept.push({ ...kid, value: head + tail });
     }
   });
+  // Text left on both sides of the cut joins into one piece.
+  for (let index = kept.length - 1; index > 0; index -= 1) {
+    const left = kept[index - 1];
+    const right = kept[index];
+    if (left?.type === "text" && right?.type === "text") {
+      left.value += right.value;
+      kept.splice(index, 1);
+    }
+  }
   const first = kept[0];
   if (first?.type === "text") first.value = first.value.trimStart();
   const last = kept.at(-1);
@@ -193,7 +227,7 @@ function cutClaim(root: Root, found: FoundTag): void {
   } else if (blockIndex > 0) {
     const block = pick(blockIndex);
     const topIndex = root.children.indexOf(pick(1) as never);
-    const standalone = plainText(block).replace(new RegExp(BRACKET, "g"), "").trim() === "";
+    const standalone = plainText(block).replace(TAGS, "").trim() === "";
     if (block.type === "heading") dropSection(root, topIndex);
     else if (block.type === "paragraph" && standalone) {
       // A tag on its own claims the whole section it sits in.
@@ -219,18 +253,21 @@ function cutClaim(root: Root, found: FoundTag): void {
  * Precondition: fenced notes are already stripped and slots filled.
  */
 export function applyClaimTags(root: Root, { claims, blockOpen, file }: TagOptions): void {
-  const open: string[] = [];
   for (let found = findTag(root, []); found; found = findTag(root, [])) {
     const id = CLAIM_TAG.exec(found.label)?.[1];
     const status = id === undefined ? "open" : claims.get(id);
     if (status === undefined) throw new Error(`${file}: ${found.label} isn't in claims.md`);
     if (status === "proven") dropTag(found);
     else if (status === "cut") cutClaim(root, found);
-    else {
-      open.push(`[${found.label}]`);
-      markTag(found);
-    }
+    else markTag(found);
   }
+  // Counted after every cut, so an open tag in a sentence that was cut doesn't block the build.
+  const open: string[] = [];
+  const collectMarks = (node: Nodes): void => {
+    if (isMark(node)) open.push(`[${plainText(node)}]`);
+    else if ("children" in node) node.children.forEach(collectMarks);
+  };
+  collectMarks(root);
   if (blockOpen && open.length > 0) {
     throw new Error(`${file}: still open, so it can't ship: ${open.join(", ")}`);
   }

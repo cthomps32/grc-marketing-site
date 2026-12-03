@@ -81,6 +81,24 @@ describe("cut claims drop the smallest piece holding them", () => {
     ]);
   });
 
+  it("find a mid-sentence claim's end past bold text", () => {
+    expect(body("First. Every report [LAUNCH CHECK C-0002] has a **trail**. Last line.")).toEqual([
+      p("First. Last line."),
+    ]);
+  });
+
+  it("keep the link after a claim tagged inside bold text", () => {
+    expect(body("Kept. **Fast [LAUNCH CHECK C-0002].**[See plans](/pricing)")).toEqual([
+      p("Kept.", { tag: "a", href: "/pricing", children: ["See plans"] }),
+    ]);
+  });
+
+  it("don't count an open tag in a sentence that was cut", () => {
+    expect(body("Kept. Claim. [LAUNCH CHECK C-0001] [LAUNCH CHECK C-0002]", true)).toEqual([
+      p("Kept."),
+    ]);
+  });
+
   it("keep or drop bold text and links whole", () => {
     expect(body("First. We map **every** role. [LAUNCH CHECK C-0002]")).toEqual([p("First.")]);
   });
