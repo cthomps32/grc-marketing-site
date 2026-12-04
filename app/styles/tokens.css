@@ -142,6 +142,7 @@
   --tap-56: 56px; /* layout D topic tabs */
   --panel-300: 300px; /* layout D panel minimum height, so the page doesn't jump */
   --photo-160: 160px; /* Who We Are team photos, square */
+  --plan-name: 240px; /* Pricing plan ladder: the name and price column */
 
   /* ERP Systems flip tiles (W-0090) */
   --tile-300: 300px;

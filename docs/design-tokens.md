@@ -74,6 +74,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 **Team rows (added at the Who We Are port, canvas WhoWeAre):** each person's row puts the 160 px photo column beside the name and title (4fr) and the background (6fr) (`grid-cols-team`); the photo is 160 px square (`--photo-160`) with the 20 px radius (`--r-lg`).
 
+**Plan ladder (added at the Pricing port, canvas Pricing):** each plan row puts a 240 px column (`--plan-name`) holding the name (28 px, `text-h3-wide`) and its price line (15 px, muted) beside what the plan adds (17 px), in full-width rows ruled on top (`grid-cols-plan`). The canvas's third column, the consulting hours, is left out: the hours are in each plan's copy and the comparison table.
+
 ## Radius (soft)
 
 `--r-sm` 8, `--r-md` 12, `--r-lg` 20, `--r-btn` 8 px.

@@ -13,7 +13,7 @@ import { ProductSplit } from "../product/ProductSplit";
 const itemNodes = (item: CopySection["blocks"][number]) =>
   typeof item === "string" ? [item] : item.children;
 
-/** One section: its list as 18px ruled rows, or, with no list, its copy and links. */
+/** One section: a list on its own as 18px ruled rows, or otherwise its copy and links. */
 function SplitSection({
   section,
   surface,
@@ -29,9 +29,10 @@ function SplitSection({
   const generatedId = useId();
   const headingId = anchor ?? generatedId;
   const [items] = getLists(section);
+  const listOnly = items !== undefined && section.blocks.length === 1;
   return (
     <ProductSplit heading={section.heading} headingId={headingId} surface={surface}>
-      {items ? (
+      {listOnly ? (
         <ul className="border-b border-border">
           {items.map((item) => (
             <li key={textOf([item])} className="border-t border-border py-18 text-18 leading-150">
@@ -50,9 +51,9 @@ function SplitSection({
 
 /**
  * Sections as 5:7 rows, the heading beside its copy, on alternating paper and surface bands
- * (canvas Security artboard). A section with a list shows it as ruled rows; any other section
- * shows its copy and Link lines.
- * Precondition: every Link label in the sections is in links; a list section holds only its list.
+ * (canvas Security and Pricing artboards). A section that is only a list shows it as ruled rows;
+ * any other section shows its copy and Link lines.
+ * Precondition: every Link label in the sections is in links.
  */
 export function SplitSections({
   sections,

@@ -39,10 +39,10 @@ export function SplitHero({
   /** The graphic box's height as a hero-h-* class, such as "hero-h-520" (shrinks on short windows, W-0198). */
   graphicHeight: string;
   /**
-   * The copy and graphic columns: the canvas's 5:7 by default, or "grid-cols-2" where long copy
-   * would push the hero past a short window (W-0198).
+   * The copy and graphic columns: the canvas's 5:7 by default, "grid-cols-2" where long copy
+   * would push the hero past a short window (W-0198), or 7:5 where the graphic is small (Pricing).
    */
-  columns?: "grid-cols-split" | "grid-cols-2";
+  columns?: "grid-cols-split" | "grid-cols-2" | "grid-cols-report";
   /** "demo": Book a Demo first, then text links (the default). "outline": outline buttons only. */
   action?: "demo" | "outline";
 }): ReactElement {

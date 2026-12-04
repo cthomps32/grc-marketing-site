@@ -240,6 +240,11 @@
   grid-template-columns: var(--photo-160) minmax(0, 4fr) minmax(0, 6fr);
 }
 
+/* Pricing's plan ladder: the plan's name and price beside what it adds (canvas Pricing artboard) */
+@utility grid-cols-plan {
+  grid-template-columns: var(--plan-name) minmax(0, 1fr);
+}
+
 /* How We Build Rulesets' steps: the 96px step number, the heading, then the copy (canvas HowWeMap artboard) */
 @utility grid-cols-method {
   grid-template-columns: 96px minmax(0, 4fr) minmax(0, 6fr);
