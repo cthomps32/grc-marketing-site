@@ -13,6 +13,7 @@ import { loadClaimsRegister } from "./claims.server";
 import { applyClaimTags } from "./copyTags.server";
 import type { CopyElement, CopyField, CopyNode, CopyPage, CopySection, CopyTag } from "./copyTree";
 import { COPY_TAGS, textOf } from "./copyTree";
+import { DEMO_PATH } from "./navigation";
 
 /** The `Key:` lines pages place by hand, from a sweep of every copy file (2026-12-02). */
 const FIELD_KEYS = [
@@ -204,4 +205,53 @@ export function loadCopy(name: string, options: CopyOptions = {}): CopyPage {
     blockOpen: import.meta.env.MODE === "production",
     ...options,
   });
+}
+
+const ARTICLE_FILE = /^articles\/[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*\.md$/;
+
+/**
+ * The drafts end with `[Book a demo](#)`: a bare "#" is the demo call, so point it at the demo page
+ * with its site-wide label (W-0091). A bare "#" on any other words is a broken link and fails.
+ */
+function pointDemoLinks(nodes: readonly CopyNode[], file: string): CopyNode[] {
+  return nodes.map((node) => {
+    if (typeof node === "string") return node;
+    if (node.tag === "a" && node.href === "#") {
+      if (textOf(node.children).toLowerCase() !== "book a demo") {
+        throw new Error(`${file}: "${textOf(node.children)}" links to "#"`);
+      }
+      return { ...node, href: DEMO_PATH, children: ["Book a Demo"] };
+    }
+    return { ...node, children: pointDemoLinks(node.children, file) };
+  });
+}
+
+/**
+ * Reads an article draft for its page (sitemap 5e, W-0112): everything under the `---` line, split
+ * at its `##` headings. The opening, above the first heading, comes first with heading "".
+ * Postcondition: notes stripped, only allowed elements and safe links left; throws naming the file.
+ */
+export function parseArticle(markdown: string, file: string): CopySection[] {
+  const text = markdown.replaceAll("\r\n", "\n");
+  const rule = text.indexOf("\n---\n");
+  if (rule < 0) throw new Error(`${file}: no "---" line under the draft's notes`);
+  const tree = processor.parse(text.slice(rule + 5));
+  stripNotes(tree, file);
+  const blocks = pointDemoLinks(toCopyNodes(processor.runSync(tree).children, "root", file), file);
+  const sections: CopySection[] = [{ heading: "", fields: [], blocks: [] }];
+  for (const block of blocks) {
+    if (typeof block !== "string" && block.tag === "h2") {
+      sections.push({ heading: textOf(block.children).trim(), fields: [], blocks: [] });
+    } else {
+      sections.at(-1)?.blocks.push(block);
+    }
+  }
+  if (sections[0]?.blocks.length === 0) throw new Error(`${file}: no opening above the first ##`);
+  return sections;
+}
+
+/** Reads an article draft, such as `articles/netsuite/article-1-access-model-v3.md`, in the pre-render. */
+export function loadArticle(path: string): CopySection[] {
+  if (!ARTICLE_FILE.test(path)) throw new Error(`"${path}" isn't an article file`);
+  return parseArticle(readFileSync(resolve(path), "utf-8"), path);
 }

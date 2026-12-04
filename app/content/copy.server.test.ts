@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-import { loadCopy, parseCopy } from "./copy.server";
+import { loadArticle, loadCopy, parseArticle, parseCopy } from "./copy.server";
 import { getBlock, getField, getFields, getSection, textOf } from "./copyTree";
 
 const meta = "## Meta\n\nTitle: A Page | Countersign\n\nMeta description: What the page says.\n";
@@ -134,5 +134,41 @@ describe("loadCopy", () => {
   it("refuses names that could leave the pages folder", () => {
     expect(() => loadCopy("../claims")).toThrow(/isn't a copy file name/);
     expect(() => loadCopy("Home")).toThrow(/isn't a copy file name/);
+  });
+});
+
+describe("parseArticle", () => {
+  const draft = (body: string) => `# Title\n\n**Status:** draft.\n\n---\n\n${body}`;
+
+  it("drops the notes above the --- line and keeps the opening as its own section", () => {
+    const sections = parseArticle(
+      draft("Opening.\n\n## First\n\nOne.\n\n## Second\n\nTwo."),
+      "a.md",
+    );
+    expect(sections.map((section) => section.heading)).toEqual(["", "First", "Second"]);
+    expect(sections[0] && textOf(getBlock(sections[0], "p"))).toBe("Opening.");
+    expect(JSON.stringify(sections)).not.toContain("Status");
+  });
+
+  it("points the drafts' bare # demo link at the demo page with its site-wide label", () => {
+    const [opening] = parseArticle(draft("[Book a demo](#) to see it."), "a.md");
+    expect(opening && getBlock(opening, "p")[0]).toEqual({
+      tag: "a",
+      href: "/demo",
+      children: ["Book a Demo"],
+    });
+  });
+
+  it("refuses a bare # on other words, a draft with no --- line, or no opening", () => {
+    expect(() => parseArticle(draft("[Read more](#)."), "a.md")).toThrow(/links to "#"/);
+    expect(() => parseArticle("Just text.", "a.md")).toThrow(/no "---" line/);
+    expect(() => parseArticle(draft("## First\n\nOne."), "a.md")).toThrow(/no opening/);
+  });
+
+  it("reads a real draft and refuses paths outside articles/", () => {
+    const sections = loadArticle("articles/netsuite/article-1-access-model-v3.md");
+    expect(sections[1]?.heading).toBe("Who Counts as a User");
+    expect(() => loadArticle("articles/../PROJECT_LOG.md")).toThrow(/isn't an article file/);
+    expect(() => loadArticle("docs/messaging/claims.md")).toThrow(/isn't an article file/);
   });
 });
