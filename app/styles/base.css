@@ -195,7 +195,7 @@
   background-image: var(--p-inv-gradient);
 }
 
-/* Home's report section: the fields wider than the rules beside them (canvas Main artboard) */
+/* 7:5: Home's report section, the fields wider than the rules beside them (canvas Main artboard), and Demo's form beside the call details (canvas Demo artboard) */
 @utility grid-cols-report {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }

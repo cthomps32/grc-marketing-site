@@ -44,4 +44,5 @@ export default [
   route("security", "routes/security.tsx"),
   route("trust", "routes/trust-center.tsx"),
   route("contact", "routes/contact.tsx"),
+  route("demo", "routes/demo.tsx"),
 ] satisfies RouteConfig;
