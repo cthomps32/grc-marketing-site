@@ -26,4 +26,5 @@ export default [
   route("erp-systems/sap-concur", "routes/erp-system.tsx", { id: "erp-sap-concur" }),
   route("erp-systems/fusion-cloud", "routes/erp-system.tsx", { id: "erp-fusion-cloud" }),
   route("erp-systems/business-central", "routes/erp-system.tsx", { id: "erp-business-central" }),
+  route("erp-systems/release-notes", "routes/release-notes.tsx"),
 ] satisfies RouteConfig;
