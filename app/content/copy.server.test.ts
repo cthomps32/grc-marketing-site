@@ -165,6 +165,12 @@ describe("parseArticle", () => {
     expect(() => parseArticle(draft("## First\n\nOne."), "a.md")).toThrow(/no opening/);
   });
 
+  it("marks a draft's open tags, and fails on them when blocking open items", () => {
+    const [opening] = parseArticle(draft("Opening [TBD]."), "a.md");
+    expect(JSON.stringify(opening)).toContain('"tag":"mark"');
+    expect(() => parseArticle(draft("Opening [TBD]."), "a.md", { blockOpen: true })).toThrow();
+  });
+
   it("reads a real draft and refuses paths outside articles/", () => {
     const sections = loadArticle("articles/netsuite/article-1-access-model-v3.md");
     expect(sections[1]?.heading).toBe("Who Counts as a User");

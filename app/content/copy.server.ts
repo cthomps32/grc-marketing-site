@@ -229,14 +229,24 @@ function pointDemoLinks(nodes: readonly CopyNode[], file: string): CopyNode[] {
 /**
  * Reads an article draft for its page (sitemap 5e, W-0112): everything under the `---` line, split
  * at its `##` headings. The opening, above the first heading, comes first with heading "".
- * Postcondition: notes stripped, only allowed elements and safe links left; throws naming the file.
+ * Postcondition: notes stripped, claims applied as in a copy file (copyTags.server.ts, so an open
+ * tag fails the production build), only allowed elements and safe links left; throws naming the file.
  */
-export function parseArticle(markdown: string, file: string): CopySection[] {
+export function parseArticle(
+  markdown: string,
+  file: string,
+  options: Pick<CopyOptions, "claims" | "blockOpen"> = {},
+): CopySection[] {
   const text = markdown.replaceAll("\r\n", "\n");
   const rule = text.indexOf("\n---\n");
   if (rule < 0) throw new Error(`${file}: no "---" line under the draft's notes`);
   const tree = processor.parse(text.slice(rule + 5));
   stripNotes(tree, file);
+  applyClaimTags(tree, {
+    claims: options.claims ?? new Map(),
+    blockOpen: options.blockOpen ?? false,
+    file,
+  });
   const blocks = pointDemoLinks(toCopyNodes(processor.runSync(tree).children, "root", file), file);
   const sections: CopySection[] = [{ heading: "", fields: [], blocks: [] }];
   for (const block of blocks) {
@@ -253,5 +263,8 @@ export function parseArticle(markdown: string, file: string): CopySection[] {
 /** Reads an article draft, such as `articles/netsuite/article-1-access-model-v3.md`, in the pre-render. */
 export function loadArticle(path: string): CopySection[] {
   if (!ARTICLE_FILE.test(path)) throw new Error(`"${path}" isn't an article file`);
-  return parseArticle(readFileSync(resolve(path), "utf-8"), path);
+  return parseArticle(readFileSync(resolve(path), "utf-8"), path, {
+    claims: loadClaimsRegister(),
+    blockOpen: import.meta.env.MODE === "production",
+  });
 }

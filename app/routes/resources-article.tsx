@@ -13,7 +13,7 @@ import { READY_SYSTEMS } from "../content/systems";
 import type { Route } from "./+types/resources-article";
 
 /** The Body section's first code span names the draft, such as `articles/netsuite/...-v3.md`. */
-function articlePath(body: CopySection): string {
+function draftPathFrom(body: CopySection): string {
   for (const block of body.blocks) {
     if (typeof block === "string") continue;
     const code = block.children.find(
@@ -25,18 +25,23 @@ function articlePath(body: CopySection): string {
 }
 
 /**
- * The margin facts, from the Body's list of `Article Heading: fact` lines, keyed by heading.
- * Precondition: each item has ": " after its heading.
+ * The margin facts, from the Body's list of `Article Heading: fact` lines, keyed by heading. The
+ * fact keeps its markup (a link, bold, or a claim's mark); only the heading must be plain text.
+ * Precondition: each item opens with plain text holding ": " after its heading.
  */
-function marginFacts(body: CopySection): Map<string, string> {
+function marginFacts(body: CopySection): Map<string, CopyNode[]> {
   const list = body.blocks.find((block) => typeof block !== "string" && block.tag === "ul");
   if (!list || typeof list === "string") return new Map();
   return new Map(
     list.children.map((item) => {
-      const line = typeof item === "string" ? item : textOf(item.children);
-      const split = line.indexOf(": ");
-      if (split < 0) throw new Error(`Margin fact "${line}" has no "Heading: " before it`);
-      return [line.slice(0, split).trim(), line.slice(split + 2).trim()];
+      const [first, ...rest] = typeof item === "string" ? [item] : item.children;
+      const split = typeof first === "string" ? first.indexOf(": ") : -1;
+      if (typeof first !== "string" || split < 0) {
+        const line = typeof item === "string" ? item : textOf(item.children);
+        throw new Error(`Margin fact "${line}" has no "Heading: " before it`);
+      }
+      const fact = [first.slice(split + 2).trimStart(), ...rest].filter((node) => node !== "");
+      return [first.slice(0, split).trim(), fact];
     }),
   );
 }
@@ -55,7 +60,7 @@ function placeFacts(sections: CopySection[], body: CopySection): CopySection[] {
     return {
       ...section,
       fields: [
-        ...(fact ? [{ key: "Margin fact", value: [fact] }] : []),
+        ...(fact ? [{ key: "Margin fact", value: fact }] : []),
         ...(index === 0 && pulled ? [{ key: "Pulled line", value: pulled }] : []),
       ],
     };
@@ -83,7 +88,7 @@ export function loader({ params }: Route.LoaderArgs) {
   const body = getSection(copy, "Body");
   return {
     copy,
-    sections: placeFacts(loadArticle(articlePath(body)), body),
+    sections: placeFacts(loadArticle(draftPathFrom(body)), body),
     guides: `/resources/erp-access-guides#${system.code}`,
   };
 }
