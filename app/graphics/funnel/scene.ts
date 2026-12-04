@@ -32,7 +32,7 @@ const SYSTEMS = [
   "Acumatica",
   "Sage Intacct",
 ];
-const HUB_LABEL = "One method, one report";
+const HUB_LABEL = "Countersign Risk Analysis Engine";
 const FONT = '500 14px "Host Grotesk Variable", system-ui, sans-serif';
 const SEED = 47;
 /** Room for the names at each side, and the space above and below the first and last line. */
