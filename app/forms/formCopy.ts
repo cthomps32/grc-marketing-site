@@ -1,10 +1,15 @@
 import type { CopyNode, CopySection } from "../content/copyTree";
 import { getFields, textOf } from "../content/copyTree";
 
-/** One field's visible label and its optional hint, as the copy file gives them. */
+/** One field's words, as the copy file gives them. */
 export interface FieldCopy {
   label: string;
-  hint?: string;
+  /** The line under the field, which may hold a link (Demo's design partner note). */
+  hint?: CopyNode[];
+  /** A dropdown's choices, from its `Options:` line split at each "; ". */
+  options?: string[];
+  /** A dropdown's empty first choice, such as "Pick one". */
+  placeholder?: string;
 }
 
 /** Every word a form shows, read from its section of a copy file. */
@@ -34,8 +39,16 @@ function splitMessage(item: CopyNode): [string, CopyNode[]] {
   return [first.slice(0, colon), [first.slice(colon + 2), ...rest]];
 }
 
+/** The latest field, for a line that belongs to the `Label:` before it. */
+function lastField(fields: FieldCopy[], section: CopySection, key: string): FieldCopy {
+  const last = fields.at(-1);
+  if (!last) throw new Error(`"## ${section.heading}": a ${key} comes before any Label`);
+  return last;
+}
+
 /**
- * Reads a form's copy: each `Label:` line with the `Hint:` after it, the one `Button:` line, the
+ * Reads a form's copy: each `Label:` line with the `Hint:`, `Placeholder:`, and `Options:` lines
+ * after it, the one `Button:` line, the
  * first paragraph after that line as the privacy line (so a section can open with its own intro,
  * as the Trust Center's Request Documents does), and the list under `### Form Messages`.
  * Precondition: the section holds those parts; throws naming the section when one is missing.
@@ -44,11 +57,9 @@ export function readFormCopy(section: CopySection): FormCopy {
   const fields: FieldCopy[] = [];
   for (const { key, value } of section.fields) {
     if (key === "Label") fields.push({ label: textOf(value) });
-    if (key === "Hint") {
-      const last = fields.at(-1);
-      if (!last) throw new Error(`"## ${section.heading}": a Hint comes before any Label`);
-      last.hint = textOf(value);
-    }
+    if (key === "Hint") lastField(fields, section, key).hint = value;
+    if (key === "Placeholder") lastField(fields, section, key).placeholder = textOf(value);
+    if (key === "Options") lastField(fields, section, key).options = textOf(value).split("; ");
   }
   const buttons = getFields(section, "Button").map(textOf);
   const [submit] = buttons;

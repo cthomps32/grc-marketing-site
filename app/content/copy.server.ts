@@ -28,6 +28,7 @@ const FIELD_KEYS = [
   "How we answer",
   "Hint",
   "Options",
+  "Placeholder",
   "Layout",
   "Published",
   "Effective date",

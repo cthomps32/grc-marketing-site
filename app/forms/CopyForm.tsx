@@ -8,20 +8,32 @@ import { useNavigate } from "react-router";
 import { Copy } from "../components/Copy";
 import type { CopyNode } from "../content/copyTree";
 import { textOf } from "../content/copyTree";
-import type { FormCopy } from "./formCopy";
+import type { FieldCopy, FormCopy } from "./formCopy";
 import type { FormId, SubmitResult } from "./submit";
 import { formAction, mockOutcome, submitForm } from "./submit";
 import type { FieldValues, FormSchema } from "./validate";
 import { HONEYPOT, invalidFields } from "./validate";
 
-/** How one field is built; its label, hint, and error message come from the copy, in the same order. */
-export interface FieldSetup {
-  name: string;
-  type: "text" | "email";
-  autoComplete: string;
+/** One dropdown choice: the value the form sends (our own code) and the name it shows. */
+export interface Choice {
+  value: string;
+  label: string;
 }
 
+/**
+ * How one field is built; its label, hint, and error message come from the copy, in the same
+ * order. A dropdown sends our own codes (docs/forms.md section 4), and its copy's Options line
+ * must list the same names in the same order, so the copy file and the code can't drift.
+ */
+export type FieldSetup =
+  | { name: string; type: "text" | "email"; autoComplete: string }
+  | { name: string; type: "select"; choices: readonly Choice[] };
+
 type Status = "idle" | "sending" | "rateLimited" | "serverError";
+
+/** A text box's or dropdown's shared look, from the canvas form; the border color shows an error. */
+const CONTROL =
+  "min-h-tap-48 w-full rounded-btn border bg-white px-14 py-12 text-body text-ink focus-visible:outline-offset-2";
 
 /** A message from the copy, or a clear failure naming the missing key. */
 function message(copy: FormCopy, key: string): CopyNode[] {
@@ -37,6 +49,18 @@ function message(copy: FormCopy, key: string): CopyNode[] {
  */
 function fieldMessage(copy: FormCopy, label: string): string {
   return textOf(message(copy, label));
+}
+
+/**
+ * A dropdown's choices, checked against its copy: a Placeholder line and an Options line that
+ * names every choice in order. Throws naming the field, so a drift fails the build.
+ */
+export function checkedChoices(field: FieldCopy, choices: readonly Choice[]): string {
+  const names = choices.map(({ label }) => label).join("; ");
+  if (field.options?.join("; ") !== names || field.placeholder === undefined) {
+    throw new Error(`"${field.label}" needs a Placeholder line and "Options: ${names}"`);
+  }
+  return field.placeholder;
 }
 
 /** The field values in the form, as strings. */
@@ -56,7 +80,8 @@ function valuesOf(form: HTMLFormElement): FieldValues {
  * typed is never cleared. The button turns to the Sending label and is marked disabled (but keeps
  * focus) while sending, so a double click can't send twice (standards 3.7). Without script the
  * browser posts to the form's server function. The honeypot is off screen and hidden from screen readers (forms.md section 7).
- * Preconditions: setup and copy.fields have the same length; copy has every message this uses.
+ * Preconditions: setup and copy.fields have the same length; copy has every message this uses;
+ * each dropdown's copy lists its choices (checkedChoices).
  */
 export function CopyForm({
   formId,
@@ -161,8 +186,10 @@ export function CopyForm({
           </ul>
         </div>
       )}
-      {setup.map(({ name, type, autoComplete }, index) => {
-        const { label, hint } = copy.fields[index] ?? { label: name };
+      {setup.map((field, index) => {
+        const { name } = field;
+        const fieldCopy = copy.fields[index] ?? { label: name };
+        const { label, hint } = fieldCopy;
         const id = fieldId(name);
         const failed = errors.includes(name);
         const describedBy = [hint ? `${id}-hint` : "", failed ? `${id}-error` : ""]
@@ -176,19 +203,38 @@ export function CopyForm({
                 <Copy nodes={message(copy, "Required")} />
               </span>
             </label>
-            <input
-              id={id}
-              name={name}
-              type={type}
-              autoComplete={autoComplete}
-              required
-              aria-invalid={failed || undefined}
-              aria-describedby={describedBy || undefined}
-              className={`min-h-tap-48 w-full rounded-btn border bg-white px-14 py-12 text-body text-ink focus-visible:outline-offset-2 ${failed ? "border-error" : "border-field-border"}`}
-            />
+            {field.type === "select" ? (
+              <select
+                id={id}
+                name={name}
+                required
+                defaultValue=""
+                aria-invalid={failed || undefined}
+                aria-describedby={describedBy || undefined}
+                className={`${CONTROL} ${failed ? "border-error" : "border-field-border"}`}
+              >
+                <option value="">{checkedChoices(fieldCopy, field.choices)}</option>
+                {field.choices.map((choice) => (
+                  <option key={choice.value} value={choice.value}>
+                    {choice.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                id={id}
+                name={name}
+                type={field.type}
+                autoComplete={field.autoComplete}
+                required
+                aria-invalid={failed || undefined}
+                aria-describedby={describedBy || undefined}
+                className={`${CONTROL} ${failed ? "border-error" : "border-field-border"}`}
+              />
+            )}
             {hint && (
               <p id={`${id}-hint`} className="mt-6 text-small leading-145 text-muted">
-                {hint}
+                <Copy nodes={hint} />
               </p>
             )}
             {failed && (

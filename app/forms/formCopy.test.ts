@@ -40,7 +40,7 @@ describe("readFormCopy", () => {
     const copy = readFormCopy(SECTION);
     expect(copy.fields).toEqual([
       { label: "Name" },
-      { label: "Work email", hint: "We'll reply here." },
+      { label: "Work email", hint: ["We'll reply here."] },
     ]);
     expect(copy.submit).toBe("Send System Request");
     expect(copy.privacy[1]).toEqual({ tag: "a", href: "/privacy", children: ["Privacy Policy"] });
@@ -79,6 +79,22 @@ describe("readFormCopy", () => {
     expect(() => readFormCopy({ ...SECTION, fields: SECTION.fields.slice(0, 3) })).toThrow(
       /one Button/,
     );
+  });
+
+  it("reads the real Demo copy's dropdown and its linked hint", () => {
+    const [, , , system] = readFormCopy(getSection(loadCopy("demo"), "Demo Request")).fields;
+    expect(system?.placeholder).toBe("Pick one");
+    expect(system?.options).toEqual([
+      "Oracle NetSuite",
+      "SAP Concur",
+      "Oracle Fusion Cloud",
+      "Microsoft Dynamics 365 Business Central",
+    ]);
+    expect(system?.hint?.at(-2)).toEqual({
+      tag: "a",
+      href: "/erp-systems#design-partners",
+      children: ["See the Design Partner Offer"],
+    });
   });
 
   it("reads the real Request a System copy", () => {

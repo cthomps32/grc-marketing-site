@@ -2,16 +2,18 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
+import { z } from "zod";
 
-import type { FieldSetup } from "./CopyForm";
-import { CopyForm } from "./CopyForm";
-import type { FormCopy } from "./formCopy";
-import { SYSTEM_REQUEST_RULES } from "./validate";
+import type { Choice, FieldSetup } from "./CopyForm";
+import { checkedChoices, CopyForm } from "./CopyForm";
+import type { FieldCopy, FormCopy } from "./formCopy";
+import type { FormSchema } from "./validate";
+import { plainText, SYSTEM_REQUEST_RULES, workEmail } from "./validate";
 
 const COPY: FormCopy = {
   fields: [
     { label: "Name" },
-    { label: "Work email", hint: "We'll reply here." },
+    { label: "Work email", hint: ["We'll reply here."] },
     { label: "Company" },
     { label: "Which system?" },
   ],
@@ -38,7 +40,35 @@ const SETUP: FieldSetup[] = [
   { name: "system", type: "text", autoComplete: "off" },
 ];
 
-function renderForm(search = "") {
+const CHOICES: readonly Choice[] = [
+  { value: "first-erp", label: "First ERP" },
+  { value: "second-erp", label: "Second ERP" },
+];
+
+/** A dropdown's copy, as Demo's Which system? field reads it. */
+const SYSTEM_FIELD: FieldCopy = {
+  label: "Which system?",
+  placeholder: "Pick one",
+  options: ["First ERP", "Second ERP"],
+  hint: ["Another system? ", { tag: "a", href: "/erp-systems", children: ["See More"] }],
+};
+
+/** The same form with a dropdown for its last field, as on Demo. */
+const DROPDOWN = {
+  copy: {
+    ...COPY,
+    fields: [...COPY.fields.slice(0, 3), SYSTEM_FIELD],
+  } satisfies FormCopy,
+  setup: [...SETUP.slice(0, 3), { name: "system", type: "select", choices: CHOICES }],
+  rules: z.object({
+    name: plainText(100),
+    email: workEmail(),
+    company: plainText(120),
+    system: z.string().refine((code) => CHOICES.some((choice) => choice.value === code)),
+  }) satisfies FormSchema,
+} as const;
+
+function renderForm(search = "", form: Partial<typeof DROPDOWN> = {}) {
   window.history.replaceState({}, "", `/${search}`);
   const Stub = createRoutesStub([
     {
@@ -48,9 +78,9 @@ function renderForm(search = "") {
           <h2 id="form-heading">Request a System</h2>
           <CopyForm
             formId="system-request"
-            copy={COPY}
-            setup={SETUP}
-            rules={SYSTEM_REQUEST_RULES}
+            copy={form.copy ?? COPY}
+            setup={form.setup ?? SETUP}
+            rules={form.rules ?? SYSTEM_REQUEST_RULES}
             labelledBy="form-heading"
           />
         </>
@@ -131,6 +161,41 @@ describe("CopyForm", () => {
     const sending = await screen.findByRole("button", { name: "Sending Request" });
     expect(sending.getAttribute("aria-disabled")).toBe("true");
     expect(screen.getByRole("status").textContent).toBe("Sending Request");
+  });
+
+  it("builds a dropdown from its copy, with the hint and its link, and sends the picked code", async () => {
+    renderForm("", DROPDOWN);
+    const system = await screen.findByLabelText(/^Which system/);
+    expect([...system.querySelectorAll("option")].map((option) => option.value)).toEqual([
+      "",
+      "first-erp",
+      "second-erp",
+    ]);
+    expect(system.getAttribute("aria-describedby")).toMatch(/hint/);
+    expect(screen.getByRole("link", { name: "See More" })).toBeTruthy();
+    fillIn({ ...GOOD, "Which system": "second-erp" });
+    fireEvent.click(screen.getByRole("button", { name: "Send System Request" }));
+    expect(await screen.findByRole("heading", { name: "Thanks" })).toBeTruthy();
+  });
+
+  it("flags a dropdown left on its placeholder", async () => {
+    renderForm("", DROPDOWN);
+    fillIn({ Name: "Ada Example", "Work email": "ada@example.com", Company: "Example Co" });
+    fireEvent.click(await screen.findByRole("button", { name: "Send System Request" }));
+    expect((await screen.findByLabelText(/^Which system/)).getAttribute("aria-invalid")).toBe(
+      "true",
+    );
+  });
+
+  it("refuses dropdown copy whose options drift from the code's choices", () => {
+    const field = SYSTEM_FIELD;
+    expect(checkedChoices(field, CHOICES)).toBe("Pick one");
+    expect(() => checkedChoices({ ...field, options: ["First ERP"] }, CHOICES)).toThrow(
+      /Options: First ERP; Second ERP/,
+    );
+    expect(() => checkedChoices({ ...field, placeholder: undefined }, CHOICES)).toThrow(
+      /Placeholder/,
+    );
   });
 
   it("keeps the honeypot away from people and screen readers", async () => {
