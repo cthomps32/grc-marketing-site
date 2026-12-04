@@ -57,7 +57,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 | `429` | `{}` plus a `Retry-After` header | `rateLimited` | "That's a lot of requests from one place..." |
 | `5xx`, timeout after 10 seconds, or no network | any | `serverError` | "The request didn't go through on our side..." |
 
-- Error wording comes from each form's copy file (for example `pages/demo.md` Form Errors). The server sends field keys and the copy's own messages; it never echoes visitor text back (standards 4.7).
+- Error wording comes from each form's copy file (for example `pages/demo.md` Form Messages). The server sends field keys and the copy's own messages; it never echoes visitor text back (standards 4.7).
 - The submit button is disabled while sending and shows the copy's sending label (standards 3.7). A second click doesn't send twice.
 - `redirectTo` is always a path from our own route list, never built from visitor text, and never carries lead data (WEB-011).
 

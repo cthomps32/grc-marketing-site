@@ -30,30 +30,37 @@ Label: Company
 
 Label: Which system?
 
+Placeholder: Pick one
+
 Options: Oracle NetSuite; SAP Concur; Oracle Fusion Cloud; Microsoft Dynamics 365 Business Central
 
-Note (always shown under the field): Running another system? We build its ruleset and Risk Analysis engine with design partners. See the Design Partner Offer.
+Hint: Running another system? We build its ruleset and Risk Analysis engine with design partners. [See the Design Partner Offer](/erp-systems#design-partners).
 
 Button: Send Demo Request
 
-We use these details only to arrange the call and follow up on it. Privacy Policy.
+We use these details only to arrange the call and follow up on it. [Privacy Policy](/privacy).
 
 ```
-Privacy line links "Privacy policy" to /privacy (WEB-010). Honeypot hidden from people and screen readers.
-Sent: redirect to /thank-you/demo. Ready systems only, no Other (W-0100); the note links to /erp-systems#design-partners.
+The system hint is always shown under the field, as on the canvas. Placeholder is the empty first choice
+("Pick one", from the canvas). Options must match the names in app/content/systems.ts, in order; the form
+sends each system's code (docs/forms.md section 4). Honeypot hidden from people and screen readers.
+Sent: redirect to /thank-you/demo. Ready systems only, no Other (W-0100).
 ```
 
-### Form Errors
+### Form Messages
 
 - Name: Enter your name.
 - Work email: Enter an email address, like name@company.com.
 - Company: Enter your company's name.
 - Which system?: Pick the system you run.
+- Required: (required)
+- Summary: Fix these fields to send your request.
+- Sending: Sending Request
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
 
 ```
-Error summary at the top on submit: "Fix 2 fields to send the request." with a link to each field (standards 3.17).
+The summary sits at the top on submit, with a link to each field (standards 3.17); same wording as the other forms.
 ```
 
 ## What Happens on the Call
