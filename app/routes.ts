@@ -27,4 +27,5 @@ export default [
   route("erp-systems/fusion-cloud", "routes/erp-system.tsx", { id: "erp-fusion-cloud" }),
   route("erp-systems/business-central", "routes/erp-system.tsx", { id: "erp-business-central" }),
   route("erp-systems/release-notes", "routes/release-notes.tsx"),
+  route("erp-systems/request", "routes/erp-request.tsx"),
 ] satisfies RouteConfig;
