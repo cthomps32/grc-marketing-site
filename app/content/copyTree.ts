@@ -148,6 +148,41 @@ export function splitTitledItem(item: CopyNode): TitledItem {
   };
 }
 
+/** A section split at its `###` headings: the copy before the first one, then one part per heading. */
+export interface SubheadedSection {
+  intro: CopySection;
+  parts: CopySection[];
+}
+
+/**
+ * Splits a section at its h3 blocks. Each part is a section named by its h3, holding the blocks up
+ * to the next h3 and the Link and Button lines placed among them, with their places counted from
+ * the part's start. A line placed at an h3 goes with the part before it, where the copy file reads
+ * it. Postcondition: every block but the h3s, and every field, lands in exactly one piece.
+ */
+export function splitAtSubheadings(section: CopySection): SubheadedSection {
+  const starts = section.blocks.flatMap((block, index) =>
+    typeof block !== "string" && block.tag === "h3" ? [index] : [],
+  );
+  const end = section.blocks.length;
+  const piece = (heading: string, from: number, to: number): CopySection => ({
+    heading,
+    blocks: section.blocks.slice(from, to),
+    // A piece's lines sit from its first block's place to just before the next h3, both included.
+    fields: section.fields
+      .filter(({ at = end }) => at >= from && at <= to)
+      .map((field) => ({ ...field, at: (field.at ?? end) - from })),
+  });
+  const bounds = [...starts, end];
+  const intro = piece(section.heading, 0, bounds[0] ?? end);
+  const parts = starts.map((start, index) => {
+    const h3 = section.blocks[start];
+    const heading = h3 === undefined || typeof h3 === "string" ? "" : textOf(h3.children);
+    return piece(heading, start + 1, bounds[index + 1] ?? end);
+  });
+  return { intro, parts };
+}
+
 const isElement = (node: CopyNode, tag: string): node is CopyElement =>
   typeof node !== "string" && node.tag === tag;
 

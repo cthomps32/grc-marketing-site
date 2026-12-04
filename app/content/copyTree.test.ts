@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import type { CopyPage } from "./copyTree";
-import { findSection, getSection, sectionsBetween, splitTitledItem } from "./copyTree";
+import type { CopySection } from "./copyTree";
+import {
+  findSection,
+  getSection,
+  sectionsBetween,
+  splitAtSubheadings,
+  splitTitledItem,
+} from "./copyTree";
 
 describe("splitTitledItem", () => {
   it("splits the bold title from its text, capitalizing the text", () => {
@@ -76,5 +83,44 @@ describe("sectionsBetween", () => {
   it("throws when a heading is missing or out of order", () => {
     expect(() => sectionsBetween(page, "Hero", "Missing")).toThrow('"## Hero" before "## Missing"');
     expect(() => sectionsBetween(page, "Close", "Hero")).toThrow('"## Close" before "## Hero"');
+  });
+});
+
+describe("splitAtSubheadings", () => {
+  const section: CopySection = {
+    heading: "Learn",
+    blocks: [
+      { tag: "p", children: ["Intro."] },
+      { tag: "h3", children: ["Articles"] },
+      { tag: "p", children: ["About articles."] },
+      { tag: "h3", children: ["Guides"] },
+      { tag: "p", children: ["About guides."] },
+    ],
+    fields: [
+      { key: "Link", value: ["Read the Articles"], at: 3 },
+      { key: "Link", value: ["See the Guides"], at: 5 },
+    ],
+  };
+
+  it("keeps the intro, then one part per h3 with its blocks and links, places counted from its start", () => {
+    const { intro, parts } = splitAtSubheadings(section);
+    expect(intro).toEqual({ heading: "Learn", blocks: [section.blocks[0]], fields: [] });
+    expect(parts).toEqual([
+      {
+        heading: "Articles",
+        blocks: [section.blocks[2]],
+        fields: [{ key: "Link", value: ["Read the Articles"], at: 1 }],
+      },
+      {
+        heading: "Guides",
+        blocks: [section.blocks[4]],
+        fields: [{ key: "Link", value: ["See the Guides"], at: 1 }],
+      },
+    ]);
+  });
+
+  it("gives a section with no h3 no parts", () => {
+    const plain = { ...section, blocks: section.blocks.slice(0, 1), fields: [] };
+    expect(splitAtSubheadings(plain)).toEqual({ intro: plain, parts: [] });
   });
 });
