@@ -163,10 +163,22 @@ Hint: All of them, or the ones your review needs, such as the CAIQ or the pen te
 
 Button: Request Security Documents
 
-We use these details only to send the documents and follow up on your review. Privacy Policy.
+We use these details only to send the documents and follow up on your review. [Privacy Policy](/privacy).
+
+### Form Messages
+
+- Name: Enter your name.
+- Work email: Enter an email address, like name@company.com.
+- Company: Enter your company's name.
+- Which documents?: Enter the documents you need, or "all".
+- Required: (required)
+- Summary: Fix these fields to send your request.
+- Sending: Sending Request
+- Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
+- Server error: The request didn't go through on our side. Send it again, or email security@[TBD domain].
 
 ```
-Anchor #request (W-0122, item 7). Four fields, inside ban 12; the documents are typed in, like the system on Request a System. Launch check: every document exists (RSK-008) and the form is built with WEB-011's protections and a retention row in docs/form-data-retention.md. Reply time matches the demo form (W-0024). Errors: Name: Enter your name. Work email: Enter an email address, like name@company.com. Company: Enter your company's name. Which documents?: Enter the documents you need, or "all". Too many requests and server errors as on the demo form. Sent: redirect to /thank-you/security-documents. Privacy line links to /privacy.
+Anchor #request (W-0122, item 7). Four fields, inside ban 12; the documents are typed in, like the system on Request a System. Launch check: every document exists (RSK-008) and the form is built with WEB-011's protections and a retention row in docs/form-data-retention.md. Reply time matches the demo form (W-0024). Messages moved from this note into the list above so the page can show them (as W-0212). Sent: redirect to /thank-you/security-documents.
 ```
 
 ## Close

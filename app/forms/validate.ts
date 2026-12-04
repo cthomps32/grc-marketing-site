@@ -88,6 +88,14 @@ export const PARTNER_REQUEST_RULES = z.object({
   systems: plainText(200),
 }) satisfies FormSchema;
 
+/** The Trust Center's document request fields and their rules (docs/forms.md sections 1 and 4). */
+export const SECURITY_DOCUMENTS_RULES = z.object({
+  name: plainText(100),
+  email: workEmail(),
+  company: plainText(120),
+  documents: plainText(200),
+}) satisfies FormSchema;
+
 /** The honeypot's name: a field people never see, which a bot fills in (docs/forms.md section 7). */
 export const HONEYPOT = "website";
 

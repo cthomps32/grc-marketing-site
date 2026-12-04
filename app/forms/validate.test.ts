@@ -6,6 +6,7 @@ import {
   isEmail,
   isPlainText,
   PARTNER_REQUEST_RULES,
+  SECURITY_DOCUMENTS_RULES,
   SYSTEM_REQUEST_RULES,
 } from "./validate";
 
@@ -114,5 +115,21 @@ describe("invalidFields for Partners", () => {
     expect(
       invalidFields(PARTNER_REQUEST_RULES, { ...good, firm: "", systems: "x".repeat(201) }),
     ).toEqual(["firm", "systems"]);
+  });
+});
+
+describe("invalidFields for Security Documents", () => {
+  const good = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    company: "Example Co",
+    documents: "All of them",
+  };
+
+  it("passes a good request and names a missing documents field", () => {
+    expect(invalidFields(SECURITY_DOCUMENTS_RULES, good)).toEqual([]);
+    expect(invalidFields(SECURITY_DOCUMENTS_RULES, { ...good, documents: " " })).toEqual([
+      "documents",
+    ]);
   });
 });
