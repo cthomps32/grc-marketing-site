@@ -4,7 +4,7 @@ Three versions (W-0044, W-0082). While the form lists Ready systems only (W-0100
 for the day a listed system isn't ready. Versions: a system with a ready ruleset (the upload link email is next); a system we map that
 isn't ready yet (../lead-magnet.md section 3a); or Other (the design partner reply, ../lead-magnet.md section 3).
 The page never shows the visitor's email in the URL (WEB-011: no lead data in URLs). One page is pre-rendered per Ready
-system at /thank-you/starter-pack/<system>, so [system name] comes from our own list (docs/forms.md section 8, W-0162).
+system at /thank-you/starter-pack/<system>, so [system name] comes from our own list (docs/forms.md section 8, W-0162). The call line follows W-0082.
 ```
 
 Voice: plain (copy-moves.md, microcopy)
@@ -23,7 +23,7 @@ Within one business day, we'll email you a secure upload link, what to export, a
 
 ## Next Step
 
-On the call, we walk you through a summary of 20 key access risks checked against your export, with the users and roles behind 5 key SoD conflicts. We delete your export and results within 60 days of the upload. (W-0082)
+On the call, we walk you through a summary of 20 key access risks checked against your export, with the users and roles behind 5 key SoD conflicts. We delete your export and results within 60 days of the upload.
 
 Button: Book a Demo
 

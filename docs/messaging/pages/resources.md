@@ -1,7 +1,7 @@
 ```
 Page 5a of sitemap.md. Route /resources. New page (W-0043, W-0046). The Learn section links the Articles, ERP Access
 Guides, and Training and Docs pages (W-0118); the articles themselves are the drafts in articles/. Free material only,
-each piece with its real contents.
+each piece with its real contents. The Starter Pack paragraph follows W-0078 and W-0082.
 The two extras stay opt-in boxes on the starter pack form, sent with the upload link email (W-0082); this page explains them and links there.
 Glossary terms match positioning.md section 6 (house words). Section ids: #starter-packs, #extras, #learn, #how-we-map, #glossary.
 ```
@@ -24,7 +24,7 @@ Button: Get a Starter Pack
 
 ## The Starter Pack: A Free Access Risk Check
 
-Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, then walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. We delete your reports and results within 60 days. [LAUNCH CHECK C-0127] (W-0078, W-0082)
+Send us user access reports from your ERP, and we'll run 20 key access risks from our premium ruleset against them, then walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. We delete your reports and results within 60 days. [LAUNCH CHECK C-0127]
 
 Button: Get a Starter Pack
 

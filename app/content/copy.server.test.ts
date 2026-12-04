@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { loadCopy, parseCopy } from "./copy.server";
@@ -108,6 +110,24 @@ describe("loadCopy", () => {
     expect(textOf(getBlock(getSection(home, "Hero"), "h1"))).toBe(
       "Sensitive Access and SoD Reporting for ERP Systems",
     );
+  });
+
+  it("shows no decision IDs in any page's words; they belong in the file's notes", () => {
+    const names = readdirSync("docs/messaging/pages")
+      // Article pages show their article file as it stands (W-0112); their copy files hold only notes.
+      .filter((file) => file.endsWith(".md") && !file.startsWith("article-"))
+      .map((file) => file.replace(/\.md$/, ""));
+    const leaks = names.flatMap((name) =>
+      loadCopy(name).sections.flatMap((section) =>
+        [
+          ...section.blocks.map((block) => textOf([block])),
+          ...section.fields.map((field) => textOf(field.value)),
+        ]
+          .filter((text) => /\bW-[0-9]{4}\b/.test(text))
+          .map((text) => `${name}: ${text.slice(0, 80)}`),
+      ),
+    );
+    expect(leaks).toEqual([]);
   });
 
   it("refuses names that could leave the pages folder", () => {
