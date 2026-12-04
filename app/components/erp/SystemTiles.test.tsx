@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import type { CopyElement } from "../../content/copyTree";
@@ -45,6 +45,15 @@ describe("SystemTiles", () => {
     expect(within(list).getAllByRole("group")).toHaveLength(2);
   });
 
+  it("turns back to the front on Escape until focus leaves (WCAG 1.4.13)", () => {
+    renderTiles(table(NETSUITE));
+    const tile = screen.getByRole("group", { name: "Oracle NetSuite" });
+    fireEvent.keyDown(tile, { key: "Escape" });
+    expect(tile.dataset.resting).toBe("true");
+    fireEvent.blur(tile);
+    expect(tile.dataset.resting).toBeUndefined();
+  });
+
   it("hides the back's repeat of the name from screen readers", () => {
     renderTiles(table(NETSUITE));
     const names = screen.getAllByText("Oracle NetSuite");
@@ -53,6 +62,9 @@ describe("SystemTiles", () => {
 
   it("refuses a system that is not Ready, and a row of three", () => {
     expect(() => renderTiles(table(row("Example ERP", "Planned", "Not yet.")))).toThrow(
+      /not a Ready system/,
+    );
+    expect(() => renderTiles(table(row("Oracle NetSuite", "Final review", "Not yet.")))).toThrow(
       /not a Ready system/,
     );
     expect(() => renderTiles(table(NETSUITE, CONCUR, NETSUITE))).toThrow(/row of three/);

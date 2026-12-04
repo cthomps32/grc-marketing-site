@@ -1,8 +1,8 @@
 /*
  * ERP Systems' flip tiles (W-0090), from the canvas ErpSystems artboard: four in a row, one column
  * at 760px and under. Each tile turns over in 3D on hover (devices that hover) or focus, a tap
- * included, to show its back. Under reduced motion the back shows at once, with no turn. Plain CSS:
- * the 3D faces read better here than as utilities (site-stack 4).
+ * included, to show its back; Escape turns it back. Under reduced motion the back shows at once,
+ * with no turn. Plain CSS: the 3D faces read better here than as utilities (site-stack 4).
  */
 .system-tiles {
   display: grid;
@@ -39,6 +39,11 @@
   .system-tile:hover .system-tile-inner {
     transform: rotateY(180deg);
   }
+}
+
+/* Escape turns the tile back until the pointer or focus leaves (WCAG 1.4.13, SystemTiles.tsx). */
+.system-tile[data-resting] .system-tile-inner {
+  transform: none;
 }
 
 .system-tile-face {
