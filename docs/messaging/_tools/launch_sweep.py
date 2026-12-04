@@ -61,6 +61,10 @@ def main(pages: Path, out: Path, status: str) -> None:
         "| File | Claims | IDs |", "|---|---|---|",
         *[f"| `{f}` | {len(ids)} | {', '.join(sorted(ids))} |"
           for f, ids in sorted(claim_files.items(), key=lambda kv: (-len(kv[1]), kv[0])) if ids], "",
+        '## 4. Files Served from `assets/`: Checked by Hand',
+        '',
+        "The site serves `assets/` from its root (W-0210), so every file there ships in every build, and the copy build can't read them. Before launch, open each one: the datasheets (`assets/datasheets/`) and access guides (`assets/access-guides/`) carry no `[TBD domain]`, `[TBD legal entity]`, or other placeholder, and every count matches its system's signed-off release; then rebuild them (`_tools/datasheets/`). Only files meant to be public go in `assets/` (W-0212).",
+        '',
     ]
     out.write_text("\n".join(md), encoding="utf-8", newline="")
     print(n_tbd, n_conf, n_claims, bare, n_files)
