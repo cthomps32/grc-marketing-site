@@ -58,10 +58,17 @@ describe("scoring", () => {
     ]);
   });
 
-  it("names the group with the lowest share, the first on a tie", () => {
+  it("names the group with the lowest share of its answered questions, the first on a tie", () => {
     expect(lowestGroup([3, 1, 4, 1], [5, 5, 5, 5])).toBe(1);
     expect(lowestGroup([0, 0, 0, 0], [5, 5, 5, 5])).toBe(0);
     expect(lowestGroup([2, 3], [4, 10])).toBe(1);
+  });
+
+  it("skips groups with nothing answered, and names none before any answer", () => {
+    // One Yes in the first group only: the untouched groups aren't named.
+    expect(lowestGroup([1, 0, 0, 0], [1, 0, 0, 0])).toBe(0);
+    expect(lowestGroup([1, 0], [1, 2])).toBe(1);
+    expect(lowestGroup([0, 0], [0, 0])).toBeUndefined();
   });
 
   it("swaps the slot for the group's name inside the line's markup", () => {

@@ -26,7 +26,7 @@ test.describe("Access Control Self-Check (sitemap 5g)", () => {
     const main = page.locator("main");
     await expect(main.getByRole("link", { name: "Start the Self-Check" })).toHaveAttribute(
       "href",
-      `${PATH}#q1`,
+      "#q1",
     );
     await expect(page.locator("#q1")).toHaveCount(1);
     await expect(main.getByRole("link", { name: "Get a Starter Pack" })).toHaveAttribute(
@@ -45,7 +45,8 @@ test.describe("Access Control Self-Check (sitemap 5g)", () => {
     page.on("request", (request) => requests.push(request.url()));
     const score = page.locator("[aria-live=polite]");
     await expect(score).toHaveText("0 of 20");
-    await expect(page.getByRole("heading", { name: "Start With the Population" })).toBeVisible();
+    // No band or lowest group before a first answer: an empty quiz isn't a verdict.
+    await expect(page.getByRole("heading", { name: "Start With the Population" })).toHaveCount(0);
     await expect(page.getByText(/^Your lowest score is in/)).toHaveCount(0);
 
     // Yes on every Who Has Access question and the first eight others: 13 points.
@@ -53,7 +54,9 @@ test.describe("Access Control Self-Check (sitemap 5g)", () => {
     for (let index = 0; index < 13; index += 1) {
       await groups.nth(index).getByRole("button", { name: "Yes" }).click();
     }
-    await expect(score).toHaveText("13 of 20");
+    // No on question 20: Reviews and Evidence is the only group with a point missed.
+    await groups.nth(19).getByRole("button", { name: "No", exact: true }).click();
+    await expect(score).toHaveText("13 of 20. The Basics Are There");
     await expect(groups.first().getByRole("button", { name: "Yes" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -65,7 +68,7 @@ test.describe("Access Control Self-Check (sitemap 5g)", () => {
 
     // Changing an answer to Not Sure takes its point away.
     await groups.first().getByRole("button", { name: "Not Sure" }).click();
-    await expect(score).toHaveText("12 of 20");
+    await expect(score).toHaveText("12 of 20. The Basics Are There");
     await expect(groups.first().getByRole("button", { name: "Yes" })).toHaveAttribute(
       "aria-pressed",
       "false",
@@ -73,6 +76,14 @@ test.describe("Access Control Self-Check (sitemap 5g)", () => {
     expect(requests).toEqual([]);
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
   });
+});
+
+test("Start the Self-Check moves keyboard focus to question 1 (WCAG 2.4.3)", async ({ page }) => {
+  await page.goto(PATH);
+  await page.getByRole("link", { name: "Start the Self-Check" }).focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("group").first().getByRole("button", { name: "Yes" })).toBeFocused();
 });
 
 test.describe("Self-Check without JavaScript", () => {

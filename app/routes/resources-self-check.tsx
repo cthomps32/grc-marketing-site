@@ -21,7 +21,7 @@ const CLOSE = "See It on Your Own Data";
 
 /** Where the page's buttons go, as on the canvas SelfCheck artboard. */
 const LINKS: PageLinks = {
-  [START]: `${PATH}#${FIRST_QUESTION_ID}`,
+  [START]: `#${FIRST_QUESTION_ID}`,
   [STARTER_PACK]: "/starter-pack",
   "Book a Demo": DEMO_PATH,
 };

@@ -71,11 +71,22 @@ export function bandFor(bands: readonly ScoreBand[], points: number): ScoreBand 
   return band;
 }
 
-/** The group with the lowest share of its points; the first one wins a tie. */
-export function lowestGroup(scores: readonly number[], sizes: readonly number[]): number {
-  let lowest = 0;
+/**
+ * The group with the lowest share of points among the questions answered in it, so a group no one
+ * has touched isn't named; the first one wins a tie. Undefined when nothing is answered.
+ */
+export function lowestGroup(
+  scores: readonly number[],
+  answered: readonly number[],
+): number | undefined {
+  let lowest: number | undefined;
   scores.forEach((score, index) => {
-    if (score / (sizes[index] ?? 1) < (scores[lowest] ?? 0) / (sizes[lowest] ?? 1)) lowest = index;
+    const count = answered[index] ?? 0;
+    if (count === 0) return;
+    const share = score / count;
+    if (lowest === undefined || share < (scores[lowest] ?? 0) / (answered[lowest] ?? 1)) {
+      lowest = index;
+    }
   });
   return lowest;
 }

@@ -52,9 +52,15 @@ export function SelfCheck({
     (group, groupIndex) =>
       group.filter((_, offset) => answers.get((starts[groupIndex] ?? 0) + offset) === 0).length,
   );
+  const answeredPerGroup = questions.map(
+    (group, groupIndex) =>
+      group.filter((_, offset) => answers.has((starts[groupIndex] ?? 0) + offset)).length,
+  );
   const total = groupScores.reduce((sum, points) => sum + points, 0);
-  const band = bandFor(bands, total);
-  const lowest = groups[lowestGroup(groupScores, sizes)]?.heading ?? "";
+  // The band and the lowest group wait for a first answer, so an empty quiz isn't a verdict.
+  const band = answers.size > 0 ? bandFor(bands, total) : undefined;
+  const lowestIndex = lowestGroup(groupScores, answeredPerGroup);
+  const lowest = lowestIndex === undefined ? undefined : groups[lowestIndex]?.heading;
 
   return (
     <>
@@ -73,7 +79,7 @@ export function SelfCheck({
                 <span className="font-mono">{groupScores[groupIndex]}</span> of {sizes[groupIndex]}
               </p>
             </div>
-            <ol className="border-b border-border-card">
+            <ol start={(starts[groupIndex] ?? 0) + 1} className="border-b border-border-card">
               {(questions[groupIndex] ?? []).map((question, offset) => {
                 const index = (starts[groupIndex] ?? 0) + offset;
                 const labelId = `${baseId}-q${String(index + 1)}`;
@@ -130,21 +136,27 @@ export function SelfCheck({
             <h2 id={`${baseId}-score`} className="font-mono text-label font-normal text-ochre">
               {score.heading}
             </h2>
+            {/* Read out on each change: the score and the band's name (the band's line stays on the page). */}
+            <p aria-live="polite" aria-atomic="true" className="sr-only">
+              {total} of {maxPoints}
+              {band ? `. ${band.title}` : ""}
+            </p>
             <p
-              aria-live="polite"
-              aria-atomic="true"
+              aria-hidden="true"
               className="text-96 leading-104 font-medium tracking-hero max-layout:text-64"
             >
               <span className="font-mono">{total}</span>
               <span className="text-32 text-night-muted"> of {maxPoints}</span>
             </p>
-            <div className="flex flex-col gap-10">
-              <h3 className="text-30 leading-120 font-medium tracking-wordmark">{band.title}</h3>
-              <p className="max-w-sub-wide text-19 leading-150 text-night-muted">
-                <Copy nodes={band.message} />
-              </p>
-            </div>
-            {answers.size > 0 && (
+            {band && (
+              <div className="flex flex-col gap-10">
+                <h3 className="text-30 leading-120 font-medium tracking-wordmark">{band.title}</h3>
+                <p className="max-w-sub-wide text-19 leading-150 text-night-muted">
+                  <Copy nodes={band.message} />
+                </p>
+              </div>
+            )}
+            {lowest !== undefined && (
               <p className="text-17 text-ochre-soft">
                 <Copy nodes={fillGroup(line, lowest)} />
               </p>
