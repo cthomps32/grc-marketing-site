@@ -24,7 +24,8 @@ export const THANK_YOU_PATHS: Readonly<Record<FormId, string>> = {
 /**
  * Where a sent form goes. Starter Pack adds the system's code, so its thank you page can name the
  * system (docs/forms.md section 8): always a code from our own list, never visitor text (WEB-011).
- * Postcondition: undefined for a Starter Pack request whose system isn't on the Ready list.
+ * Postcondition: undefined for a Starter Pack request whose system isn't on the Ready list, which
+ * submitForm answers as a field error on the system.
  */
 export function thankYouPath(formId: FormId, values: FieldValues): string | undefined {
   if (formId !== "starter-pack") return THANK_YOU_PATHS[formId];
@@ -78,8 +79,13 @@ export async function submitForm(
   outcome: MockOutcome,
   wait: (milliseconds: number) => Promise<void> = pause,
 ): Promise<SubmitResult> {
+  // A system off the Ready list is a field error on the system, as the server will answer
+  // (standards 3.17), so the mock's other outcomes still show first.
   const redirectTo = thankYouPath(formId, values);
-  if (redirectTo === undefined) return { kind: "serverError" };
+  const sent: SubmitResult =
+    redirectTo === undefined
+      ? { kind: "invalid", fieldErrors: ["system"] }
+      : { kind: "ok", redirectTo };
   switch (outcome) {
     case "invalid":
       return { kind: "invalid", fieldErrors: ["email"] };
@@ -89,8 +95,8 @@ export async function submitForm(
       return { kind: "serverError" };
     case "slow":
       await wait(SLOW_MS);
-      return { kind: "ok", redirectTo };
+      return sent;
     case "ok":
-      return { kind: "ok", redirectTo };
+      return sent;
   }
 }

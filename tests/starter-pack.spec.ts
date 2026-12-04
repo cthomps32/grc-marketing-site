@@ -15,10 +15,11 @@ test.describe("Starter Pack (sitemap 9)", () => {
     await expect(page.locator("h1")).toHaveText("20 Key Access Risks, Checked Against Your Data");
     await expect(page.locator("main h2")).toHaveText([
       "How It Works",
+      "The 20 Key Risks",
+      "Your Data",
       "Request Your Access Risk Check",
       "The Rest of the Ruleset",
     ]);
-    await expect(page.locator("main h3")).toHaveText(["The 20 Key Risks", "Your Data"]);
     await expect(page.locator("main ol > li")).toHaveCount(4);
     await expect(page.getByRole("link", { name: "Free Access Risk Check Terms" })).toHaveAttribute(
       "href",

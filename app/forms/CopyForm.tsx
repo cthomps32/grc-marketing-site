@@ -260,6 +260,7 @@ export function CopyForm({
         <fieldset className="flex flex-col gap-12">
           <legend className="mb-10 text-15 font-medium">{boxCopy.legend}</legend>
           {boxCopy.boxes.map((nodes, index) => {
+            // The length check above gives every box a name; "" only satisfies the type.
             const name = checkboxes[index] ?? "";
             return (
               <label key={name} className="flex items-start gap-12 text-15 leading-145">

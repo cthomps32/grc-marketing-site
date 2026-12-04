@@ -11,7 +11,10 @@ import { PRODUCT_FRAME, PRODUCT_H2 } from "../product/productStyles";
 const itemNodes = (item: CopySection["blocks"][number]) =>
   typeof item === "string" ? [item] : item.children;
 
-/** One boxed note beside the steps: its heading and copy on the paper box (canvas StarterPack). */
+/**
+ * One boxed note beside the steps: its heading and copy on the paper box (canvas StarterPack). An
+ * h2 at the smaller size, since each note is its own section, not part of How It Works (WCAG 1.3.1).
+ */
 function PackNote({ section }: { section: CopySection }): ReactElement {
   const headingId = useId();
   return (
@@ -19,9 +22,9 @@ function PackNote({ section }: { section: CopySection }): ReactElement {
       aria-labelledby={headingId}
       className="flex flex-col gap-10 rounded-lg border border-border bg-paper p-24"
     >
-      <h3 id={headingId} className="text-h3 font-medium tracking-tight text-plum">
+      <h2 id={headingId} className="text-h3 font-medium tracking-tight text-plum">
         {section.heading}
-      </h3>
+      </h2>
       <div className={`${SECTION_COPY} flex flex-col gap-10 text-body leading-155`}>
         <SectionCopy section={section} links={{}} headingId={headingId} />
       </div>

@@ -48,7 +48,12 @@ describe("submitForm with the mock", () => {
     });
     expect(thankYouPath("starter-pack", { system: "../admin" })).toBeUndefined();
     expect(await submitForm("starter-pack", { system: "Workday" }, "ok")).toEqual({
-      kind: "serverError",
+      kind: "invalid",
+      fieldErrors: ["system"],
+    });
+    expect(await submitForm("starter-pack", { system: "Workday" }, "rate")).toEqual({
+      kind: "rateLimited",
+      retryAfterSeconds: 300,
     });
     expect(thankYouPath("demo", {})).toBe("/thank-you/demo");
   });
