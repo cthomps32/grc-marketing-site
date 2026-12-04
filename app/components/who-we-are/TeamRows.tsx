@@ -32,10 +32,14 @@ function PersonRow({ part, links }: { part: CopySection; links: PageLinks }): Re
       aria-labelledby={headingId}
       className="grid grid-cols-team items-start gap-40 border-t border-border py-32 max-layout:grid-cols-1 max-layout:gap-16"
     >
-      {/* A real photo Connor supplied (W-0096); the alt is the name, as who-we-are.md says. */}
+      {/*
+        A real photo Connor supplied (W-0096). Its alt is empty: the name is the heading right
+        beside it, so a name in the alt would be read twice (WAI images tutorial, redundant images;
+        standards 3.13; Connor, question 22).
+      */}
       <img
         src={photoFor(name)}
-        alt={name}
+        alt=""
         width={160}
         height={160}
         loading="lazy"

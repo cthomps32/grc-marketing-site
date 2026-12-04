@@ -38,7 +38,9 @@ test.describe("Who We Are (sitemap 6)", () => {
       const row = page.getByRole("article", { name });
       await expect(row.getByRole("heading", { level: 3 })).toHaveText(name);
       await expect(row).toContainText(title);
-      const photo = row.getByRole("img", { name });
+      // Empty alt: the name is the heading beside it, so screen readers skip the photo.
+      const photo = row.locator("img");
+      await expect(photo).toHaveAttribute("alt", "");
       await expect(photo).toHaveAttribute(
         "src",
         `/team/${name.toLowerCase().replaceAll(" ", "-")}.webp`,

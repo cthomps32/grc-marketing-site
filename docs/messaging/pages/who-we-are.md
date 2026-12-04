@@ -2,7 +2,7 @@
 Page 6 of sitemap.md. Route /who-we-are (W-0046; was About, W-0043). Security and Contact keep their own pages and sit
 in the Who We Are dropdown. Real names, titles and photos only (WEB-006); no stock or AI-generated people.
 Photos from Connor (2026-11-26, W-0096): website/assets/team/connor-thompson.png, daniel-holthus.png, jorgen-mandl.png
-(400 x 400 px, shown at 160 px with alt text set to each name).
+(400 x 400 px, shown at 160 px; alt is empty, since each name is the heading beside its photo, W-0229).
 Names and LinkedIn URLs from Connor (2026-11-25). Titles and backgrounds from Connor's "Founding Team Roles and Responsibilities" doc (2026-11-26, W-0097); roles only, no invented history.
 Story direction from Connor (2026-11-25); no invented moments, dates or numbers.
 ```
