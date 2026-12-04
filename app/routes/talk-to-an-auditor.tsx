@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import { BaseHero } from "../components/base/BaseHero";
-import { BaseRows } from "../components/base/BaseRows";
+import { BASE_ROW, BASE_ROW_H2, BaseRows } from "../components/base/BaseRows";
 import type { PageLinks } from "../components/base/pageLinks";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
@@ -60,13 +60,13 @@ export default function TalkToAnAuditor({ loaderData }: Route.ComponentProps): R
         links={LINKS}
         action={null}
       />
-      <section className="mx-auto max-w-content px-32 pt-96 max-layout:px-20 max-layout:pt-56">
+      <section
+        aria-labelledby={FORM_HEADING_ID}
+        className="mx-auto max-w-content px-32 pt-96 max-layout:px-20 max-layout:pt-56"
+      >
         {/* The rows below draw the rule under the form; this one opens the list above it. */}
-        <div className="grid grid-cols-row gap-48 border-t border-border py-40 max-layout:grid-cols-1 max-layout:gap-16">
-          <h2
-            id={FORM_HEADING_ID}
-            className="text-h3-wide leading-120 font-medium tracking-tight text-plum"
-          >
+        <div className={BASE_ROW}>
+          <h2 id={FORM_HEADING_ID} className={BASE_ROW_H2}>
             {FORM}
           </h2>
           <CopyForm

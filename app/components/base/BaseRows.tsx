@@ -5,12 +5,17 @@ import type { CopySection } from "../../content/copyTree";
 import type { PageLinks } from "./pageLinks";
 import { SECTION_COPY, SectionCopy } from "./SectionCopy";
 
+/** A ruled row's frame and its heading, shared with rows built outside BaseRows (a form row). */
+export const BASE_ROW =
+  "grid grid-cols-row gap-48 border-t border-border py-40 max-layout:grid-cols-1 max-layout:gap-16";
+export const BASE_ROW_H2 = "text-h3-wide leading-120 font-medium tracking-tight text-plum";
+
 /** One row: the heading on the left, the section's copy in file order on the right, then its links. */
 function BaseRow({ section, links }: { section: CopySection; links: PageLinks }): ReactElement {
   const headingId = useId();
   return (
-    <div className="grid grid-cols-row gap-48 border-t border-border py-40 max-layout:grid-cols-1 max-layout:gap-16">
-      <h2 id={headingId} className="text-h3-wide leading-120 font-medium tracking-tight text-plum">
+    <div className={BASE_ROW}>
+      <h2 id={headingId} className={BASE_ROW_H2}>
         {section.heading}
       </h2>
       <div className={`${SECTION_COPY} flex flex-col gap-16 text-17 leading-160`}>

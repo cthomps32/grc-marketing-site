@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  AUDITOR_CALL_RULES,
   clean,
+  DEMO_REQUEST_RULES,
   invalidFields,
   isEmail,
   isPlainText,
@@ -130,6 +132,56 @@ describe("invalidFields for Security Documents", () => {
     expect(invalidFields(SECURITY_DOCUMENTS_RULES, good)).toEqual([]);
     expect(invalidFields(SECURITY_DOCUMENTS_RULES, { ...good, documents: " " })).toEqual([
       "documents",
+    ]);
+  });
+});
+
+describe("invalidFields for Book a Demo", () => {
+  const good = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    company: "Example Co",
+    system: "netsuite",
+  };
+
+  it("passes a Ready system's code and ignores the honeypot", () => {
+    expect(invalidFields(DEMO_REQUEST_RULES, { ...good, website: "bot text" })).toEqual([]);
+  });
+
+  it("fails the placeholder, a system's name, and any code not on the Ready list", () => {
+    for (const system of ["", "Oracle NetSuite", "workday-hcm"]) {
+      expect(invalidFields(DEMO_REQUEST_RULES, { ...good, system })).toEqual(["system"]);
+    }
+  });
+
+  it("names every missing field in form order", () => {
+    expect(invalidFields(DEMO_REQUEST_RULES, {})).toEqual(["name", "email", "company", "system"]);
+  });
+});
+
+describe("invalidFields for Talk to an Auditor", () => {
+  const good = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    company: "Example Advisory",
+    system: "Workday",
+  };
+
+  it("passes a typed system and ignores the honeypot", () => {
+    expect(invalidFields(AUDITOR_CALL_RULES, { ...good, website: "bot text" })).toEqual([]);
+  });
+
+  it("names every missing field in form order", () => {
+    expect(invalidFields(AUDITOR_CALL_RULES, {})).toEqual(["name", "email", "company", "system"]);
+  });
+
+  it("holds each field to its limit", () => {
+    expect(invalidFields(AUDITOR_CALL_RULES, { ...good, name: "a".repeat(101) })).toEqual(["name"]);
+    expect(invalidFields(AUDITOR_CALL_RULES, { ...good, company: "a".repeat(121) })).toEqual([
+      "company",
+    ]);
+    expect(invalidFields(AUDITOR_CALL_RULES, { ...good, system: "a".repeat(201) })).toEqual([
+      "system",
     ]);
   });
 });
