@@ -38,4 +38,5 @@ export default [
   route("resources/buyers-guide", "routes/resources-buyers-guide.tsx"),
   route("who-we-are", "routes/who-we-are.tsx"),
   route("who-we-are/news", "routes/who-we-are-news.tsx"),
+  route("who-we-are/partners", "routes/who-we-are-partners.tsx"),
 ] satisfies RouteConfig;
