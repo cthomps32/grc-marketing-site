@@ -22,4 +22,8 @@ export default [
   route("solutions/security-iam", "routes/security-iam.tsx"),
   route("solutions/finance-systems", "routes/finance-systems.tsx"),
   route("erp-systems", "routes/erp-systems.tsx"),
+  route("erp-systems/netsuite", "routes/erp-system.tsx", { id: "erp-netsuite" }),
+  route("erp-systems/sap-concur", "routes/erp-system.tsx", { id: "erp-sap-concur" }),
+  route("erp-systems/fusion-cloud", "routes/erp-system.tsx", { id: "erp-fusion-cloud" }),
+  route("erp-systems/business-central", "routes/erp-system.tsx", { id: "erp-business-central" }),
 ] satisfies RouteConfig;
