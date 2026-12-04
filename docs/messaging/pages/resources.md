@@ -3,7 +3,7 @@ Page 5a of sitemap.md. Route /resources. New page (W-0043, W-0046). The Learn se
 Guides, and Training and Docs pages (W-0118); the articles themselves are the drafts in articles/. Free material only,
 each piece with its real contents. The Starter Pack paragraph follows W-0078 and W-0082.
 The two extras stay opt-in boxes on the starter pack form, sent with the upload link email (W-0082); this page explains them and links there.
-Glossary terms match positioning.md section 6 (house words). Section ids: #starter-packs, #extras, #learn, #how-we-map, #glossary.
+Glossary terms match positioning.md section 6 (house words). Section ids: #starter-packs, #extras, #learn, #how-we-build-rulesets, #glossary.
 ```
 
 Voice: technical-dry with proof (positioning.md section 6)

@@ -47,7 +47,7 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
  * Resources (sitemap 5a), from the canvas Resources artboard: the book hero leading to the Starter
  * Pack, the Starter Pack row, the three extras, the Learn rows with How We Build Rulesets under
  * them, the glossary, then the close. Section ids are the copy file's: #starter-packs, #extras,
- * #learn, #how-we-map, #glossary. Every word comes from resources.md.
+ * #learn, #how-we-build-rulesets, #glossary. Every word comes from resources.md.
  */
 export default function Resources({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;
@@ -74,7 +74,11 @@ export default function Resources({ loaderData }: Route.ComponentProps): ReactEl
       <section className="bg-paper">
         <div className={PRODUCT_FRAME}>
           <SubheadedRows section={getSection(copy, LEARN)} links={LINKS} id="learn" />
-          <SplitRow section={getSection(copy, HOW_WE_MAP)} links={LINKS} id="how-we-map" />
+          <SplitRow
+            section={getSection(copy, HOW_WE_MAP)}
+            links={LINKS}
+            id="how-we-build-rulesets"
+          />
         </div>
       </section>
       <section className="bg-surface">

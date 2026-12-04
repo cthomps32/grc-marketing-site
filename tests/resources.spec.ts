@@ -24,7 +24,7 @@ test.describe("Resources (sitemap 5a)", () => {
       "Training and Docs",
       "How to Choose Access Control Software",
     ]);
-    for (const id of ["starter-packs", "extras", "learn", "how-we-map", "glossary"]) {
+    for (const id of ["starter-packs", "extras", "learn", "how-we-build-rulesets", "glossary"]) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
   });
