@@ -149,6 +149,7 @@
   --spacing-48: var(--space-48);
   --spacing-56: var(--space-56);
   --spacing-64: var(--space-64);
+  --spacing-72: var(--space-72);
   --spacing-80: var(--space-80);
   --spacing-88: var(--space-88);
   --spacing-96: var(--space-96);
@@ -209,6 +210,11 @@
 /* The editorial layout's copy beside its margin facts (W-0116, layout E; canvas ProductRunRecord artboard) */
 @utility grid-cols-editorial {
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+
+/* An article row's 200px label column beside its title and summary (canvas ResourcesArticles artboard) */
+@utility grid-cols-article {
+  grid-template-columns: 200px minmax(0, 1fr);
 }
 
 /* Layout D's topic tabs beside their panel (W-0116; canvas TeamItAudit artboard) */

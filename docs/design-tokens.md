@@ -66,6 +66,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 **Layout D, topic explorer (added at the IT Audit port, canvas TeamItAudit):** the tab list and panel split 4fr to 8fr (`grid-cols-topic`), and the panel keeps a 300 px minimum height (`--panel-300`) so the close doesn't jump when a shorter topic is picked.
 
+**Articles list (added at the Articles port, canvas ResourcesArticles):** each article row puts a 200 px label column beside its title and summary (`grid-cols-article`), and the topics sit 72 px apart (`--space-72`, a new spacing value).
+
 **ERP Systems flip tiles (added at the ERP Systems port, canvas ErpSystems, W-0090):** each tile is 300 px tall, 240 px at 760 px and under (`--tile-300`, `--tile-240`), seen through 900 px of perspective (`--perspective-900`); the turn takes 600 ms (`--turn-600`) on the canvas's ease-out curve, `cubic-bezier(0.2, 0.7, 0.2, 1)` (`--ease-turn`), the same curve as Home's problem rows. The back is night with an `--p-inv-border` edge; its ochre name line is 5.7:1 on night.
 
 ## Radius (soft)
