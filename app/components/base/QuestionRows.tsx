@@ -47,7 +47,8 @@ function QuestionRow({
 
 /**
  * Layout C, questions first (W-0116), from the canvas SoxAccessTesting artboard: the intro's
- * heading, then one row per section, each opening with what a tester asks.
+ * heading, then one row per section, each opening with its question, such as what a tester asks
+ * (SOX Access Testing) or what a buyer should ask a vendor (the Buyer's Guide).
  * Precondition: every row section has a Question line, and every Link and Button label is in links.
  */
 export function QuestionRows({

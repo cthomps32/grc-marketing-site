@@ -46,15 +46,18 @@ export const SECTION_COPY = "section-copy";
 export const isEmptyParagraph = (block: CopyNode) =>
   typeof block !== "string" && block.tag === "p" && textOf(block.children).trim() === "";
 
-/** A layout C answer line (`How we answer: ...`, the Buyer's Guide): shown as a paragraph, key dropped. */
+/**
+ * A layout C answer line (`How we answer: ...`, the Buyer's Guide): shown as a paragraph, with its
+ * key dropped.
+ */
 const ANSWER = "How we answer";
 
 /**
  * A section's copy in file order, tables as CopyTable, each Link line as a text link, each
  * Button line as the outline button (canvas `.obtn`), and each How we answer line as a paragraph,
- * where the copy file puts it (a line with no place goes last). Raspberry stays for Book a Demo in the hero and close, so a section's button is
- * always the outline style. Shared by the base and editorial layouts (W-0116); the holder sets the
- * type and gaps.
+ * where the copy file puts it (a line with no place goes last). Raspberry stays for Book a Demo in
+ * the hero and close, so a section's button is always the outline style. Shared by the base and
+ * editorial layouts (W-0116); the holder sets the type and gaps.
  * Precondition: every Link and Button label in the section is in links.
  */
 export function SectionCopy({
