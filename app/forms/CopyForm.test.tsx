@@ -123,12 +123,13 @@ describe("CopyForm", () => {
     expect(screen.getByLabelText(/^Company/)).toHaveProperty("value", "Example Co");
   });
 
-  it("disables the button and shows the sending label while it sends", async () => {
+  it("marks the button disabled, keeps it focusable, and announces sending while it sends", async () => {
     renderForm("?forms-mock=slow");
     fillIn(GOOD);
     fireEvent.click(await screen.findByRole("button", { name: "Send System Request" }));
     const sending = await screen.findByRole("button", { name: "Sending Request" });
-    expect(sending.hasAttribute("disabled")).toBe(true);
+    expect(sending.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByRole("status").textContent).toBe("Sending Request");
   });
 
   it("keeps the honeypot away from people and screen readers", async () => {

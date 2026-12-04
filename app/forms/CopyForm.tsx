@@ -53,9 +53,9 @@ function valuesOf(form: HTMLFormElement): FieldValues {
  * A form built from its copy file (docs/forms.md, standards 3.17): visible labels marked required
  * before anyone types, hints, and on a failed send an error beside each field (text and an icon,
  * not color alone) plus a summary at the top that links to each field and takes focus. What was
- * typed is never cleared. The button turns to the Sending label and is disabled while sending, so
- * a double click can't send twice (standards 3.7). Without script the browser posts to the form's
- * server function. The honeypot is off screen and hidden from screen readers (forms.md section 7).
+ * typed is never cleared. The button turns to the Sending label and is marked disabled (but keeps
+ * focus) while sending, so a double click can't send twice (standards 3.7). Without script the
+ * browser posts to the form's server function. The honeypot is off screen and hidden from screen readers (forms.md section 7).
  * Preconditions: setup and copy.fields have the same length; copy has every message this uses.
  */
 export function CopyForm({
@@ -220,13 +220,18 @@ export function CopyForm({
             />
           </p>
         )}
+        {/* aria-disabled, not disabled, so focus stays on the button while it sends; the onSubmit
+            guard stops a second send, and the status line announces the change (WCAG 4.1.3). */}
         <button
           type="submit"
-          disabled={status === "sending"}
-          className="inline-flex min-h-tap-48 items-center justify-center rounded-btn-lg bg-raspberry px-24 py-14 text-body leading-125 font-medium text-white hover:bg-raspberry-hover disabled:cursor-progress"
+          aria-disabled={status === "sending" || undefined}
+          className="inline-flex min-h-tap-48 items-center justify-center rounded-btn-lg bg-raspberry px-24 py-14 text-body leading-125 font-medium text-white hover:bg-raspberry-hover aria-disabled:cursor-progress"
         >
           {status === "sending" ? <Copy nodes={message(copy, "Sending")} /> : copy.submit}
         </button>
+        <p role="status" className="sr-only">
+          {status === "sending" && <Copy nodes={message(copy, "Sending")} />}
+        </p>
         <p className="text-small leading-150 text-muted">
           <Copy nodes={copy.privacy} />
         </p>
