@@ -1,7 +1,8 @@
 ```
 Page 9 of sitemap.md. Route /starter-pack. The lead magnet (WEB-010, WEB-020), a free access risk check on the visitor's own
-data (Connor, 2026-11-25, W-0078, W-0082). Form, privacy line, replies, and emails are in ../lead-magnet.md; this file is
-the page around the form. The system field lists the four Ready systems only, with a design partner note under it (W-0100, replaces W-0044).
+data (Connor, 2026-11-25, W-0078, W-0082). The form and its privacy line are below (moved from ../lead-magnet.md
+sections 1 and 2 for the build, 2026-12-04; this file wins). Replies and emails stay in ../lead-magnet.md. The system
+field lists every Ready system, with a design partner note under it (W-0100, W-0240).
 ```
 
 Voice: technical-dry with proof (positioning.md section 6)
@@ -53,9 +54,55 @@ Synthetic data in every screenshot (SEC-007); a prospect's real results never ap
 
 ## Request Your Access Risk Check
 
+Label: Name
+
+Label: Work email
+
+Hint: We send your upload link and call booking here.
+
+Label: Company
+
+Label: Which system?
+
+Placeholder: Pick one
+
+Options: Oracle NetSuite; SAP Concur; Oracle Fusion Cloud; Microsoft Dynamics 365 Business Central; SAP S/4HANA; Microsoft Dynamics 365 Finance and Operations; Oracle PeopleSoft; Acumatica; Sage Intacct
+
+Hint: Running another system? We build its ruleset and Risk Analysis engine with design partners. [See the Design Partner Offer](/erp-systems#design-partners).
+
+Group: Optional extras
+
+Checkbox: Also send the UAR readiness checklist
+
+Checkbox: Also send a sample access review report
+
+Checkbox: Also send a sample access risk report for my system
+
+Checkbox: Email me when [Company] publishes a new ruleset or resource. You can unsubscribe at any time. [Company], [mailing address], privacy@[TBD domain].
+
+Button: Request My Access Risk Check
+
+We use these details to set up your access risk check and, if you tick the box, send our updates. [Privacy Policy](/privacy).
+
 ```
-The form from ../lead-magnet.md section 1 sits here, with its privacy line. Button: Request My Access Risk Check.
+From ../lead-magnet.md sections 1 and 2. Four required fields (ban 12), every box optional and unticked (PRV-019, no
+pre-ticked boxes; the opt-in is separate from the check, CAN-SPAM and GDPR). "Optional extras" and the order (three
+extras, then the opt-in, in one group) are from the canvas. The extras go out with the upload link email (W-0082,
+W-0134). Options match app/content/systems.ts in order. Sent: redirect to /thank-you/starter-pack/<system code>
+(docs/forms.md section 8). The visitor sends no data file here; the export goes only through the upload link (WEB-020).
 ```
+
+### Form Messages
+
+- Name: Enter your name.
+- Work email: Enter an email address, like name@company.com.
+- Company: Enter your company's name.
+- Which system?: Pick the system you run.
+- Required: (required)
+- Summary: Fix these fields to send your request.
+- Sending: Sending
+- Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
+- Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
 
 ## Close
 

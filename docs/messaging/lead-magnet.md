@@ -22,6 +22,11 @@ exported from the finished release (PLAN section 6).
 ## 1. The form
 
 ```
+The site's form copy now lives in pages/starter-pack.md (moved 2026-12-04 for the build; that file wins, and its system
+list holds all nine Ready systems, W-0240). This section stays as the record of the decisions behind it.
+```
+
+```
 Four fields, all required, labels always visible (ban 12, ban 25, standards 3.17). Honeypot and rate limits (W-0007).
 System field: Ready systems only, no Other (Connor, 2026-11-26, W-0100; replaces W-0044). A note under the field sends
 anyone on another system to the design partner offer. Same list and order as the demo form and pages/erp-systems.md;
