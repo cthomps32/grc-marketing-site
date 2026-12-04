@@ -223,6 +223,19 @@ export function readLinkedItem(item: CopyNode): LinkedItem {
   return { title: textOf(title.children), label, href, summary: [after, ...rest] };
 }
 
+/** True for a list whose every item is a `**Title** (Label, `/route`): summary` linked item. */
+export function isLinkedList(block: CopyNode): block is CopyElement {
+  if (typeof block === "string" || block.tag !== "ul" || block.children.length === 0) return false;
+  return block.children.every((item) => {
+    try {
+      readLinkedItem(item);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+}
+
 const isElement = (node: CopyNode, tag: string): node is CopyElement =>
   typeof node !== "string" && node.tag === tag;
 

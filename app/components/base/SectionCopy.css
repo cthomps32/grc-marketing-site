@@ -2,7 +2,7 @@
  * A section's copy in the base and editorial layouts (canvas `.body`). The copy renders as plain
  * elements (Copy.tsx), so its lists are styled here rather than with classes.
  */
-.section-copy ul:not(.copy-table-cards) {
+.section-copy ul:not(.copy-table-cards, .linked-items) {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);

@@ -4,12 +4,37 @@ import type { ReactElement } from "react";
 import { Fragment } from "react";
 
 import type { CopyNode, CopySection } from "../../content/copyTree";
-import { textOf } from "../../content/copyTree";
+import { isLinkedList, readLinkedItem, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { OutlineButton } from "../OutlineButton";
 import { TextLink } from "../TextLink";
 import { CopyTable } from "./CopyTable";
 import { linkTo, type PageLinks } from "./pageLinks";
+
+/**
+ * A list of linked items (ERP Access Guides' articles, canvas ResourcesAccessGuides): each title
+ * links to its page, its summary under it. The label is dropped: the panel already names the ERP.
+ */
+function LinkedItems({ list }: { list: CopyNode }): ReactElement {
+  if (typeof list === "string") throw new Error("Expected a list");
+  return (
+    <ul className="linked-items flex flex-col gap-18">
+      {list.children.map((item) => {
+        const { title, href, summary } = readLinkedItem(item);
+        return (
+          <li key={href} className="flex flex-col gap-4">
+            <TextLink to={href} tone="paper" className="self-start">
+              {title}
+            </TextLink>
+            <span className="text-body leading-150 text-muted">
+              <Copy nodes={summary} />
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** On the element that holds SectionCopy, so its lists get their bullets and spacing. */
 export const SECTION_COPY = "section-copy";
@@ -70,6 +95,8 @@ export function SectionCopy({
           {linksAt(index)}
           {isEmptyParagraph(block) ? null : typeof block !== "string" && block.tag === "table" ? (
             <CopyTable table={block} labelledBy={headingId} />
+          ) : isLinkedList(block) ? (
+            <LinkedItems list={block} />
           ) : (
             <Copy nodes={[block]} />
           )}
