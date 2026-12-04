@@ -53,12 +53,13 @@ export function TopicTabs({
   // Open the tab the address names, and again if the anchor changes while the page is open.
   useEffect(() => {
     if (!anchors) return;
+    let frame = 0;
     const openFromHash = () => {
       const index = anchors.indexOf(window.location.hash.slice(1));
       if (index < 0) return;
       setSelected(index);
       // The panel was hidden when the browser looked for the anchor, so scroll once it shows.
-      requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
         document.getElementById(anchors[index] ?? "")?.scrollIntoView();
       });
     };
@@ -66,6 +67,7 @@ export function TopicTabs({
     window.addEventListener("hashchange", openFromHash);
     return () => {
       window.removeEventListener("hashchange", openFromHash);
+      cancelAnimationFrame(frame);
     };
   }, [anchors]);
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {

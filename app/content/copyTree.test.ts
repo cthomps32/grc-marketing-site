@@ -4,6 +4,7 @@ import type { CopyPage } from "./copyTree";
 import type { CopyElement, CopySection } from "./copyTree";
 import {
   findSection,
+  isLinkedList,
   readLinkedItem,
   getSection,
   sectionsBetween,
@@ -153,5 +154,29 @@ describe("readLinkedItem", () => {
     const noSlash = structuredClone(item);
     noSlash.children[2] = { tag: "code", children: ["resources/articles"] };
     expect(() => readLinkedItem(noSlash)).toThrow(/Expected/);
+  });
+});
+
+describe("isLinkedList", () => {
+  const linked: CopyElement = {
+    tag: "li",
+    children: [
+      { tag: "strong", children: ["How Access Works"] },
+      " (NetSuite, ",
+      { tag: "code", children: ["/resources/articles/netsuite-access-model"] },
+      "): Access belongs to the user.",
+    ],
+  };
+  const plain: CopyElement = { tag: "li", children: ["A plain point."] };
+
+  it("is true only when every item of a list is a linked item", () => {
+    expect(isLinkedList({ tag: "ul", children: [linked, linked] })).toBe(true);
+    expect(isLinkedList({ tag: "ul", children: [linked, plain] })).toBe(false);
+  });
+
+  it("is false for an empty list and for anything that isn't a list", () => {
+    expect(isLinkedList({ tag: "ul", children: [] })).toBe(false);
+    expect(isLinkedList({ tag: "p", children: ["Text."] })).toBe(false);
+    expect(isLinkedList("Text.")).toBe(false);
   });
 });
