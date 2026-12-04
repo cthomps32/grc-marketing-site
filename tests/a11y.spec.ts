@@ -2,11 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import routes from "../app/routes";
-import { routePaths } from "./routePaths";
+import { sitePaths } from "./routePaths";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-for (const path of routePaths(routes)) {
+for (const path of sitePaths(routes)) {
   test.describe(`page ${path}`, () => {
     test("has no axe violations", async ({ page }) => {
       await page.goto(path);

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import routes from "../app/routes";
-import { routePaths } from "./routePaths";
+import { sitePaths } from "./routePaths";
 
 /**
  * Every page's hero, graphic included, is fully on screen at 100% zoom on the shortest common
@@ -11,7 +11,7 @@ import { routePaths } from "./routePaths";
  */
 const SHORT_LAPTOP = { width: 1280, height: 587 };
 
-for (const path of routePaths(routes)) {
+for (const path of sitePaths(routes)) {
   test(`page ${path} shows its whole hero at 1280 x 587 (W-0198)`, async ({ page }) => {
     await page.setViewportSize(SHORT_LAPTOP);
     await page.goto(path);

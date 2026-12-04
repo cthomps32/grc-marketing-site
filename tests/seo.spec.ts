@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 import routes from "../app/routes";
 import { SITE_URL } from "../app/config/site";
-import { routePaths } from "./routePaths";
+import { sitePaths } from "./routePaths";
 
 // Link previews and crawlers read the pre-rendered HTML, so these checks run without JavaScript.
 test.use({ javaScriptEnabled: false });
 
-for (const path of routePaths(routes)) {
+for (const path of sitePaths(routes)) {
   test(`page ${path} has its canonical and share tags in the HTML (site-stack 13)`, async ({
     page,
   }) => {

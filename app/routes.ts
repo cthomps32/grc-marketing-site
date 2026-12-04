@@ -30,6 +30,8 @@ export default [
   route("erp-systems/request", "routes/erp-request.tsx"),
   route("resources", "routes/resources.tsx"),
   route("resources/articles", "routes/resources-articles.tsx"),
+  // Each slug in ARTICLE_SLUGS (app/content/articles.ts) is pre-rendered (sitemap 5e).
+  route("resources/articles/:slug", "routes/resources-article.tsx"),
   route("resources/erp-access-guides", "routes/resources-erp-access-guides.tsx"),
   route("resources/training", "routes/resources-training.tsx"),
 ] satisfies RouteConfig;

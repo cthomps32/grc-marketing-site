@@ -8,6 +8,7 @@ import {
   FORMS_ADAPTER,
   SITE_URL,
 } from "./app/config/site";
+import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
 
 /**
  * No runtime server yet: every route in app/routes.ts is pre-rendered to
@@ -15,7 +16,8 @@ import {
  */
 export default {
   ssr: false,
-  prerender: true,
+  // Every static route, plus each article page (its route has a :slug, sitemap 5e).
+  prerender: ({ getStaticPaths }) => [...getStaticPaths(), ...ARTICLE_SLUGS.map(articlePath)],
   // npm run build is the production build; npm run build:preview uses mode "preview"
   buildEnd({ viteConfig }) {
     const isProductionBuild = viteConfig.mode === "production";
