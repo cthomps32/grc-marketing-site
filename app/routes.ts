@@ -31,4 +31,5 @@ export default [
   route("resources", "routes/resources.tsx"),
   route("resources/articles", "routes/resources-articles.tsx"),
   route("resources/erp-access-guides", "routes/resources-erp-access-guides.tsx"),
+  route("resources/training", "routes/resources-training.tsx"),
 ] satisfies RouteConfig;
