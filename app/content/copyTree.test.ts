@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import type { CopyPage } from "./copyTree";
-import type { CopySection } from "./copyTree";
+import type { CopyElement, CopySection } from "./copyTree";
 import {
   findSection,
+  readLinkedItem,
   getSection,
   sectionsBetween,
   splitAtSubheadings,
@@ -122,5 +123,35 @@ describe("splitAtSubheadings", () => {
   it("gives a section with no h3 no parts", () => {
     const plain = { ...section, blocks: section.blocks.slice(0, 1), fields: [] };
     expect(splitAtSubheadings(plain)).toEqual({ intro: plain, parts: [] });
+  });
+});
+
+describe("readLinkedItem", () => {
+  const item: CopyElement = {
+    tag: "li",
+    children: [
+      { tag: "strong", children: ["How Access Works"] },
+      " (NetSuite, ",
+      { tag: "code", children: ["/resources/articles/netsuite-access-model"] },
+      "): Access belongs to the user.",
+    ],
+  };
+
+  it("reads the title, label, route, and summary", () => {
+    expect(readLinkedItem(item)).toEqual({
+      title: "How Access Works",
+      label: "NetSuite",
+      href: "/resources/articles/netsuite-access-model",
+      summary: ["Access belongs to the user."],
+    });
+  });
+
+  it("refuses an item written any other way", () => {
+    expect(() => readLinkedItem({ tag: "li", children: ["How Access Works"] })).toThrow(
+      /How Access Works/,
+    );
+    const noSlash = structuredClone(item);
+    noSlash.children[2] = { tag: "code", children: ["resources/articles"] };
+    expect(() => readLinkedItem(noSlash)).toThrow(/Expected/);
   });
 });

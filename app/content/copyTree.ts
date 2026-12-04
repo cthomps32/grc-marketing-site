@@ -183,6 +183,46 @@ export function splitAtSubheadings(section: CopySection): SubheadedSection {
   return { intro, parts };
 }
 
+/** A list item written `**Title** (Label, `/route`): summary`, such as an article in a list. */
+export interface LinkedItem {
+  title: string;
+  /** The small label before the title, such as the ERP the article covers. */
+  label: string;
+  href: string;
+  summary: CopyNode[];
+}
+
+/**
+ * Reads a `**Title** (Label, `/route`): summary` list item (the Articles and ERP Access Guides
+ * pages). Throws naming the item when it is written any other way, so a typo fails the build.
+ */
+export function readLinkedItem(item: CopyNode): LinkedItem {
+  const fail = (): never => {
+    throw new Error(
+      `Expected "**Title** (Label, \`/route\`): summary", got "${typeof item === "string" ? item : textOf(item.children)}"`,
+    );
+  };
+  if (typeof item === "string" || item.tag !== "li") return fail();
+  const [title, open, code, close, ...rest] = item.children;
+  const label = typeof open === "string" ? /^ \((.+), $/.exec(open)?.[1] : undefined;
+  const after = typeof close === "string" && close.startsWith("): ") ? close.slice(3) : undefined;
+  if (
+    title === undefined ||
+    typeof title === "string" ||
+    title.tag !== "strong" ||
+    label === undefined ||
+    code === undefined ||
+    typeof code === "string" ||
+    code.tag !== "code" ||
+    after === undefined
+  ) {
+    return fail();
+  }
+  const href = textOf(code.children);
+  if (!href.startsWith("/")) return fail();
+  return { title: textOf(title.children), label, href, summary: [after, ...rest] };
+}
+
 const isElement = (node: CopyNode, tag: string): node is CopyElement =>
   typeof node !== "string" && node.tag === tag;
 
