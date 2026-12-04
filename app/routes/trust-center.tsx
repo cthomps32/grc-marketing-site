@@ -6,7 +6,7 @@ import { QuestionRow, QuestionRows } from "../components/base/QuestionRows";
 import { CloseSection } from "../components/CloseSection";
 import { Copy } from "../components/Copy";
 import { loadCopy } from "../content/copy.server";
-import { getBlock, getSection, sectionsBetween } from "../content/copyTree";
+import { getSection, sectionsBetween } from "../content/copyTree";
 import { menuLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { FieldSetup } from "../forms/CopyForm";
@@ -28,7 +28,7 @@ const LINKS: PageLinks = {
   [REQUEST]: `#${REQUEST_ID}`,
   "See How We Protect Your Data": "/security",
   "See Subprocessors": "/subprocessors",
-  "See Reporting a Vulnerability": "/security",
+  "See Reporting a Vulnerability": "/security#reporting-a-vulnerability",
 };
 
 /** The four fields, in the copy file's label order (docs/forms.md section 1, site-stack 8). */
@@ -58,6 +58,7 @@ export default function TrustCenter({ loaderData }: Route.ComponentProps): React
   const { copy } = loaderData;
   const rows = sectionsBetween(copy, QUESTIONS_INTRO, REQUEST);
   const request = getSection(copy, REQUEST);
+  const form = readFormCopy(request);
   return (
     <>
       <BaseHero hero={getSection(copy, "Hero")} eyebrow={menuLabelFor(PATH)} links={LINKS} />
@@ -68,12 +69,14 @@ export default function TrustCenter({ loaderData }: Route.ComponentProps): React
           links={LINKS}
           headingId={REQUEST_ID}
         >
-          <p>
-            <Copy nodes={getBlock(request, "p")} />
-          </p>
+          {form.intro && (
+            <p>
+              <Copy nodes={form.intro} />
+            </p>
+          )}
           <CopyForm
             formId="security-documents"
-            copy={readFormCopy(request)}
+            copy={form}
             setup={FIELDS}
             rules={SECURITY_DOCUMENTS_RULES}
             labelledBy={REQUEST_ID}

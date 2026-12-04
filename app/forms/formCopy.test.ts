@@ -53,6 +53,8 @@ describe("readFormCopy", () => {
       fields: SECTION.fields.map((field) => ({ ...field, at: field.key === "Button" ? 1 : 0 })),
       blocks: [intro, ...SECTION.blocks],
     };
+    expect(readFormCopy(withIntro).intro).toEqual(intro.children);
+    expect(readFormCopy(SECTION).intro).toBeNull();
     expect(readFormCopy(withIntro).privacy[1]).toEqual({
       tag: "a",
       href: "/privacy",

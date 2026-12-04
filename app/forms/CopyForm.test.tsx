@@ -17,6 +17,7 @@ const COPY: FormCopy = {
   ],
   submit: "Send System Request",
   privacy: ["We reply only about your system."],
+  intro: null,
   messages: {
     Name: ["Enter your name."],
     "Work email": ["Enter an email address, like name@company.com."],

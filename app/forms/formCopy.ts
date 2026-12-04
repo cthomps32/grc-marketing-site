@@ -14,6 +14,8 @@ export interface FormCopy {
   submit: string;
   /** The privacy line under the button, with its link. */
   privacy: CopyNode[];
+  /** A paragraph before the fields, such as the Trust Center's, or null when there is none. */
+  intro: CopyNode[] | null;
   /** Each message by its key: a field's label, or Summary, Sending, Too many requests, Server error. */
   messages: Readonly<Record<string, CopyNode[]>>;
 }
@@ -71,10 +73,14 @@ export function readFormCopy(section: CopySection): FormCopy {
   if (privacy === undefined || typeof privacy === "string") {
     throw new Error(`"## ${section.heading}" needs a privacy line after its Button line`);
   }
+  const intro = section.blocks.find(
+    (block, index) => index < buttonAt && typeof block !== "string" && block.tag === "p",
+  );
   return {
     fields,
     submit,
     privacy: privacy.children,
+    intro: intro === undefined || typeof intro === "string" ? null : intro.children,
     messages: Object.fromEntries(list.children.map(splitMessage)),
   };
 }
