@@ -131,18 +131,6 @@ Live status and past incidents for the application, on its own page. [LAUNCH CHE
 OPS-005.
 ```
 
-## Vulnerability Disclosure
-
-Question: How do we report a vulnerability?
-
-Email the security team with what you found and how to reproduce it. We confirm we got it within one business day. The same address is listed in the security.txt file on our website, the standard place security researchers look for it.
-
-Link: See Reporting a Vulnerability
-
-```
-Matches Security, Reporting a Vulnerability [CONFIRM, OPS-004].
-```
-
 ## Request Documents
 
 Question: Can we ask for every document at once?

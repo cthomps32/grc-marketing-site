@@ -12,16 +12,11 @@ test.describe("Security (sitemap 7)", () => {
     await expect(page.locator("main h2")).toHaveText([
       "How We Protect Your Data",
       "What We're Working Toward",
-      "Reporting a Vulnerability",
       "Documents We Share",
       "Questions from Your Security Review",
     ]);
     // Six protections and three goals, each its own ruled row.
     await expect(page.locator("main li")).toHaveCount(9);
-    // The Trust Center links here, so this heading keeps a fixed id.
-    await expect(page.locator("#reporting-a-vulnerability")).toHaveText(
-      "Reporting a Vulnerability",
-    );
   });
 
   test("emails the security team from the hero and the close, and links the Trust Center", async ({

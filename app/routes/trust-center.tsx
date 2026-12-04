@@ -28,7 +28,6 @@ const LINKS: PageLinks = {
   [REQUEST]: `#${REQUEST_ID}`,
   "See How We Protect Your Data": "/security",
   "See Subprocessors": "/subprocessors",
-  "See Reporting a Vulnerability": "/security#reporting-a-vulnerability",
 };
 
 /** The four fields, in the copy file's label order (docs/forms.md section 1, site-stack 8). */

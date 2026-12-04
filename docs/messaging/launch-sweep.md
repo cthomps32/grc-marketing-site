@@ -86,9 +86,7 @@ Plain `[TBD]` tags sit next to their fact in the line (a calendar tool, an API c
 | `resources-erp-access-guides.md` | structure (built W-0139, `assets/access-guides/`, source in `_tools/access-guides/`) [CONFIRM Connor's read of each PDF] |
 | `resources-training.md` | (OPS-006). The free guides beyond the export guides are Claude's proposals [CONFIRM each]. Every guide is a |
 | `run-record.md` | by ranking come from PRD-019's run metadata [CONFIRM both are in the built report]. Margin fact: P-01, P-09. |
-| `security.md` | Email security@[TBD domain] with what you found and how to reproduce it. We confirm we got it within one business day. T |
 | `self-check.md` | and keeps nothing after the tab closes [CONFIRM in the Phase 5 build check, as P-27]. |
-| `trust-center.md` | Matches Security, Reporting a Vulnerability [CONFIRM, OPS-004]. |
 | `who-we-are.md` | [CONFIRM] Connor reads this in his own voice and edits freely. It holds only what he gave: SOX, efficient cleanup, |
 | `who-we-are.md` | Consultant. Advises on how the software is built: its architecture, code quality, cloud services, and the security contr |
 

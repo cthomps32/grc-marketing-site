@@ -23,13 +23,9 @@ test.describe("Trust Center (sitemap 7a)", () => {
       "Subprocessors",
       "Accessibility and AI Statements",
       "Status Page",
-      "Vulnerability Disclosure",
       "Request Documents",
     ]);
     await expect(page.getByRole("table")).toHaveCount(1);
-    await expect(
-      page.locator("main").getByRole("link", { name: "See Reporting a Vulnerability" }),
-    ).toHaveAttribute("href", "/security#reporting-a-vulnerability");
   });
 
   test("Request Documents moves keyboard focus to the form (WCAG 2.4.3)", async ({ page }) => {

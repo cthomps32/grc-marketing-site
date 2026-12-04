@@ -10,7 +10,7 @@ Voice: facts only (copy-registers.md 1)
 
 Title: Security | Countersign
 
-Meta description: How Countersign protects your ERP access data: tenant isolation, encryption, minimal collection, and how to report a vulnerability to our security team.
+Meta description: How Countersign protects your ERP access data: tenant isolation, encryption, minimal collection, what we are working toward, and the documents we share.
 
 ## Hero
 
@@ -34,10 +34,6 @@ Button: Email the Security Team
 - A SOC 1 Type II report first, since customers may use our reports in their SOX controls, then a SOC 2 Type II report [TBD status at launch, RSK-008]
 - OWASP ASVS 5.0 Level 2 for the application [LAUNCH CHECK C-0144]
 - WCAG 2.2 AA for the application and this site [LAUNCH CHECK C-0145]
-
-## Reporting a Vulnerability
-
-Email security@[TBD domain] with what you found and how to reproduce it. We confirm we got it within one business day. The same address is listed in the security.txt file on our website, the standard place security researchers look for it. [CONFIRM, OPS-004]
 
 ## Documents We Share
 

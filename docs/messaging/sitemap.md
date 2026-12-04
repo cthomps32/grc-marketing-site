@@ -398,14 +398,13 @@ The copy file points to the article in `articles/`; the page reads it at build t
 1. Hero
 2. True today
 3. Built toward (targets, labeled as targets)
-4. Reporting a vulnerability
-5. Documents we share: points to the Trust Center (W-0119)
-6. Close: security@ mailbox
+4. Documents we share: points to the Trust Center (W-0119)
+5. Close: security@ mailbox (no vulnerability reporting on the site, W-0235)
 
 ### 7a. Trust Center (`pages/trust-center.md`)
 1. Hero
 2. Updates: a dated list, newest first, true items only (W-0122)
-3. Nine reviewer questions (layout C): questionnaires, whitepaper, pen test summary, SOC 2 on the roadmap, policies, subprocessors, VPAT and AI statement, status page, vulnerability disclosure
+3. Eight reviewer questions (layout C): questionnaires, whitepaper, pen test summary, SOC 2 on the roadmap, policies, subprocessors, VPAT and AI statement, status page (no vulnerability reporting on the site, W-0235)
 4. Request Documents: one four-field form for every document (`#request`, W-0122)
 5. Close: send your questionnaire
 
