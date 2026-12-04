@@ -40,4 +40,5 @@ export default [
   route("who-we-are/news", "routes/who-we-are-news.tsx"),
   route("who-we-are/partners", "routes/who-we-are-partners.tsx"),
   route("security", "routes/security.tsx"),
+  route("contact", "routes/contact.tsx"),
 ] satisfies RouteConfig;
