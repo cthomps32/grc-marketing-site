@@ -43,7 +43,7 @@ export const SECTION_COPY = "section-copy";
  * A paragraph left empty once its claim tag is proven: the tag stood alone, so nothing is left to
  * show (copyTags.server.ts).
  */
-const isEmptyParagraph = (block: CopyNode) =>
+export const isEmptyParagraph = (block: CopyNode) =>
   typeof block !== "string" && block.tag === "p" && textOf(block.children).trim() === "";
 
 /**

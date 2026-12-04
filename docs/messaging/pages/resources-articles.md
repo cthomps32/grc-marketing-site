@@ -1,6 +1,6 @@
 ```
 Page 5b of sitemap.md. Route /resources/articles. Resources dropdown, Learn column (W-0087, W-0111).
-Lists the 20 drafts in articles/ by topic (W-0111): the five topics in articles/PLAN.md, each with its four ERP
+Lists the 21 drafts in articles/ by topic (W-0111): the five topics in articles/PLAN.md, each with its four ERP
 versions. Titles are each draft's headline in Title Case (W-0042); the one-line summaries are ours, not article
 wording. Layout: simple list (W-0116). No graphics (3D paused).
 ```

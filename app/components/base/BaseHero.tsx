@@ -68,6 +68,10 @@ export function BaseHero({
   const bylines = hero.blocks
     .filter((block): block is CopyElement => typeof block !== "string" && block.tag === "p")
     .slice(1);
+  // Only the list layout has a byline; a second paragraph anywhere else is a copy mistake.
+  if (layout !== "list" && bylines.length > 0) {
+    throw new Error(`"## ${hero.heading}": only the list layout's hero has a second paragraph`);
+  }
   // The page builder writes a hero's later buttons as "Second button:" lines; keep file order.
   const [demoLabel, ...others] = hero.fields
     .filter((field) => field.key === "Button" || field.key === "Second button")
