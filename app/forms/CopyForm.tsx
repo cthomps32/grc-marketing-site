@@ -7,6 +7,7 @@ import { useNavigate } from "react-router";
 
 import { Copy } from "../components/Copy";
 import type { CopyNode } from "../content/copyTree";
+import { textOf } from "../content/copyTree";
 import type { FormCopy } from "./formCopy";
 import type { FormId, SubmitResult } from "./submit";
 import { formAction, mockOutcome, submitForm } from "./submit";
@@ -27,6 +28,15 @@ function message(copy: FormCopy, key: string): CopyNode[] {
   const nodes = copy.messages[key];
   if (!nodes) throw new Error(`The form's ### Form Messages list has no "${key}:" line`);
   return nodes;
+}
+
+/**
+ * A field's error message as plain text. The markdown autolinks the email example
+ * (name@company.com), and a link inside the summary's link is invalid HTML, so field messages
+ * drop their marks.
+ */
+function fieldMessage(copy: FormCopy, label: string): string {
+  return textOf(message(copy, label));
 }
 
 /** The field values in the form, as strings. */
@@ -143,7 +153,7 @@ export function CopyForm({
                       href={`#${fieldId(name)}`}
                       className="text-error underline underline-offset-3"
                     >
-                      <Copy nodes={message(copy, label)} />
+                      {fieldMessage(copy, label)}
                     </a>
                   </li>
                 );
@@ -184,7 +194,7 @@ export function CopyForm({
             {failed && (
               <p id={`${id}-error`} className="mt-6 flex items-center gap-6 text-small text-error">
                 <CircleAlert aria-hidden="true" size={16} />
-                <Copy nodes={message(copy, label)} />
+                {fieldMessage(copy, label)}
               </p>
             )}
           </div>
