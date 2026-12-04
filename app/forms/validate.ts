@@ -1,7 +1,11 @@
+import { z } from "zod";
+
 /**
- * Field checks shared by the site's forms (docs/forms.md section 4), written by hand for now:
- * zod waits on Connor's research (W-0212). The form runs them for instant errors; the server
- * function will run the same file again, and its answer is the one that counts (standards 5.1).
+ * Field checks shared by the site's forms (docs/forms.md section 4), as zod schemas (W-0215). The
+ * form runs them for instant errors; the server function will run the same schemas again, and its
+ * answer is the one that counts (standards 5.1). zod's own length and email checks are not used:
+ * its lengths count UTF-16 units and its email pattern is not ours, so the Unicode rules
+ * (standards 5.12) and the email pattern (standards 5.8) stay written here as refinements.
  */
 
 /** A form's field values as the browser sends them: every value a string. */
@@ -38,43 +42,55 @@ export function clean(value: string): string {
 /** Length in characters (code points), not UTF-16 units, so limits match the database (standards 5.12). */
 const length = (value: string) => Array.from(value).length;
 
+/** Text trimmed and normalized to NFC before any refinement runs (standards 5.12). */
+const cleanText = () => z.string().normalize("NFC").trim();
+
+/** Plain text of 1 to `max` characters with no hidden characters. */
+export function plainText(max: number) {
+  return cleanText()
+    .refine((text) => length(text) >= 1 && length(text) <= max)
+    .refine((text) => !HIDDEN_CHARACTERS.test(text));
+}
+
+/** A work email: any domain, at most 254 characters (docs/forms.md section 4). */
+export function workEmail() {
+  return cleanText()
+    .refine((email) => length(email) <= 254)
+    .regex(EMAIL);
+}
+
 /** True for plain text of 1 to `max` characters with no hidden characters. */
 export function isPlainText(value: string, max: number): boolean {
-  const text = clean(value);
-  return length(text) >= 1 && length(text) <= max && !HIDDEN_CHARACTERS.test(text);
+  return plainText(max).safeParse(value).success;
 }
 
-/** True for a work email: any domain, at most 254 characters (docs/forms.md section 4). */
+/** True for a work email (see workEmail). */
 export function isEmail(value: string): boolean {
-  const email = clean(value);
-  return length(email) <= 254 && EMAIL.test(email);
+  return workEmail().safeParse(value).success;
 }
 
-/** One field's rule, by the field's name in the form. */
-export type FieldRule = (value: string) => boolean;
+/** A form's fields and their schemas, by the field's name in the form. */
+export type FormSchema = z.ZodObject<Record<string, z.ZodType<string, string>>>;
 
 /** The Request a System form's fields and their rules (docs/forms.md sections 1 and 4). */
-export const SYSTEM_REQUEST_RULES = {
-  name: (value) => isPlainText(value, 100),
-  email: isEmail,
-  company: (value) => isPlainText(value, 120),
-  system: (value) => isPlainText(value, 200),
-} as const satisfies Record<string, FieldRule>;
+export const SYSTEM_REQUEST_RULES = z.object({
+  name: plainText(100),
+  email: workEmail(),
+  company: plainText(120),
+  system: plainText(200),
+}) satisfies FormSchema;
 
 /** The honeypot's name: a field people never see, which a bot fills in (docs/forms.md section 7). */
 export const HONEYPOT = "website";
 
 /**
- * The names of the fields that fail their rule, in the rules' order. A missing value counts as
- * empty. The honeypot is not checked here: a filled one is answered as a success and saved as
+ * The names of the fields that fail their rule, in the rules' order. A missing value fails. The honeypot is not checked here: a filled one is answered as a success and saved as
  * spam by the server (docs/forms.md section 5).
  * Postcondition: an empty list means every field passed.
  */
-export function invalidFields(
-  rules: Readonly<Record<string, FieldRule>>,
-  values: FieldValues,
-): string[] {
-  return Object.entries(rules)
-    .filter(([name, rule]) => !rule(values[name] ?? ""))
-    .map(([name]) => name);
+export function invalidFields(rules: FormSchema, values: FieldValues): string[] {
+  const result = rules.safeParse(values);
+  if (result.success) return [];
+  const failing = new Set(result.error.issues.map((issue) => issue.path[0]));
+  return Object.keys(rules.shape).filter((name) => failing.has(name));
 }

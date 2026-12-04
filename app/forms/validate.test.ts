@@ -66,12 +66,16 @@ describe("invalidFields for Request a System", () => {
     expect(invalidFields(SYSTEM_REQUEST_RULES, good)).toEqual([]);
   });
 
-  it("names every failing field in form order, treating a missing one as empty", () => {
+  it("names every failing field in form order, failing a missing one", () => {
     expect(invalidFields(SYSTEM_REQUEST_RULES, { email: "nope", company: "Example Co" })).toEqual([
       "name",
       "email",
       "system",
     ]);
+  });
+
+  it("ignores fields outside the schema, like the honeypot", () => {
+    expect(invalidFields(SYSTEM_REQUEST_RULES, { ...good, website: "bot text" })).toEqual([]);
   });
 
   it("holds each field to its limit", () => {

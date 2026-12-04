@@ -11,7 +11,7 @@ import { textOf } from "../content/copyTree";
 import type { FormCopy } from "./formCopy";
 import type { FormId, SubmitResult } from "./submit";
 import { formAction, mockOutcome, submitForm } from "./submit";
-import type { FieldRule, FieldValues } from "./validate";
+import type { FieldValues, FormSchema } from "./validate";
 import { HONEYPOT, invalidFields } from "./validate";
 
 /** How one field is built; its label, hint, and error message come from the copy, in the same order. */
@@ -68,7 +68,7 @@ export function CopyForm({
   formId: FormId;
   copy: FormCopy;
   setup: readonly FieldSetup[];
-  rules: Readonly<Record<string, FieldRule>>;
+  rules: FormSchema;
   /** The id of the heading that names the form. */
   labelledBy: string;
 }): ReactElement {
