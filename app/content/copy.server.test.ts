@@ -128,7 +128,8 @@ describe("loadCopy", () => {
       ),
     );
     expect(leaks).toEqual([]);
-  });
+    // Parsing every copy file takes about 5 seconds under the pre-commit's load (copyTags test).
+  }, 30_000);
 
   it("refuses names that could leave the pages folder", () => {
     expect(() => loadCopy("../claims")).toThrow(/isn't a copy file name/);

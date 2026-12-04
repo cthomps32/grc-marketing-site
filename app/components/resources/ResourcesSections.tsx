@@ -98,10 +98,8 @@ function SubheadedRow({ part, links }: { part: CopySection; links: PageLinks }):
 export function Glossary({ section, id }: { section: CopySection; id: string }): ReactElement {
   const terms = section.blocks.map(splitTitledItem);
   return (
-    <div className="flex flex-col gap-40 max-layout:gap-24">
-      <h2 id={id} className={PRODUCT_H2}>
-        {section.heading}
-      </h2>
+    <div id={id} className="flex flex-col gap-40 max-layout:gap-24">
+      <h2 className={PRODUCT_H2}>{section.heading}</h2>
       <dl className="grid grid-cols-2 gap-x-64 max-layout:grid-cols-1">
         {terms.map(({ title, text }) => (
           <div key={title} className="border-t border-border py-18">

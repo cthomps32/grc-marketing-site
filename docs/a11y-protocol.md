@@ -84,7 +84,7 @@ Mouse unplugged or untouched. Start with the address bar focused, then press Tab
 
 | Criterion | Where | Why | Since |
 |---|---|---|---|
-| 2.2.2 Pause, Stop, Hide (A) | The eight graphic pages other than Home | Graphics loop continuously with no pause control (Connor, W-0166) | 2026-12-01 |
+| 2.2.2 Pause, Stop, Hide (A) | Every looping graphic page other than Home, Resources' book included (2026-12-04) | Graphics loop continuously with no pause control (Connor, W-0166) | 2026-12-01 |
 
 ## 8. Results Table
 
