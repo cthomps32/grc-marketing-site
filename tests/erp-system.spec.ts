@@ -44,7 +44,7 @@ for (const { code, name, shortName } of SYSTEMS) {
       expect(response.headers()["content-type"]).toBe("application/pdf");
       await expect(main.getByRole("link", { name: `See the ${shortName} Guides` })).toHaveAttribute(
         "href",
-        "/resources/erp-access-guides",
+        `/resources/erp-access-guides#${code}`,
       );
       await expect(main.getByRole("link", { name: "See the Release Notes" })).toHaveAttribute(
         "href",

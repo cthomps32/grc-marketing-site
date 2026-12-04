@@ -29,7 +29,7 @@ function linksFor({ code, shortName }: ReadySystem): PageLinks {
     "See the Release Notes": "/erp-systems/release-notes",
     [`Download the ${shortName} Datasheet`]: `/datasheets/${code}-datasheet.pdf`,
     "See Integrations": "/product/integrations",
-    [`See the ${shortName} Guides`]: "/resources/erp-access-guides",
+    [`See the ${shortName} Guides`]: `/resources/erp-access-guides#${code}`,
   };
 }
 
