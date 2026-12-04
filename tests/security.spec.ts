@@ -18,6 +18,10 @@ test.describe("Security (sitemap 7)", () => {
     ]);
     // Six protections and three goals, each its own ruled row.
     await expect(page.locator("main li")).toHaveCount(9);
+    // The Trust Center links here, so this heading keeps a fixed id.
+    await expect(page.locator("#reporting-a-vulnerability")).toHaveText(
+      "Reporting a Vulnerability",
+    );
   });
 
   test("emails the security team from the hero and the close, and links the Trust Center", async ({

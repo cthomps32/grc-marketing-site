@@ -14,6 +14,8 @@ import type { Route } from "./+types/security";
 const PATH = "/security";
 const EMAIL = "Email the Security Team";
 const CLOSE = "Questions from Your Security Review";
+/** Sections other pages link to, by heading: the Trust Center links to Reporting a Vulnerability. */
+const ANCHORS = { "Reporting a Vulnerability": "reporting-a-vulnerability" };
 
 /** Where the page's buttons and links go, as on the canvas Security artboard. */
 const LINKS: PageLinks = {
@@ -47,7 +49,11 @@ export default function Security({ loaderData }: Route.ComponentProps): ReactEle
         links={LINKS}
         action={EMAIL}
       />
-      <SplitSections sections={sectionsBetween(copy, "Hero", "Close")} links={LINKS} />
+      <SplitSections
+        sections={sectionsBetween(copy, "Hero", "Close")}
+        links={LINKS}
+        anchors={ANCHORS}
+      />
       <CloseSection section={getSection(copy, CLOSE)} links={LINKS} action={EMAIL} />
     </>
   );

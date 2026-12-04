@@ -18,12 +18,16 @@ function SplitSection({
   section,
   surface,
   links,
+  anchor,
 }: {
   section: CopySection;
   surface: boolean;
   links: PageLinks;
+  /** A fixed id for the heading, so another page can link to this section. */
+  anchor?: string;
 }): ReactElement {
-  const headingId = useId();
+  const generatedId = useId();
+  const headingId = anchor ?? generatedId;
   const [items] = getLists(section);
   return (
     <ProductSplit heading={section.heading} headingId={headingId} surface={surface}>
@@ -53,9 +57,12 @@ function SplitSection({
 export function SplitSections({
   sections,
   links,
+  anchors = {},
 }: {
   sections: readonly CopySection[];
   links: PageLinks;
+  /** Fixed heading ids by section heading, for sections other pages link to. */
+  anchors?: Readonly<Record<string, string>>;
 }): ReactElement {
   return (
     <>
@@ -65,6 +72,7 @@ export function SplitSections({
           section={section}
           surface={index % 2 === 1}
           links={links}
+          anchor={anchors[section.heading]}
         />
       ))}
     </>
