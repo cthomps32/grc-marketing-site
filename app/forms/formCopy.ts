@@ -1,5 +1,5 @@
 import type { CopyNode, CopySection } from "../content/copyTree";
-import { getBlock, getFields, textOf } from "../content/copyTree";
+import { getFields, textOf } from "../content/copyTree";
 
 /** One field's visible label and its optional hint, as the copy file gives them. */
 export interface FieldCopy {
@@ -34,7 +34,8 @@ function splitMessage(item: CopyNode): [string, CopyNode[]] {
 
 /**
  * Reads a form's copy: each `Label:` line with the `Hint:` after it, the one `Button:` line, the
- * first paragraph as the privacy line, and the list under `### Form Messages`.
+ * first paragraph after that line as the privacy line (so a section can open with its own intro,
+ * as the Trust Center's Request Documents does), and the list under `### Form Messages`.
  * Precondition: the section holds those parts; throws naming the section when one is missing.
  */
 export function readFormCopy(section: CopySection): FormCopy {
@@ -62,10 +63,18 @@ export function readFormCopy(section: CopySection): FormCopy {
   if (headingAt < 0 || list === undefined || typeof list === "string" || list.tag !== "ul") {
     throw new Error(`"## ${section.heading}" needs a ### ${MESSAGES_HEADING} list`);
   }
+  // The button line's place; a line with no place counts from the top.
+  const buttonAt = section.fields.find((field) => field.key === "Button")?.at ?? 0;
+  const privacy = section.blocks.find(
+    (block, index) => index >= buttonAt && typeof block !== "string" && block.tag === "p",
+  );
+  if (privacy === undefined || typeof privacy === "string") {
+    throw new Error(`"## ${section.heading}" needs a privacy line after its Button line`);
+  }
   return {
     fields,
     submit,
-    privacy: getBlock(section, "p"),
+    privacy: privacy.children,
     messages: Object.fromEntries(list.children.map(splitMessage)),
   };
 }

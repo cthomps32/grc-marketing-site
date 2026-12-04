@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { CopySection } from "../content/copyTree";
+import type { CopyElement, CopySection } from "../content/copyTree";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
 import { readFormCopy } from "./formCopy";
@@ -44,6 +44,20 @@ describe("readFormCopy", () => {
     ]);
     expect(copy.submit).toBe("Send System Request");
     expect(copy.privacy[1]).toEqual({ tag: "a", href: "/privacy", children: ["Privacy Policy"] });
+  });
+
+  it("takes the paragraph after the button as the privacy line, past an intro", () => {
+    const intro: CopyElement = { tag: "p", children: ["Name the documents you need."] };
+    const withIntro: CopySection = {
+      ...SECTION,
+      fields: SECTION.fields.map((field) => ({ ...field, at: field.key === "Button" ? 1 : 0 })),
+      blocks: [intro, ...SECTION.blocks],
+    };
+    expect(readFormCopy(withIntro).privacy[1]).toEqual({
+      tag: "a",
+      href: "/privacy",
+      children: ["Privacy Policy"],
+    });
   });
 
   it("splits each message at its first colon, keeping marks in the message", () => {
