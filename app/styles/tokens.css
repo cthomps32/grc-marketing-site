@@ -73,6 +73,7 @@
   --t-label: 13px; /* nothing under 13px (W-0160) */
 
   /* sizes in use on the canvas (W-0158), named by pixel value */
+  --t-96: 96px; /* Self-Check score */
   --t-76: 76px;
   --t-64: 64px;
   --t-56: 56px;
@@ -88,6 +89,7 @@
   --t-21: 21px; /* editorial hero sub-line (W-0116, layout E) */
   --t-20: 20px; /* ERP Systems flip tile names */
   --t-19: 19px;
+  --t-18: 18px; /* Self-Check questions */
   --t-17: 17px;
   --t-15: 15px;
 

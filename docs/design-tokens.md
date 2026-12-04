@@ -68,6 +68,8 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
 
 **Articles list (added at the Articles port, canvas ResourcesArticles):** each article row puts a 200 px label column beside its title and summary (`grid-cols-article`), and the topics sit 72 px apart (`--space-72`, a new spacing value).
 
+**Self-Check (added at the Self-Check port, canvas SelfCheck):** the questions are 18 px (`--t-18`) and the live score 96 px (`--t-96`). The Yes, No, and Not Sure toggles take `--p-field-border` (7.6:1) where the canvas drew `#9C8290` (3.1:1), per the control rule above; a picked toggle fills plum with paper text.
+
 **ERP Systems flip tiles (added at the ERP Systems port, canvas ErpSystems, W-0090):** each tile is 300 px tall, 240 px at 760 px and under (`--tile-300`, `--tile-240`), seen through 900 px of perspective (`--perspective-900`); the turn takes 600 ms (`--turn-600`) on the canvas's ease-out curve, `cubic-bezier(0.2, 0.7, 0.2, 1)` (`--ease-turn`), the same curve as Home's problem rows. The back is night with an `--p-inv-border` edge; its ochre name line is 5.7:1 on night.
 
 ## Radius (soft)

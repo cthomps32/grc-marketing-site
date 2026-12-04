@@ -85,6 +85,7 @@
   --text-label: var(--t-label);
   --text-label--line-height: 1.4;
   --text-label--font-weight: 500;
+  --text-96: var(--t-96);
   --text-76: var(--t-76);
   --text-64: var(--t-64);
   --text-56: var(--t-56);
@@ -100,6 +101,7 @@
   --text-21: var(--t-21);
   --text-20: var(--t-20);
   --text-19: var(--t-19);
+  --text-18: var(--t-18);
   --text-17: var(--t-17);
   --text-15: var(--t-15);
 
