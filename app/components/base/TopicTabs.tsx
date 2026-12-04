@@ -25,6 +25,7 @@ function nextIndex(key: string, current: number, count: number): number | undefi
  * switch, so only the first topic can be read (W-0205).
  * With anchors, each topic's heading carries its anchor, and a page opened at one (such as
  * #netsuite, from an ERP page) picks that tab and scrolls to it.
+ * With panel, the page draws each topic's heading and body itself (ERP Access Guides' boxes).
  * Precondition: topics is not empty; every Link and Button label in them is in links; anchors,
  * when given, has one per topic.
  */
@@ -33,6 +34,7 @@ export function TopicTabs({
   topics,
   links,
   anchors,
+  panel,
 }: {
   /** The section whose heading introduces the topics, such as "What IT Audit Gets, Topic by Topic". */
   intro: CopySection;
@@ -40,6 +42,8 @@ export function TopicTabs({
   links: PageLinks;
   /** Each topic's anchor, in order, such as "netsuite". */
   anchors?: readonly string[];
+  /** Draws one topic's heading (with headingId as its id) and body in place of the default. */
+  panel?: (topic: CopySection, headingId: string) => ReactElement;
 }): ReactElement {
   if (topics.length === 0) throw new Error(`"## ${intro.heading}" has no topics after it`);
   if (anchors && anchors.length !== topics.length) {
@@ -142,13 +146,19 @@ export function TopicTabs({
                 // Not the hidden attribute: it would hide the panel where scripting is off too.
                 className={`${SECTION_COPY} flex max-w-lead flex-col gap-16 text-19 leading-160 ${index === selected ? "" : "script-on:hidden"}`}
               >
-                <h3
-                  id={headingId}
-                  className="text-32 leading-120 font-medium tracking-wordmark text-plum"
-                >
-                  {topic.heading}
-                </h3>
-                <SectionCopy section={topic} links={links} headingId={headingId} />
+                {panel ? (
+                  panel(topic, headingId)
+                ) : (
+                  <>
+                    <h3
+                      id={headingId}
+                      className="text-32 leading-120 font-medium tracking-wordmark text-plum"
+                    >
+                      {topic.heading}
+                    </h3>
+                    <SectionCopy section={topic} links={links} headingId={headingId} />
+                  </>
+                )}
               </div>
             );
           })}

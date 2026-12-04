@@ -5,6 +5,7 @@ import { BaseHero } from "../components/base/BaseHero";
 import type { PageLinks } from "../components/base/pageLinks";
 import { TopicTabs } from "../components/base/TopicTabs";
 import { CloseSection } from "../components/CloseSection";
+import { GuidePanel } from "../components/resources/GuidePanel";
 import { loadCopy } from "../content/copy.server";
 import type { CopySection } from "../content/copyTree";
 import { getSection, sectionsBetween } from "../content/copyTree";
@@ -59,8 +60,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 
 /**
  * ERP Access Guides (sitemap 5c), in the topic explorer layout D (W-0116) from the canvas
- * ResourcesAccessGuides artboard: one tab per Ready ERP, each with its guide PDF, its five
- * articles, and its ERP page. Each tab's anchor is the system's code (#netsuite and so on), so an
+ * ResourcesAccessGuides artboard: one tab per Ready ERP, each with a box for its guide PDF and
+ * ERP page, then its five articles under their own heading (GuidePanel). Each tab's anchor is the system's code (#netsuite and so on), so an
  * ERP page's guides link opens its own tab. Every word comes from the copy file.
  */
 export default function ResourcesErpAccessGuides({
@@ -84,6 +85,9 @@ export default function ResourcesErpAccessGuides({
         topics={topics}
         links={links}
         anchors={anchors}
+        panel={(topic, headingId) => (
+          <GuidePanel topic={topic} headingId={headingId} links={links} />
+        )}
       />
       <CloseSection section={getSection(copy, CLOSE)} />
     </>

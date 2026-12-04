@@ -27,6 +27,7 @@ test.describe("ERP Access Guides (sitemap 5c)", () => {
     await expect(guide).toHaveAttribute("href", "/access-guides/netsuite-access-guide.pdf");
     const response = await request.get("/access-guides/netsuite-access-guide.pdf");
     expect(response.headers()["content-type"]).toBe("application/pdf");
+    await expect(panel.getByRole("heading", { level: 4 })).toHaveText("NetSuite Articles");
     await expect(panel.locator("ul li")).toHaveCount(5);
     await expect(
       panel.getByRole("link", {
