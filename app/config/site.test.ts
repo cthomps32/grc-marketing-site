@@ -5,6 +5,8 @@ import {
   assertFormsReady,
   assertSiteUrlReady,
   BUSINESS_INFO,
+  EMAIL_DOMAIN,
+  mailtoFor,
   PLACEHOLDER_SITE_URL,
 } from "./site";
 
@@ -71,5 +73,12 @@ describe("assertFormsReady", () => {
     expect(() => {
       assertFormsReady("http", true);
     }).not.toThrow();
+  });
+});
+
+describe("mailtoFor", () => {
+  it("builds a role mailbox's link on the site's domain", () => {
+    expect(mailtoFor("security")).toBe(`mailto:security@${EMAIL_DOMAIN}`);
+    expect(EMAIL_DOMAIN).not.toMatch(/^www\./);
   });
 });

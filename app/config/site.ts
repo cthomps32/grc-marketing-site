@@ -12,6 +12,19 @@ export const PLACEHOLDER_SITE_URL = "https://example.invalid";
 export const SITE_URL: string = PLACEHOLDER_SITE_URL;
 
 /**
+ * The domain our role mailboxes use: the canonical host without "www.". It follows SITE_URL, so
+ * while that is the placeholder, so is every address, and a production build refuses to ship it
+ * (assertSiteUrlReady).
+ */
+export const EMAIL_DOMAIN = new URL(SITE_URL).hostname.replace(/^www\./, "");
+
+/** The role mailboxes a page links to (sitemap, Contact). */
+export type Mailbox = "security" | "sales" | "privacy" | "accessibility";
+
+/** A mailto link for one of our role mailboxes, such as Security's Email the Security Team. */
+export const mailtoFor = (mailbox: Mailbox) => `mailto:${mailbox}@${EMAIL_DOMAIN}`;
+
+/**
  * Business details shown in the footer. Each stays a [bracketed] placeholder until it's decided
  * (WEB-002, WEB-017); a production build refuses to ship one (ban 27, Connor 2026-12-02).
  */

@@ -29,7 +29,8 @@ export function PrimaryButton({
   children: ReactNode;
 }): ReactElement {
   const classes = `inline-block rounded-btn px-22 py-14 text-body leading-125 font-medium no-underline transition-colors ${KINDS[kind]} ${className}`;
-  if (to.startsWith("#")) {
+  // A jump within the page or an email link is a plain anchor; only our own pages use the router.
+  if (!to.startsWith("/")) {
     return (
       <a href={to} className={classes}>
         {children}
