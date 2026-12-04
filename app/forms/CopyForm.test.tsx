@@ -17,6 +17,7 @@ const COPY: FormCopy = {
     { label: "Company" },
     { label: "Which system?" },
   ],
+  checkboxes: null,
   submit: "Send System Request",
   privacy: ["We reply only about your system."],
   intro: null,
@@ -196,6 +197,39 @@ describe("CopyForm", () => {
     expect(() => checkedChoices({ ...field, placeholder: undefined }, CHOICES)).toThrow(
       /Placeholder/,
     );
+  });
+
+  it("shows optional boxes unticked under their legend, and sends a ticked one", async () => {
+    const copy: FormCopy = {
+      ...COPY,
+      checkboxes: { legend: "Optional extras", boxes: [["Also send a checklist"], ["Email me"]] },
+    };
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <>
+            <h2 id="form-heading">Request</h2>
+            <CopyForm
+              formId="system-request"
+              copy={copy}
+              setup={SETUP}
+              rules={SYSTEM_REQUEST_RULES}
+              labelledBy="form-heading"
+              checkboxes={["checklist", "updates"]}
+            />
+          </>
+        ),
+      },
+    ]);
+    render(<Stub />);
+    const group = await screen.findByRole("group", { name: "Optional extras" });
+    const boxes = [...group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect(boxes.map((box) => [box.name, box.checked, box.required])).toEqual([
+      ["checklist", false, false],
+      ["updates", false, false],
+    ]);
+    expect(screen.getByLabelText("Email me")).toHaveProperty("value", "yes");
   });
 
   it("keeps the honeypot away from people and screen readers", async () => {

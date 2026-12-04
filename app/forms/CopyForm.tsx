@@ -79,7 +79,8 @@ function valuesOf(form: HTMLFormElement): FieldValues {
  * not color alone) plus a summary at the top that links to each field and takes focus. What was
  * typed is never cleared. The button turns to the Sending label and is marked disabled (but keeps
  * focus) while sending, so a double click can't send twice (standards 3.7). Without script the
- * browser posts to the form's server function. The honeypot is off screen and hidden from screen readers (forms.md section 7).
+ * browser posts to the form's server function. Optional boxes sit in a fieldset under their legend,
+ * unticked (PRV-019). The honeypot is off screen and hidden from screen readers (forms.md section 7).
  * Preconditions: setup and copy.fields have the same length; copy has every message this uses;
  * each dropdown's copy lists its choices (checkedChoices).
  */
@@ -89,6 +90,7 @@ export function CopyForm({
   setup,
   rules,
   labelledBy,
+  checkboxes = [],
 }: {
   formId: FormId;
   copy: FormCopy;
@@ -96,7 +98,15 @@ export function CopyForm({
   rules: FormSchema;
   /** The id of the heading that names the form. */
   labelledBy: string;
+  /** The names the copy's optional boxes send, in order; each sends "yes" when ticked. */
+  checkboxes?: readonly string[];
 }): ReactElement {
+  const boxCopy = copy.checkboxes;
+  if (checkboxes.length !== (boxCopy?.boxes.length ?? 0)) {
+    throw new Error(
+      `Form "${formId}": ${String(boxCopy?.boxes.length ?? 0)} box labels for ${String(checkboxes.length)} box names`,
+    );
+  }
   if (setup.length !== copy.fields.length) {
     throw new Error(
       `Form "${formId}": ${String(copy.fields.length)} labels for ${String(setup.length)} fields`,
@@ -246,6 +256,27 @@ export function CopyForm({
           </div>
         );
       })}
+      {boxCopy && (
+        <fieldset className="flex flex-col gap-12">
+          <legend className="mb-10 text-15 font-medium">{boxCopy.legend}</legend>
+          {boxCopy.boxes.map((nodes, index) => {
+            const name = checkboxes[index] ?? "";
+            return (
+              <label key={name} className="flex items-start gap-12 text-15 leading-145">
+                <input
+                  type="checkbox"
+                  name={name}
+                  value="yes"
+                  className="mt-2 size-20 flex-none accent-plum focus-visible:outline-offset-2"
+                />
+                <span>
+                  <Copy nodes={nodes} />
+                </span>
+              </label>
+            );
+          })}
+        </fieldset>
+      )}
       <div className="copy-form-honeypot" aria-hidden="true">
         {/* forms.md section 7 gives this label; people and screen readers never meet it. */}
         <label htmlFor={fieldId(HONEYPOT)}>Leave this empty</label>

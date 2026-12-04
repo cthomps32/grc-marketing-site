@@ -12,9 +12,18 @@ export interface FieldCopy {
   placeholder?: string;
 }
 
+/** A group of optional, unticked boxes under its legend, such as Starter Pack's extras. */
+export interface CheckboxCopy {
+  legend: string;
+  /** Each box's label, which may hold open tags such as [Company]. */
+  boxes: CopyNode[][];
+}
+
 /** Every word a form shows, read from its section of a copy file. */
 export interface FormCopy {
   fields: FieldCopy[];
+  /** The optional boxes after the fields, or null for a form with none. */
+  checkboxes: CheckboxCopy | null;
   /** The submit button's label. */
   submit: string;
   /** The privacy line under the button, with its link. */
@@ -48,7 +57,7 @@ function lastField(fields: FieldCopy[], section: CopySection, key: string): Fiel
 
 /**
  * Reads a form's copy: each `Label:` line with the `Hint:`, `Placeholder:`, and `Options:` lines
- * after it, the one `Button:` line, the first paragraph after that line as the privacy line (so a
+ * after it, any `Group:` line with its `Checkbox:` lines, the one `Button:` line, the first paragraph after that line as the privacy line (so a
  * section can open with its own intro, as the Trust Center's Request Documents does), and the list
  * under `### Form Messages`.
  * Precondition: the section holds those parts; throws naming the section when one is missing.
@@ -60,6 +69,13 @@ export function readFormCopy(section: CopySection): FormCopy {
     if (key === "Hint") lastField(fields, section, key).hint = value;
     if (key === "Placeholder") lastField(fields, section, key).placeholder = textOf(value);
     if (key === "Options") lastField(fields, section, key).options = textOf(value).split("; ");
+  }
+  const boxes = getFields(section, "Checkbox");
+  const [legend, ...extraLegends] = getFields(section, "Group").map(textOf);
+  if (extraLegends.length > 0 || boxes.length > 0 !== (legend !== undefined)) {
+    throw new Error(
+      `"## ${section.heading}" needs one Group line exactly when it has Checkbox lines`,
+    );
   }
   const buttons = getFields(section, "Button").map(textOf);
   const [submit] = buttons;
@@ -89,6 +105,7 @@ export function readFormCopy(section: CopySection): FormCopy {
   );
   return {
     fields,
+    checkboxes: legend === undefined ? null : { legend, boxes },
     submit,
     privacy: privacy.children,
     intro: intro === undefined || typeof intro === "string" ? null : intro.children,

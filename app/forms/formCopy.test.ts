@@ -94,6 +94,23 @@ describe("readFormCopy", () => {
     });
   });
 
+  it("reads the real Starter Pack copy's optional boxes under their legend", () => {
+    const copy = readFormCopy(
+      getSection(loadCopy("starter-pack"), "Request Your Access Risk Check"),
+    );
+    expect(copy.checkboxes?.legend).toBe("Optional extras");
+    expect(copy.checkboxes?.boxes).toHaveLength(4);
+    expect(readFormCopy(SECTION).checkboxes).toBeNull();
+  });
+
+  it("refuses boxes with no Group line", () => {
+    const boxed: CopySection = {
+      ...SECTION,
+      fields: [...SECTION.fields, { key: "Checkbox", value: ["Email me"] }],
+    };
+    expect(() => readFormCopy(boxed)).toThrow(/one Group line/);
+  });
+
   it("reads the real Request a System copy", () => {
     const copy = readFormCopy(getSection(loadCopy("erp-request-system"), "Request a System"));
     expect(copy.fields.map(({ label }) => label)).toEqual([

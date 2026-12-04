@@ -4,6 +4,7 @@ import {
   AUDITOR_CALL_RULES,
   clean,
   DEMO_REQUEST_RULES,
+  optionalBox,
   invalidFields,
   isEmail,
   isPlainText,
@@ -183,5 +184,13 @@ describe("invalidFields for Talk to an Auditor", () => {
     expect(invalidFields(AUDITOR_CALL_RULES, { ...good, system: "a".repeat(201) })).toEqual([
       "system",
     ]);
+  });
+});
+
+describe("optionalBox", () => {
+  it("passes an unticked or ticked box and nothing else", () => {
+    expect(optionalBox().safeParse(undefined).success).toBe(true);
+    expect(optionalBox().safeParse("yes").success).toBe(true);
+    expect(optionalBox().safeParse("on").success).toBe(false);
   });
 });

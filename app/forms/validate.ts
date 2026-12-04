@@ -71,8 +71,18 @@ export function isEmail(value: string): boolean {
   return workEmail().safeParse(value).success;
 }
 
-/** A form's fields and their schemas, by the field's name in the form. */
-export type FormSchema = z.ZodObject<Record<string, z.ZodType<string, string>>>;
+/**
+ * A form's fields and their schemas, by the field's name in the form. A field is a string, or for
+ * an optional box missing when it's left unticked.
+ */
+export type FormSchema = z.ZodObject<
+  Record<string, z.ZodType<string, string> | z.ZodType<string | undefined, string | undefined>>
+>;
+
+/** An optional, unticked box: absent when left unticked, "yes" when ticked; nothing else passes. */
+export function optionalBox() {
+  return z.literal("yes").optional();
+}
 
 /** A Ready system's code from app/content/systems.ts, the only value a system dropdown sends (W-0159). */
 export function readySystemCode() {

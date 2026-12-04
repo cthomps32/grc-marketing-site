@@ -29,6 +29,8 @@ const FIELD_KEYS = [
   "Hint",
   "Options",
   "Placeholder",
+  "Group",
+  "Checkbox",
   "Layout",
   "Published",
   "Effective date",
