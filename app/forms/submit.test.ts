@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formAction, mockOutcome, submitForm } from "./submit";
+import { formAction, mockOutcome, submitForm, thankYouPath } from "./submit";
 
 const VALUES = { name: "Ada Example", email: "ada@example.com" };
 const noWait = () => Promise.resolve();
@@ -39,6 +39,18 @@ describe("submitForm with the mock", () => {
       retryAfterSeconds: 300,
     });
     expect(await submitForm("system-request", VALUES, "error")).toEqual({ kind: "serverError" });
+  });
+
+  it("sends a Starter Pack request to its system's thank you page, by our own code", async () => {
+    expect(await submitForm("starter-pack", { ...VALUES, system: "sage-intacct" }, "ok")).toEqual({
+      kind: "ok",
+      redirectTo: "/thank-you/starter-pack/sage-intacct",
+    });
+    expect(thankYouPath("starter-pack", { system: "../admin" })).toBeUndefined();
+    expect(await submitForm("starter-pack", { system: "Workday" }, "ok")).toEqual({
+      kind: "serverError",
+    });
+    expect(thankYouPath("demo", {})).toBe("/thank-you/demo");
   });
 
   it("posts to the form's own server function when there's no script", () => {

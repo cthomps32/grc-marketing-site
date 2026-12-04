@@ -5,6 +5,7 @@ import {
   clean,
   DEMO_REQUEST_RULES,
   optionalBox,
+  STARTER_PACK_RULES,
   invalidFields,
   isEmail,
   isPlainText,
@@ -192,5 +193,28 @@ describe("optionalBox", () => {
     expect(optionalBox().safeParse(undefined).success).toBe(true);
     expect(optionalBox().safeParse("yes").success).toBe(true);
     expect(optionalBox().safeParse("on").success).toBe(false);
+  });
+});
+
+describe("invalidFields for Starter Pack", () => {
+  const good = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    company: "Example Co",
+    system: "acumatica",
+  };
+
+  it("passes with every box unticked, or some ticked", () => {
+    expect(invalidFields(STARTER_PACK_RULES, good)).toEqual([]);
+    expect(
+      invalidFields(STARTER_PACK_RULES, { ...good, checklist: "yes", updates: "yes" }),
+    ).toEqual([]);
+  });
+
+  it("fails a box with any other value, and a system off the Ready list", () => {
+    expect(invalidFields(STARTER_PACK_RULES, { ...good, updates: "true", system: "x" })).toEqual([
+      "system",
+      "updates",
+    ]);
   });
 });

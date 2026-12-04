@@ -4,19 +4,33 @@
  * the http version, posting to /api/forms/<formId>, comes with the host (forms.md step 5), and a
  * production build refuses the mock (assertFormsReady in app/config/site.ts).
  */
+import { findReadySystem } from "../content/systems";
 import type { FieldValues } from "./validate";
 
 /** Each form's id, which is also its server function's name. */
-export type FormId = "demo" | "auditor-call" | "system-request" | "partner" | "security-documents";
+export type FormId =
+  "demo" | "starter-pack" | "auditor-call" | "system-request" | "partner" | "security-documents";
 
 /** Where each form sends a visitor once it's sent: always our own path, never visitor text (WEB-011). */
 export const THANK_YOU_PATHS: Readonly<Record<FormId, string>> = {
   demo: "/thank-you/demo",
+  "starter-pack": "/thank-you/starter-pack",
   "auditor-call": "/thank-you/auditor-call",
   "system-request": "/thank-you/system-request",
   partner: "/thank-you/partner",
   "security-documents": "/thank-you/security-documents",
 };
+
+/**
+ * Where a sent form goes. Starter Pack adds the system's code, so its thank you page can name the
+ * system (docs/forms.md section 8): always a code from our own list, never visitor text (WEB-011).
+ * Postcondition: undefined for a Starter Pack request whose system isn't on the Ready list.
+ */
+export function thankYouPath(formId: FormId, values: FieldValues): string | undefined {
+  if (formId !== "starter-pack") return THANK_YOU_PATHS[formId];
+  const system = findReadySystem(values.system ?? "");
+  return system && `${THANK_YOU_PATHS[formId]}/${system.code}`;
+}
 
 /** Where the browser posts each form when the page's script hasn't run (forms.md section 2). */
 export const formAction = (formId: FormId) => `/api/forms/${formId}`;
@@ -59,11 +73,13 @@ const pause = (milliseconds: number) =>
  */
 export async function submitForm(
   formId: FormId,
-  // The mock reads nothing; the http version will post these.
-  _values: FieldValues,
+  // The mock reads only the system, for Starter Pack's path; the http version will post these.
+  values: FieldValues,
   outcome: MockOutcome,
   wait: (milliseconds: number) => Promise<void> = pause,
 ): Promise<SubmitResult> {
+  const redirectTo = thankYouPath(formId, values);
+  if (redirectTo === undefined) return { kind: "serverError" };
   switch (outcome) {
     case "invalid":
       return { kind: "invalid", fieldErrors: ["email"] };
@@ -73,8 +89,8 @@ export async function submitForm(
       return { kind: "serverError" };
     case "slow":
       await wait(SLOW_MS);
-      return { kind: "ok", redirectTo: THANK_YOU_PATHS[formId] };
+      return { kind: "ok", redirectTo };
     case "ok":
-      return { kind: "ok", redirectTo: THANK_YOU_PATHS[formId] };
+      return { kind: "ok", redirectTo };
   }
 }

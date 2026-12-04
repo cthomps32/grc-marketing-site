@@ -97,6 +97,18 @@ export const DEMO_REQUEST_RULES = z.object({
   system: readySystemCode(),
 }) satisfies FormSchema;
 
+/** The Starter Pack form's fields and their rules: the four, then the optional boxes (forms.md sections 1 and 4). */
+export const STARTER_PACK_RULES = z.object({
+  name: plainText(100),
+  email: workEmail(),
+  company: plainText(120),
+  system: readySystemCode(),
+  checklist: optionalBox(),
+  sampleReview: optionalBox(),
+  sampleReport: optionalBox(),
+  updates: optionalBox(),
+}) satisfies FormSchema;
+
 /** The Talk to an Auditor form's fields and their rules; the system is typed in (docs/forms.md sections 1 and 4). */
 export const AUDITOR_CALL_RULES = z.object({
   name: plainText(100),
