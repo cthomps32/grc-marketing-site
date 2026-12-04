@@ -66,7 +66,8 @@ export function BaseHero({
   layout?: keyof typeof LAYOUTS;
   /**
    * The main button's label, which the first Button line must match: Book a Demo, or a free tool's
-   * own start (the Self-Check's Start the Self-Check), linked through links.
+   * own start (the Self-Check's Start the Self-Check), linked through links in the ochre tool
+   * style, so raspberry stays with the page's main action (question 20).
    */
   action?: string;
 }): ReactElement {
@@ -113,7 +114,9 @@ export function BaseHero({
           {action === "Book a Demo" ? (
             <DemoButton />
           ) : (
-            <PrimaryButton to={linkTo(links, action)}>{action}</PrimaryButton>
+            <PrimaryButton to={linkTo(links, action)} kind="tool">
+              {action}
+            </PrimaryButton>
           )}
           {others.map((label) => (
             <TextLink key={label} to={linkTo(links, label)} tone="night">
