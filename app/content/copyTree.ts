@@ -223,6 +223,34 @@ export function readLinkedItem(item: CopyNode): LinkedItem {
   return { title: textOf(title.children), label, href, summary: [after, ...rest] };
 }
 
+/** A list item written `**Title** (Label): summary`, such as a dated News item, with no page of its own. */
+export interface DatedItem {
+  title: string;
+  /** The small label before the title, such as the item's date. */
+  label: string;
+  summary: CopyNode[];
+}
+
+/**
+ * Reads a `**Title** (Label): summary` list item (the News page). Throws naming the item when it
+ * is written any other way, so a typo fails the build.
+ */
+export function readDatedItem(item: CopyNode): DatedItem {
+  const fail = (): never => {
+    throw new Error(
+      `Expected "**Title** (Label): summary", got "${typeof item === "string" ? item : textOf(item.children)}"`,
+    );
+  };
+  if (typeof item === "string" || item.tag !== "li") return fail();
+  const [title, after, ...rest] = item.children;
+  const parts = typeof after === "string" ? /^ \(([^()]+)\): (.*)$/s.exec(after) : null;
+  if (title === undefined || typeof title === "string" || title.tag !== "strong" || !parts) {
+    return fail();
+  }
+  const [, label = "", lead = ""] = parts;
+  return { title: textOf(title.children), label, summary: [lead, ...rest] };
+}
+
 /**
  * True for a list whose every item is a `**Title** (Label, `/route`): summary` linked item.
  * SectionCopy shows any such list as linked titles with summaries, on every page that uses it.

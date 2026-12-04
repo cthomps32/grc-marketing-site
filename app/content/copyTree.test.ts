@@ -5,6 +5,7 @@ import type { CopyElement, CopySection } from "./copyTree";
 import {
   findSection,
   isLinkedList,
+  readDatedItem,
   readLinkedItem,
   getSection,
   sectionsBetween,
@@ -154,6 +155,31 @@ describe("readLinkedItem", () => {
     const noSlash = structuredClone(item);
     noSlash.children[2] = { tag: "code", children: ["resources/articles"] };
     expect(() => readLinkedItem(noSlash)).toThrow(/Expected/);
+  });
+});
+
+describe("readDatedItem", () => {
+  const item: CopyElement = {
+    tag: "li",
+    children: [
+      { tag: "strong", children: ["NetSuite Standard Ruleset v1.0 Released"] },
+      " (17 November 2026): Our first release covers NetSuite 2026.2.",
+    ],
+  };
+
+  it("reads the title, label, and summary", () => {
+    expect(readDatedItem(item)).toEqual({
+      title: "NetSuite Standard Ruleset v1.0 Released",
+      label: "17 November 2026",
+      summary: ["Our first release covers NetSuite 2026.2."],
+    });
+  });
+
+  it("refuses an item written any other way", () => {
+    expect(() => readDatedItem({ tag: "li", children: ["Released"] })).toThrow(/Released/);
+    const noLabel = structuredClone(item);
+    noLabel.children[1] = ": Our first release.";
+    expect(() => readDatedItem(noLabel)).toThrow(/Expected/);
   });
 });
 
