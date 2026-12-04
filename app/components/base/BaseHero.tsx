@@ -4,6 +4,7 @@ import type { CopyElement, CopySection } from "../../content/copyTree";
 import { getBlock, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { DemoButton } from "../DemoButton";
+import { PrimaryButton } from "../PrimaryButton";
 import { TextLink } from "../TextLink";
 import { linkTo, type PageLinks } from "./pageLinks";
 
@@ -53,6 +54,7 @@ export function BaseHero({
   eyebrow,
   links,
   layout = "base",
+  action = "Book a Demo",
 }: {
   hero: CopySection;
   /**
@@ -62,6 +64,11 @@ export function BaseHero({
   eyebrow: string;
   links: PageLinks;
   layout?: keyof typeof LAYOUTS;
+  /**
+   * The main button's label, which the first Button line must match: Book a Demo, or a free tool's
+   * own start (the Self-Check's Start the Self-Check), linked through links.
+   */
+  action?: string;
 }): ReactElement {
   const styles = LAYOUTS[layout];
   // Paragraphs after the sub-line, such as "Written by ...", shown as small lines.
@@ -73,12 +80,12 @@ export function BaseHero({
     throw new Error(`"## ${hero.heading}": only the list layout's hero has a second paragraph`);
   }
   // The page builder writes a hero's later buttons as "Second button:" lines; keep file order.
-  const [demoLabel, ...others] = hero.fields
+  const [mainLabel, ...others] = hero.fields
     .filter((field) => field.key === "Button" || field.key === "Second button")
     .map((field) => textOf(field.value));
   // The demo button's label is fixed site-wide (WCAG 3.2.6); copy that says otherwise fails the build.
-  if (demoLabel !== "Book a Demo") {
-    throw new Error(`"## ${hero.heading}": expected "Button: Book a Demo" first`);
+  if (mainLabel !== action) {
+    throw new Error(`"## ${hero.heading}": expected "Button: ${action}" first`);
   }
   return (
     <section className="surface-night bg-night-gradient text-paper">
@@ -103,7 +110,11 @@ export function BaseHero({
           </p>
         ))}
         <div className={`mt-8 flex flex-wrap items-center gap-28 ${styles.actions}`}>
-          <DemoButton />
+          {action === "Book a Demo" ? (
+            <DemoButton />
+          ) : (
+            <PrimaryButton to={linkTo(links, action)}>{action}</PrimaryButton>
+          )}
           {others.map((label) => (
             <TextLink key={label} to={linkTo(links, label)} tone="night">
               {label}

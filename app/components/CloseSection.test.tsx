@@ -36,6 +36,37 @@ describe("CloseSection", () => {
     );
   });
 
+  it("leads with a free tool's own action, with Book a Demo as a link", async () => {
+    const section: CopySection = {
+      heading: "See It on Your Own Data",
+      fields: [
+        { key: "Button", value: ["Get a Starter Pack"] },
+        { key: "Link", value: ["Book a Demo"] },
+      ],
+      blocks: [{ tag: "p", children: ["Our free check."] }],
+    };
+    const links = { "Get a Starter Pack": "/starter-pack", "Book a Demo": "/demo" };
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <CloseSection section={section} links={links} action="Get a Starter Pack" />
+        ),
+      },
+    ]);
+    render(<Stub />);
+    const main = await screen.findByRole("link", { name: "Get a Starter Pack" });
+    expect(main.getAttribute("href")).toBe("/starter-pack");
+    expect(main.className).toContain("bg-raspberry");
+    expect(screen.getByRole("link", { name: "Book a Demo" }).className).not.toContain(
+      "bg-raspberry",
+    );
+    // Without the action, the same copy is a mistake and fails.
+    expect(() => render(<CloseSection section={section} links={links} />)).toThrow(
+      'expected "Button: Book a Demo"',
+    );
+  });
+
   it("fails when a close Link line has no path", () => {
     expect(() => render(<CloseSection section={CLOSE} />)).toThrow(
       'No path given for the link "Talk to an Auditor"',

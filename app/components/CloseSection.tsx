@@ -5,25 +5,37 @@ import { getBlock, getField, getFields, textOf } from "../content/copyTree";
 import { linkTo, type PageLinks } from "./base/pageLinks";
 import { Copy } from "./Copy";
 import { DemoButton } from "./DemoButton";
+import { PrimaryButton } from "./PrimaryButton";
 import { TextLink } from "./TextLink";
 
 /**
  * The closing section on the night gradient, shared by every page: heading, the 30-minute demo
  * line, and Book a Demo, with any Link lines beside it as text links (canvas TeamInternalAudit:
  * Talk to an Auditor next to the button).
- * Precondition: the section's Button line says Book a Demo, the label fixed site-wide (WCAG 3.2.6);
- * every Link label in the section is in links.
+ * A free tool's page leads with its own action instead (action, such as the Self-Check's Get a
+ * Starter Pack), with Book a Demo as a Link line.
+ * Precondition: the section's Button line says action (Book a Demo by default, the label fixed
+ * site-wide, WCAG 3.2.6); every Link label, and action when it isn't Book a Demo, is in links.
  */
 export function CloseSection({
   section,
   links = {},
+  action = "Book a Demo",
 }: {
   section: CopySection;
   links?: PageLinks;
+  /** The main button's label, which the section's Button line must match. */
+  action?: string;
 }): ReactElement {
-  if (textOf(getField(section, "Button")) !== "Book a Demo") {
-    throw new Error(`close section "${section.heading}": expected "Button: Book a Demo"`);
+  if (textOf(getField(section, "Button")) !== action) {
+    throw new Error(`close section "${section.heading}": expected "Button: ${action}"`);
   }
+  const primary =
+    action === "Book a Demo" ? (
+      <DemoButton />
+    ) : (
+      <PrimaryButton to={linkTo(links, action)}>{action}</PrimaryButton>
+    );
   const labels = getFields(section, "Link").map(textOf);
   return (
     <section className="surface-night bg-night-gradient text-paper">
@@ -35,10 +47,10 @@ export function CloseSection({
           <Copy nodes={getBlock(section, "p")} />
         </p>
         {labels.length === 0 ? (
-          <DemoButton />
+          primary
         ) : (
           <div className="flex flex-wrap items-center gap-28">
-            <DemoButton />
+            {primary}
             {labels.map((label) => (
               <TextLink key={label} to={linkTo(links, label)} tone="night">
                 {label}
