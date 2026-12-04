@@ -83,10 +83,22 @@ Hint: Type one or more, like NetSuite or Workday.
 
 Button: Send Partner Request
 
-We use these details only to reply and follow up on your request. Privacy Policy.
+We use these details only to reply and follow up on your request. [Privacy Policy](/privacy).
+
+### Form Messages
+
+- Name: Enter your name.
+- Work email: Enter an email address, like name@company.com.
+- Firm: Enter your firm's name.
+- Which systems do your clients run?: Type at least one system.
+- Required: (required)
+- Summary: Fix these fields to send your request.
+- Sending: Sending Request
+- Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
+- Server error: The request didn't go through on our side. Send it again, or email partners@[TBD domain].
 
 ```
-Retention: docs/form-data-retention.md, partner request row. Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007), errors per standards 3.17, matching demo.md. Errors: Name: Enter your name.; Work email: Enter an email address, like name@company.com.; Firm: Enter your firm's name.; Which systems?: Type at least one system.; Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.; Server error: The request didn't go through on our side. Send it again, or email partners@[TBD domain].. Sent: redirect to /thank-you/partner. Privacy line links to /privacy.
+Retention: docs/form-data-retention.md, partner request row. Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007), errors per standards 3.17, matching demo.md. Messages moved from this note into the list above so the page can show them (as W-0212 did for Request a System). Sent: redirect to /thank-you/partner.
 ```
 
 ## Close

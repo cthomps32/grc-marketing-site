@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { clean, invalidFields, isEmail, isPlainText, SYSTEM_REQUEST_RULES } from "./validate";
+import {
+  clean,
+  invalidFields,
+  isEmail,
+  isPlainText,
+  PARTNER_REQUEST_RULES,
+  SYSTEM_REQUEST_RULES,
+} from "./validate";
 
 describe("isEmail", () => {
   it.each(["name@company.com", "first.last+tag@sub.example.co.uk", "a@b.io", " name@company.com "])(
@@ -88,5 +95,24 @@ describe("invalidFields for Request a System", () => {
     expect(invalidFields(SYSTEM_REQUEST_RULES, { ...good, system: "a".repeat(201) })).toEqual([
       "system",
     ]);
+  });
+});
+
+describe("invalidFields for Partners", () => {
+  const good = {
+    name: "Ada Example",
+    email: "ada@example.com",
+    firm: "Example Advisory",
+    systems: "NetSuite, Workday",
+  };
+
+  it("passes a good request", () => {
+    expect(invalidFields(PARTNER_REQUEST_RULES, good)).toEqual([]);
+  });
+
+  it("names every failing field in form order", () => {
+    expect(
+      invalidFields(PARTNER_REQUEST_RULES, { ...good, firm: "", systems: "x".repeat(201) }),
+    ).toEqual(["firm", "systems"]);
   });
 });

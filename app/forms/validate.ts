@@ -80,6 +80,14 @@ export const SYSTEM_REQUEST_RULES = z.object({
   system: plainText(200),
 }) satisfies FormSchema;
 
+/** The Partners form's fields and their rules (docs/forms.md sections 1 and 4). */
+export const PARTNER_REQUEST_RULES = z.object({
+  name: plainText(100),
+  email: workEmail(),
+  firm: plainText(120),
+  systems: plainText(200),
+}) satisfies FormSchema;
+
 /** The honeypot's name: a field people never see, which a bot fills in (docs/forms.md section 7). */
 export const HONEYPOT = "website";
 

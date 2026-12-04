@@ -43,5 +43,6 @@ describe("submitForm with the mock", () => {
 
   it("posts to the form's own server function when there's no script", () => {
     expect(formAction("system-request")).toBe("/api/forms/system-request");
+    expect(formAction("partner")).toBe("/api/forms/partner");
   });
 });
