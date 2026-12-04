@@ -17,8 +17,6 @@ Layout: base (heading left, copy right) (W-0116)
 
 ## Hero
 
-Eyebrow: Talk to an Auditor
-
 # Talk to an Auditor
 
 A 30-minute consulting call with Connor Thompson (CIA, CISA, CISSP) to plan how to solve your biggest ITGC problems, and how we might be able to help.

@@ -4,12 +4,11 @@ const PATH = "/talk-to-an-auditor";
 const SYSTEM = "Which system? (required)";
 
 test.describe("Talk to an Auditor (sitemap 8b)", () => {
-  test("shows the title, its own label, the form row, what the call covers, and the close", async ({
-    page,
-  }) => {
+  test("shows the title, no label over the headline, the rows, and the close", async ({ page }) => {
     await page.goto(PATH);
     await expect(page).toHaveTitle("Talk to an Auditor | Countersign");
-    await expect(page.locator("main p").first()).toHaveText("Talk to an Auditor");
+    // No gold label above the headline (Connor, question 28): the hero starts with the h1.
+    await expect(page.locator("main section").first().locator("p.text-ochre")).toHaveCount(0);
     await expect(page.locator("h1")).toHaveText("Talk to an Auditor");
     await expect(page.locator("main h2")).toHaveText([
       "Call Request",

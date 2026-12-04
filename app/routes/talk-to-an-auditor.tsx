@@ -5,7 +5,7 @@ import { BASE_ROW, BASE_ROW_H2, BaseRows } from "../components/base/BaseRows";
 import type { PageLinks } from "../components/base/pageLinks";
 import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
-import { getField, getSection, textOf } from "../content/copyTree";
+import { getSection } from "../content/copyTree";
 import { DEMO_PATH } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { FieldSetup } from "../forms/CopyForm";
@@ -45,21 +45,16 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 
 /**
  * Talk to an Auditor (sitemap 8b), in the base layout (W-0116) from the canvas TalkToAuditor
- * artboard: the hero with its own label and no button (the page is the destination), the form as
+ * artboard: the hero with no label above the headline (Connor, question 28) and no button (the
+ * page is the destination), the form as
  * the first ruled row, What the Call Covers, then the close. Not in the nav; IT Audit, Internal
  * Audit, and Audit Firms link here. Every word comes from talk-to-an-auditor.md.
  */
 export default function TalkToAnAuditor({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;
-  const hero = getSection(copy, "Hero");
   return (
     <>
-      <BaseHero
-        hero={hero}
-        eyebrow={textOf(getField(hero, "Eyebrow"))}
-        links={LINKS}
-        action={null}
-      />
+      <BaseHero hero={getSection(copy, "Hero")} eyebrow={null} links={LINKS} action={null} />
       <section
         aria-labelledby={FORM_HEADING_ID}
         className="mx-auto max-w-content px-32 pt-96 max-layout:px-20 max-layout:pt-56"
