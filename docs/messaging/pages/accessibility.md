@@ -28,7 +28,9 @@ We tested every page on [TBD date] by hand: keyboard only, with a screen reader 
 
 ## What We Know Isn't There Yet
 
-[TBD: list each known gap with the date we plan to fix it, or write "We don't know of any gaps right now."]
+Some of the graphics on our pages loop while they're on screen, and they don't have a pause button. If you'd rather they stay still, turn on reduced motion in your device's settings, and each one shows as a still picture instead. They also stop when you scroll past them, and they don't show on phones.
+
+[TBD: add any other gap the test pass finds, with the date we plan to fix it.]
 
 ## Tell Us About a Barrier
 
