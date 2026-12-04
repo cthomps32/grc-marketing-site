@@ -9,11 +9,14 @@ import { PRODUCT_FRAME, PRODUCT_H2 } from "./productStyles";
  */
 export function ProductSplit({
   heading,
+  headingId,
   surface = false,
   after,
   children,
 }: {
   heading: string;
+  /** The h2's id, for copy that names itself by the heading, such as a table. */
+  headingId?: string;
   surface?: boolean;
   after?: ReactNode;
   children: ReactNode;
@@ -22,7 +25,9 @@ export function ProductSplit({
     <section className={surface ? "bg-surface" : undefined}>
       <div className={PRODUCT_FRAME}>
         <div className="grid grid-cols-split items-start gap-64 max-layout:grid-cols-1 max-layout:gap-24">
-          <h2 className={PRODUCT_H2}>{heading}</h2>
+          <h2 id={headingId} className={PRODUCT_H2}>
+            {heading}
+          </h2>
           <div className="flex flex-col gap-16">{children}</div>
         </div>
         {after}

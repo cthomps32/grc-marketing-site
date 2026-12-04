@@ -26,7 +26,7 @@ function SplitSection({
   const headingId = useId();
   const [items] = getLists(section);
   return (
-    <ProductSplit heading={section.heading} surface={surface}>
+    <ProductSplit heading={section.heading} headingId={headingId} surface={surface}>
       {items ? (
         <ul className="border-b border-border">
           {items.map((item) => (
