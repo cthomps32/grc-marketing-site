@@ -211,7 +211,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 
 | Slot | Likely options | Why | Who decides | Blocked by |
 |---|---|---|---|---|
-| Form schema validation | `zod` (MIT) | One schema shared by the form and the server check (W-0007, `docs/forms.md`) | Approved (W-0171): install with the forms step | None |
+| Form schema validation | `zod` (MIT) | One schema shared by the form and the server check (W-0007, `docs/forms.md`) | Installed, 4.6.7 (W-0215) | None |
 | Host adapter for the form runtime | the host's React Router adapter | Runs form actions as server functions | Daniel, with Connor | Item 3, host choice (W-0153) |
 | Rate limit store | a host key-value store or a small Redis service | Rate limits on serverless (W-0007) | Daniel, with Connor | Item 3 |
 | Email sending | Resend or Postmark SDK | Form notifications, upload link and confirmation emails | Connor | Legal call 10 |

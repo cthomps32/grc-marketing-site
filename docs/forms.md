@@ -63,7 +63,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 ## 4. One Validation Schema, Shared
 
-- `app/forms/schemas.ts` holds one schema per form, using **zod** (site-stack 11.4; waits on Connor's dependency approval). The form imports it for instant checks; the server function imports the same file and checks again. The server's answer is the one that counts.
+- `app/forms/validate.ts` holds one schema per form, using **zod** (site-stack 11.4; installed, W-0215). The Unicode rules and the email pattern are written there as refinements, since zod's own lengths count UTF-16 units. The form imports it for instant checks; the server function imports the same file and checks again. The server's answer is the one that counts.
 - **Rules every form shares:**
 
   | Field | Rule |
@@ -216,4 +216,3 @@ This also belongs in the launch runbook (gap review section 3, flagged follow-up
 | Export columns per system | Connor, with each export guide | Upload column check |
 | Book a Time fallback line | Jorgen | Launch without a calendar tool |
 | Terms acceptance retention | Counsel | Retention doc row |
-| zod as a dependency | Connor (dependency approval) | Step 1 |
