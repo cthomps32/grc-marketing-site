@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { useId } from "react";
 
 import type { CopySection } from "../../content/copyTree";
@@ -10,24 +10,32 @@ import { SECTION_COPY, SectionCopy } from "./SectionCopy";
 /**
  * One question row: the buyer's question in large type on the left; the section's heading as a
  * small label, then its copy and links, on the right. Every other row sits on a tinted band.
+ * Precondition: the section has a Question line; with no children, every Link label is in links.
  */
-function QuestionRow({
+export function QuestionRow({
   section,
   tinted,
   links,
+  headingId,
+  children,
 }: {
   section: CopySection;
   tinted: boolean;
   links: PageLinks;
+  /** A fixed id for the label, for a row that a link jumps to or a form is named by. */
+  headingId?: string;
+  /** What shows under the label in place of the section's copy, such as an intro and a form. */
+  children?: ReactNode;
 }): ReactElement {
-  const headingId = useId();
+  const generatedId = useId();
+  const labelId = headingId ?? generatedId;
   return (
     <div className={tinted ? "bg-hover" : ""}>
       {/* The label comes first in the source, so moving by headings reaches the question right
           after it; grid placement puts the question on the left, as on the canvas. */}
       <div className="mx-auto grid max-w-content grid-cols-question items-start gap-x-64 gap-y-14 px-32 py-64 max-layout:grid-cols-1 max-layout:px-20">
         <h3
-          id={headingId}
+          id={labelId}
           className="col-start-2 row-start-1 pt-6 text-small font-semibold text-ochre-ink max-layout:col-start-1 max-layout:row-start-2 max-layout:pt-0"
         >
           {section.heading}
@@ -38,7 +46,7 @@ function QuestionRow({
         <div
           className={`${SECTION_COPY} col-start-2 row-start-2 flex flex-col gap-14 text-17 leading-160 max-layout:col-start-1 max-layout:row-start-3`}
         >
-          <SectionCopy section={section} links={links} headingId={headingId} />
+          {children ?? <SectionCopy section={section} links={links} headingId={labelId} />}
         </div>
       </div>
     </div>
@@ -55,11 +63,14 @@ export function QuestionRows({
   intro,
   rows,
   links,
+  children,
 }: {
   /** The section whose heading introduces the questions, such as "What Testers Ask". */
   intro: CopySection;
   rows: readonly CopySection[];
   links: PageLinks;
+  /** Rows built by the page after the copy rows, such as the Trust Center's request form. */
+  children?: ReactNode;
 }): ReactElement {
   return (
     <section className="pb-64">
@@ -76,6 +87,7 @@ export function QuestionRows({
           links={links}
         />
       ))}
+      {children}
     </section>
   );
 }
