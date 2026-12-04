@@ -7,10 +7,11 @@
 import type { FieldValues } from "./validate";
 
 /** Each form's id, which is also its server function's name. */
-export type FormId = "system-request" | "partner" | "security-documents";
+export type FormId = "demo" | "system-request" | "partner" | "security-documents";
 
 /** Where each form sends a visitor once it's sent: always our own path, never visitor text (WEB-011). */
 export const THANK_YOU_PATHS: Readonly<Record<FormId, string>> = {
+  demo: "/thank-you/demo",
   "system-request": "/thank-you/system-request",
   partner: "/thank-you/partner",
   "security-documents": "/thank-you/security-documents",

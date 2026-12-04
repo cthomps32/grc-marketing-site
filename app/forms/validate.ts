@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { findReadySystem } from "../content/systems";
+
 /**
  * Field checks shared by the site's forms (docs/forms.md section 4), as zod schemas (W-0215). The
  * form runs them for instant errors; the server function will run the same schemas again, and its
@@ -71,6 +73,19 @@ export function isEmail(value: string): boolean {
 
 /** A form's fields and their schemas, by the field's name in the form. */
 export type FormSchema = z.ZodObject<Record<string, z.ZodType<string, string>>>;
+
+/** A Ready system's code from app/content/systems.ts, the only value a system dropdown sends (W-0159). */
+export function readySystemCode() {
+  return z.string().refine((code) => findReadySystem(code) !== undefined);
+}
+
+/** The Demo form's fields and their rules (docs/forms.md sections 1 and 4). */
+export const DEMO_REQUEST_RULES = z.object({
+  name: plainText(100),
+  email: workEmail(),
+  company: plainText(120),
+  system: readySystemCode(),
+}) satisfies FormSchema;
 
 /** The Request a System form's fields and their rules (docs/forms.md sections 1 and 4). */
 export const SYSTEM_REQUEST_RULES = z.object({
