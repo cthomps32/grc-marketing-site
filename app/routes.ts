@@ -46,4 +46,5 @@ export default [
   route("contact", "routes/contact.tsx"),
   route("demo", "routes/demo.tsx"),
   route("talk-to-an-auditor", "routes/talk-to-an-auditor.tsx"),
+  route("starter-pack", "routes/starter-pack.tsx"),
 ] satisfies RouteConfig;
