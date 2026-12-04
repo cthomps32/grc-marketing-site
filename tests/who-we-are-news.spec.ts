@@ -11,7 +11,6 @@ test.describe("News (sitemap 6a)", () => {
       "January 2027",
       "December 2026",
       "November 2026",
-      "Follow Along",
       "See What's New in a 30-Minute Demo",
     ]);
     await expect(page.locator("main li")).toHaveCount(6);
@@ -28,9 +27,7 @@ test.describe("News (sitemap 6a)", () => {
     await expect(item.getByRole("link")).toHaveCount(0);
   });
 
-  test("links the months to their pages and leaves out the LinkedIn link for now", async ({
-    page,
-  }) => {
+  test("links the months to their pages and leaves out Follow Along for now", async ({ page }) => {
     await page.goto(PATH);
     const main = page.locator("main");
     await expect(main.getByRole("link", { name: "Read the Articles" })).toHaveAttribute(
@@ -41,7 +38,8 @@ test.describe("News (sitemap 6a)", () => {
       "href",
       "/erp-systems/release-notes",
     );
-    // The company LinkedIn page doesn't exist yet (WEB-005).
+    // The company LinkedIn page doesn't exist yet (WEB-005), so its section stays off.
+    await expect(page.getByRole("heading", { name: "Follow Along" })).toHaveCount(0);
     await expect(main.getByRole("link", { name: "Follow Countersign on LinkedIn" })).toHaveCount(0);
     await expect(main.getByRole("link", { name: "Book a Demo" })).toHaveCount(2);
   });

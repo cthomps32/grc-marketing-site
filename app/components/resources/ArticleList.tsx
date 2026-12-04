@@ -1,25 +1,31 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import type { CopyNode } from "../../content/copyTree";
-import {
-  getFields,
-  isLinkedList,
-  readDatedItem,
-  readLinkedItem,
-  textOf,
-} from "../../content/copyTree";
+import { getFields, readDatedItem, readLinkedItem, textOf } from "../../content/copyTree";
 import { linkTo, type PageLinks } from "../base/pageLinks";
 import { isEmptyParagraph } from "../base/SectionCopy";
 import { Copy } from "../Copy";
 import { TextLink } from "../TextLink";
 
 /**
- * A list item as one row's parts: an article's linked title (canvas ResourcesArticles), or a dated
- * item's plain title (canvas WhoWeAreNews), each with its mono label and summary.
+ * Which items a page lists: articles, each linking to its page (canvas ResourcesArticles), or dated
+ * items with no page of their own (canvas WhoWeAreNews). The route says which, so an article that
+ * loses its route fails the build instead of quietly showing as a dated item (standards 3.10).
  */
-function readRow(item: CopyNode, linked: boolean) {
-  if (linked) {
+export type ListItems = "linked" | "dated";
+
+/** One row's parts: the React key, the mono label, the title, and the summary. */
+interface Row {
+  key: string;
+  label: string;
+  title: ReactNode;
+  summary: CopyNode[];
+}
+
+/** A list item as one row's parts. Throws naming the item when it isn't written as `items` says. */
+function readRow(item: CopyNode, items: ListItems): Row {
+  if (items === "linked") {
     const { title, label, href, summary } = readLinkedItem(item);
     return {
       key: href,
@@ -45,14 +51,16 @@ function readRow(item: CopyNode, linked: boolean) {
  * One topic of a simple list page (W-0116, canvas ResourcesArticles and WhoWeAreNews artboards): its
  * heading, its intro, then each item as a ruled row, its label in mono beside the title and its
  * summary, then any Link lines as text links.
- * Precondition: every list item is written `**Title** (Label, `/route`): summary` or, on a page
- * whose items have no page of their own, `**Title** (Label): summary`; every Link label is in links.
+ * Precondition: every list item is written `**Title** (Label, `/route`): summary` for linked
+ * items, or `**Title** (Label): summary` for dated ones; every Link label is in links.
  */
 function ArticleTopic({
   section,
+  items,
   links,
 }: {
   section: CopySection;
+  items: ListItems;
   links: PageLinks;
 }): ReactElement {
   return (
@@ -64,7 +72,7 @@ function ArticleTopic({
         typeof block !== "string" && block.tag === "ul" ? (
           <ul key={index} className="w-full border-b border-border-soft">
             {block.children.map((child) => {
-              const { key, label, title, summary } = readRow(child, isLinkedList(block));
+              const { key, label, title, summary } = readRow(child, items);
               return (
                 <li
                   key={key}
@@ -108,16 +116,19 @@ function ArticleTopic({
  */
 export function ArticleList({
   sections,
+  items = "linked",
   links = {},
 }: {
   sections: readonly CopySection[];
+  /** Articles by default; News passes "dated". */
+  items?: ListItems;
   /** Where each topic's Link lines go, such as News's "See the Release Notes". */
   links?: PageLinks;
 }): ReactElement {
   return (
     <section className="mx-auto flex max-w-content flex-col gap-72 px-32 pt-96 pb-104 max-layout:gap-48 max-layout:px-20 max-layout:py-56">
       {sections.map((section) => (
-        <ArticleTopic key={section.heading} section={section} links={links} />
+        <ArticleTopic key={section.heading} section={section} items={items} links={links} />
       ))}
     </section>
   );

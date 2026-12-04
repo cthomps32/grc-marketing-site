@@ -24,20 +24,20 @@ Button: Book a Demo
 
 ## January 2027
 
-- **Countersign Opens for Customers** (January 2027): Sensitive access and SoD reporting are live for NetSuite, SAP Concur, Oracle Fusion Cloud, and Business Central, by read-only connection or upload.
-- **Three More Rulesets Signed Off** (January 2027): The SAP Concur, Oracle Fusion Cloud, and Business Central Standard Rulesets v1.0 are approved by a Certified Internal Auditor, joining NetSuite.
-- **The Free Starter Pack Check Opens** (January 2027): Send us user access reports from your ERP, and we run 20 key access risks against them and walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions.
+- **Countersign Opens for Customers** (January 2027): Sensitive access and SoD reporting are live for NetSuite, SAP Concur, Oracle Fusion Cloud, and Business Central, by read-only connection or upload. [CONFIRM made-up item: fix the date and wording, or cut it]
+- **Three More Rulesets Signed Off** (January 2027): The SAP Concur, Oracle Fusion Cloud, and Business Central Standard Rulesets v1.0 are approved by a Certified Internal Auditor, joining NetSuite. [CONFIRM made-up item: fix the date and wording, or cut it]
+- **The Free Starter Pack Check Opens** (January 2027): Send us user access reports from your ERP, and we run 20 key access risks against them and walk you through the results on a 30-minute call, down to the users, roles, and entitlements behind 5 key SoD conflicts, with clean-up suggestions. [CONFIRM made-up item: fix the date and wording, or cut it]
 
 ```
-Every item here is made up as the news would read about two months on (W-0111) [CONFIRM each: fix the date and
-wording, or cut it, before launch]. No customer names, quotes, or logos (ban 3, WEB-008). Facts true today: the
+Every item here is made up as the news would read about two months on (W-0111) [each now carries a visible CONFIRM tag, so a
+production build stops until it's fixed or cut]. No customer names, quotes, or logos (ban 3, WEB-008). Facts true today: the
 NetSuite v1.0 sign-off on 17 November 2026 (P-01). Never a date for a future release (P-10).
 ```
 
 ## December 2026
 
-- **20 Articles on ERP Access Risk** (December 2026): Articles for each ERP we map, from how it grants access to what to test in a user access review, now in Resources.
-- **Design Partner Spots Open** (December 2026): Up to five companies can work with us to map a system we don't cover yet, with 80% off their first year of the software once it passes our acceptance check.
+- **20 Articles on ERP Access Risk** (December 2026): Articles for each ERP we map, from how it grants access to what to test in a user access review, now in Resources. [CONFIRM made-up item: fix the date and wording, or cut it]
+- **Design Partner Spots Open** (December 2026): Up to five companies can work with us to map a system we don't cover yet, with 80% off their first year of the software once it passes our acceptance check. [CONFIRM made-up item: fix the date and wording, or cut it]
 
 Link: Read the Articles
 
