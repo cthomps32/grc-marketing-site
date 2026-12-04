@@ -46,8 +46,8 @@ const LAYOUTS = {
  * The base and editorial layouts' hero on the night gradient (W-0116): the menu's label, the
  * headline, one sub-line, any further paragraphs (a byline) as small lines, Book a Demo, and any
  * further buttons as text links, as on the canvas. No graphic.
- * Precondition: the Hero section has an h1, a paragraph, and "Button: Book a Demo" first; every
- * other Button or Second button label is in links.
+ * Precondition: the Hero section has an h1, a paragraph, and "Button: Book a Demo" first (or no
+ * Button line when action is null); every other Button or Second button label is in links.
  */
 export function BaseHero({
   hero,
@@ -60,17 +60,18 @@ export function BaseHero({
   /**
    * The small label above the headline: the menu the page sits in (menuLabelFor), or for a By
    * Team page that menu plus the page's own link label, such as "Solutions for Internal Audit".
+   * Null for a page no menu holds, such as Demo (the canvas shows no label there).
    */
-  eyebrow: string;
+  eyebrow: string | null;
   links: PageLinks;
   layout?: keyof typeof LAYOUTS;
   /**
    * The main button's label, which the first Button line must match: Book a Demo, or the page's
    * own start (the Self-Check's Start the Self-Check, Partners' Apply to Partner), linked through
    * links in the ochre tool style, so raspberry stays with Book a Demo and the form's send
-   * (question 20).
+   * (question 20). Null for a page that is itself the destination, such as Demo: no button at all.
    */
-  action?: string;
+  action?: string | null;
 }): ReactElement {
   const styles = LAYOUTS[layout];
   // Paragraphs after the sub-line, such as "Written by ...", shown as small lines.
@@ -86,7 +87,9 @@ export function BaseHero({
     .filter((field) => field.key === "Button" || field.key === "Second button")
     .map((field) => textOf(field.value));
   // The demo button's label is fixed site-wide (WCAG 3.2.6); copy that says otherwise fails the build.
-  if (mainLabel !== action) {
+  if (action === null) {
+    if (mainLabel !== undefined) throw new Error(`"## ${hero.heading}": expected no Button line`);
+  } else if (mainLabel !== action) {
     throw new Error(`"## ${hero.heading}": expected "Button: ${action}" first`);
   }
   return (
@@ -94,7 +97,9 @@ export function BaseHero({
       <div
         className={`mx-auto flex max-w-content flex-col px-32 ${styles.frame} max-layout:px-20 max-layout:py-56`}
       >
-        <p className="font-mono text-label font-normal text-ochre">{eyebrow}</p>
+        {eyebrow !== null && (
+          <p className="font-mono text-label font-normal text-ochre">{eyebrow}</p>
+        )}
         <h1
           className={`${styles.headline} leading-104 font-medium tracking-hero max-layout:leading-108`}
         >
@@ -111,20 +116,22 @@ export function BaseHero({
             <Copy nodes={line.children} />
           </p>
         ))}
-        <div className={`mt-8 flex flex-wrap items-center gap-28 ${styles.actions}`}>
-          {action === "Book a Demo" ? (
-            <DemoButton />
-          ) : (
-            <PrimaryButton to={linkTo(links, action)} kind="tool">
-              {action}
-            </PrimaryButton>
-          )}
-          {others.map((label) => (
-            <TextLink key={label} to={linkTo(links, label)} tone="night">
-              {label}
-            </TextLink>
-          ))}
-        </div>
+        {action !== null && (
+          <div className={`mt-8 flex flex-wrap items-center gap-28 ${styles.actions}`}>
+            {action === "Book a Demo" ? (
+              <DemoButton />
+            ) : (
+              <PrimaryButton to={linkTo(links, action)} kind="tool">
+                {action}
+              </PrimaryButton>
+            )}
+            {others.map((label) => (
+              <TextLink key={label} to={linkTo(links, label)} tone="night">
+                {label}
+              </TextLink>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
