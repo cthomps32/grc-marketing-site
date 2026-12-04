@@ -40,7 +40,7 @@ Pulled line: Every report says which ruleset release it used.
 
 ## SAP Concur Standard Ruleset v1.0
 
-The first release, covering SAP Concur [TBD release] across Expense, Request, Invoice, and Travel. Its counts are on the SAP Concur datasheet. [LAUNCH CHECK C-0037] [LAUNCH CHECK C-0038]
+The first release, covering SAP Concur 2026.11 across Expense, Request, Invoice, and Travel. Its counts are on the SAP Concur datasheet. [LAUNCH CHECK C-0037] [LAUNCH CHECK C-0038]
 
 Margin fact: Covers the Professional and Standard editions.
 
@@ -50,7 +50,7 @@ P-14 (final review today). Switch to Ready the day Connor signs it off; never pu
 
 ## Oracle Fusion Cloud Standard Ruleset v1.0
 
-The first release, covering Oracle Fusion Cloud [TBD release]. Its counts are on the Fusion Cloud datasheet. [LAUNCH CHECK C-0039]
+The first release, covering Oracle Fusion Cloud 26D. Its counts are on the Fusion Cloud datasheet. [LAUNCH CHECK C-0039]
 
 Margin fact: Rules written on privileges, read through the full role hierarchy and data security policies.
 
@@ -60,7 +60,7 @@ P-15 (mapping in progress today).
 
 ## Business Central Standard Ruleset v1.0
 
-The first release, covering Business Central [TBD release]. Its counts are on the Business Central datasheet. [LAUNCH CHECK C-0040]
+The first release, covering Business Central 29.2 (W1). Its counts are on the Business Central datasheet. [LAUNCH CHECK C-0040]
 
 Margin fact: Built from Microsoft's published permission sets.
 

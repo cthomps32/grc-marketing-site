@@ -51,7 +51,7 @@ Rule, ID, ranking, and the two roles as named in articles/sap-concur/article-1-a
 
 ## Each Release, Named
 
-The SAP Concur Standard Ruleset v1.0 names the SAP Concur release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each SAP Concur release, with notes on every rule that changed. [LAUNCH CHECK C-0049]
+The SAP Concur Standard Ruleset v1.0 covers SAP Concur 2026.11 and was approved by a Certified Internal Auditor. A new ruleset release follows each SAP Concur release, with notes on every rule that changed. [LAUNCH CHECK C-0049]
 
 Link: See the Release Notes
 

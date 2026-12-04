@@ -51,7 +51,7 @@ Rule, ID, ranking, and the Read case as named in articles/business-central/artic
 
 ## Each Release, Named
 
-The Business Central Standard Ruleset v1.0 names the Business Central release it covers [TBD, built from 29.2 (W1)] and was approved by a Certified Internal Auditor. A new ruleset release follows each Business Central release, with notes on every rule that changed. [LAUNCH CHECK C-0023]
+The Business Central Standard Ruleset v1.0 covers Business Central 29.2 (W1) and was approved by a Certified Internal Auditor. A new ruleset release follows each Business Central release, with notes on every rule that changed. [LAUNCH CHECK C-0023]
 
 Link: See the Release Notes
 

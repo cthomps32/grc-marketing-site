@@ -179,7 +179,7 @@ export const NAV_MENUS: NavMenu[] = [
           {
             label: "Every System's Stage",
             to: "/erp-systems",
-            description: "Ready, in final review, mapping in progress, started, or planned",
+            description: "The systems we map and where each one stands",
           },
           {
             label: "Ruleset Release Notes",

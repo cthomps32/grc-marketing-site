@@ -33,6 +33,7 @@ const CLOSE = "Start with the System You Run Today";
 
 /** Where the page's buttons and links go (erp-systems.md notes, W-0100). */
 const LINKS: PageLinks = {
+  "Get a Starter Pack": "/starter-pack",
   "Become a Design Partner": "/demo",
   "See the Design Partner Offer": "#design-partners",
 };
@@ -65,6 +66,7 @@ export default function ErpSystems({ loaderData }: Route.ComponentProps): ReactE
     <>
       <SplitHero
         hero={getSection(copy, "Hero")}
+        links={LINKS}
         load={loadFunnel}
         description={FUNNEL_DESCRIPTION}
         graphicHeight="hero-h-460"

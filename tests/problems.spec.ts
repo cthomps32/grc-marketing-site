@@ -17,7 +17,10 @@ test.describe("Access Control Problems We Solve (sitemap 3b)", () => {
       "href",
       "/#finding",
     );
-    await expect(rows.last().getByRole("link")).toHaveAttribute("href", "/talk-to-an-auditor");
+    await expect(rows.last().getByRole("link")).toHaveAttribute(
+      "href",
+      "/solutions#access-cleanup",
+    );
   });
 
   test("the See a Finding link lands on Home's finding section", async ({ page }) => {

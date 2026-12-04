@@ -12,7 +12,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Internal Audit | Countersign
 
-Meta description: For chief audit executives and internal audit directors: access risk rules you can defend, reports that tie back to the ERP, and the same reports for every ERP.
+Meta description: For chief audit executives and internal audit directors: access risk rules you can defend, reports that tie back to the ERP, and reports with the same core fields for every ERP.
 
 Layout: C, questions first (W-0116)
 
@@ -20,7 +20,7 @@ Layout: C, questions first (W-0116)
 
 # Access Risk Coverage Internal Audit Can Stand Behind
 
-Rules built from each vendor's own sources and approved by a Certified Internal Auditor, reports that tie back to the ERP, and the same reports across every ERP you run. [LAUNCH CHECK C-0167]
+Rules built from each vendor's own sources and approved by a Certified Internal Auditor, reports that tie back to the ERP, and reports with the same core fields across every ERP you run. [LAUNCH CHECK C-0167]
 
 Button: Book a Demo
 

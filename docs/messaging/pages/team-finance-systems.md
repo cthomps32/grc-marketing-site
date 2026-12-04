@@ -38,7 +38,7 @@ Pinned beside the numbered path; the rows below are its numbered steps (layout B
 
 ## Rules Your ERP Doesn't Ship With
 
-ERPs grant access through roles and entitlements, but most don't flag SoD conflicts on their own, so someone has to define the rules first. Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team.
+ERPs grant access through roles and entitlements, but most don't flag SoD conflicts on their own, so someone has to define the rules first. Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team. [LAUNCH CHECK C-0200]
 
 ```
 Buyer research theme 11 (positioning.md section 2, Netwrix for NetSuite); softened to "most" for other ERPs.

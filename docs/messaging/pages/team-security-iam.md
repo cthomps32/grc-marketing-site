@@ -56,7 +56,7 @@ Every ruleset sets out how that ERP grants access, through users, roles, entitle
 
 Link: See Every System's Stage
 
-Margin fact: Every ruleset release is approved by a Certified Internal Auditor.
+Margin fact: Every ruleset release is approved by a Certified Internal Auditor. [LAUNCH CHECK C-0199]
 
 ```
 P-29. Margin fact: P-19.

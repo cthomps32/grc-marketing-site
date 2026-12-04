@@ -113,7 +113,7 @@ terms agreed with Jorgen. No cross-system SoD (PRD-024).
 
 **How we solve it:** we don't stop at the report. Our team consults with yours on how to fix each risk, whether that means changing roles, removing access, or adding mitigating controls, and on keeping access clean between reviews. The software finds the risks, and we help you close them. [LAUNCH CHECK C-0098]
 
-Link: Talk to an Auditor
+Link: See Access Cleanup and Role Redesign
 
 ```
 Added 2026-11-29 at Connor's call (W-0143). Proof: consulting hours in every plan (W-0026). Launch check: the consulting offer and who delivers it.

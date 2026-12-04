@@ -51,7 +51,7 @@ Rule, ID, and ranking as named in articles/fusion-cloud/article-1-access-model.m
 
 ## Each Release, Named
 
-The Oracle Fusion Cloud Standard Ruleset v1.0 names the Fusion release it covers [TBD] and was approved by a Certified Internal Auditor. A new ruleset release follows each Fusion release, with notes on every rule that changed. [LAUNCH CHECK C-0029]
+The Oracle Fusion Cloud Standard Ruleset v1.0 covers Fusion Cloud 26D and was approved by a Certified Internal Auditor. A new ruleset release follows each Fusion release, with notes on every rule that changed. [LAUNCH CHECK C-0029]
 
 Link: See the Release Notes
 

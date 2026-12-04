@@ -22,7 +22,8 @@ const LINKS: PageLinks = {
   "See the Product": "/product",
   "See the Plans": "/pricing",
   "See the Design Partner Terms": "/pricing#design-partners",
-  "Talk to an Auditor": "/talk-to-an-auditor",
+  // The Solutions row on fixing roles fits this row's consulting answer (Connor, W-0212).
+  "See Access Cleanup and Role Redesign": "/solutions#access-cleanup",
 };
 
 /** Runs only in the pre-render: reads docs/messaging/pages/problems.md (site-stack 5). */

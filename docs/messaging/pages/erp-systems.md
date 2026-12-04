@@ -4,7 +4,7 @@ Written as the launch state, like Home (Connor, 2026-11-25, W-0084): NetSuite, O
 Business Central, and SAP Concur at Ready. Today only NetSuite is signed off; every Ready row but NetSuite is a [LAUNCH CHECK C-0051],
 and the whole table is re-checked against systems/*/STATUS.md before launch. Never show a draft's counts.
 No "NetSuite's ruleset is ready today" line (W-0073, W-0084).
-The footer on this page adds: "Product names are trademarks of their owners."
+This page adds "Product names are trademarks of their owners." under the tiles, beside the names it covers; the footer carries the full notice (Connor, 2026-12-03, W-0212).
 ```
 
 Voice: technical-dry with proof (positioning.md section 6)
@@ -13,7 +13,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: ERP Systems | Countersign
 
-Meta description: Which ERP systems Countersign covers and each one's stage: ready, in final review, mapping in progress, started, or planned, with what is done for each.
+Meta description: Which ERP systems Countersign covers today, the release each ruleset covers, and how to map a system we don't cover yet with us as a design partner.
 
 ## Hero
 
@@ -22,6 +22,8 @@ Meta description: Which ERP systems Countersign covers and each one's stage: rea
 Countersign is built to read any ERP's users, roles, and entitlements. Four ERPs are ready today. Running another system? Map it with us as a design partner, below. [LAUNCH CHECK C-0052]
 
 Button: Book a Demo
+
+Button: Get a Starter Pack
 
 ## Systems
 
@@ -37,7 +39,7 @@ These are the systems we cover today. Running something else? See Systems Not on
 ```
 Tile backs follow NetSuite's pattern: release covered and a datasheet pointer (Connor, 2026-11-28, W-0132; releases from
 the v1.0 files, W-0127). Ready systems only (Connor, 2026-11-28, W-0130): Started and Planned systems come off the list; other systems go to
-Systems Not on This List. The hero graphic still names all eight systems (3D paused; update it when graphics resume).
+Systems Not on This List. The hero graphic names more systems than the tiles: it shows the systems we can onboard, not only the Ready ones (Connor, 2026-12-03, W-0212).
 System and stage only (Connor, 2026-11-25, W-0088): the "What Each Stage Means" key and the "What's done" column are gone.
 Stage labels stay the five from Q-10 B. Same order as the demo and starter pack forms, which read the same shared list.
 Shown as flip tiles (Connor, W-0090): the front is the name and stage, the back one fact, turned in 3D on hover or
@@ -48,7 +50,7 @@ row, never a row of three cards (ban 2). Re-check every back-of-tile fact agains
 ## Systems Not on This List
 
 ```
-Section id #design-partners: the ERP Systems dropdown links here (sitemap.md, header nav).
+Section id #design-partners, linked from this page's close. The ERP Systems dropdown links Request a System instead, which points back here (W-0212).
 ```
 
 We'll map a system your company runs if you work with us as a design partner: we build the sensitive access and SoD ruleset and Risk Analysis engine with you, and you get 80% off your first year of the software once your system's ruleset and reporting pass our acceptance check. Pricing has the full terms. [LAUNCH CHECK C-0056]
