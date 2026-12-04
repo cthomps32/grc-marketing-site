@@ -9,15 +9,17 @@ import { linkTo, type PageLinks } from "./base/pageLinks";
 import { Copy } from "./Copy";
 import { DemoButton } from "./DemoButton";
 import { Graphic } from "./Graphic";
+import { OutlineButton } from "./OutlineButton";
 import { TextLink } from "./TextLink";
 
 /**
  * A hero on the night gradient with the copy on the left and a looping canvas graphic on the right,
  * in the canvas's 5:7 split or an even one (How We Build Rulesets' clock, Solutions' Assemble): headline, sub-line,
- * Book a Demo, and any further buttons as text links. The graphic's code loads after first paint,
+ * Book a Demo, and any further buttons as text links; or, with `action="outline"`, every button as
+ * the night outline button (Resources, whose hero leads to the Starter Pack). The graphic's code loads after first paint,
  * above 900px only; with reduced motion it draws one still. No pause button (W-0166, W-0192).
- * Precondition: the Hero section has an h1, a paragraph, and "Button: Book a Demo" first; every
- * other Button label is in links.
+ * Precondition: the Hero section has an h1 and a paragraph; with the demo action, "Button: Book a
+ * Demo" comes first; every other Button label is in links.
  */
 export function SplitHero({
   hero,
@@ -26,6 +28,7 @@ export function SplitHero({
   description,
   graphicHeight,
   columns = "grid-cols-split",
+  action = "demo",
 }: {
   hero: CopySection;
   links?: PageLinks;
@@ -40,10 +43,13 @@ export function SplitHero({
    * would push the hero past a short window (W-0198).
    */
   columns?: "grid-cols-split" | "grid-cols-2";
+  /** "demo": Book a Demo first, then text links (the default). "outline": outline buttons only. */
+  action?: "demo" | "outline";
 }): ReactElement {
-  const [demoLabel, ...others] = getFields(hero, "Button").map(textOf);
+  const labels = getFields(hero, "Button").map(textOf);
+  const [demoLabel, ...others] = labels;
   // The demo button's label is fixed site-wide (WCAG 3.2.6); copy that says otherwise fails the build.
-  if (demoLabel !== "Book a Demo") {
+  if (action === "demo" && demoLabel !== "Book a Demo") {
     throw new Error(`"## ${hero.heading}": expected "Button: Book a Demo" first`);
   }
   return (
@@ -59,12 +65,22 @@ export function SplitHero({
             <Copy nodes={getBlock(hero, "p")} />
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-28">
-            <DemoButton />
-            {others.map((label) => (
-              <TextLink key={label} to={linkTo(links, label)} tone="night">
-                {label}
-              </TextLink>
-            ))}
+            {action === "outline" ? (
+              labels.map((label) => (
+                <OutlineButton key={label} to={linkTo(links, label)} tone="night">
+                  {label}
+                </OutlineButton>
+              ))
+            ) : (
+              <>
+                <DemoButton />
+                {others.map((label) => (
+                  <TextLink key={label} to={linkTo(links, label)} tone="night">
+                    {label}
+                  </TextLink>
+                ))}
+              </>
+            )}
           </div>
         </div>
         <div className={`split-hero-graphic ${graphicHeight}`}>
