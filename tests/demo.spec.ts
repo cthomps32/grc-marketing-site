@@ -50,6 +50,7 @@ test.describe("Book a Demo (sitemap 8a)", () => {
     await expect(page.getByText("Pick the system you run.").first()).toBeVisible();
   });
 
+  // Checks the redirect only: /thank-you/demo is built at the end of the port (Connor, 2026-12-04).
   test("a good request goes to the demo thank you page", async ({ page }) => {
     await page.goto(PATH);
     await page.getByLabel("Name (required)").fill("Ada Example");

@@ -48,9 +48,9 @@ function lastField(fields: FieldCopy[], section: CopySection, key: string): Fiel
 
 /**
  * Reads a form's copy: each `Label:` line with the `Hint:`, `Placeholder:`, and `Options:` lines
- * after it, the one `Button:` line, the
- * first paragraph after that line as the privacy line (so a section can open with its own intro,
- * as the Trust Center's Request Documents does), and the list under `### Form Messages`.
+ * after it, the one `Button:` line, the first paragraph after that line as the privacy line (so a
+ * section can open with its own intro, as the Trust Center's Request Documents does), and the list
+ * under `### Form Messages`.
  * Precondition: the section holds those parts; throws naming the section when one is missing.
  */
 export function readFormCopy(section: CopySection): FormCopy {

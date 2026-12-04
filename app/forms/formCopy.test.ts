@@ -90,7 +90,8 @@ describe("readFormCopy", () => {
       "Oracle Fusion Cloud",
       "Microsoft Dynamics 365 Business Central",
     ]);
-    expect(system?.hint?.at(-2)).toEqual({
+    const link = system?.hint?.find((node) => typeof node !== "string" && node.tag === "a");
+    expect(link).toEqual({
       tag: "a",
       href: "/erp-systems#design-partners",
       children: ["See the Design Partner Offer"],
