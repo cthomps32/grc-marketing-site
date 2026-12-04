@@ -2,8 +2,10 @@ import type { Config } from "@react-router/dev/config";
 
 import {
   assertBusinessInfoReady,
+  assertFormsReady,
   assertSiteUrlReady,
   BUSINESS_INFO,
+  FORMS_ADAPTER,
   SITE_URL,
 } from "./app/config/site";
 
@@ -19,5 +21,6 @@ export default {
     const isProductionBuild = viteConfig.mode === "production";
     assertSiteUrlReady(SITE_URL, isProductionBuild);
     assertBusinessInfoReady(BUSINESS_INFO, isProductionBuild);
+    assertFormsReady(FORMS_ADAPTER, isProductionBuild);
   },
 } satisfies Config;

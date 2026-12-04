@@ -63,3 +63,23 @@ export function assertSiteUrlReady(siteUrl: string, isProductionBuild: boolean):
     );
   }
 }
+
+/**
+ * Which submit adapter the forms use (docs/forms.md section 2). Only the mock exists until the
+ * host and its server functions are picked (forms.md step 5).
+ */
+export const FORMS_ADAPTER: "mock" | "http" = "mock";
+
+/**
+ * Stops a production build whose forms would send nowhere (docs/forms.md section 2).
+ *
+ * Preconditions: none. Postconditions: returns only when the build is not a production build, or
+ * when the forms use the http adapter; otherwise throws with the fix.
+ */
+export function assertFormsReady(adapter: "mock" | "http", isProductionBuild: boolean): void {
+  if (!isProductionBuild || adapter === "http") return;
+  throw new Error(
+    "FORMS_ADAPTER in app/config/site.ts is still the mock, so no form would send. Build the " +
+      "server functions first (docs/forms.md step 5), or run npm run build:preview.",
+  );
+}

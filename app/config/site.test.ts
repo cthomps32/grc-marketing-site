@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   assertBusinessInfoReady,
+  assertFormsReady,
   assertSiteUrlReady,
   BUSINESS_INFO,
   PLACEHOLDER_SITE_URL,
@@ -52,6 +53,23 @@ describe("assertSiteUrlReady", () => {
   it("passes a production build with a real https origin", () => {
     expect(() => {
       assertSiteUrlReady("https://countersign.test", true);
+    }).not.toThrow();
+  });
+});
+
+describe("assertFormsReady", () => {
+  it("lets a preview build use the mock", () => {
+    expect(() => {
+      assertFormsReady("mock", false);
+    }).not.toThrow();
+  });
+
+  it("fails a production build that would use the mock, and passes the http adapter", () => {
+    expect(() => {
+      assertFormsReady("mock", true);
+    }).toThrow(/still the mock/);
+    expect(() => {
+      assertFormsReady("http", true);
     }).not.toThrow();
   });
 });

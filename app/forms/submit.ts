@@ -1,0 +1,76 @@
+/**
+ * The one way a form sends (docs/forms.md section 2): pages call submitForm and get one result
+ * shape back, so no page knows where the data goes (standards 1.3). Only the mock exists today;
+ * the http version, posting to /api/forms/<formId>, comes with the host (forms.md step 5), and a
+ * production build refuses the mock (assertFormsReady in app/config/site.ts).
+ */
+import type { FieldValues } from "./validate";
+
+/** Each form's id, which is also its server function's name. */
+export type FormId = "system-request";
+
+/** Where each form sends a visitor once it's sent: always our own path, never visitor text (WEB-011). */
+export const THANK_YOU_PATHS: Readonly<Record<FormId, string>> = {
+  "system-request": "/thank-you/system-request",
+};
+
+/** Where the browser posts each form when the page's script hasn't run (forms.md section 2). */
+export const formAction = (formId: FormId) => `/api/forms/${formId}`;
+
+export type SubmitResult =
+  | { kind: "ok"; redirectTo: string }
+  | { kind: "invalid"; fieldErrors: readonly string[] }
+  | { kind: "rateLimited"; retryAfterSeconds: number }
+  | { kind: "serverError" };
+
+/** The answers the mock can give, picked by a dev setting, so every form state can be built and tested. */
+export const MOCK_OUTCOMES = ["ok", "invalid", "rate", "error", "slow"] as const;
+export type MockOutcome = (typeof MOCK_OUTCOMES)[number];
+
+const isMockOutcome = (value: string | null | undefined): value is MockOutcome =>
+  MOCK_OUTCOMES.some((outcome) => outcome === value);
+
+/**
+ * Which answer the mock gives: the page URL's `forms-mock` parameter, then the VITE_FORMS_MOCK
+ * setting, then "ok". Anything else is ignored.
+ */
+export function mockOutcome(search: string, setting: string | undefined): MockOutcome {
+  const fromUrl = new URLSearchParams(search).get("forms-mock");
+  if (isMockOutcome(fromUrl)) return fromUrl;
+  return isMockOutcome(setting) ? setting : "ok";
+}
+
+/** How long the "slow" answer waits, so the sending state shows. */
+export const SLOW_MS = 2500;
+
+const pause = (milliseconds: number) =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, milliseconds);
+  });
+
+/**
+ * Sends a form's values and answers with what the visitor should see. The mock sends nothing
+ * anywhere; its "invalid" answer flags the email, as a server would.
+ * Postcondition: never throws; a failure is the serverError result.
+ */
+export async function submitForm(
+  formId: FormId,
+  // The mock reads nothing; the http version will post these.
+  _values: FieldValues,
+  outcome: MockOutcome,
+  wait: (milliseconds: number) => Promise<void> = pause,
+): Promise<SubmitResult> {
+  switch (outcome) {
+    case "invalid":
+      return { kind: "invalid", fieldErrors: ["email"] };
+    case "rate":
+      return { kind: "rateLimited", retryAfterSeconds: 300 };
+    case "error":
+      return { kind: "serverError" };
+    case "slow":
+      await wait(SLOW_MS);
+      return { kind: "ok", redirectTo: THANK_YOU_PATHS[formId] };
+    case "ok":
+      return { kind: "ok", redirectTo: THANK_YOU_PATHS[formId] };
+  }
+}
