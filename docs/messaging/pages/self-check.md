@@ -32,6 +32,12 @@ and keeps nothing after the tab closes [CONFIRM in the Phase 5 build check, as P
 
 Answer each question Yes, No, or Not Sure. Each Yes scores one point. Not Sure scores zero, since an auditor treats an answer you can't show the same way as a No. This self-check is a guide, not an audit or assessment.
 
+Options: Yes, No, Not Sure
+
+```
+The options are each question's toggle labels, in order; the first scores the point.
+```
+
 ## Who Has Access
 
 1. Can you pull a complete list of every active user in your ERP, including integration, service, and non-employee users?
@@ -72,9 +78,12 @@ are toggle buttons in a labelled group, keyboard reachable, with a visible label
 
 ## Your Score
 
+Your lowest score is in [group]. Start there.
+
 ```
 Shown after the last question, and updated as answers change. Total out of 20, plus a score per group out of 5;
-the lowest group is named first. One band message, below.
+one band message, below. The line above shows under the band once any question is answered; the page fills
+[group] with the group's heading as answers change.
 ```
 
 ### 0 to 7: Start With the Population
@@ -90,7 +99,6 @@ You have the pieces, but a tester could still question how the list was pulled, 
 Your answers point to strong habits. The next step is checking them against a full ruleset on your own data.
 
 ```
-"Your lowest group" line, shown under the band: "Your lowest score is in [group]. Start there."
 Band names and lines are ours; no percentages or outcomes claimed (proof inventory, Not yet).
 ```
 
