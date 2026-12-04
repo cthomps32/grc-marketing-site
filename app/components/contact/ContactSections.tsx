@@ -7,6 +7,9 @@ import { getBlock, getField, getLists, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { PRODUCT_BODY, PRODUCT_FRAME, PRODUCT_H2 } from "../product/productStyles";
 
+/** The Phone section's field key, shown as its label so the words stay the copy file's. */
+const MAIN_LINE = "Main line";
+
 /** A mailbox row's label, as contact.md writes it, to the role mailbox it names. */
 const MAILBOXES: Readonly<Record<string, Mailbox>> = {
   Sales: "sales",
@@ -91,13 +94,13 @@ export function ContactSections({
         <div className={PRODUCT_FRAME}>
           <SplitRow heading={phone.heading}>
             <p className={`text-muted ${PRODUCT_BODY}`}>
-              Main line: <Copy nodes={getField(phone, "Main line")} />
+              {MAIN_LINE}: <Copy nodes={getField(phone, MAIN_LINE)} />
             </p>
           </SplitRow>
           <SplitRow heading={address.heading}>
-            <p className={`text-muted ${PRODUCT_BODY}`}>
+            <address className={`text-muted not-italic ${PRODUCT_BODY}`}>
               <Copy nodes={getBlock(address, "p")} />
-            </p>
+            </address>
           </SplitRow>
         </div>
       </section>

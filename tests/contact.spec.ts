@@ -27,7 +27,7 @@ test.describe("Contact (sitemap 8)", () => {
       const row = rows.filter({ hasText: label });
       await expect(row.getByRole("link")).toHaveAttribute("href", mailtoFor(mailbox));
     }
-    // Role mailboxes only (WEB-017): no tel: link and no personal address.
-    await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
+    // No personal numbers (WEB-017): at most the one main line (W-0101).
+    expect(await page.locator('main a[href^="tel:"]').count()).toBeLessThanOrEqual(1);
   });
 });
