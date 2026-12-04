@@ -1,5 +1,5 @@
 import type { KeyboardEvent, ReactElement } from "react";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import type { PageLinks } from "./pageLinks";
@@ -23,22 +23,51 @@ function nextIndex(key: string, current: number, count: number): number | undefi
  * panel, one after another (standards 3.18). Known gap, accepted like the nav menus: where
  * scripting is on but the page's script fails to load, or before it hydrates, the tabs don't
  * switch, so only the first topic can be read (W-0205).
- * Precondition: topics is not empty; every Link and Button label in them is in links.
+ * With anchors, each topic's heading carries its anchor, and a page opened at one (such as
+ * #netsuite, from an ERP page) picks that tab and scrolls to it.
+ * Precondition: topics is not empty; every Link and Button label in them is in links; anchors,
+ * when given, has one per topic.
  */
 export function TopicTabs({
   intro,
   topics,
   links,
+  anchors,
 }: {
   /** The section whose heading introduces the topics, such as "What IT Audit Gets, Topic by Topic". */
   intro: CopySection;
   topics: readonly CopySection[];
   links: PageLinks;
+  /** Each topic's anchor, in order, such as "netsuite". */
+  anchors?: readonly string[];
 }): ReactElement {
   if (topics.length === 0) throw new Error(`"## ${intro.heading}" has no topics after it`);
+  if (anchors && anchors.length !== topics.length) {
+    throw new Error(
+      `"## ${intro.heading}": ${String(anchors.length)} anchors for ${String(topics.length)} topics`,
+    );
+  }
   const baseId = useId();
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Open the tab the address names, and again if the anchor changes while the page is open.
+  useEffect(() => {
+    if (!anchors) return;
+    const openFromHash = () => {
+      const index = anchors.indexOf(window.location.hash.slice(1));
+      if (index < 0) return;
+      setSelected(index);
+      // The panel was hidden when the browser looked for the anchor, so scroll once it shows.
+      requestAnimationFrame(() => {
+        document.getElementById(anchors[index] ?? "")?.scrollIntoView();
+      });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, [anchors]);
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     const next = nextIndex(event.key, selected, topics.length);
     if (next === undefined) return;
@@ -96,7 +125,7 @@ export function TopicTabs({
         </div>
         <div className="min-h-panel-300 script-off:flex script-off:flex-col script-off:gap-40">
           {topics.map((topic, index) => {
-            const headingId = `${baseId}-heading-${String(index)}`;
+            const headingId = anchors?.[index] ?? `${baseId}-heading-${String(index)}`;
             return (
               <div
                 key={topic.heading}
