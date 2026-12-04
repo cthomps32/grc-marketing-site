@@ -1,0 +1,72 @@
+import type { ReactElement } from "react";
+import { useId } from "react";
+
+import type { CopySection } from "../../content/copyTree";
+import { getLists, textOf } from "../../content/copyTree";
+import type { PageLinks } from "../base/pageLinks";
+import { SECTION_COPY, SectionCopy } from "../base/SectionCopy";
+import { Copy } from "../Copy";
+import { PRODUCT_BODY } from "../product/productStyles";
+import { ProductSplit } from "../product/ProductSplit";
+
+/** A list item's own words, as written in the copy file. */
+const itemNodes = (item: CopySection["blocks"][number]) =>
+  typeof item === "string" ? [item] : item.children;
+
+/** One section: its list as 18px ruled rows, or, with no list, its copy and links. */
+function SplitSection({
+  section,
+  surface,
+  links,
+}: {
+  section: CopySection;
+  surface: boolean;
+  links: PageLinks;
+}): ReactElement {
+  const headingId = useId();
+  const [items] = getLists(section);
+  return (
+    <ProductSplit heading={section.heading} surface={surface}>
+      {items ? (
+        <ul className="border-b border-border">
+          {items.map((item) => (
+            <li key={textOf([item])} className="border-t border-border py-18 text-18 leading-150">
+              <Copy nodes={itemNodes(item)} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className={`${SECTION_COPY} flex flex-col items-start gap-16 ${PRODUCT_BODY}`}>
+          <SectionCopy section={section} links={links} headingId={headingId} />
+        </div>
+      )}
+    </ProductSplit>
+  );
+}
+
+/**
+ * Sections as 5:7 rows, the heading beside its copy, on alternating paper and surface bands
+ * (canvas Security artboard). A section with a list shows it as ruled rows; any other section
+ * shows its copy and Link lines.
+ * Precondition: every Link label in the sections is in links; a list section holds only its list.
+ */
+export function SplitSections({
+  sections,
+  links,
+}: {
+  sections: readonly CopySection[];
+  links: PageLinks;
+}): ReactElement {
+  return (
+    <>
+      {sections.map((section, index) => (
+        <SplitSection
+          key={section.heading}
+          section={section}
+          surface={index % 2 === 1}
+          links={links}
+        />
+      ))}
+    </>
+  );
+}
