@@ -45,4 +45,5 @@ export default [
   route("trust", "routes/trust-center.tsx"),
   route("contact", "routes/contact.tsx"),
   route("demo", "routes/demo.tsx"),
+  route("talk-to-an-auditor", "routes/talk-to-an-auditor.tsx"),
 ] satisfies RouteConfig;
