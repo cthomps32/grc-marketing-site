@@ -9,7 +9,7 @@ import {
   ProductAccessReviews,
   ProductDataIn,
   ProductLimits,
-  ProductRuleset,
+  RuledListSection,
 } from "../components/product/ProductTextSections";
 import { loadCopy } from "../content/copy.server";
 import { findSection, getSection } from "../content/copyTree";
@@ -44,7 +44,7 @@ export default function Product({ loaderData }: Route.ComponentProps): ReactElem
         auditTrail={getSection(copy, "An Audit Trail on Every Report")}
       />
       {accessReviews && <ProductAccessReviews section={accessReviews} />}
-      <ProductRuleset section={getSection(copy, "Every Ruleset Comes With")} />
+      <RuledListSection section={getSection(copy, "Every Ruleset Comes With")} />
       <ProductDataIn section={getSection(copy, "How Your Data Gets In")} />
       <ProductLimits
         limits={getSection(copy, "What the Software Doesn't Do")}

@@ -30,7 +30,7 @@ export function ProductAccessReviews({ section }: { section: CopySection }): Rea
  * "How We Work".
  * Precondition: the section has one list.
  */
-export function ProductRuleset({ section }: { section: CopySection }): ReactElement {
+export function RuledListSection({ section }: { section: CopySection }): ReactElement {
   const [items] = getLists(section);
   if (!items) throw new Error(`"## ${section.heading}": expected a list`);
   return (

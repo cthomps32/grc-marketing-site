@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import type { PageLinks } from "../components/base/pageLinks";
 import { CloseSection } from "../components/CloseSection";
 import { PRODUCT_FRAME } from "../components/product/productStyles";
-import { ProductRuleset } from "../components/product/ProductTextSections";
+import { RuledListSection } from "../components/product/ProductTextSections";
 import { SplitRow } from "../components/resources/ResourcesSections";
 import { SplitHero } from "../components/SplitHero";
 import { TeamRows } from "../components/who-we-are/TeamRows";
@@ -62,7 +62,7 @@ export default function WhoWeAre({ loaderData }: Route.ComponentProps): ReactEle
         </div>
       </section>
       <TeamRows section={getSection(copy, "The Team")} links={LINKS} />
-      <ProductRuleset section={getSection(copy, "How We Work")} />
+      <RuledListSection section={getSection(copy, "How We Work")} />
       <CloseSection section={getSection(copy, CLOSE)} />
     </>
   );
