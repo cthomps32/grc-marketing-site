@@ -60,10 +60,7 @@ describe("SystemTiles", () => {
     expect(names.map((name) => name.getAttribute("aria-hidden"))).toEqual([null, "true"]);
   });
 
-  it("refuses a system that is not Ready, and a row of three", () => {
-    expect(() => renderTiles(table(row("Example ERP", "Planned", "Not yet.")))).toThrow(
-      /not a Ready system/,
-    );
+  it("refuses a stage other than Ready, and a last row of three", () => {
     expect(() => renderTiles(table(row("Oracle NetSuite", "Final review", "Not yet.")))).toThrow(
       /not a Ready system/,
     );

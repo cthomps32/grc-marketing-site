@@ -6,10 +6,15 @@ const SYSTEMS = [
   "SAP Concur",
   "Oracle Fusion Cloud",
   "Microsoft Dynamics 365 Business Central",
+  "SAP S/4HANA",
+  "Microsoft Dynamics 365 Finance and Operations",
+  "Oracle PeopleSoft",
+  "Acumatica",
+  "Sage Intacct",
 ];
 
 test.describe("ERP Systems (sitemap 4)", () => {
-  test("shows the title, the hero, every section, and the four Ready systems", async ({ page }) => {
+  test("shows the title, the hero, every section, and every Ready system", async ({ page }) => {
     await page.goto(PATH);
     await expect(page).toHaveTitle("ERP Systems | Countersign");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
@@ -23,7 +28,7 @@ test.describe("ERP Systems (sitemap 4)", () => {
       "Start with the System You Run Today",
     ]);
     const tiles = page.getByRole("list", { name: "Systems" }).getByRole("group");
-    await expect(tiles).toHaveCount(4);
+    await expect(tiles).toHaveCount(SYSTEMS.length);
     for (const name of SYSTEMS) {
       await expect(page.getByRole("group", { name, exact: true })).toBeVisible();
     }

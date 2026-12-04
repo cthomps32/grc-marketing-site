@@ -5,10 +5,7 @@ import { useId, useState } from "react";
 
 import type { CopyElement, CopyNode } from "../../content/copyTree";
 import { tableRows, textOf } from "../../content/copyTree";
-import { READY_SYSTEMS } from "../../content/systems";
 import { Copy } from "../Copy";
-
-const READY_NAMES = new Set(READY_SYSTEMS.map((system) => system.name));
 
 /**
  * One tile. Escape turns it back to its front until the pointer or focus leaves (WCAG 1.4.13: the
@@ -75,9 +72,9 @@ function SystemTile({
  * the page, so screen readers read the name, the stage, and the fact in order; on focus each tile
  * is named by its system and described by its fact, as the copy note asks. The back's repeat of
  * the name is for the eye only.
- * Preconditions: the table's rows are System, Stage, and Back of the tile; every system is in
- * READY_SYSTEMS and its stage is Ready (Ready systems only, W-0130); and there are not exactly
- * three (ban 2).
+ * Preconditions: the table's rows are System, Stage, and Back of the tile; every stage is Ready
+ * (W-0130; every documented system counts, W-0213, so systems without a page are shown too); and
+ * the last row of four is not three tiles (ban 2).
  */
 export function SystemTiles({
   table,
@@ -89,8 +86,8 @@ export function SystemTiles({
 }): ReactElement {
   const baseId = useId();
   const rows = tableRows(table, "tbody");
-  if (rows.length === 3)
-    throw new Error("Three system tiles would make a row of three cards (ban 2)");
+  if (rows.length % 4 === 3)
+    throw new Error("The system tiles would end in a row of three cards (ban 2)");
   return (
     <ul aria-labelledby={labelledBy} className="system-tiles">
       {rows.map((row, index) => {
@@ -99,8 +96,8 @@ export function SystemTiles({
           throw new Error("Each Systems row needs a system, a stage, and a back of the tile");
         }
         const system = textOf(name);
-        if (!READY_NAMES.has(system) || !textOf(stage).trim().startsWith("Ready")) {
-          throw new Error(`"${system}" is not a Ready system (W-0130): add it to systems.ts first`);
+        if (!textOf(stage).trim().startsWith("Ready")) {
+          throw new Error(`"${system}" is not a Ready system (W-0130)`);
         }
         return (
           <li key={system}>

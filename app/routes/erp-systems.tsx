@@ -16,13 +16,15 @@ import type { Route } from "./+types/erp-systems";
 const loadFunnel = () => import("../graphics/funnel/scene");
 
 /**
- * The canvas's hidden line for the graphic. Kept here, not in erp-systems.md, as W-0189 did for
- * the findings landscape: the copy files have no Graphic field.
+ * The hidden line for the graphic, after the canvas's, naming the systems on the tiles (W-0213).
+ * Kept here, not in erp-systems.md, as W-0189 did for the findings landscape: the copy files have
+ * no Graphic field.
  */
 const FUNNEL_DESCRIPTION =
-  "Graphic: the eight systems we map, NetSuite, SAP Concur, Fusion Cloud, Business Central, " +
-  "Sage Intacct, Salesforce, Workday, and Coupa, split across both sides, each line curving into " +
-  "one point in the middle labeled one method, one report.";
+  "Graphic: the nine systems we map, NetSuite, SAP Concur, Fusion Cloud, Business Central, " +
+  "SAP S/4HANA, Dynamics 365 Finance and Operations, PeopleSoft, Acumatica, and Sage Intacct, " +
+  "split across both sides, each line curving into one point in the middle labeled one method, " +
+  "one report.";
 
 /** The line the copy note says this page adds; the canvas puts it under the tiles. */
 const TRADEMARK_LINE = "Product names are trademarks of their owners.";

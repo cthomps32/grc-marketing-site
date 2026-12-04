@@ -1,5 +1,5 @@
 /**
- * ERP Systems hero: the funnel (W-0055, W-0063, W-0064). The eight systems we map sit down both
+ * ERP Systems hero: the funnel (W-0055, W-0063, W-0064). The nine systems we map sit down both
  * sides, each named, and each line curves into one point in the middle labeled "One method, one
  * report". Every system is drawn alike, with no stages: the point is that we cover them all
  * (W-0063). Crisp points of light with short fading trails travel inward, three to a line; no blur
@@ -18,18 +18,19 @@ const COLORS = {
 } as const satisfies Record<string, Color>;
 
 /**
- * Every system the canvas names, alternating left and right so a new one only adds a line. The
- * copy note keeps all eight until graphics resume (erp-systems.md, W-0063's launch check).
+ * The systems on the ERP Systems tiles (W-0213), alternating left and right so a new one only adds
+ * a line. Short names, to fit the label room.
  */
 const SYSTEMS = [
   "NetSuite",
   "SAP Concur",
   "Fusion Cloud",
   "Business Central",
+  "SAP S/4HANA",
+  "D365 Finance",
+  "PeopleSoft",
+  "Acumatica",
   "Sage Intacct",
-  "Salesforce",
-  "Workday",
-  "Coupa",
 ];
 const HUB_LABEL = "One method, one report";
 const FONT = '500 14px "Host Grotesk Variable", system-ui, sans-serif';

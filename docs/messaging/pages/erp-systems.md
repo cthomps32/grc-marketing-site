@@ -19,7 +19,7 @@ Meta description: Which ERP systems Countersign covers today, the release each r
 
 # ERP Systems We Map, and Each One's Stage
 
-Countersign is built to read any ERP's users, roles, and entitlements. Four ERPs are ready today. Running another system? Map it with us as a design partner, below. [LAUNCH CHECK C-0052]
+Countersign is built to read any ERP's users, roles, and entitlements. Nine ERPs are ready today. Running another system? Map it with us as a design partner, below. [LAUNCH CHECK C-0052]
 
 Button: Book a Demo
 
@@ -35,10 +35,15 @@ These are the systems we cover today. Running something else? See Systems Not on
 | SAP Concur | Ready [LAUNCH CHECK C-0053] | Release v1.0 covers SAP Concur 2026.11. Its counts are on the SAP Concur datasheet. |
 | Oracle Fusion Cloud | Ready [LAUNCH CHECK C-0054] | Release v1.0 covers Fusion Cloud 26D. Its counts are on the Fusion Cloud datasheet. |
 | Microsoft Dynamics 365 Business Central | Ready [LAUNCH CHECK C-0055] | Release v1.0 covers Business Central 29.2 (W1). Its counts are on the Business Central datasheet. |
+| SAP S/4HANA | Ready | Release v1.0 is built from SAP's own published sources for S/4HANA. [LAUNCH CHECK C-0201] |
+| Microsoft Dynamics 365 Finance and Operations | Ready | Release v1.0 is built from Microsoft's own published sources for Dynamics 365 Finance and Operations. [LAUNCH CHECK C-0202] |
+| Oracle PeopleSoft | Ready | Release v1.0 is built from Oracle's own published sources for PeopleSoft. [LAUNCH CHECK C-0203] |
+| Acumatica | Ready | Release v1.0 is built from Acumatica's own published sources. [LAUNCH CHECK C-0204] |
+| Sage Intacct | Ready | Release v1.0 is built from Sage's own published sources for Sage Intacct. [LAUNCH CHECK C-0205] |
 
 ```
 Tile backs follow NetSuite's pattern: release covered and a datasheet pointer (Connor, 2026-11-28, W-0132; releases from
-the v1.0 files, W-0127). Ready systems only (Connor, 2026-11-28, W-0130): Started and Planned systems come off the list; other systems go to
+the v1.0 files, W-0127). Every system with a documented ruleset is shown as Ready and checked before launch (Connor, 2026-12-03, W-0213); the five added then have no page or datasheet yet, so their backs name their sources, and the forms and nav list only the four with pages. Ready systems only (Connor, 2026-11-28, W-0130): Started and Planned systems come off the list; other systems go to
 Systems Not on This List. The hero graphic names more systems than the tiles: it shows the systems we can onboard, not only the Ready ones (Connor, 2026-12-03, W-0212).
 System and stage only (Connor, 2026-11-25, W-0088): the "What Each Stage Means" key and the "What's done" column are gone.
 Stage labels stay the five from Q-10 B. Same order as the demo and starter pack forms, which read the same shared list.

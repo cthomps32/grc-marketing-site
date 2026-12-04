@@ -2,7 +2,7 @@
 
 **Purpose:** one row per claim the site makes before it's true (W-0180). Each tag in `pages/*.md` carries its ID, as `[LAUNCH CHECK C-0042]`; the same claim on several pages shares one ID. A row closes when its proof is in the "Can claim" tables of `proof-inventory.md`, or the claim comes off every page it's on. Nothing is published while a row is open (launch gate, ban 11).
 
-**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 200 claims (C-0197 and C-0198 added by hand, 2026-12-03; C-0199 and C-0200 too, W-0212); 14 legend lines in the file notes explain the tag and carry no ID.
+**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 205 claims (C-0197 and C-0198 added by hand, 2026-12-03; C-0199 and C-0200 too, W-0212; C-0201 to C-0205, W-0213); 14 legend lines in the file notes explain the tag and carry no ID.
 
 | ID | Pages | Claim | Proof needed | Status | Closes it |
 |---|---|---|---|---|---|
@@ -206,3 +206,8 @@
 | C-0198 | `home` | Our software and consulting services turn insights into action, helping you achieve SOX compliance and build more effective internal controls | Consulting services offered at launch, and customer evidence the software and consulting help reach SOX compliance; or the sentence reworded (W-0187) | open | Connor |
 | C-0199 | `team-security-iam` | Every ruleset release is approved by a Certified Internal Auditor | A CIA's sign-off on each Ready ruleset's release (P-19) | open | Connor |
 | C-0200 | `team-finance-systems` | Countersign customers get our complete sensitive access and SoD ruleset for every ready system, built and kept current by our team | Each Ready system's ruleset signed off, and an update process for vendor releases | open | Connor |
+| C-0201 | `erp-systems` | SAP S/4HANA is Ready: release v1.0 built from SAP's own published sources | SAP S/4HANA's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
+| C-0202 | `erp-systems` | Microsoft Dynamics 365 Finance and Operations is Ready: release v1.0 built from Microsoft's own published sources | Microsoft Dynamics 365 Finance and Operations's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
+| C-0203 | `erp-systems` | Oracle PeopleSoft is Ready: release v1.0 built from Oracle's own published sources | Oracle PeopleSoft's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
+| C-0204 | `erp-systems` | Acumatica is Ready: release v1.0 built from Acumatica's own published sources | Acumatica's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
+| C-0205 | `erp-systems` | Sage Intacct is Ready: release v1.0 built from Sage's own published sources | Sage Intacct's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
