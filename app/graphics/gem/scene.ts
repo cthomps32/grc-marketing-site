@@ -1,9 +1,9 @@
 /**
  * Pricing hero: Gem. A faceted gem drawn in thin lines (a ten-sided table, an ochre girdle, and a
- * point below) turns a little less than a quarter turn and then holds, so it needs no pause button
- * (hero 5 second rule, W-0146; WCAG 2.2.2). The still under reduced motion is that final frame.
- * Ported from the canvas Pricing artboard's GEM scene, which spun without end; here it stops.
- * No glow (ban 17).
+ * point below) turns without end, as on the canvas Pricing artboard's GEM scene and in
+ * docs/graphics.md (W-0066). It loops with no pause button, like the other graphics (W-0166), so it
+ * shares that logged WCAG 2.2.2 gap. Reduced motion and phones get the starting frame as a still. No glow
+ * (ban 17).
  */
 import type { Scene, SceneFactory } from "../types";
 
@@ -16,8 +16,6 @@ const COLORS = {
   pink: [196, 171, 187],
 } as const satisfies Record<string, Color>;
 
-/** Seconds the gem turns before it holds: under the hero's 5 second limit (W-0146). */
-const DURATION = 4.6;
 /** The canvas camera: starting turn, tilt, depth, and how fast it turns (radians a second). */
 const YAW = 0.3;
 const PITCH = -0.3;
@@ -122,16 +120,15 @@ export const createScene: SceneFactory = (context): Scene => {
       draw();
     },
     frame: (step) => {
-      // Turned once: after the final frame, nothing changes, so nothing is drawn.
-      if (seconds >= DURATION) return;
-      seconds = Math.min(DURATION, seconds + step);
+      // Wrap once a full turn is done, so the number never grows without end.
+      seconds = (seconds + step) % (TURN / SPIN);
       sinceDraw += step;
-      if (sinceDraw < FRAME_SECONDS && seconds < DURATION) return;
+      if (sinceDraw < FRAME_SECONDS) return;
       sinceDraw = 0;
       draw();
     },
     drawFinalFrame: () => {
-      seconds = DURATION;
+      seconds = 0;
       draw();
     },
     pointer: () => {
