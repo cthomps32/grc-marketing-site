@@ -35,8 +35,8 @@ test.describe("Training and Docs (sitemap 5d)", () => {
       ["Get a Starter Pack", "/starter-pack"],
       // Planned files, not written yet (C-0120, C-0122): their claim tags block a production build
       // until they land, and the launch link check (PROJECT_LOG next steps) will catch them.
-      ["Download the Article", "/training/how-to-read-a-finding.pdf"],
-      ["Download the Worksheet", "/training/mitigating-control-worksheet.pdf"],
+      ["Download the Article (PDF)", "/training/how-to-read-a-finding.pdf"],
+      ["Download the Worksheet (PDF)", "/training/mitigating-control-worksheet.pdf"],
     ] as const) {
       await expect(main.getByRole("link", { name })).toHaveAttribute("href", href);
     }

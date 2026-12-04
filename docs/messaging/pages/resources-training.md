@@ -50,7 +50,7 @@ Question: What does a finding actually tell us?
 
 One made-up finding walked through field by field, with a screenshot from a sample sensitive access and SoD report: the user, the role, the entitlement and access level, the ranking and its rationale, and the suggested mitigating controls. [LAUNCH CHECK C-0119]
 
-Link: Download the Article
+Link: Download the Article (PDF)
 
 ```
 [LAUNCH CHECK C-0120] article still to write (W-0134), screenshot from the Sample Access Risk Report's made-up data (SEC-007). Fields from P-30 and P-31.
@@ -62,7 +62,7 @@ Question: How do we write a mitigating control that holds up in testing?
 
 A downloadable worksheet for each conflict you can't remove: what the control checks, who runs it and how often, what evidence it keeps, and why the reviewer can't hold the access being reviewed. [LAUNCH CHECK C-0121]
 
-Link: Download the Worksheet
+Link: Download the Worksheet (PDF)
 
 ```
 [LAUNCH CHECK C-0122] generic downloadable guide (W-0134), built from the topic 4 articles.

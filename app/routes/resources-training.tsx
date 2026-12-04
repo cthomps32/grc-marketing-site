@@ -24,8 +24,8 @@ const CLOSE = "See the Software Your Team Would Learn";
 const LINKS: PageLinks = {
   "Get a Starter Pack": "/starter-pack",
   "See How Your Data Gets In": "/product/integrations",
-  "Download the Article": "/training/how-to-read-a-finding.pdf",
-  "Download the Worksheet": "/training/mitigating-control-worksheet.pdf",
+  "Download the Article (PDF)": "/training/how-to-read-a-finding.pdf",
+  "Download the Worksheet (PDF)": "/training/mitigating-control-worksheet.pdf",
   "See the Free Resources": "/resources#extras",
   "See Pricing": "/pricing",
   "Read the Articles": "/resources/articles",
