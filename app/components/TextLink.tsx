@@ -1,8 +1,8 @@
 import type { ReactElement, ReactNode } from "react";
 import { Link } from "react-router";
 
-/** A link to a file, such as a datasheet PDF, which the router has no page for. */
-const FILE = /\.[a-z0-9]+$/i;
+/** A link to a file we serve, such as a datasheet PDF, which the router has no page for. */
+const FILE = /\.pdf$/i;
 
 const TONES = {
   /** On dark sections (the canvas's `.lnk`): paper, ochre on hover. */
