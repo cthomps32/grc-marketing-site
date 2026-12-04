@@ -17,8 +17,11 @@ export function splitPerson(heading: string): { name: string; title: string } {
   return { name: heading.slice(0, comma), title: heading.slice(comma + 2) };
 }
 
-/** The photo's path under assets/team/ (who-we-are.md notes): the name, lower case, hyphenated. */
-export const photoFor = (name: string) => `/team/${name.toLowerCase().replaceAll(" ", "-")}.png`;
+/**
+ * The photo's path under assets/team/ (who-we-are.md notes): the name, lower case, hyphenated, as
+ * the WebP that `npm run images` makes from Connor's PNG (site-stack 12).
+ */
+export const photoFor = (name: string) => `/team/${name.toLowerCase().replaceAll(" ", "-")}.webp`;
 
 /** One person: the photo, the name and title, then the background and the LinkedIn link. */
 function PersonRow({ part, links }: { part: CopySection; links: PageLinks }): ReactElement {

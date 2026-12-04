@@ -41,7 +41,7 @@ test.describe("Who We Are (sitemap 6)", () => {
       const photo = row.getByRole("img", { name });
       await expect(photo).toHaveAttribute(
         "src",
-        `/team/${name.toLowerCase().replace(" ", "-")}.png`,
+        `/team/${name.toLowerCase().replaceAll(" ", "-")}.webp`,
       );
       // The photo file is really there, not a broken image.
       expect(

@@ -219,7 +219,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | CRM | to be chosen | Where leads live | Connor, with Jorgen | Legal call 10 |
 | Calendar booking | to be chosen (link out, not an embed, if possible) | The two Book a Time links | Connor, with Jorgen | Legal call 10 |
 | Analytics | self-hosted Plausible or Umami script, or none | WEB-026, after consent rules (standards 5.13) | Connor | Legal call 7 |
-| Image conversion | `sharp` (Apache 2.0), dev only | Team photos and assets to AVIF or WebP | Approved (W-0171): install with the first image step | None |
+| Image conversion | `sharp` (Apache 2.0), dev only | Team photos and assets to AVIF or WebP | Installed 0.35.6 (W-0171), `scripts/convert-team-photos.ts` | None |
 | Performance checks in CI | `@lhci/cli` (Apache 2.0) | Lighthouse budget checks (section 12) | Approved (W-0171) | CI setup |
 | Uptime and form health monitoring | a monitoring service | Alerts if the site or a form stops working | Daniel, with Connor | Hosting, launch runbook |
 | CI | GitHub Actions (no package) | Runs the checks in section 9 on every push | Daniel, with Connor | Hosting decision |
@@ -256,7 +256,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | Each graphic chunk (gzipped) | 40 KB or less | Build output |
 | CSS (gzipped) | 30 KB or less | Build output |
 | Fonts | the two variable files only, preloaded (section 8) | Network panel |
-| Images | AVIF or WebP, `width` and `height` set, lazy below the fold; team photos 40 KB or less each at 2x (today 160 to 210 KB PNGs) | Build output |
+| Images | AVIF or WebP, `width` and `height` set, lazy below the fold; team photos 40 KB or less each at 2x (done: `npm run images` makes 320px WebP files of 4 to 9 KB from the PNGs) | Build output |
 | Total transfer, first load | 500 KB or less, graphics excluded | Lighthouse |
 | Lighthouse scores | Performance 90 or more on mobile; Accessibility, Best Practices, and SEO 100 | Lighthouse |
 
