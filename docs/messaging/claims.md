@@ -92,7 +92,7 @@
 | C-0084 | `ipo-readiness` | Each step above maps to something in every report: the complete population, ranked... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0085 | `partners` | We walk your team through the software and its reports first | To fill in | open | Connor |
 | C-0086 | `pricing-questions` | For a system we're still mapping, the design partner terms on the Pricing page apply | Design partner terms agreed (W-0025) | open | Connor |
-| C-0087 | `pricing-questions` | The | To fill in | open | Connor |
+| C-0087 | `pricing-questions` | Any system at the Ready stage: the nine Ready systems on the ERP Systems page | Each Ready row signed off before launch, as on ERP Systems (W-0084, W-0213); the list matches that table | open | Connor |
 | C-0088 | `pricing` | Every plan includes our premium ruleset for each ERP, every new ruleset release after... | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0089 | `pricing` | Sensitive access and SoD reporting with an audit trail on every report, a premium... | automated ruleset updates | open | Connor |
 | C-0090 | `pricing` | Everything in Essentials, plus user access reviews, cross-system SoD between your two... | UAR built; cross-system SoD, PRD-024 | open | Connor |

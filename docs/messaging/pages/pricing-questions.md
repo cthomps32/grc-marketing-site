@@ -64,14 +64,14 @@ The contract renews each year unless either side gives 60 days' notice. We send 
 
 Question: Which systems can we buy?
 
-Any system at the Ready stage on our ERP Systems page: NetSuite, SAP Concur, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, SAP S/4HANA, Microsoft Dynamics 365 Finance and Operations, Oracle PeopleSoft, Acumatica, and Sage Intacct.
+Any system at the Ready stage on our ERP Systems page: NetSuite, SAP Concur, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, SAP S/4HANA, Microsoft Dynamics 365 Finance and Operations, Oracle PeopleSoft, Acumatica, and Sage Intacct. [LAUNCH CHECK C-0087]
 
 For a system we're still mapping, the design partner terms on the Pricing page apply. [LAUNCH CHECK C-0086]
 
 Link: See the Design Partner Terms
 
 ```
-The [LAUNCH CHECK C-0087] sits on the Ready list (W-0084); it is tagged after the row's last paragraph here. The list matches the ERP Systems table's Ready rows, nine at 2026-12-04 (Connor: build as at launch); update both together.
+C-0087 tags the Ready list (W-0084, W-0213): every system on it is signed off before launch. The list matches the ERP Systems table's Ready rows, nine at 2026-12-04 (Connor: build as at launch); update both together.
 ```
 
 ## Your Data
