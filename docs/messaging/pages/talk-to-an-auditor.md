@@ -17,6 +17,8 @@ Layout: base (heading left, copy right) (W-0116)
 
 ## Hero
 
+Eyebrow: Talk to an Auditor
+
 # Talk to an Auditor
 
 A 30-minute consulting call with Connor Thompson (CIA, CISA, CISSP) to plan how to solve your biggest ITGC problems, and how we might be able to help.
@@ -41,10 +43,24 @@ Hint: Type the ERP you'd like to talk about, like NetSuite or Workday.
 
 Button: Send Call Request
 
-We use these details only to arrange the call and follow up on it. Privacy Policy.
+We use these details only to arrange the call and follow up on it. [Privacy Policy](/privacy).
+
+### Form Messages
+
+- Name: Enter your name.
+- Work email: Enter an email address, like name@company.com.
+- Company or firm: Enter your company or firm's name.
+- Which system?: Type the system you'd like to talk about.
+- Required: (required)
+- Summary: Fix these fields to send your request.
+- Sending: Sending Request
+- Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
+- Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
 
 ```
-Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007), errors per standards 3.17, matching demo.md. Errors: Name: Enter your name.; Work email: Enter an email address, like name@company.com.; Company or firm: Enter your company or firm's name.; Which system?: Type the system you'd like to talk about.; Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.; Server error: The request didn't go through on our side. Send it again, or email audit@[TBD domain].. Sent: redirect to /thank-you/auditor-call. Privacy line links to /privacy.
+Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007), errors per standards 3.17, matching
+demo.md. Sent: redirect to /thank-you/auditor-call. The server error names sales@, where docs/forms.md routes this
+form (copied to Connor); it said audit@, a planned mailbox not on the Contact page. Inbox choice open with Connor.
 ```
 
 ## What the Call Covers
