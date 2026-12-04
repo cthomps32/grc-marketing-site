@@ -37,6 +37,7 @@ export default [
   route("resources/self-check", "routes/resources-self-check.tsx"),
   route("resources/buyers-guide", "routes/resources-buyers-guide.tsx"),
   route("pricing", "routes/pricing.tsx"),
+  route("pricing/questions", "routes/pricing-questions.tsx"),
   route("who-we-are", "routes/who-we-are.tsx"),
   route("who-we-are/news", "routes/who-we-are-news.tsx"),
   route("who-we-are/partners", "routes/who-we-are-partners.tsx"),
