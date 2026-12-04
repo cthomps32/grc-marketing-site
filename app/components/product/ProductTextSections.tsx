@@ -26,12 +26,13 @@ export function ProductAccessReviews({ section }: { section: CopySection }): Rea
 }
 
 /**
- * "Every Ruleset Comes With": the four inclusions as ruled rows under the heading.
+ * A heading over its list as ruled rows: Product's "Every Ruleset Comes With" and Who We Are's
+ * "How We Work".
  * Precondition: the section has one list.
  */
 export function ProductRuleset({ section }: { section: CopySection }): ReactElement {
   const [items] = getLists(section);
-  if (!items) throw new Error("product.md Every Ruleset Comes With: expected a list");
+  if (!items) throw new Error(`"## ${section.heading}": expected a list`);
   return (
     <section>
       <div className={PRODUCT_FRAME}>

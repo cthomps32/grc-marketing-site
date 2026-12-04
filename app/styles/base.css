@@ -165,6 +165,7 @@
   --spacing-tap-52: var(--tap-52);
   --spacing-tap-56: var(--tap-56);
   --spacing-panel-300: var(--panel-300);
+  --spacing-photo-160: var(--photo-160);
 
   --container-content: var(--width-content);
   --container-text: var(--width-text);
@@ -232,6 +233,11 @@
 /* A numbered step: the 48px number beside its copy (W-0116, layout B; canvas ProductAccessReviews artboard) */
 @utility grid-cols-step {
   grid-template-columns: 48px minmax(0, 1fr);
+}
+
+/* Who We Are's team rows: the 160px photo, the name and title, then the background (canvas WhoWeAre artboard) */
+@utility grid-cols-team {
+  grid-template-columns: var(--photo-160) minmax(0, 4fr) minmax(0, 6fr);
 }
 
 /* How We Build Rulesets' steps: the 96px step number, the heading, then the copy (canvas HowWeMap artboard) */
