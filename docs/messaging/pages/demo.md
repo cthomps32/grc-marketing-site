@@ -32,7 +32,7 @@ Label: Which system?
 
 Placeholder: Pick one
 
-Options: Oracle NetSuite; SAP Concur; Oracle Fusion Cloud; Microsoft Dynamics 365 Business Central
+Options: Oracle NetSuite; SAP Concur; Oracle Fusion Cloud; Microsoft Dynamics 365 Business Central; SAP S/4HANA; Microsoft Dynamics 365 Finance and Operations; Oracle PeopleSoft; Acumatica; Sage Intacct
 
 Hint: Running another system? We build its ruleset and Risk Analysis engine with design partners. [See the Design Partner Offer](/erp-systems#design-partners).
 
@@ -44,7 +44,8 @@ We use these details only to arrange the call and follow up on it. [Privacy Poli
 The system hint is always shown under the field, as on the canvas. Placeholder is the empty first choice
 ("Pick one", from the canvas). Options must match the names in app/content/systems.ts, in order; the form
 sends each system's code (docs/forms.md section 4). Honeypot hidden from people and screen readers.
-Sent: redirect to /thank-you/demo. Ready systems only, no Other (W-0100).
+Sent: redirect to /thank-you/demo. Ready systems only, no Other (W-0100): all nine Ready rows on ERP Systems
+(Connor, 2026-12-04), each tagged there with its launch check.
 ```
 
 ### Form Messages

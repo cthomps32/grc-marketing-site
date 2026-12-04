@@ -43,7 +43,7 @@ These are the systems we cover today. Running something else? See Systems Not on
 
 ```
 Tile backs follow NetSuite's pattern: release covered and a datasheet pointer (Connor, 2026-11-28, W-0132; releases from
-the v1.0 files, W-0127). Every system with a documented ruleset is shown as Ready and checked before launch (Connor, 2026-12-03, W-0213); the five added then have no page or datasheet yet, so their backs name their sources, and the forms and nav list only the four with pages. Ready systems only (Connor, 2026-11-28, W-0130): Started and Planned systems come off the list; other systems go to
+the v1.0 files, W-0127). Every system with a documented ruleset is shown as Ready and checked before launch (Connor, 2026-12-03, W-0213); the five added then have no page or datasheet yet, so their backs name their sources, and the nav lists only the four with pages; the forms list all nine (Connor, 2026-12-04). Ready systems only (Connor, 2026-11-28, W-0130): Started and Planned systems come off the list; other systems go to
 Systems Not on This List. The hero graphic names more systems than the tiles: it shows the systems we can onboard, not only the Ready ones (Connor, 2026-12-03, W-0212).
 System and stage only (Connor, 2026-11-25, W-0088): the "What Each Stage Means" key and the "What's done" column are gone.
 Stage labels stay the five from Q-10 B. Same order as the demo and starter pack forms, which read the same shared list.

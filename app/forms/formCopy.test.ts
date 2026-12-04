@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { CopyElement, CopySection } from "../content/copyTree";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
+import { READY_SYSTEMS } from "../content/systems";
 import { readFormCopy } from "./formCopy";
 
 const SECTION: CopySection = {
@@ -84,12 +85,7 @@ describe("readFormCopy", () => {
   it("reads the real Demo copy's dropdown and its linked hint", () => {
     const [, , , system] = readFormCopy(getSection(loadCopy("demo"), "Demo Request")).fields;
     expect(system?.placeholder).toBe("Pick one");
-    expect(system?.options).toEqual([
-      "Oracle NetSuite",
-      "SAP Concur",
-      "Oracle Fusion Cloud",
-      "Microsoft Dynamics 365 Business Central",
-    ]);
+    expect(system?.options).toEqual(READY_SYSTEMS.map(({ name }) => name));
     const link = system?.hint?.find((node) => typeof node !== "string" && node.tag === "a");
     expect(link).toEqual({
       tag: "a",

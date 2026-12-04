@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { READY_SYSTEMS } from "../app/content/systems";
+
 const PATH = "/demo";
 const SYSTEM = "Which system? (required)";
 
@@ -21,11 +23,9 @@ test.describe("Book a Demo (sitemap 8a)", () => {
     const system = page.getByLabel(SYSTEM);
     await expect(system.locator("option")).toHaveText([
       "Pick one",
-      "Oracle NetSuite",
-      "SAP Concur",
-      "Oracle Fusion Cloud",
-      "Microsoft Dynamics 365 Business Central",
+      ...READY_SYSTEMS.map(({ name }) => name),
     ]);
+    await expect(system.locator("option").last()).toHaveAttribute("value", "sage-intacct");
     await expect(system.locator("option").nth(1)).toHaveAttribute("value", "netsuite");
     await expect(page.getByRole("link", { name: "See the Design Partner Offer" })).toHaveAttribute(
       "href",

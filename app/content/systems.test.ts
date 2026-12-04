@@ -1,21 +1,26 @@
 import { describe, expect, it } from "vitest";
 
 import { NAV_MENUS } from "./navigation";
-import { findReadySystem, READY_SYSTEMS } from "./systems";
+import { findReadySystem, pageOf, READY_SYSTEMS } from "./systems";
 
 describe("READY_SYSTEMS", () => {
-  it("lists the four Ready systems in the W-0100 order", () => {
+  it("lists the W-0100 four, then the five from the ERP Systems table", () => {
     expect(READY_SYSTEMS.map((system) => system.code)).toEqual([
       "netsuite",
       "sap-concur",
       "fusion-cloud",
       "business-central",
+      "sap-s4hana",
+      "dynamics-finance-operations",
+      "peoplesoft",
+      "acumatica",
+      "sage-intacct",
     ]);
   });
 
-  it("match the ERP menu's names and pages", () => {
+  it("match the ERP menu's names and pages, for each system with a page", () => {
     const erpLinks = NAV_MENUS.flatMap((menu) => menu.columns.flatMap((column) => column.links));
-    for (const system of READY_SYSTEMS) {
+    for (const system of READY_SYSTEMS.filter(({ to }) => to !== undefined)) {
       expect(erpLinks).toContainEqual(
         expect.objectContaining({ label: system.name, to: system.to }),
       );
@@ -23,7 +28,16 @@ describe("READY_SYSTEMS", () => {
   });
 
   it("use codes that are safe in a URL", () => {
-    for (const system of READY_SYSTEMS) expect(system.code).toMatch(/^[a-z]+(-[a-z]+)*$/);
+    for (const system of READY_SYSTEMS) expect(system.code).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  it("refuses a page for a system that has none", () => {
+    expect(pageOf(READY_SYSTEMS[0] ?? { code: "", name: "", shortName: "" })).toBe(
+      "/erp-systems/netsuite",
+    );
+    expect(() => pageOf({ code: "acumatica", name: "Acumatica", shortName: "Acumatica" })).toThrow(
+      /Acumatica has no ERP page/,
+    );
   });
 });
 

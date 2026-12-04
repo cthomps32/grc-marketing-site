@@ -12,7 +12,7 @@ import { getSection, sectionsBetween } from "../content/copyTree";
 import { menuLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { ReadySystem } from "../content/systems";
-import { READY_SYSTEMS } from "../content/systems";
+import { pageOf, READY_SYSTEMS } from "../content/systems";
 import type { Route } from "./+types/resources-erp-access-guides";
 
 const PATH = "/resources/erp-access-guides";
@@ -36,13 +36,14 @@ function linksFor(topics: readonly CopySection[]): PageLinks {
   return Object.fromEntries([
     ["Get a Starter Pack", "/starter-pack"],
     ...topics.flatMap((topic) => {
-      const { code, shortName, to } = systemFor(topic);
+      const system = systemFor(topic);
+      const { code, shortName } = system;
       return [
         [
           `Download the ${topic.heading} Access Guide (PDF)`,
           `/access-guides/${code}-access-guide.pdf`,
         ],
-        [`See the ${shortName} Page`, to],
+        [`See the ${shortName} Page`, pageOf(system)],
       ];
     }),
   ]) as PageLinks;

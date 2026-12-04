@@ -9,7 +9,7 @@ import { getSection, sectionsBetween } from "../content/copyTree";
 import { menuLabelFor } from "../content/navigation";
 import { pageMeta } from "../content/pageMeta";
 import type { ReadySystem } from "../content/systems";
-import { READY_SYSTEMS } from "../content/systems";
+import { pageOf, READY_SYSTEMS } from "../content/systems";
 import type { Route } from "./+types/erp-system";
 
 /** The Ready system whose page this is, from the URL. Throws for any other path. */
@@ -59,7 +59,11 @@ export default function ErpSystem({ loaderData }: Route.ComponentProps): ReactEl
   const links = linksFor(system);
   return (
     <>
-      <BaseHero hero={getSection(copy, "Hero")} eyebrow={menuLabelFor(system.to)} links={links} />
+      <BaseHero
+        hero={getSection(copy, "Hero")}
+        eyebrow={menuLabelFor(pageOf(system))}
+        links={links}
+      />
       <BaseRows sections={sectionsBetween(copy, "Hero", "Close")} links={links} />
       <CloseSection
         section={getSection(copy, `See ${system.shortName} Findings in a 30-Minute Demo`)}
