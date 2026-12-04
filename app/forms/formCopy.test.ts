@@ -78,6 +78,7 @@ describe("readFormCopy", () => {
       "Work email",
       "Company",
       "Which system?",
+      "Required",
       "Summary",
       "Sending",
       "Too many requests",

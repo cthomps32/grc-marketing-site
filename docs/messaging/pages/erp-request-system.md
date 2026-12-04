@@ -98,6 +98,7 @@ We use these details only to reply about your system and follow up on it. [Priva
 - Work email: Enter an email address, like name@company.com.
 - Company: Enter your company's name.
 - Which system?: Enter the system you'd like us to map.
+- Required: (required)
 - Summary: Fix these fields to send your request.
 - Sending: Sending Request
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.

@@ -1,0 +1,12 @@
+/*
+ * The form's honeypot (docs/forms.md section 7): off screen rather than display none, since some
+ * bots skip hidden fields. Its wrapper is aria-hidden and its input out of the tab order. Plain
+ * CSS: the off-screen box reads better here than as utilities (site-stack 4).
+ */
+.copy-form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

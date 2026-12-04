@@ -158,6 +158,7 @@
   --spacing-128: var(--space-128);
   /* tap targets, for min-h-tap-44 and size-tap-44 (docs/mobile.md) */
   --spacing-tap-44: var(--tap-44);
+  --spacing-tap-48: var(--tap-48);
   --spacing-tap-52: var(--tap-52);
   --spacing-tap-56: var(--tap-56);
   --spacing-panel-300: var(--panel-300);
@@ -170,6 +171,7 @@
   --container-lead: var(--width-lead);
   --container-hero-wide: var(--width-hero-wide);
   --container-sub-wide: var(--width-sub-wide);
+  --container-form: var(--width-form);
 
   --radius-sm: var(--r-sm);
   --radius-md: var(--r-md);

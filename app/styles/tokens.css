@@ -130,9 +130,11 @@
   --width-lead: 640px; /* Home hero sub-line */
   --width-hero-wide: 1000px; /* editorial hero headline */
   --width-sub-wide: 720px; /* editorial hero sub-line */
+  --width-form: 560px; /* the form card */
 
   /* tap targets: sizes, not spacing (docs/mobile.md, site-stack 8) */
   --tap-44: 44px; /* menu button and nav tabs */
+  --tap-48: 48px; /* form inputs and the submit button */
   --tap-52: 52px; /* phone menu rows */
   --tap-56: 56px; /* layout D topic tabs */
   --panel-300: 300px; /* layout D panel minimum height, so the page doesn't jump */

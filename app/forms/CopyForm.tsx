@@ -1,0 +1,226 @@
+import "./CopyForm.css";
+
+import { CircleAlert } from "lucide-react";
+import type { ReactElement, SyntheticEvent } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useNavigate } from "react-router";
+
+import { Copy } from "../components/Copy";
+import type { CopyNode } from "../content/copyTree";
+import type { FormCopy } from "./formCopy";
+import type { FormId, SubmitResult } from "./submit";
+import { formAction, mockOutcome, submitForm } from "./submit";
+import type { FieldRule, FieldValues } from "./validate";
+import { HONEYPOT, invalidFields } from "./validate";
+
+/** How one field is built; its label, hint, and error message come from the copy, in the same order. */
+export interface FieldSetup {
+  name: string;
+  type: "text" | "email";
+  autoComplete: string;
+}
+
+type Status = "idle" | "sending" | "rateLimited" | "serverError";
+
+/** A message from the copy, or a clear failure naming the missing key. */
+function message(copy: FormCopy, key: string): CopyNode[] {
+  const nodes = copy.messages[key];
+  if (!nodes) throw new Error(`The form's ### Form Messages list has no "${key}:" line`);
+  return nodes;
+}
+
+/** The field values in the form, as strings. */
+function valuesOf(form: HTMLFormElement): FieldValues {
+  return Object.fromEntries(
+    [...new FormData(form).entries()].map(([name, value]) => [
+      name,
+      typeof value === "string" ? value : "",
+    ]),
+  );
+}
+
+/**
+ * A form built from its copy file (docs/forms.md, standards 3.17): visible labels marked required
+ * before anyone types, hints, and on a failed send an error beside each field (text and an icon,
+ * not color alone) plus a summary at the top that links to each field and takes focus. What was
+ * typed is never cleared. The button turns to the Sending label and is disabled while sending, so
+ * a double click can't send twice (standards 3.7). Without script the browser posts to the form's
+ * server function. The honeypot is off screen and hidden from screen readers (forms.md section 7).
+ * Preconditions: setup and copy.fields have the same length; copy has every message this uses.
+ */
+export function CopyForm({
+  formId,
+  copy,
+  setup,
+  rules,
+  labelledBy,
+}: {
+  formId: FormId;
+  copy: FormCopy;
+  setup: readonly FieldSetup[];
+  rules: Readonly<Record<string, FieldRule>>;
+  /** The id of the heading that names the form. */
+  labelledBy: string;
+}): ReactElement {
+  if (setup.length !== copy.fields.length) {
+    throw new Error(
+      `Form "${formId}": ${String(copy.fields.length)} labels for ${String(setup.length)} fields`,
+    );
+  }
+  const baseId = useId();
+  const navigate = useNavigate();
+  const summary = useRef<HTMLDivElement>(null);
+  const [errors, setErrors] = useState<readonly string[]>([]);
+  const [status, setStatus] = useState<Status>("idle");
+  const [summaryShown, setSummaryShown] = useState(0);
+  const fieldId = (name: string) => `${baseId}-${name}`;
+
+  // Focus the summary each time a send fails on field errors (standards 3.17).
+  useEffect(() => {
+    if (summaryShown > 0) summary.current?.focus();
+  }, [summaryShown]);
+
+  const showErrors = (names: readonly string[]) => {
+    setErrors(names);
+    setSummaryShown((count) => count + 1);
+  };
+
+  const onSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    const values = valuesOf(event.currentTarget);
+    const failing = invalidFields(rules, values);
+    if (failing.length > 0) {
+      showErrors(failing);
+      return;
+    }
+    setErrors([]);
+    setStatus("sending");
+    const outcome = mockOutcome(window.location.search, import.meta.env.VITE_FORMS_MOCK);
+    const result: SubmitResult = await submitForm(formId, values, outcome);
+    if (result.kind === "ok") {
+      void navigate(result.redirectTo);
+      return;
+    }
+    if (result.kind === "invalid") {
+      setStatus("idle");
+      showErrors(result.fieldErrors);
+      return;
+    }
+    setStatus(result.kind);
+  };
+
+  return (
+    <form
+      method="post"
+      action={formAction(formId)}
+      noValidate
+      aria-labelledby={labelledBy}
+      onSubmit={(event) => void onSubmit(event)}
+      className="flex w-full max-w-form flex-col gap-20 rounded-lg border border-border bg-white p-32 max-layout:p-20"
+    >
+      {errors.length > 0 && (
+        <div
+          ref={summary}
+          tabIndex={-1}
+          className="rounded-md border border-error px-16 py-14 text-error"
+          aria-labelledby={`${baseId}-summary`}
+          role="group"
+        >
+          <p id={`${baseId}-summary`} className="flex items-center gap-8 text-body font-medium">
+            <CircleAlert aria-hidden="true" size={18} />
+            <Copy nodes={message(copy, "Summary")} />
+          </p>
+          <ul className="mt-8 flex flex-col gap-4 pl-26 text-small">
+            {setup
+              .filter(({ name }) => errors.includes(name))
+              .map(({ name }) => {
+                const label =
+                  copy.fields[setup.findIndex((field) => field.name === name)]?.label ?? name;
+                return (
+                  <li key={name}>
+                    <a
+                      href={`#${fieldId(name)}`}
+                      className="text-error underline underline-offset-3"
+                    >
+                      <Copy nodes={message(copy, label)} />
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      )}
+      {setup.map(({ name, type, autoComplete }, index) => {
+        const { label, hint } = copy.fields[index] ?? { label: name };
+        const id = fieldId(name);
+        const failed = errors.includes(name);
+        const describedBy = [hint ? `${id}-hint` : "", failed ? `${id}-error` : ""]
+          .filter(Boolean)
+          .join(" ");
+        return (
+          <div key={name} className="flex flex-col">
+            <label htmlFor={id} className="mb-6 text-15 font-medium">
+              {label}{" "}
+              <span className="font-normal text-muted">
+                <Copy nodes={message(copy, "Required")} />
+              </span>
+            </label>
+            <input
+              id={id}
+              name={name}
+              type={type}
+              autoComplete={autoComplete}
+              required
+              aria-invalid={failed || undefined}
+              aria-describedby={describedBy || undefined}
+              className={`min-h-tap-48 w-full rounded-btn border bg-white px-14 py-12 text-body text-ink focus-visible:outline-offset-2 ${failed ? "border-error" : "border-field-border"}`}
+            />
+            {hint && (
+              <p id={`${id}-hint`} className="mt-6 text-small leading-145 text-muted">
+                {hint}
+              </p>
+            )}
+            {failed && (
+              <p id={`${id}-error`} className="mt-6 flex items-center gap-6 text-small text-error">
+                <CircleAlert aria-hidden="true" size={16} />
+                <Copy nodes={message(copy, label)} />
+              </p>
+            )}
+          </div>
+        );
+      })}
+      <div className="copy-form-honeypot" aria-hidden="true">
+        {/* forms.md section 7 gives this label; people and screen readers never meet it. */}
+        <label htmlFor={fieldId(HONEYPOT)}>Leave this empty</label>
+        <input
+          id={fieldId(HONEYPOT)}
+          name={HONEYPOT}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+      <div className="flex flex-col items-start gap-12">
+        {(status === "rateLimited" || status === "serverError") && (
+          <p role="alert" className="flex items-center gap-6 text-small text-error">
+            <CircleAlert aria-hidden="true" size={16} />
+            <Copy
+              nodes={message(copy, status === "rateLimited" ? "Too many requests" : "Server error")}
+            />
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex min-h-tap-48 items-center justify-center rounded-btn-lg bg-raspberry px-24 py-14 text-body leading-125 font-medium text-white hover:bg-raspberry-hover disabled:cursor-progress"
+        >
+          {status === "sending" ? <Copy nodes={message(copy, "Sending")} /> : copy.submit}
+        </button>
+        <p className="text-small leading-150 text-muted">
+          <Copy nodes={copy.privacy} />
+        </p>
+      </div>
+    </form>
+  );
+}
