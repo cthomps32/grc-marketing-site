@@ -13,8 +13,9 @@ const TONES = {
 
 /**
  * The canvas's underlined text link to one of our pages, or to a file we serve (loaded as a full
- * page, since the router has no route for it). Labels are in Title Case (W-0091). The focus ring
- * comes from base.css.
+ * page, since the router has no route for it). A jump within the page (`#request`) is a plain
+ * anchor, as in PrimaryButton, so the next Tab lands on the target (WCAG 2.4.3). Labels are in
+ * Title Case (W-0091). The focus ring comes from base.css.
  */
 export function TextLink({
   to,
@@ -28,12 +29,20 @@ export function TextLink({
   className?: string;
   children: ReactNode;
 }): ReactElement {
+  const classes = `font-medium underline underline-offset-3 ${TONES[tone]} ${className}`;
+  if (to.startsWith("#")) {
+    return (
+      <a href={to} className={classes}>
+        {children}
+      </a>
+    );
+  }
   return (
     <Link
       to={to}
       prefetch={FILE.test(to) ? "none" : "intent"}
       reloadDocument={FILE.test(to)}
-      className={`font-medium underline underline-offset-3 ${TONES[tone]} ${className}`}
+      className={classes}
     >
       {children}
     </Link>
