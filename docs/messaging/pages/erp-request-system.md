@@ -90,18 +90,30 @@ Hint: For example, the ERP or business system and its edition, if you know it.
 
 Button: Send System Request
 
-We use these details only to reply about your system and follow up on it. Privacy Policy.
+We use these details only to reply about your system and follow up on it. [Privacy Policy](/privacy).
+
+### Form Messages
+
+- Name: Enter your name.
+- Work email: Enter an email address, like name@company.com.
+- Company: Enter your company's name.
+- Which system?: Enter the system you'd like us to map.
+- Summary: Fix these fields to send your request.
+- Sending: Sending Request
+- Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
+- Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
 
 ```
-Errors: Name: Enter your name. Work email: Enter an email address, like name@company.com. Company: Enter your
-company's name. Which system?: Enter the system you'd like us to map. Too many requests and server errors as on the
-demo form. Sent: redirect to /thank-you/system-request. Privacy line links to /privacy.
+Each field's message shows beside it, and the summary at the top lists each one with a link, then takes focus
+(standards 3.17). Sending is the button's label while the request sends (standards 3.7). Too many requests and server
+error as on the demo form. Sent: redirect to /thank-you/system-request. Messages moved here from this note so the
+page can show them (W-0212).
 ```
 
 ## Close
 
 ## Running a Ready System Too?
 
-If you also run NetSuite, SAP Concur, Oracle Fusion Cloud, or Business Central, we can show you the reporting our software would offer for that system in a 30-minute demo.
+If you also run a system we already map, we can show you the reporting our software would offer for it in a 30-minute demo.
 
 Button: Book a Demo

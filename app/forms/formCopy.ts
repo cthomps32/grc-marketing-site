@@ -1,0 +1,71 @@
+import type { CopyNode, CopySection } from "../content/copyTree";
+import { getBlock, getFields, textOf } from "../content/copyTree";
+
+/** One field's visible label and its optional hint, as the copy file gives them. */
+export interface FieldCopy {
+  label: string;
+  hint?: string;
+}
+
+/** Every word a form shows, read from its section of a copy file. */
+export interface FormCopy {
+  fields: FieldCopy[];
+  /** The submit button's label. */
+  submit: string;
+  /** The privacy line under the button, with its link. */
+  privacy: CopyNode[];
+  /** Each message by its key: a field's label, or Summary, Sending, Too many requests, Server error. */
+  messages: Readonly<Record<string, CopyNode[]>>;
+}
+
+/** The heading over a form's message list in its copy file. */
+export const MESSAGES_HEADING = "Form Messages";
+
+/** Splits a `Key: message` list item into its key and the message's copy. */
+function splitMessage(item: CopyNode): [string, CopyNode[]] {
+  if (typeof item === "string" || item.tag !== "li") throw new Error("Expected a list item");
+  const [first, ...rest] = item.children;
+  const colon = typeof first === "string" ? first.indexOf(": ") : -1;
+  if (typeof first !== "string" || colon < 1) {
+    throw new Error(`Form message "${textOf(item.children)}" needs a "Key: message" shape`);
+  }
+  return [first.slice(0, colon), [first.slice(colon + 2), ...rest]];
+}
+
+/**
+ * Reads a form's copy: each `Label:` line with the `Hint:` after it, the one `Button:` line, the
+ * first paragraph as the privacy line, and the list under `### Form Messages`.
+ * Precondition: the section holds those parts; throws naming the section when one is missing.
+ */
+export function readFormCopy(section: CopySection): FormCopy {
+  const fields: FieldCopy[] = [];
+  for (const { key, value } of section.fields) {
+    if (key === "Label") fields.push({ label: textOf(value) });
+    if (key === "Hint") {
+      const last = fields.at(-1);
+      if (!last) throw new Error(`"## ${section.heading}": a Hint comes before any Label`);
+      last.hint = textOf(value);
+    }
+  }
+  const buttons = getFields(section, "Button").map(textOf);
+  const [submit] = buttons;
+  if (buttons.length !== 1 || submit === undefined) {
+    throw new Error(`"## ${section.heading}" needs exactly one Button line`);
+  }
+  const headingAt = section.blocks.findIndex(
+    (block) =>
+      typeof block !== "string" &&
+      block.tag === "h3" &&
+      textOf(block.children) === MESSAGES_HEADING,
+  );
+  const list = section.blocks[headingAt + 1];
+  if (headingAt < 0 || list === undefined || typeof list === "string" || list.tag !== "ul") {
+    throw new Error(`"## ${section.heading}" needs a ### ${MESSAGES_HEADING} list`);
+  }
+  return {
+    fields,
+    submit,
+    privacy: getBlock(section, "p"),
+    messages: Object.fromEntries(list.children.map(splitMessage)),
+  };
+}
