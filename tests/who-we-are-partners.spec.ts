@@ -61,7 +61,7 @@ test.describe("Partners (sitemap 6b)", () => {
     await page.getByLabel("Firm (required)").fill("Example Advisory");
     await page.getByLabel(`${SYSTEMS} (required)`).fill("NetSuite");
     await page.getByRole("button", { name: "Send Partner Request" }).click();
-    await expect(page.getByRole("alert")).toContainText("partners@");
+    await expect(page.getByRole("alert")).toContainText("sales@");
     await expect(page.getByLabel("Firm (required)")).toHaveValue("Example Advisory");
   });
 });

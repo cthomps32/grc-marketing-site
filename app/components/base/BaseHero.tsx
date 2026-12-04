@@ -65,9 +65,10 @@ export function BaseHero({
   links: PageLinks;
   layout?: keyof typeof LAYOUTS;
   /**
-   * The main button's label, which the first Button line must match: Book a Demo, or a free tool's
-   * own start (the Self-Check's Start the Self-Check), linked through links in the ochre tool
-   * style, so raspberry stays with the page's main action (question 20).
+   * The main button's label, which the first Button line must match: Book a Demo, or the page's
+   * own start (the Self-Check's Start the Self-Check, Partners' Apply to Partner), linked through
+   * links in the ochre tool style, so raspberry stays with Book a Demo and the form's send
+   * (question 20).
    */
   action?: string;
 }): ReactElement {

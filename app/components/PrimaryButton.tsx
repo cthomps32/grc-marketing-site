@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
 import { Link } from "react-router";
 
-/** Raspberry for the main action; ochre for a free tool's start (question 20). */
+/** Raspberry for the main action; ochre for a hero's own non-demo start (question 20). */
 const KINDS = {
   main: "bg-raspberry text-white ring-1 ring-paper hover:bg-raspberry-hover",
   tool: "bg-ochre text-night hover:bg-ochre-soft",
@@ -13,8 +13,9 @@ const KINDS = {
  * the main action only (CLAUDE.md, Brand); the paper ring keeps it visible on the night gradient.
  * A jump within the page (`#q1`) is a plain anchor, so the browser moves the focus start point to
  * the target and the next Tab lands there (WCAG 2.4.3); a router Link would leave focus behind.
- * The tool kind is an ochre fill with night text, for a free tool's start in a night hero, so the
- * raspberry stays with the page's main action (Connor, question 20, 2026-12-04).
+ * The tool kind is an ochre fill with night text, for a night hero's own non-demo start (the
+ * Self-Check's Start the Self-Check, Partners' Apply to Partner), so the raspberry stays with Book
+ * a Demo and the form's send (Connor, question 20, 2026-12-04).
  */
 export function PrimaryButton({
   to,
