@@ -110,7 +110,7 @@ export interface FormDeps {
   mailer: FormMailer;
   /** The request's source key: a keyed hash of its IP (sourceKeyFor), never the raw address. */
   sourceKey: (request: Request) => Promise<string>;
-  /** A keyed hash of a lowercased email address (sourceKeyFor), for the confirmation cap. */
+  /** A keyed hash of a lowercased email address (recipientKeyFor), for the confirmation cap. */
   recipientKey: (email: string) => Promise<string>;
   /**
    * The origins our own pages post from, such as "https://countersign.example": scheme, host, and

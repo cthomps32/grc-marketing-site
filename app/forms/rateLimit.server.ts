@@ -67,6 +67,20 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
  * secret, never a value in code or a commit.
  */
 export async function sourceKeyFor(ipAddress: string, secret: string): Promise<string> {
+  return keyedHash(`ip:${ipAddress}`, secret);
+}
+
+/**
+ * The recipient key for an email address, for the confirmation cap: the same keyed hash, of the
+ * lowercased address, with its own prefix so an address and an IP can never share a key.
+ * Precondition: secret is the host's secret, never a value in code or a commit.
+ */
+export async function recipientKeyFor(email: string, secret: string): Promise<string> {
+  return keyedHash(`email:${email.toLowerCase()}`, secret);
+}
+
+/** HMAC-SHA-256 of value with secret, as hex. */
+async function keyedHash(value: string, secret: string): Promise<string> {
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
     "raw",
@@ -75,6 +89,6 @@ export async function sourceKeyFor(ipAddress: string, secret: string): Promise<s
     false,
     ["sign"],
   );
-  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(ipAddress));
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(value));
   return [...new Uint8Array(signature)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }

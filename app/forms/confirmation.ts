@@ -18,8 +18,11 @@ const MAX_FIRST_NAME = 50;
  */
 const FIRST_NAME = /^[\p{L}\p{M}]+(?:['’-][\p{L}\p{M}]+)*$/u;
 
-/** The forms whose system field is a Ready system code (the dropdown), never typed text. */
-const READY_SYSTEM_FORMS: ReadonlySet<FormId> = new Set(["demo", "starter-pack"]);
+/**
+ * The confirming forms whose system field is a Ready system code (the dropdown), never typed text.
+ * Starter Pack has the dropdown too but sends no confirmation (docs/forms.md section 6).
+ */
+const READY_SYSTEM_FORMS: ReadonlySet<FormId> = new Set(["demo"]);
 
 /** The confirmation's details, the only values the mailer's confirm receives. */
 export interface ConfirmationDetails {
@@ -44,10 +47,13 @@ export function firstNameOf(name: string): string | undefined {
 /**
  * The confirmation's details from a request's cleaned values.
  * Precondition: values passed the form's rules (handleForm's checkFields).
- * Postcondition: holds no visitor text but the address and a plain first name.
+ * Postcondition: holds no visitor text but the address and a plain first name. Throws when the
+ * email is missing, which the rules never let through (standards 3.10).
  */
 export function confirmationFor(formId: FormId, values: FieldValues): ConfirmationDetails {
-  const details: ConfirmationDetails = { to: values.email ?? "" };
+  const to = values.email;
+  if (to === undefined || to === "") throw new Error("A confirmation needs the checked email.");
+  const details: ConfirmationDetails = { to };
   const firstName = firstNameOf(values.name ?? "");
   if (firstName !== undefined) details.firstName = firstName;
   if (READY_SYSTEM_FORMS.has(formId)) {

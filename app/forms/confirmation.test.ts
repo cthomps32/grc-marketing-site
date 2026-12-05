@@ -58,6 +58,10 @@ describe("confirmationFor", () => {
     });
   });
 
+  it("throws when the email is missing, rather than confirming to nobody", () => {
+    expect(() => confirmationFor("partner", { name: "Sam Example" })).toThrow();
+  });
+
   it("leaves the first name out when it isn't a plain name", () => {
     expect(confirmationFor("partner", { ...base, name: "evil.example Visit" })).toEqual({
       to: "sam@example.com",

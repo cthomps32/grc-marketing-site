@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { RATE_LIMITS } from "../config/site";
-import { createMemoryLimiter, sourceKeyFor } from "./rateLimit.server";
+import { createMemoryLimiter, recipientKeyFor, sourceKeyFor } from "./rateLimit.server";
 
 describe("createMemoryLimiter", () => {
   it("allows one confirmation per recipient per day, across every form", async () => {
@@ -65,5 +65,14 @@ describe("sourceKeyFor", () => {
     expect(key).not.toContain("203.0.113.7");
     await expect(sourceKeyFor("203.0.113.7", "test-secret")).resolves.toBe(key);
     await expect(sourceKeyFor("203.0.113.7", "other-secret")).resolves.not.toBe(key);
+  });
+});
+
+describe("recipientKeyFor", () => {
+  it("ignores letter case and never matches an IP's key for the same text", async () => {
+    const key = await recipientKeyFor("Sam@Example.com", "test-secret");
+    expect(key).toMatch(/^[0-9a-f]{64}$/);
+    await expect(recipientKeyFor("sam@example.com", "test-secret")).resolves.toBe(key);
+    await expect(sourceKeyFor("sam@example.com", "test-secret")).resolves.not.toBe(key);
   });
 });

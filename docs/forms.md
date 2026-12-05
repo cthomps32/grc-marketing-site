@@ -196,7 +196,7 @@ Proposed as a headless job (DEV-017):
 
 - **Trigger and schedule:** once a day at 07:13 Mountain, from the host's scheduler `[HOST: scheduler]`.
 - **What it does:** for each of the six forms, posts a real submission marked `test` (email `healthcheck+<form>@<domain>`) to the live function, then checks that the record was saved and that the notification reached a test inbox (via the email provider's delivery events `[VENDOR]`). Test records skip the real mailboxes and are deleted after 24 hours.
-- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, or the rate limit store or database erroring emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
+- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcome `confirm_cap_error` included), or a cap tripping (`confirm_capped` more than a few times an hour; the other caps' outcomes join with W-0259's follow-up, fix step 4) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
 - **Before hosting exists:** a Playwright test runs the same six submits against the mock on every page commit.
 
 This also belongs in the launch runbook (gap review section 3, flagged follow-up).

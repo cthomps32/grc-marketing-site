@@ -8,14 +8,15 @@ simple HTML version that reads the same; no tracking pixels. Sent from the route
 so a reply reaches a person. No emoji (standards 3.13). Every email ends with the same footer.
 
 Visitor text (W-0255, W-0256; security assessment Finding 1): the only visitor text an email may carry is [first name],
-the first word of the name field, used only when it is letters (any script), spaces, hyphens, and apostrophes, at most
-50 characters. Otherwise the greeting is "Hi there,". No other typed text, ever: a stranger can put anyone's address in
+the first word of the name field, used only when it is letters (any script, with accents) joined by single hyphens or
+apostrophes (straight or curly), at most 50 characters. Otherwise the greeting is "Hi there,". No other typed text, ever: a stranger can put anyone's address in
 the form, so anything typed would reach that person from our real domain. [system name] comes only from our Ready list
 (app/content/systems.ts), by the code the dropdown sent. Visitor text never goes in a header (subject, From, To);
 the only visitor value in a header is the checked email address in To.
 
 Cap: one confirmation per recipient address per 24 hours, across all five forms. Over the cap, the request is still
-saved and the team still notified, but no confirmation is sent, and the log says confirm_capped (W-0256).
+saved and the team still notified, but no confirmation is sent, and the log says confirm_capped (or confirm_cap_error when the cap couldn't be checked, which
+also sends nothing) (W-0256).
 ```
 
 **Footer (every email):**
