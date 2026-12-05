@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { NOT_FOUND_PATH } from "../app/config/site";
 
 test.describe("Page Not Found (sitemap 16)", () => {
-  test("the 404 page offers the home page and the team, and stays out of search", async ({
+  test("the 404 page offers the demo form and the rulesets, and stays out of search", async ({
     page,
   }) => {
     await page.goto(NOT_FOUND_PATH);
@@ -12,13 +12,10 @@ test.describe("Page Not Found (sitemap 16)", () => {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
     const hero = page.locator("main section").first();
     await expect(hero.getByText("404", { exact: true })).toBeVisible();
-    await expect(hero.getByRole("link", { name: "Go to the Home Page" })).toHaveAttribute(
+    await expect(hero.getByRole("link", { name: "Book a Demo" })).toHaveAttribute("href", "/demo");
+    await expect(hero.getByRole("link", { name: "See How We Build Rulesets" })).toHaveAttribute(
       "href",
-      "/",
-    );
-    await expect(hero.getByRole("link", { name: "Contact the Team" })).toHaveAttribute(
-      "href",
-      "/contact",
+      "/product/how-we-build-rulesets",
     );
   });
 

@@ -8,10 +8,9 @@ import { pageMeta } from "../content/pageMeta";
 import { NOT_FOUND_PATH } from "../config/site";
 import type { Route } from "./+types/not-found";
 
-/** Where the two buttons go, as on the canvas NotFound artboard. */
+/** Where the text link goes; Book a Demo is the site's one demo button (answer 37). */
 const LINKS: PageLinks = {
-  "Go to the Home Page": "/",
-  "Contact the Team": "/contact",
+  "See How We Build Rulesets": "/product/how-we-build-rulesets",
 };
 
 /** Runs only in the pre-render: reads docs/messaging/pages/404.md (site-stack 5). */
@@ -45,17 +44,10 @@ export function meta({ loaderData }: Route.MetaArgs): Route.MetaDescriptors {
 
 /**
  * Page Not Found (sitemap 16), from the canvas NotFound artboard: the hero alone, with the 404
- * label, Go to the Home Page in the ochre tool style, and Contact the Team as a text link. The
+ * label, Book a Demo, and See How We Build Rulesets as a text link, the two places its text names. The
  * catch-all route in app/routes.ts matches any unknown path, and the build writes it once at
  * /404; the host serves that file with a real 404 status (site-stack section 10, WEB-009).
  */
 export default function NotFound({ loaderData }: Route.ComponentProps): ReactElement {
-  return (
-    <BaseHero
-      hero={getSection(loaderData.copy, "Hero")}
-      eyebrow="404"
-      action="Go to the Home Page"
-      links={LINKS}
-    />
-  );
+  return <BaseHero hero={getSection(loaderData.copy, "Hero")} eyebrow="404" links={LINKS} />;
 }
