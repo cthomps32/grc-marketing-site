@@ -2,7 +2,9 @@
 Legal page. Route /privacy. Linked from the footer and every form's privacy line. No artboard (legal page).
 Draft by Claude from docs/legal-review.md section 5.1 (W-0149), written to GDPR Art. 13 so it also covers CalOPPA
 and PIPEDA. Counsel reviews before launch (PRV-015). Retention matches docs/form-data-retention.md row by row: change
-both together. [TBD] facts wait on the entity, domain, address, WEB-026, and the form back end (legal review section 7).
+both together. [TBD] facts wait on the entity, domain, address, the consent link, and the form back end (legal review section 7).
+Analytics (Connor, 2026-12-04, W-0225): Umami behind consent for every visitor, per standards 5.13, until counsel answers
+legal review Question 6. Claude's draft; counsel reviews.
 ```
 
 Voice: plain (copy-moves.md, the plain zone)
@@ -41,7 +43,7 @@ EU representative: [TBD, legal review Question 5]. UK representative: [TBD, lega
 | Email to our role mailboxes | Whatever you send | To answer you |
 | Self-check | Nothing. Your answers stay in your browser and nothing is sent or stored | |
 | Every visit | Your IP address, kept briefly for rate limits and abuse protection | To keep the forms working and secure |
-| Analytics | [TBD WEB-026: "This site runs no analytics." or "We use [Plausible or Umami], hosted on our own domain. It sets no cookies and keeps no IP addresses or profiles."] | To understand which pages help, in total, never per person |
+| Analytics | Only if you say yes: we use Umami, hosted on our own domain. It sets no cookies and keeps no IP addresses or profiles. You can change your answer at any time from [TBD consent link name] in the footer | To understand which pages help, in total, never per person |
 
 We don't sell your personal data, and we don't share it for advertising.
 
@@ -49,6 +51,7 @@ We don't sell your personal data, and we don't share it for advertising.
 
 - **Answering your request:** our legitimate interest in responding, or steps you ask for before a contract.
 - **Updates email:** your consent, which you can withdraw at any time.
+- **Analytics:** your consent, which you can withdraw at any time.
 - **Security and abuse protection:** our legitimate interest in keeping the site safe.
 - **Legal duties:** where a law requires us to keep or share something.
 
@@ -82,7 +85,7 @@ If you're in the EU, UK, or Canada, you can also complain to your data protectio
 
 ## Cookies and Do Not Track
 
-This site sets no advertising or tracking cookies. [TBD WEB-026: name any strictly necessary cookie, or say none.] Because we don't track you across sites, Do Not Track and Global Privacy Control signals don't change anything here.
+This site sets no advertising or tracking cookies. Your browser keeps your analytics answer, so we don't ask again on every page. [TBD form back end: name any strictly necessary cookie, or say none.] If your browser sends a Global Privacy Control signal, we treat it as a no to analytics. Because we don't track you across sites, Do Not Track signals don't change anything else here.
 
 ## Children
 
