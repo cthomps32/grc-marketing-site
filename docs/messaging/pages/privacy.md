@@ -95,3 +95,7 @@ If we change this policy, we update the effective date above and keep a short no
 ## Contact
 
 privacy@[TBD domain], or write to [TBD legal entity], [TBD business mailing address].
+
+## What Changed
+
+- [TBD date]: First version.

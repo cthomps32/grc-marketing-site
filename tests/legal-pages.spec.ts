@@ -24,6 +24,7 @@ const PAGES = [
       "Children",
       "Changes",
       "Contact",
+      "What Changed",
     ],
   },
   {
