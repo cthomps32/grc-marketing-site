@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { Config } from "@react-router/dev/config";
@@ -19,6 +19,7 @@ import {
 import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
 import { THANK_YOU_STARTER_PACK_PATHS } from "./app/forms/submit";
 import { findBrokenLinks, readBuiltPages } from "./scripts/pages";
+import { buildRobots, buildSitemap, copyFilesByRoute, lastCommitDate } from "./scripts/sitemap";
 
 /**
  * No runtime server yet: every route in app/routes.ts is pre-rendered to
@@ -50,7 +51,16 @@ export default {
     copyFileSync(page, join(client, "404.html"));
     // The launch link check: every internal link lands on a built page or file. A production
     // build fails on any miss; a preview build lists what's still unbuilt.
-    const broken = findBrokenLinks(client, readBuiltPages(client));
+    const pages = readBuiltPages(client);
+    // sitemap.xml from the indexable pages, and robots.txt by build kind (site-stack 13).
+    const copyFiles = copyFilesByRoute("docs/messaging/pages");
+    const lastmodFor = (path: string) => {
+      const file = copyFiles.get(path);
+      return file === undefined ? undefined : lastCommitDate(file);
+    };
+    writeFileSync(join(client, "sitemap.xml"), buildSitemap(pages, SITE_URL, lastmodFor));
+    writeFileSync(join(client, "robots.txt"), buildRobots(SITE_URL, isProductionBuild));
+    const broken = findBrokenLinks(client, pages);
     if (broken.length > 0) {
       const list = [
         `${String(broken.length)} internal links point at pages or files the build didn't make:`,

@@ -26,3 +26,18 @@ for (const path of sitePaths(routes)) {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   });
 }
+
+test("the build serves a sitemap of the indexable pages, and a preview's robots.txt shuts crawlers out", async ({
+  request,
+}) => {
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  const xml = await sitemap.text();
+  expect(xml).toContain(`<loc>${SITE_URL}/</loc>`);
+  expect(xml).toContain(`<loc>${SITE_URL}/pricing</loc>`);
+  for (const hidden of ["/thank-you/demo", "/starter-pack/upload", "/404"]) {
+    expect(xml).not.toContain(`<loc>${SITE_URL}${hidden}</loc>`);
+  }
+  const robots = await request.get("/robots.txt");
+  expect(await robots.text()).toBe("User-agent: *\nDisallow: /\n");
+});
