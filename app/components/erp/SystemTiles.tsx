@@ -46,7 +46,7 @@ function SystemTile({
     >
       <div className="system-tile-inner">
         <div className="system-tile-face system-tile-front">
-          <p id={`${id}-name`} className="text-20 leading-125 font-medium text-plum">
+          <p id={`${id}-name`} className="text-26 leading-120 font-medium text-plum">
             {system}
           </p>
           <span className="rounded-pill border border-plum bg-plum px-10 py-4 text-label text-white">

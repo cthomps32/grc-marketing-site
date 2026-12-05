@@ -58,7 +58,12 @@
   backface-visibility: hidden;
 }
 
+/* The front centers the system name, larger, with the stage pill under it. */
 .system-tile-front {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-20);
+  text-align: center;
   border: 1px solid var(--p-border);
   background: var(--p-card);
 }
