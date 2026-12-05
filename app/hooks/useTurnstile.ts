@@ -1,13 +1,34 @@
 import type { RefObject } from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { TURNSTILE_SCRIPT_URL } from "../config/site";
 
 /** The parts of Cloudflare's widget API this site uses (Turnstile client-side rendering docs). */
 interface TurnstileApi {
-  render(container: HTMLElement, options: { sitekey: string }): string | undefined;
+  render(container: HTMLElement, options: TurnstileOptions): string | undefined;
+  getResponse(widgetId: string): string | null | undefined;
   reset(widgetId: string): void;
   remove(widgetId: string): void;
+}
+
+/** The render options this site sets. */
+interface TurnstileOptions {
+  sitekey: string;
+  /** Always light: the form card is white, whatever the visitor's system theme. */
+  theme: "light";
+  /** Flexible fills the box (300px or wider); compact (150 by 140) fits a narrow phone. */
+  size: "flexible" | "compact";
+}
+
+/** The narrowest box the flexible widget fits; CopyForm.css reserves height on the same line. */
+const FLEXIBLE_MIN_WIDTH = 300;
+
+/** What the hook gives the form. */
+export interface BotCheckWidget {
+  /** True while a widget is shown but has no token yet, so a send now would be unverified. */
+  pending: () => boolean;
+  /** Asks the widget for a fresh token, after a send that may have spent the last one. */
+  reset: () => void;
 }
 
 const apiOf = (): TurnstileApi | undefined =>
@@ -47,10 +68,10 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * client navigation would miss the script's one scan for widgets.
  * Precondition: ref is attached to an empty box inside the form.
  * Postconditions: with an empty site key, loads nothing. If the script can't load, stays quiet:
- * the post goes without a token and the server keeps it as a flagged lead. Answers a reset
- * function that asks the widget for a new token (a token is single use and lasts 5 minutes).
+ * the post goes without a token and the server keeps it as a flagged lead, and pending stays
+ * false. A token is single use and lasts 5 minutes, hence reset.
  */
-export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string): () => void {
+export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string): BotCheckWidget {
   const widget = useRef<{ api: TurnstileApi; id: string } | undefined>(undefined);
 
   useEffect(() => {
@@ -60,7 +81,8 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
     loadTurnstile()
       .then((api) => {
         if (gone) return;
-        const id = api.render(box, { sitekey: siteKey });
+        const size = box.clientWidth >= FLEXIBLE_MIN_WIDTH ? "flexible" : "compact";
+        const id = api.render(box, { sitekey: siteKey, theme: "light", size });
         if (id !== undefined) widget.current = { api, id };
       })
       .catch(() => {
@@ -73,7 +95,12 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
     };
   }, [ref, siteKey]);
 
-  return useCallback(() => {
+  const pending = useCallback(() => {
+    const shown = widget.current;
+    return shown !== undefined && !shown.api.getResponse(shown.id);
+  }, []);
+  const reset = useCallback(() => {
     widget.current?.api.reset(widget.current.id);
   }, []);
+  return useMemo(() => ({ pending, reset }), [pending, reset]);
 }

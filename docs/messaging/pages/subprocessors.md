@@ -3,6 +3,9 @@ Legal page. Route /subprocessors (W-0020). Linked from the footer, the privacy p
 Draft by Claude from docs/legal-review.md section 5.3 (W-0149). Every vendor row is [TBD] until chosen (legal review
 section 7, item 6; RSK-008 and PRV-004 for the app). Add a row the day a vendor is added, and date it. Customer DPAs
 usually require notice before a new app subprocessor starts: the notify line below covers it.
+Counsel (W-0266): the Cloudflare row is a draft. Turnstile loads with the six form pages as strictly necessary for the
+form, before any consent choice (Connor's call). Counsel to confirm that basis, and whether the Privacy Policy and
+cookie notice need a matching line.
 ```
 
 Voice: facts only (copy-registers.md 1)
@@ -41,8 +44,6 @@ These companies process the details you give us on this website, as our Privacy 
 | [TBD calendar tool] | Books demo and results calls | Name, email, and the time you pick | [TBD region] | [TBD date] |
 | [TBD CRM, if any] | Keeps track of requests | Form details | [TBD region] | [TBD date] |
 | Cloudflare (Turnstile) | Checks that a form on this website is sent by a person, not a bot | IP address and the browser and device signals the check reads, on our form pages only | [TBD region, Cloudflare's global network] | [TBD date] |
-
-[TBD counsel, W-0266: the Cloudflare row is a draft. Turnstile loads with the six form pages as strictly necessary for the form, before any consent choice (Connor's call). Counsel to confirm that basis, and whether the Privacy Policy and cookie notice need a matching line.]
 
 [TBD WEB-026: self-hosted analytics run on our own servers and add no row here. A third-party analytics host would.]
 

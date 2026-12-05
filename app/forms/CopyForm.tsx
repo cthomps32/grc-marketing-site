@@ -126,7 +126,7 @@ export function CopyForm({
   const navigate = useNavigate();
   const summary = useRef<HTMLDivElement>(null);
   const botCheckBox = useRef<HTMLDivElement>(null);
-  const resetBotCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
+  const botCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
@@ -152,6 +152,12 @@ export function CopyForm({
       return;
     }
     setErrors([]);
+    // The check hasn't finished: sending now would arrive unverified, with no confirmation, so
+    // the visitor is asked to wait for it instead (W-0266).
+    if (botCheck.pending()) {
+      setStatus("botCheck");
+      return;
+    }
     setStatus("sending");
     // The mock until the server functions exist; a production build refuses it (assertFormsReady).
     const result: SubmitResult =
@@ -166,13 +172,14 @@ export function CopyForm({
       void navigate(result.redirectTo);
       return;
     }
-    // A token is single use, so any failed send asks the widget for a fresh one (W-0266).
-    resetBotCheck();
     if (result.kind === "invalid") {
+      // The server checks fields before the token, so the token is unspent and kept.
       setStatus("idle");
       showErrors(result.fieldErrors);
       return;
     }
+    // The token may be spent, and is single use, so the widget gets a fresh one (W-0266).
+    botCheck.reset();
     setStatus(result.kind);
   };
 
@@ -311,7 +318,11 @@ export function CopyForm({
         />
       </div>
       {/* Cloudflare's bot check widget (W-0266); absent until the site key exists. */}
-      {TURNSTILE_SITE_KEY !== "" && <div ref={botCheckBox} />}
+      {TURNSTILE_SITE_KEY !== "" && (
+        <div className="copy-form-bot-check-area">
+          <div ref={botCheckBox} className="copy-form-bot-check" />
+        </div>
+      )}
       <div className="flex flex-col items-start gap-12">
         {status !== "idle" && status !== "sending" && (
           <p role="alert" className="flex items-center gap-6 text-small text-error">

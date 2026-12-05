@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TURNSTILE_SCRIPT_URL } from "../config/site";
@@ -11,10 +11,15 @@ type Hook = typeof import("./useTurnstile").useTurnstile;
 /** A stand-in for Cloudflare's widget API that records each call. */
 function fakeTurnstile() {
   const calls: string[] = [];
+  let token: string | null = null;
   const api = {
-    render: (container: HTMLElement, options: { sitekey: string }) => {
-      calls.push(`render ${container.id} ${options.sitekey}`);
+    render: (container: HTMLElement, options: { sitekey: string; theme: string; size: string }) => {
+      calls.push(`render ${container.id} ${options.sitekey} ${options.theme} ${options.size}`);
       return "widget-1";
+    },
+    getResponse: () => token,
+    solve: () => {
+      token = "token-ok";
     },
     reset: (id: string) => calls.push(`reset ${id}`),
     remove: (id: string) => calls.push(`remove ${id}`),
@@ -25,18 +30,34 @@ function fakeTurnstile() {
 /** A form-like box with a button that asks the widget for a new token. */
 function Widget({ useWidget, siteKey }: { useWidget: Hook; siteKey: string }): ReactElement {
   const ref = useRef<HTMLDivElement>(null);
-  const reset = useWidget(ref, siteKey);
+  const { pending, reset } = useWidget(ref, siteKey);
+  const [state, setState] = useState("");
   return (
     <>
       <div id="box" ref={ref} />
       <button type="button" onClick={reset}>
         Reset
       </button>
+      <button
+        type="button"
+        onClick={() => {
+          setState(pending() ? "pending" : "ready");
+        }}
+      >
+        Check
+      </button>
+      <output>{state}</output>
     </>
   );
 }
 
 const resetWidget = () => fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+
+/** Whether the widget says a send now would be unverified. */
+function pendingState(): string | null {
+  fireEvent.click(screen.getByRole("button", { name: "Check" }));
+  return screen.getByRole("status").textContent;
+}
 
 /** A fresh copy of the hook, so the script loader's one-time state starts empty in each test. */
 async function freshHook(): Promise<Hook> {
@@ -69,7 +90,7 @@ describe("useTurnstile", () => {
     Object.assign(window, { turnstile: api });
     scripts[0]?.dispatchEvent(new Event("load"));
     await flush();
-    expect(calls).toEqual(["render box synthetic-site-key"]);
+    expect(calls).toEqual(["render box synthetic-site-key light compact"]);
   });
 
   it("resets the widget for a new token, and removes it when the form goes", async () => {
@@ -80,7 +101,22 @@ describe("useTurnstile", () => {
     await flush();
     resetWidget();
     unmount();
-    expect(calls).toEqual(["render box synthetic-site-key", "reset widget-1", "remove widget-1"]);
+    expect(calls).toEqual([
+      "render box synthetic-site-key light compact",
+      "reset widget-1",
+      "remove widget-1",
+    ]);
+  });
+
+  it("says the check is pending until the widget has a token", async () => {
+    const hook = await freshHook();
+    const { api } = fakeTurnstile();
+    Object.assign(window, { turnstile: api });
+    render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    await flush();
+    expect(pendingState()).toBe("pending");
+    api.solve();
+    expect(pendingState()).toBe("ready");
   });
 
   it("stays quiet when the script can't load: the post goes without a token", async () => {
@@ -91,5 +127,6 @@ describe("useTurnstile", () => {
     expect(() => {
       resetWidget();
     }).not.toThrow();
+    expect(pendingState()).toBe("ready");
   });
 });

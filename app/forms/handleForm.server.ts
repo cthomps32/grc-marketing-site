@@ -107,8 +107,8 @@ export interface FormLogLine {
 }
 
 /**
- * The no-script error page's words, from each form's copy file (Too many requests, Server error, Bot check failed,
- * the summary) plus a Go Back label, filled when the host wires the function.
+ * The no-script error page's words, from each form's copy file (Too many requests, Server error,
+ * Bot check failed, the summary) plus a Go Back label, filled when the host wires the function.
  */
 export interface ErrorPageWords {
   /** The page's headline and title start, such as a request-not-sent line from the copy. */

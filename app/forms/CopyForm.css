@@ -10,3 +10,23 @@
   height: 1px;
   overflow: hidden;
 }
+
+/*
+ * The bot check widget's box (W-0266), sized to Cloudflare's documented widget so the button
+ * doesn't jump when the iframe loads: 65px tall at its flexible size, or 140px at its compact size,
+ * which useTurnstile picks when the box is under 300px wide (a narrow phone). These are the
+ * vendor's widget sizes, not design tokens; the query tracks the same 300px.
+ */
+.copy-form-bot-check-area {
+  container-type: inline-size;
+}
+
+.copy-form-bot-check {
+  min-height: 65px;
+}
+
+@container (width < 300px) {
+  .copy-form-bot-check {
+    min-height: 140px;
+  }
+}
