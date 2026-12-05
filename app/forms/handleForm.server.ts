@@ -44,16 +44,19 @@ export const FORM_PAGES: Readonly<Record<FormId, string>> = {
 /** The largest body a form may send (forms.md section 3). */
 export const MAX_BODY_BYTES = 8 * 1024;
 
+/**
+ * Why a person should review a lead that was still saved and sent to the team: the typed address
+ * was over its daily cap, or the cap couldn't be checked (W-0262).
+ */
+export type ReviewFlag = "address_capped" | "address_cap_error";
+
 /** One saved request: the form, the fields (honeypot left out), and its flags, timed in UTC. */
 export interface NewSubmission {
   formId: FormId;
   values: FieldValues;
   spam: boolean;
-  /**
-   * Set when the typed address was over its daily cap, or the cap couldn't be checked: still a
-   * lead, still sent to the team, marked for a person to review (W-0262).
-   */
-  flag?: "address_capped" | "address_cap_error";
+  /** Empty for an ordinary lead; each flag is shown in the team email (W-0262). */
+  flags: readonly ReviewFlag[];
   receivedAt: string;
 }
 
@@ -75,10 +78,10 @@ export interface SubmissionStore {
 /** The email provider behind its adapter (forms.md section 6). */
 export interface FormMailer {
   /**
-   * The request, to the form's team mailbox. flag, when set, is shown in the email so a person
+   * The request, to the form's team mailbox. Each of flags is shown in the email so a person
    * reviews the lead (W-0262).
    */
-  notify(formId: FormId, values: FieldValues, flag?: NewSubmission["flag"]): Promise<void>;
+  notify(formId: FormId, values: FieldValues, flags: readonly ReviewFlag[]): Promise<void>;
   /**
    * The short confirmation to the visitor; never sent for Starter Pack. It gets the details only,
    * never the form's values, so no typed text can reach whoever's address was entered (W-0256).
@@ -328,7 +331,7 @@ export async function handleForm(
         return succeed(redirectTo, "spam_cap_error");
       }
       if (!spamAllowed) return succeed(redirectTo, "spam_dropped");
-      await deps.store.save({ formId, values, spam: true, receivedAt });
+      await deps.store.save({ formId, values, spam: true, flags: [], receivedAt });
       return succeed(redirectTo, "spam");
     }
 
@@ -342,22 +345,16 @@ export async function handleForm(
     // can't be checked, the lead is kept the same way rather than lost.
     // Every form's rules require the email; a missing one is a bug, answered 500 (standards 3.10).
     if (values.email === undefined) throw new Error("Checked values have no email.");
-    let flag: NewSubmission["flag"];
+    const flags: ReviewFlag[] = [];
     try {
       const address = await deps.recipientKey(values.email.toLowerCase());
-      if (!(await deps.limiter.hitAddress(address)).allowed) flag = "address_capped";
+      if (!(await deps.limiter.hitAddress(address)).allowed) flags.push("address_capped");
     } catch {
-      flag = "address_cap_error";
+      flags.push("address_cap_error");
     }
 
     // 5. Save before send: a lead is never emailed without first being saved.
-    const id = await deps.store.save({
-      formId,
-      values,
-      spam: false,
-      ...(flag === undefined ? {} : { flag }),
-      receivedAt,
-    });
+    const id = await deps.store.save({ formId, values, spam: false, flags, receivedAt });
 
     // 6. The emails, each marked on its own, so the retry job resends only what failed. The lead
     // is saved, so neither a failed email nor a failed mark changes the visitor's 200.
@@ -376,9 +373,10 @@ export async function handleForm(
         return false;
       }
     };
-    const notified = await delivered(() => deps.mailer.notify(formId, values, flag));
+    const notified = await delivered(() => deps.mailer.notify(formId, values, flags));
     await mark(notified ? "notified" : "notify_failed");
-    let outcome: string = flag ?? "saved";
+    // The log names every flag, joined with "+", so each can be alerted on (forms.md section 7).
+    let outcome = flags.length > 0 ? flags.join("+") : "saved";
     if (formId !== "starter-pack") {
       // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
       // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
@@ -396,7 +394,7 @@ export async function handleForm(
         await mark(confirmed ? "confirmed" : "confirm_failed");
       } else {
         await mark("confirm_capped");
-        if (flag === undefined) outcome = capOutcome;
+        if (flags.length === 0) outcome = capOutcome;
       }
     }
 

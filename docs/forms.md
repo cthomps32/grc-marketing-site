@@ -92,7 +92,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 6. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
 7. **Answer `200`** with `redirectTo`.
 
-**Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries, passing its stored review flag to `notify`, W-0262), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
+**Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries, passing its stored review flags to `notify`, W-0262), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
 
 **Fail secure:** if the rate limit store or the database errors, the function answers `5xx` and saves nothing it can't check (standards 1.4). The alert in section 11 makes sure someone hears about it.
 
@@ -128,7 +128,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 - The global total counts only posts that passed the per-source limit, the rules, and the honeypot, so one source or junk posts can't use it up for everyone. A flood of well-formed fake leads from many IPs can still close a form for up to an hour; that trade-off is accepted (W-0260, W-0262), and the alert in section 11 tells us.
 - If the address cap can't be checked (limiter store down), the lead is still saved and sent, flagged `address_cap_error`, rather than lost.
 - **The visitor's IP** comes only from the host's own header, `CLIENT_IP_HEADER` in `app/config/site.ts` (`trustedRateSource`). On Vercel that's `x-real-ip`: Vercel sets it and overwrites `X-Forwarded-For`, so a client can't choose its IP. Never read the first `X-Forwarded-For` value. A proxy in front of Vercel needs a new rule. The address is parsed, not pattern-matched: IPv4 counts as itself, IPv4 written as IPv6 (`::ffff:a.b.c.d`) as that IPv4 address, and other IPv6 by its /64, since one visitor usually holds a whole /64 and could switch addresses inside it (W-0263). No IP (or anything but one valid address): `500`, log outcome `no_client_ip` (fail secure, W-0260).
-- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `spam_dropped`, `spam_cap_error`, `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. Never the address, IP, or hash.
+- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `spam_dropped`, `spam_cap_error`, `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. A lead with more than one review flag logs them joined with `+`, so alerts match on each flag's name, not the whole outcome. Never the address, IP, or hash.
 - **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
 - `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
 
@@ -184,7 +184,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 | Table | Holds |
 |---|---|
-| `submissions` | every form request: form, fields, status, flags (`spam`, `test`), review flag (`address_capped` or `address_cap_error`, shown in the team email, W-0262), timestamps |
+| `submissions` | every form request: form, fields, status, flags (`spam`, `test`), review flags (none, or any of `address_capped` and `address_cap_error`, each shown in the team email, W-0262), timestamps |
 | `upload_links` | token hash, request ID, issued, expires, spent |
 | `uploads` | files, scan result, check result, deletion date |
 | `terms_acceptances` | the L-007 record (section 9) |

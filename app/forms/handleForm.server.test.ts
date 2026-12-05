@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { ConfirmationDetails } from "./confirmation";
-import type { FormDeps, FormLogLine, NewSubmission } from "./handleForm.server";
+import type { FormDeps, FormLogLine, NewSubmission, ReviewFlag } from "./handleForm.server";
 import { handleForm, MAX_BODY_BYTES } from "./handleForm.server";
 import { createMemoryLimiter } from "./rateLimit.server";
 
@@ -20,7 +20,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
   const mail: string[] = [];
   const logs: FormLogLine[] = [];
   const confirmations: ConfirmationDetails[] = [];
-  const notifiedFlags: (NewSubmission["flag"] | undefined)[] = [];
+  const notifiedFlags: (readonly ReviewFlag[])[] = [];
   const deps: FormDeps = {
     store: {
       save: (submission) => {
@@ -35,8 +35,8 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     },
     limiter: createMemoryLimiter(() => 0),
     mailer: {
-      notify: (formId, _values, flag) => {
-        notifiedFlags.push(flag);
+      notify: (formId, _values, flags) => {
+        notifiedFlags.push(flags);
         if (options.mailFails) return Promise.reject(new Error("mail down"));
         mail.push(`notify ${formId}`);
         return Promise.resolve();
@@ -161,7 +161,13 @@ describe("handleForm", () => {
     await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
     expect(response.headers.get("X-Request-Id")).toBe("req-1");
     expect(saved).toEqual([
-      { formId: "demo", values: demo, spam: false, receivedAt: "2026-12-04T12:00:00.000Z" },
+      {
+        formId: "demo",
+        values: demo,
+        spam: false,
+        flags: [],
+        receivedAt: "2026-12-04T12:00:00.000Z",
+      },
     ]);
     expect(mail).toEqual(["notify demo", "confirm demo"]);
     expect(marks).toEqual(["id-1 notified", "id-1 confirmed"]);
@@ -421,10 +427,10 @@ describe("handleForm caps", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
     expect(addresses).toEqual(["key:sam@example.com"]);
-    expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_capped" })]);
+    expect(saved).toEqual([expect.objectContaining({ spam: false, flags: ["address_capped"] })]);
     expect(mail).toEqual(["notify demo", "confirm demo"]);
     expect(logs.at(-1)?.outcome).toBe("address_capped");
-    expect(notifiedFlags).toEqual(["address_capped"]);
+    expect(notifiedFlags).toEqual([["address_capped"]]);
   });
 
   it("keeps the lead, flagged, when the address cap can't be checked", async () => {
@@ -432,10 +438,10 @@ describe("handleForm caps", () => {
     deps.limiter.hitAddress = () => Promise.reject(new Error("store down"));
     const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
     expect(response.status).toBe(200);
-    expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_cap_error" })]);
+    expect(saved).toEqual([expect.objectContaining({ spam: false, flags: ["address_cap_error"] })]);
     expect(mail).toContain("notify demo");
     expect(logs.at(-1)?.outcome).toBe("address_cap_error");
-    expect(notifiedFlags).toEqual(["address_cap_error"]);
+    expect(notifiedFlags).toEqual([["address_cap_error"]]);
   });
 
   it.each([
@@ -459,7 +465,7 @@ describe("handleForm caps", () => {
   it("passes no review flag to the team email for an ordinary lead", async () => {
     const { deps, notifiedFlags } = setup();
     await handleForm("demo", post(JSON.stringify(demo)), deps);
-    expect(notifiedFlags).toEqual([undefined]);
+    expect(notifiedFlags).toEqual([[]]);
   });
 
   it("stops saving honeypot posts past the spam total, answering as usual", async () => {
