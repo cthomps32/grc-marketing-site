@@ -199,8 +199,9 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 }
 
 /**
- * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size; rate limit;
- * unknown fields and the rules; the honeypot; save before send; the emails; then the redirect.
+ * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size;
+ * rate limit; unknown fields and the rules; the honeypot; save before send; the emails; then the
+ * redirect.
  * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
  * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
  * saved that couldn't be checked, and the answer is a 500 (standards 1.4).
@@ -238,7 +239,7 @@ export async function handleForm(
     return new Response(null, { status: 404, headers: { "X-Request-Id": requestId } });
   }
 
-  // 1. Method, type, and size (standards 4.2, 5.10).
+  // 1. Method, origin, type, and size (standards 4.2, 5.10).
   if (request.method !== "POST") return finish(405, "method", null, { Allow: "POST" });
   // A post from another website is refused before it's read or counted (assessment Finding 3).
   if (!fromOurSite(request, deps.allowedOrigins)) {

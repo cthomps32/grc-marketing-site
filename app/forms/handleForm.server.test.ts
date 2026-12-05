@@ -115,6 +115,18 @@ describe("handleForm refuses posts from other websites", () => {
     expect(logs.at(-1)?.outcome).toBe("origin");
   });
 
+  it("accepts the script path's same-origin JSON post", async () => {
+    const { deps, saved } = setup();
+    const headers = { Origin: "https://site.example", "Sec-Fetch-Site": "same-origin" };
+    const response = await handleForm(
+      "demo",
+      post(JSON.stringify(demo), "application/json", "POST", headers),
+      deps,
+    );
+    expect(response.status).toBe(200);
+    expect(saved).toHaveLength(1);
+  });
+
   it("refuses a foreign JSON post before reading the rate limit", async () => {
     const { deps } = setup();
     let hits = 0;

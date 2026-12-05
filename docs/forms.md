@@ -83,8 +83,8 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 ## 5. What Each Server Function Does, in Order
 
-1. **Check the method, content type, and size** (`405`, `415`, `413`).
-   **Then the origin** (security assessment Finding 3, W-0258): a post whose `Sec-Fetch-Site` is sent and isn't `same-origin`, or, with no `Sec-Fetch-Site`, whose `Origin` is sent and isn't one of ours (the live domain and preview URLs, from the host's settings), gets `403` before it's read or counted. `Sec-Fetch-Site` wins when sent, since a strict referrer policy can make a browser send `Origin: null` on its own post. A post with neither header isn't from a browser, so it's allowed; the limits still apply (W-0256). Our own no-script posts send `same-origin` and keep working.
+1. **Check the method, origin, content type, and size** (`405`, `403`, `415`, `413`).
+   **The origin**, right after the method (security assessment Finding 3, W-0258): a post whose `Sec-Fetch-Site` is sent and isn't `same-origin`, or, with no `Sec-Fetch-Site`, whose `Origin` is sent and isn't one of ours (the live domain and preview URLs, from the host's settings), gets `403` before its type or size is checked, and before it's read or counted. `Sec-Fetch-Site` wins when sent, since a strict referrer policy can make a browser send `Origin: null` on its own post. A post with neither header isn't from a browser, so it's allowed; the limits still apply (W-0256). Our own no-script posts send `same-origin` and keep working.
 2. **Rate limit** (section 7). Over the limit: `429`, nothing saved.
 3. **Validate** with the shared schema. Fails: `422`, nothing saved.
 4. **Honeypot.** If `website` has anything in it, save the record marked `spam` (kept 30 days, retention doc), send nothing, and answer `200` with the normal `redirectTo`, so a bot learns nothing.
