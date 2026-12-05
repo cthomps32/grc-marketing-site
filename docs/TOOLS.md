@@ -47,6 +47,7 @@ Built in this repo from the claude-code-setup proposals Connor approved on 2026-
 | `page-critic` subagent | `.claude/agents/page-critic.md` | Fresh-context, read-only review of a git range against the project rules (standards 10, step 8). Gets no author summary |
 | `/port-page` skill | `.claude/skills/port-page/SKILL.md` | Content-pipeline section 4 as one user-invoked command |
 | No em dashes in commits | `commitlint.config.js` | Inline `no-em-dash` rule on every commit message |
+| Secret scan before commit | `lint-staged.config.js`, `.secretlintrc.json`, `.secretlintignore` | secretlint 14.1.0 with the recommended preset 13.1.0 checks every staged file for keys and passwords and blocks the commit on a hit, with the value masked. `npm run secrets` scans the whole tree (about 3 seconds; clean on 2026-12-05). The ignore file skips build output, binaries, `.env` files, and the data folders, so the scan never opens them. A false alarm goes in `.secretlintignore` or a rule allow list, with a reason (W-0275) |
 | context7 | plugin, signed in 2026-12-02 | Current library docs; it has no React Router 8.5.3 index, so it serves the latest docs |
 | CI (GitHub Actions) | not built yet | Runs the site-stack section 9 tiers on every push. Waits on Daniel and Connor's CI decision (site-stack 11.4) |
 

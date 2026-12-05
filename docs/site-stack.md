@@ -208,6 +208,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | `@axe-core/playwright` | current | Automated accessibility scan inside those checks | MPL 2.0 (dev only, not shipped) | Now |
 | `husky`, `lint-staged` | current | Runs lint, format, and type checks on staged files before each commit (standards 12) | MIT | Now |
 | `@commitlint/cli`, `@commitlint/config-conventional` | current | Checks commit messages follow Conventional Commits (standards 10.1) | MIT | Now |
+| `secretlint`, `@secretlint/secretlint-rule-preset-recommend` | 14 and 13 (the preset trails the core and has no peer requirement) | Blocks a commit whose staged files hold a key or password; `npm run secrets` scans the whole tree, for CI later (standards 5.3, assessment Finding 6, W-0275) | MIT | Now |
 
 ### 11.4 Later: Needs a Decision First
 
