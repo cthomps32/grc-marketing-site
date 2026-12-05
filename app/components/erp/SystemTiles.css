@@ -63,9 +63,13 @@
   background: var(--p-card);
 }
 
+/* The back's words sit in the middle, larger and in white, so the fact reads at a glance in the
+   time a hover lasts, with no empty block below it. */
 .system-tile-back {
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: var(--space-10);
+  text-align: center;
   border: 1px solid var(--p-inv-border);
   background: var(--p-inv-bg);
   color: var(--p-inv-ink);

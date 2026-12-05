@@ -54,10 +54,10 @@ function SystemTile({
           </span>
         </div>
         <div className="system-tile-face system-tile-back">
-          <p aria-hidden="true" className="text-label text-ochre">
+          <p aria-hidden="true" className="text-body leading-130 font-medium text-ochre">
             {system}
           </p>
-          <p id={`${id}-fact`} className="text-body leading-150">
+          <p id={`${id}-fact`} className="text-20 leading-145 text-white">
             <Copy nodes={back} />
           </p>
         </div>
