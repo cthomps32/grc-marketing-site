@@ -182,7 +182,7 @@ Once the page reads the token, it replaces the address with the same path and qu
 | Rows | at most 250,000 rows per file | Too large |
 | Malware | scanned before anyone can open it; the file stays in quarantine until clean `[VENDOR: scan service]` | Malware found (the file is deleted, and the team is alerted) |
 
-- Cells are never run as formulas: anything starting with `=`, `+`, `-`, or `@` is kept as text, so a file opened later in Excel can't run code (CSV injection).
+- Cells are never run as formulas: anything starting with `=`, `+`, `-`, `@`, a tab, or a carriage return is kept as text, so a file opened later in Excel can't run code (CSV injection; the same rule as exports, section 10).
 - Storage is private and encrypted, one folder per upload, no public URLs, opened only by the people running the check (`pages/starter-pack-terms.md`). A storage lifecycle rule deletes anything over 60 days old as a backstop to the purge job.
 - The page needs JavaScript to upload (it streams files to storage). Without it, the page says so and offers sales@ (see the copy file).
 - CSP: the storage domain is added to `connect-src` only once the vendor is approved (site-stack section 10).
@@ -203,6 +203,8 @@ Once the page reads the token, it replaces the address with the same path and qu
 | `purge_log` | per run: date and how many records were deleted per type, never who |
 
 Rate limit counters live in the key-value store, not here (section 7).
+
+**Exports and CRM sync (security assessment Finding 9, W-0271):** the form rules let a lead type text such as `=HYPERLINK("http://evil.example","x")` into a name or company, since it's plain text to us. Any CSV, spreadsheet, or CRM export of lead text, by hand or by a job, escapes it at export: a cell whose first character is `=`, `+`, `-`, `@`, a tab, or a carriage return gets a single quote (`'`) put in front, so Excel, Google Sheets, or a CRM import shows it as text and never runs it. The stored record keeps exactly what was typed; only the exported copy changes. One shared export helper does this, with unit tests per character, once the first export or the CRM sync is built `[VENDOR: CRM]`. A cell that legitimately starts with one of these shows the quote in the export, an accepted cost. ASVS 1.2.10 is Level 3, above our target, so this is extra care, not a gap.
 
 **Purge job** `[HOST: scheduler]`: runs on the first business day of each month, as `docs/form-data-retention.md` says, and deletes every record and file past its window in that doc's table. It writes a `purge_log` row and emails Connor and Daniel the counts. If it fails or doesn't run, the same alert as section 11 fires. Each upload's `deletion date` (used in the results email) is computed from these windows, never typed by hand. A daily run would delete closer to each window, if Daniel prefers; it would need the retention doc changed first.
 
