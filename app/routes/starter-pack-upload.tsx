@@ -6,6 +6,7 @@ import { UploadForm } from "../components/upload/UploadForm";
 import { UploadHero } from "../components/upload/UploadHero";
 import { loadCopy } from "../content/copy.server";
 import type { CopyNode } from "../content/copyTree";
+import { getField, getSection, textOf } from "../content/copyTree";
 import { linkMailboxes } from "../content/mailboxLinks";
 import { pageMeta } from "../content/pageMeta";
 import type { LinkStatus } from "../forms/upload";
@@ -22,7 +23,8 @@ const subscribeNever = () => () => undefined;
 
 /**
  * Runs only in the pre-render: reads starter-pack-upload.md with its runtime slots kept for the
- * page, and links sales@ in the messages (question 29).
+ * page, links sales@ in the messages (question 29), and reads the check terms' Version line, which
+ * the terms record keeps (L-007).
  */
 export function loader() {
   const copy = loadCopy("starter-pack-upload", { fill: UPLOAD_SLOT_FILL });
@@ -30,7 +32,10 @@ export function loader() {
     ...section,
     blocks: linkMailboxes(section.blocks),
   }));
-  return { copy: { ...copy, sections } };
+  const termsVersion = textOf(
+    getField(getSection(loadCopy("starter-pack-terms"), "Hero"), "Version"),
+  );
+  return { copy: { ...copy, sections }, termsVersion };
 }
 
 /** Title and description from the copy, plus noindex: the page is reached only from our email. */
@@ -41,7 +46,7 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 /** Where the page stands: checking the link, then one state per answer, then done. */
 type Phase =
   | { kind: "checking" }
-  | { kind: "form"; systemName: string; company: string }
+  | { kind: "form"; systemName: string; company: string; token: string }
   | { kind: "done" }
   | { kind: Exclude<LinkStatus["kind"], "valid"> };
 
@@ -66,12 +71,18 @@ export default function StarterPackUpload({ loaderData }: Route.ComponentProps):
 
   useEffect(() => {
     const outcome = pickMock(window.location.search, "link-mock", LINK_MOCKS);
-    void checkUploadLink(readToken(window.location.hash), outcome).then((status) => {
-      setPhase(status.kind === "valid" ? { ...status, kind: "form" } : { kind: status.kind });
+    const token = readToken(window.location.hash);
+    void checkUploadLink(token, outcome).then((status) => {
+      setPhase(
+        status.kind === "valid" && token !== undefined
+          ? { ...status, kind: "form", token }
+          : { kind: status.kind === "valid" ? "invalid" : status.kind },
+      );
     });
   }, []);
 
-  // One hero stays in place across states, so the band never flickers. The states the link check
+  // The hero stays in place from checking to each link state (the form wraps it with its card).
+  // The states the link check
   // answers with arrive as the page loads, so they leave focus alone (the skip link stays first);
   // only Success, which follows the visitor's upload, moves focus to its headline.
   const titleOnly = (lines: readonly (readonly CopyNode[])[]) => (
@@ -109,6 +120,8 @@ export default function StarterPackUpload({ loaderData }: Route.ComponentProps):
             <div className="mx-auto max-w-content px-32 py-80 max-layout:px-20 max-layout:py-56">
               <UploadForm
                 copy={copy}
+                token={phase.token}
+                termsVersion={loaderData.termsVersion}
                 labelledBy={FORM_TITLE}
                 onDone={() => {
                   setPhase({ kind: "done" });

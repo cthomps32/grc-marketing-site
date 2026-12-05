@@ -8,11 +8,13 @@ import {
   assertBusinessInfoReady,
   assertFormsReady,
   assertSiteUrlReady,
+  assertUploadReady,
   BOOKING_URL,
   BUSINESS_INFO,
   FORMS_ADAPTER,
   NOT_FOUND_PATH,
   SITE_URL,
+  UPLOAD_ADAPTER,
 } from "./app/config/site";
 import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
 import { THANK_YOU_STARTER_PACK_PATHS } from "./app/forms/submit";
@@ -39,6 +41,7 @@ export default {
     assertBusinessInfoReady(BUSINESS_INFO, isProductionBuild);
     assertFormsReady(FORMS_ADAPTER, isProductionBuild);
     assertBookingReady(BOOKING_URL, isProductionBuild);
+    assertUploadReady(UPLOAD_ADAPTER, isProductionBuild);
     // Static hosts serve 404.html, with a 404 status, for any unknown path (site-stack 13).
     const client = join(reactRouterConfig.buildDirectory, "client");
     const page = join(client, NOT_FOUND_PATH, "index.html");

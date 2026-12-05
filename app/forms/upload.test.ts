@@ -11,6 +11,7 @@ import {
 
 const token = "a".repeat(43);
 const instant = () => Promise.resolve();
+const acceptance = { token, acceptedName: "Sam Example", termsVersion: "1.0" };
 
 describe("readToken", () => {
   it("reads a token-shaped value from the #t= part", () => {
@@ -49,6 +50,7 @@ describe("uploadReports", () => {
   it("reports each file's progress to 100, then succeeds", async () => {
     const seen: string[] = [];
     const result = await uploadReports(
+      acceptance,
       [{ name: "users.csv" }, { name: "roles.csv" }],
       (file, percent) => seen.push(`${file} ${String(percent)}`),
       "ok",
@@ -61,6 +63,7 @@ describe("uploadReports", () => {
 
   it("names the first file in a file problem", async () => {
     const result = await uploadReports(
+      acceptance,
       [{ name: "users.csv" }],
       () => undefined,
       "columns",
@@ -75,12 +78,14 @@ describe("uploadReports", () => {
   it("answers rate and error at once, before any progress", async () => {
     const seen: number[] = [];
     const onProgress = (_file: string, percent: number) => seen.push(percent);
-    await expect(uploadReports([{ name: "a.csv" }], onProgress, "rate", instant)).resolves.toEqual({
+    await expect(
+      uploadReports(acceptance, [{ name: "a.csv" }], onProgress, "rate", instant),
+    ).resolves.toEqual({
       kind: "rateLimited",
     });
-    await expect(uploadReports([{ name: "a.csv" }], onProgress, "error", instant)).resolves.toEqual(
-      { kind: "serverError" },
-    );
+    await expect(
+      uploadReports(acceptance, [{ name: "a.csv" }], onProgress, "error", instant),
+    ).resolves.toEqual({ kind: "serverError" });
     expect(seen).toEqual([]);
   });
 });

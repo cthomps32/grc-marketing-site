@@ -7,7 +7,7 @@ import { pickMock, UPLOAD_MOCKS, uploadReports } from "../../forms/upload";
 import type { UploadCopy } from "../../forms/uploadCopy";
 import { fillSlots, keyed } from "../../forms/uploadCopy";
 import { checkPickedFiles, pickedFrom } from "../../forms/uploadFiles";
-import { isPlainText } from "../../forms/validate";
+import { clean, isPlainText } from "../../forms/validate";
 import { textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 
@@ -48,10 +48,16 @@ const CONTROL =
  */
 export function UploadForm({
   copy,
+  token,
+  termsVersion,
   labelledBy,
   onDone,
 }: {
   copy: UploadCopy;
+  /** The link's token, for the terms record and the upload (forms.md section 9). */
+  token: string;
+  /** The version of the Free Access Risk Check Terms the box agrees to. */
+  termsVersion: string;
   /** The id of the headline that names the form. */
   labelledBy: string;
   onDone: () => void;
@@ -100,7 +106,13 @@ export function UploadForm({
     setStatus("uploading");
     const last = files.at(-1)?.name;
     const outcome = pickMock(window.location.search, "upload-mock", UPLOAD_MOCKS);
+    const acceptance = {
+      token,
+      acceptedName: typeof name === "string" ? clean(name) : "",
+      termsVersion,
+    };
     const result: UploadResult = await uploadReports(
+      acceptance,
       files,
       (file, percent) => {
         setProgress((now) => [...now.filter(([seen]) => seen !== file), [file, percent]]);
@@ -166,7 +178,16 @@ export function UploadForm({
           <ul className="mt-8 flex flex-col gap-4 pl-26 text-small">
             {errors.map((field) => (
               <li key={field}>
-                <a href={`#${idOf(field)}`} className="text-error underline underline-offset-3">
+                <a
+                  href={`#${idOf(field)}`}
+                  className="text-error underline underline-offset-3"
+                  onClick={(event) => {
+                    // The link's token lives in the address's #t= part, so jumping by hash would
+                    // erase it; move focus to the field without touching the address.
+                    event.preventDefault();
+                    document.getElementById(idOf(field))?.focus();
+                  }}
+                >
                   {errorText(field)}
                 </a>
               </li>
@@ -254,9 +275,12 @@ export function UploadForm({
             <Copy nodes={status === "rateLimited" ? copy.tooManyTries : copy.serverError} />
           </p>
         )}
-        {progress.map(([file, percent]) => (
+        {progress.map(([file, percent], index) => (
           <div key={file} className="flex w-full flex-col gap-6">
-            <label htmlFor={`${baseId}-progress-${file}`} className="text-small text-muted">
+            <label
+              htmlFor={`${baseId}-progress-${String(index)}`}
+              className="text-small text-muted"
+            >
               <Copy
                 nodes={fillSlots(copy.uploading.progress, {
                   "file name": file,
@@ -265,7 +289,7 @@ export function UploadForm({
               />
             </label>
             <progress
-              id={`${baseId}-progress-${file}`}
+              id={`${baseId}-progress-${String(index)}`}
               value={percent}
               max={100}
               className="h-8 w-full accent-plum"

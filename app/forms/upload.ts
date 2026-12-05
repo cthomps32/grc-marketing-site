@@ -3,7 +3,7 @@
  * for the forms: the page calls checkUploadLink and uploadReports and gets one result shape back.
  * Only the mock exists today; the http version (POST /api/upload/status, start, and complete)
  * comes with the host and the upload storage vendor (forms.md step 5), and a production build
- * refuses the mock (assertFormsReady).
+ * refuses the mock (UPLOAD_ADAPTER, assertUploadReady).
  */
 import { READY_SYSTEMS } from "../content/systems";
 
@@ -102,16 +102,30 @@ const pause = (milliseconds: number) =>
     setTimeout(resolve, milliseconds);
   });
 
+/**
+ * What the upload start records as the terms acceptance (L-007, forms.md section 9 step 3), with
+ * the time in UTC set by the server: the link's token (whose ID the record keeps), the name the
+ * visitor typed, and the version of the terms they agreed to. The company comes from our records.
+ */
+export interface TermsAcceptance {
+  token: string;
+  acceptedName: string;
+  termsVersion: string;
+}
+
 /** How long each progress step waits in the mock; the "slow" answer waits longer. */
 export const MOCK_STEP_MS = { normal: 60, slow: 700 } as const;
 
 /**
- * Uploads the files with the typed name for the terms record, reporting each file's progress.
+ * Records the terms acceptance, then uploads the files, reporting each file's progress.
  * The mock sends nothing anywhere: it steps each file to 100%, then gives its answer; a file
- * problem names the first file. Precondition: files is not empty (the page checks first).
+ * problem names the first file. Precondition: files is not empty and acceptance.acceptedName is
+ * checked (the page checks first).
  * Postcondition: never throws; a failure is the serverError result.
  */
 export async function uploadReports(
+  // The mock doesn't send it; the http version posts it to /api/upload/start.
+  _acceptance: TermsAcceptance,
   files: readonly { name: string }[],
   onProgress: (file: string, percent: number) => void,
   outcome: UploadMock,

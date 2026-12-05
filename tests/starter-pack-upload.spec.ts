@@ -66,6 +66,10 @@ test.describe("Starter Pack upload (sitemap 15b)", () => {
       "Choose at least one CSV file.",
       "Tick the box to accept the terms for your company.",
     ]);
+    // A summary link moves focus to its field without erasing the link's token from the address.
+    await summary.getByRole("link", { name: "Enter your name." }).click();
+    await expect(page.getByLabel("Your name")).toBeFocused();
+    expect(await page.evaluate(() => window.location.hash)).toBe(`#t=${TOKEN}`);
   });
 
   test("good files upload and the page thanks you", async ({ page }) => {

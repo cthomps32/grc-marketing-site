@@ -99,6 +99,25 @@ export function assertSiteUrlReady(siteUrl: string, isProductionBuild: boolean):
 export const FORMS_ADAPTER: "mock" | "http" = "mock";
 
 /**
+ * Which upload adapter the Starter Pack upload page uses (docs/forms.md section 9): the mock until
+ * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
+ * forms to http can't ship a page that fakes uploads.
+ */
+export const UPLOAD_ADAPTER: "mock" | "http" = "mock";
+
+/**
+ * Stops a production build whose upload page would fake every upload (docs/forms.md section 9).
+ * Postconditions: returns only outside a production build, or with the http adapter.
+ */
+export function assertUploadReady(adapter: "mock" | "http", isProductionBuild: boolean): void {
+  if (!isProductionBuild || adapter === "http") return;
+  throw new Error(
+    "UPLOAD_ADAPTER in app/config/site.ts is still the mock, so no upload would be stored. Build " +
+      "the upload functions first (docs/forms.md section 9), or run npm run build:preview.",
+  );
+}
+
+/**
  * Stops a production build whose forms would send nowhere (docs/forms.md section 2).
  *
  * Preconditions: none. Postconditions: returns only when the build is not a production build, or
