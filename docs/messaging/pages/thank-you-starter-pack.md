@@ -21,11 +21,11 @@ Meta description: Your access risk check request reached us. Within one business
 
 Within one business day, we'll email you a secure upload link, what to export, and a link to book your results call. If it doesn't arrive, check your spam folder for a message from sales@[TBD domain].
 
+Button: Book a Demo
+
 ## Next Step
 
 On the call, we walk you through a summary of 20 key access risks checked against your export, with the users and roles behind 5 key SoD conflicts. We delete your export and results within 60 days of the upload.
-
-Button: Book a Demo
 
 ## Not Ready Yet Version
 

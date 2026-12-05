@@ -15,6 +15,8 @@ Layout: base (heading left, copy right) (W-0116)
 
 ## Hero
 
+Eyebrow: Partners
+
 # Your Partner Request Is In
 
 We reply within one business day to set up a 30-minute call about your clients and how you'd like to work together.

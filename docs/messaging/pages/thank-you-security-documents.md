@@ -16,6 +16,8 @@ Layout: base (heading left, copy right) (W-0116)
 
 ## Hero
 
+Eyebrow: Trust Center
+
 # Your Document Request Is In
 
 Our security team replies within one business day with the documents you asked for. If you asked for the pen test summary, our NDA comes first.
