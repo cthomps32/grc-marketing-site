@@ -160,7 +160,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | `Cross-Origin-Opener-Policy` | `same-origin` | |
 | `Server`, `X-Powered-By` | removed | Standards 5.9 |
 
-**Turnstile (W-0266):** the six form pages only add `https://challenges.cloudflare.com` to `script-src` and `frame-src` (Cloudflare's documented allowance), set per route so every other page keeps the policy above. Cloudflare also supports a nonce on its script with `strict-dynamic`, but static pages can't carry a fresh nonce, so the host allowance it is. The widget posts its token inside our own form, so `connect-src` and `form-action` stay `'self'`.
+**Turnstile (W-0266):** the six form pages only add `https://challenges.cloudflare.com` to `script-src` and `frame-src` (Cloudflare's documented allowance), set per route so every other page keeps the policy above. Cloudflare also supports a nonce on its script with `strict-dynamic`, but static pages can't carry a fresh nonce, so the host allowance it is. The widget posts its token inside our own form, so `connect-src` and `form-action` stay `'self'`. The widget's box in `app/forms/CopyForm.css` reserves Cloudflare's own widget sizes (65px, or 140px under 300px wide) in raw px with a 300px container query: an accepted exception to the token and two-breakpoint rules (section 4), since the sizes are the vendor's, not ours.
 
 **Later additions:** the form back end and any approved vendor (email, calendar, analytics) each add only their own domain to `connect-src`, `form-action`, or `script-src` when they're approved (standards 5.13, WEB-014). `frame-ancestors`, HSTS, and the 404 status can only be set as headers, which is why this goes in host config, not a meta tag.
 
