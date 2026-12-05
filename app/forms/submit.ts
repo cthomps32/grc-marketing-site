@@ -1,8 +1,9 @@
 /**
  * The one way a form sends (docs/forms.md section 2): pages call submitForm and get one result
- * shape back, so no page knows where the data goes (standards 1.3). Only the mock exists today;
- * the http version, posting to /api/forms/<formId>, comes with the host (forms.md step 5), and a
- * production build refuses the mock (assertFormsReady in app/config/site.ts).
+ * shape back, so no page knows where the data goes (standards 1.3). This file holds the mock;
+ * the http version, posting to /api/forms/<formId>, is postForm.ts, used once FORMS_ADAPTER is
+ * "http" and the server functions run (forms.md step 5). A production build refuses the mock
+ * (assertFormsReady in app/config/site.ts).
  */
 import { findReadySystem, READY_SYSTEMS } from "../content/systems";
 import type { FieldValues } from "./validate";

@@ -6,9 +6,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { Copy } from "../components/Copy";
+import { FORMS_ADAPTER } from "../config/site";
 import type { CopyNode } from "../content/copyTree";
 import { textOf } from "../content/copyTree";
 import type { FieldCopy, FormCopy } from "./formCopy";
+import { postForm } from "./postForm";
 import type { FormId, SubmitResult } from "./submit";
 import { formAction, mockOutcome, submitForm } from "./submit";
 import type { FieldValues, FormSchema } from "./validate";
@@ -141,8 +143,15 @@ export function CopyForm({
     }
     setErrors([]);
     setStatus("sending");
-    const outcome = mockOutcome(window.location.search, import.meta.env.VITE_FORMS_MOCK);
-    const result: SubmitResult = await submitForm(formId, values, outcome);
+    // The mock until the server functions exist; a production build refuses it (assertFormsReady).
+    const result: SubmitResult =
+      FORMS_ADAPTER === "http"
+        ? await postForm(formId, values)
+        : await submitForm(
+            formId,
+            values,
+            mockOutcome(window.location.search, import.meta.env.VITE_FORMS_MOCK),
+          );
     if (result.kind === "ok") {
       void navigate(result.redirectTo);
       return;
