@@ -92,7 +92,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 6. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
 7. **Answer `200`** with `redirectTo`.
 
-**Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
+**Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries, passing its stored review flag to `notify`, W-0262), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
 
 **Fail secure:** if the rate limit store or the database errors, the function answers `5xx` and saves nothing it can't check (standards 1.4). The alert in section 11 makes sure someone hears about it.
 
@@ -203,7 +203,7 @@ Proposed as a headless job (DEV-017):
 
 - **Trigger and schedule:** once a day at 07:13 Mountain, from the host's scheduler `[HOST: scheduler]`.
 - **What it does:** for each of the six forms, posts a real submission marked `test` (email `healthcheck+<form>@<domain>`) to the live function, then checks that the record was saved and that the notification reached a test inbox (via the email provider's delivery events `[VENDOR]`). Test records skip the real mailboxes and are deleted after 24 hours.
-- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcomes `confirm_cap_error` and `address_cap_error` included), `no_client_ip` at all, any `rate_form` or `spam_dropped` (a many-IP bot flood), or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
+- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcomes `confirm_cap_error`, `address_cap_error`, and `spam_cap_error` included), `no_client_ip` at all, any `rate_form` or `spam_dropped` (a many-IP bot flood), or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
 - **Before hosting exists:** a Playwright test runs the same six submits against the mock on every page commit.
 
 This also belongs in the launch runbook (gap review section 3, flagged follow-up).

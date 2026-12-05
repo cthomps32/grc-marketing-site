@@ -117,8 +117,8 @@ export interface FormDeps {
   limiter: RateLimiter;
   mailer: FormMailer;
   /**
-   * The request's source key: a keyed hash (sourceKeyFor) of the source from trustedRateSource, never
-   * the raw address. Undefined when the host gave no IP; the post is then refused (W-0260).
+   * The request's source key: a keyed hash (sourceKeyFor) of the source from
+   * trustedRateSource, never the raw address. Undefined when the host gave no IP; the post is then refused (W-0260).
    */
   sourceKey: (request: Request) => Promise<string | undefined>;
   /** A keyed hash of a lowercased email address (recipientKeyFor), for the address caps. */

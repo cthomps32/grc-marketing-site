@@ -428,13 +428,14 @@ describe("handleForm caps", () => {
   });
 
   it("keeps the lead, flagged, when the address cap can't be checked", async () => {
-    const { deps, saved, mail, logs } = setup();
+    const { deps, saved, mail, logs, notifiedFlags } = setup();
     deps.limiter.hitAddress = () => Promise.reject(new Error("store down"));
     const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
     expect(response.status).toBe(200);
     expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_cap_error" })]);
     expect(mail).toContain("notify demo");
     expect(logs.at(-1)?.outcome).toBe("address_cap_error");
+    expect(notifiedFlags).toEqual(["address_cap_error"]);
   });
 
   it.each([
@@ -453,6 +454,12 @@ describe("handleForm caps", () => {
     };
     await handleForm("demo", post(JSON.stringify(body)), deps);
     expect(counted).toEqual([]);
+  });
+
+  it("passes no review flag to the team email for an ordinary lead", async () => {
+    const { deps, notifiedFlags } = setup();
+    await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(notifiedFlags).toEqual([undefined]);
   });
 
   it("stops saving honeypot posts past the spam total, answering as usual", async () => {
