@@ -42,3 +42,20 @@ describe("pageMeta with the pre-render's trailing slash", () => {
     });
   });
 });
+
+describe("pageMeta for a page reached only after a form", () => {
+  const meta = { title: "T", description: "D" };
+
+  it("adds robots noindex when the page isn't indexed (standards 3.16)", () => {
+    expect(pageMeta(meta, "/thank-you/demo", { indexed: false })).toContainEqual({
+      name: "robots",
+      content: "noindex",
+    });
+  });
+
+  it("adds no robots tag to an indexed page", () => {
+    expect(pageMeta(meta, "/product").some((tag) => "name" in tag && tag.name === "robots")).toBe(
+      false,
+    );
+  });
+});
