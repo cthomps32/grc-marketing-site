@@ -48,6 +48,22 @@ export function readToken(hash: string): string | undefined {
   return value !== null && TOKEN.test(value) ? value : undefined;
 }
 
+/**
+ * The page's own address with the `t` part of the hash removed (security assessment Finding 8), so
+ * the token leaves the address bar, history, and synced profiles once read. Any `t` goes, even a
+ * malformed one; the path, the query, and any other hash part stay.
+ */
+export function urlWithoutToken(location: {
+  pathname: string;
+  search: string;
+  hash: string;
+}): string {
+  const rest = new URLSearchParams(location.hash.replace(/^#/, ""));
+  rest.delete("t");
+  const hash = rest.toString();
+  return `${location.pathname}${location.search}${hash === "" ? "" : `#${hash}`}`;
+}
+
 /** The link answers the mock can give, picked by the page URL's `link-mock` parameter. */
 export const LINK_MOCKS = ["valid", "expired", "used", "invalid", "rate", "error"] as const;
 /** The upload answers the mock can give, picked by the page URL's `upload-mock` parameter. */

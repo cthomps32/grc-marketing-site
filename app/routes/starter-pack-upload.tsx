@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { Copy } from "../components/Copy";
 import { UploadForm } from "../components/upload/UploadForm";
@@ -10,7 +10,7 @@ import { getField, getSection, textOf } from "../content/copyTree";
 import { linkMailboxes } from "../content/mailboxLinks";
 import { pageMeta } from "../content/pageMeta";
 import type { LinkStatus } from "../forms/upload";
-import { checkUploadLink, LINK_MOCKS, pickMock, readToken } from "../forms/upload";
+import { checkUploadLink, LINK_MOCKS, pickMock, readToken, urlWithoutToken } from "../forms/upload";
 import type { UploadState } from "../forms/uploadCopy";
 import { fillSlots, readUploadCopy, UPLOAD_SLOT_FILL } from "../forms/uploadCopy";
 import type { Route } from "./+types/starter-pack-upload";
@@ -69,16 +69,33 @@ export default function StarterPackUpload({ loaderData }: Route.ComponentProps):
     () => false,
   );
 
+  // The link's token, read once and then held only here in memory (never stored, Finding 8).
+  const linkToken = useRef<{ value: string | undefined } | undefined>(undefined);
+
   useEffect(() => {
+    let current = true;
     const outcome = pickMock(window.location.search, "link-mock", LINK_MOCKS);
-    const token = readToken(window.location.hash);
+    // Read once: StrictMode runs this twice in dev, and the second run finds the hash cleared.
+    linkToken.current ??= { value: readToken(window.location.hash) };
+    const token = linkToken.current.value;
+    // Off the address bar, history, and synced profiles; replaced, so Back never returns to it.
+    // React Router's own history state is kept as it is.
+    const cleaned = urlWithoutToken(window.location);
+    const { pathname, search, hash } = window.location;
+    if (cleaned !== `${pathname}${search}${hash}`) {
+      window.history.replaceState(window.history.state, "", cleaned);
+    }
     void checkUploadLink(token, outcome).then((status) => {
+      if (!current) return;
       setPhase(
         status.kind === "valid" && token !== undefined
           ? { ...status, kind: "form", token }
           : { kind: status.kind === "valid" ? "invalid" : status.kind },
       );
     });
+    return () => {
+      current = false;
+    };
   }, []);
 
   // The hero stays in place from checking to each link state (the form wraps it with its card).

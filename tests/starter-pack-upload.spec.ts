@@ -38,6 +38,23 @@ test.describe("Starter Pack upload (sitemap 15b)", () => {
     await expect(page.getByRole("checkbox")).not.toBeChecked();
   });
 
+  test("the token leaves the address bar once read, without a new history entry", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await open(page, "?link-mock=valid");
+    await expect(page.locator("h1")).toHaveText(`Upload Your ${SYSTEM} Reports`);
+    expect(new URL(page.url()).hash).toBe("");
+    expect(new URL(page.url()).search).toBe("?link-mock=valid");
+    // Replaced, not pushed: Back goes to the page before, not to the address with the token.
+    await page.goBack();
+    expect(new URL(page.url()).pathname).toBe("/");
+    // A dead token is cleared too.
+    await open(page, "?link-mock=expired");
+    await expect(page.locator("h1")).toHaveText("This Upload Link Has Expired");
+    expect(new URL(page.url()).hash).toBe("");
+  });
+
   test("each link state shows its own headline or message", async ({ page }) => {
     await page.goto(PATH);
     await expect(page.locator("h1")).toHaveText("We Can't Find This Upload Link");
@@ -66,10 +83,10 @@ test.describe("Starter Pack upload (sitemap 15b)", () => {
       "Choose at least one CSV file.",
       "Tick the box to accept the terms for your company.",
     ]);
-    // A summary link moves focus to its field without erasing the link's token from the address.
+    // A summary link moves focus to its field and puts nothing back in the cleared address hash.
     await summary.getByRole("link", { name: "Enter your name." }).click();
     await expect(page.getByLabel("Your name")).toBeFocused();
-    expect(await page.evaluate(() => window.location.hash)).toBe(`#t=${TOKEN}`);
+    expect(await page.evaluate(() => window.location.hash)).toBe("");
   });
 
   test("good files upload and the page thanks you", async ({ page }) => {

@@ -7,6 +7,7 @@ import {
   readToken,
   UPLOAD_MOCKS,
   uploadReports,
+  urlWithoutToken,
 } from "./upload";
 
 const token = "a".repeat(43);
@@ -24,6 +25,35 @@ describe("readToken", () => {
     expect(readToken(`#t=${token.slice(1)}`)).toBeUndefined();
     expect(readToken(`#t=${token}a`)).toBeUndefined();
     expect(readToken(`#t=${token.slice(1)}!`)).toBeUndefined();
+  });
+});
+
+describe("urlWithoutToken", () => {
+  const at = (pathname: string, search: string, hash: string) => ({ pathname, search, hash });
+
+  it("drops the #t= part and keeps the path and query", () => {
+    expect(urlWithoutToken(at("/starter-pack/upload", "?link-mock=used", `#t=${token}`))).toBe(
+      "/starter-pack/upload?link-mock=used",
+    );
+  });
+
+  it("drops a malformed or empty t too, so nothing token-like stays in the bar", () => {
+    expect(urlWithoutToken(at("/starter-pack/upload", "", "#t=short"))).toBe(
+      "/starter-pack/upload",
+    );
+    expect(urlWithoutToken(at("/starter-pack/upload", "", "#t="))).toBe("/starter-pack/upload");
+  });
+
+  it("keeps any other part of the hash", () => {
+    expect(urlWithoutToken(at("/starter-pack/upload", "", `#t=${token}&x=1`))).toBe(
+      "/starter-pack/upload#x=1",
+    );
+  });
+
+  it("leaves a URL with no hash as it is", () => {
+    expect(urlWithoutToken(at("/starter-pack/upload", "?a=1", ""))).toBe(
+      "/starter-pack/upload?a=1",
+    );
   });
 });
 
