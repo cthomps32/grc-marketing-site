@@ -36,26 +36,30 @@ Label: Reports (CSV files)
 
 Hint: CSV only, up to 20 MB each. Names and email addresses are optional: our email shows how to swap them for user IDs.
 
-Checkbox, unticked, required: I agree to the Free Access Risk Check Terms on behalf of my company.
+Checkbox: I agree to the [Free Access Risk Check Terms](/starter-pack/terms) on behalf of my company.
 
 ```
-"Free Access Risk Check Terms" links to /starter-pack/terms (opens in the same tab; the page keeps the link valid).
+The box is unticked and required. "Free Access Risk Check Terms" links to /starter-pack/terms (opens in the same
+tab; the page keeps the link valid).
 Ticking records time, name, company, and terms version (L-007). [TBD, legal review Question 4: the EU and UK line
 from the terms page shows here too until counsel approves.]
 ```
 
 Button: Upload My Reports
 
-We use your reports only for this check and delete them and the results within 60 days of the upload. Privacy Policy.
+We use your reports only for this check and delete them and the results within 60 days of the upload. [Privacy Policy](/privacy).
 
 ### Form Errors
 
 - Your name: Enter your name.
 - Reports: Choose at least one CSV file.
 - Terms box: Tick the box to accept the terms for your company.
+- Summary: Fix these fields to upload your reports.
+- Required: (required)
 
 ```
-Error summary at the top on submit, as on every form (standards 3.17).
+Error summary at the top on submit, as on every form (standards 3.17). Summary and Required added by Claude
+(2026-12-04), worded as on the other forms; Connor to confirm.
 ```
 
 ## Uploading State
