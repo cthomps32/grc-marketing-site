@@ -40,7 +40,18 @@ const LAYOUTS = {
     sub: "max-w-lead text-19",
     actions: "justify-center",
   },
+  // The legal pages (canvas Privacy, Terms, Accessibility, StarterPackTerms): a smaller headline,
+  // then the copy's Effective date or Version line at the sub-line's size.
+  legal: {
+    frame: "items-start hero-gap-20 hero-pt-96 hero-pb-80",
+    headline: "max-w-hero text-56 max-layout:text-40",
+    sub: "max-w-lead text-19",
+    actions: "",
+  },
 };
+
+/** The legal pages' dated lines, shown under the sub-line with their key, as on the canvas. */
+const DATED_KEYS: readonly string[] = ["Effective date", "Version"];
 
 /**
  * The base and editorial layouts' hero on the night gradient (W-0116): the menu's label, the
@@ -82,6 +93,8 @@ export function BaseHero({
   if (layout !== "list" && bylines.length > 0) {
     throw new Error(`"## ${hero.heading}": only the list layout's hero has a second paragraph`);
   }
+  // A legal page's date or version line; any other layout shows none.
+  const dated = layout === "legal" ? hero.fields.filter(({ key }) => DATED_KEYS.includes(key)) : [];
   // The page builder writes a hero's later buttons as "Second button:" lines; keep file order.
   const [mainLabel, ...others] = hero.fields
     .filter((field) => field.key === "Button" || field.key === "Second button")
@@ -111,6 +124,11 @@ export function BaseHero({
         <p className={`${styles.sub} leading-150 text-night-muted`}>
           <Copy nodes={getBlock(hero, "p")} />
         </p>
+        {dated.map(({ key, value }) => (
+          <p key={key} className={`${styles.sub} leading-150 text-night-muted`}>
+            {key}: <Copy nodes={value} />
+          </p>
+        ))}
         {bylines.map((line, index) => (
           <p key={index} className="text-15 text-night-muted">
             <Copy nodes={line.children} />
