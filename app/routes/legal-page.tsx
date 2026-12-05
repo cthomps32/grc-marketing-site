@@ -4,6 +4,7 @@ import { BaseHero } from "../components/base/BaseHero";
 import { BaseRows } from "../components/base/BaseRows";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
+import { linkMailboxes } from "../content/mailboxLinks";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/legal-page";
 
@@ -24,7 +25,13 @@ export function loader({ request }: Route.LoaderArgs) {
   const path = new URL(request.url).pathname.replace(/\.data$/, "").replace(/(.)\/$/, "$1");
   const name = LEGAL_PAGES[path];
   if (name === undefined) throw new Error(`No legal page has the path ${path}`);
-  return { copy: loadCopy(name) };
+  const copy = loadCopy(name);
+  // Every privacy@, legal@, accessibility@, and sales@ address is an email link (question 29).
+  const sections = copy.sections.map((section) => ({
+    ...section,
+    blocks: linkMailboxes(section.blocks),
+  }));
+  return { copy: { ...copy, sections } };
 }
 
 /** Title, description, canonical, and share tags from the copy file's Meta section. */

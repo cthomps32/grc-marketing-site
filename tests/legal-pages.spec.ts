@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { mailtoFor, type Mailbox } from "../app/config/site";
+
 /**
  * The legal pages (sitemap 12 to 15a): drafts for counsel, ported word for word, so the checks
  * pin each page's headline, its date or version line, and every heading in file order.
@@ -110,5 +112,21 @@ test.describe("Legal pages (sitemap 12 to 15a)", () => {
       "href",
       "/trust",
     );
+  });
+
+  test("every role mailbox on a legal page is an email link (question 29)", async ({ page }) => {
+    const mailboxes: [string, Mailbox[]][] = [
+      ["/privacy", ["privacy"]],
+      ["/terms", ["legal"]],
+      ["/accessibility", ["accessibility"]],
+      ["/starter-pack/terms", ["sales", "privacy"]],
+    ];
+    for (const [path, names] of mailboxes) {
+      await page.goto(path);
+      for (const name of names) {
+        const links = page.locator(`main a[href="${mailtoFor(name)}"]`);
+        await expect(links.first()).toContainText(`${name}@`);
+      }
+    }
   });
 });

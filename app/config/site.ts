@@ -18,8 +18,17 @@ export const SITE_URL: string = PLACEHOLDER_SITE_URL;
  */
 export const EMAIL_DOMAIN = new URL(SITE_URL).hostname.replace(/^www\./, "");
 
-/** The role mailboxes a page links to (sitemap, Contact). */
-export type Mailbox = "sales" | "support" | "security" | "privacy" | "accessibility";
+/** The role mailboxes a page links to (sitemap, Contact, the legal pages). */
+export const ROLE_MAILBOXES = [
+  "sales",
+  "support",
+  "security",
+  "privacy",
+  "legal",
+  "accessibility",
+] as const;
+
+export type Mailbox = (typeof ROLE_MAILBOXES)[number];
 
 /** A mailto link for one of our role mailboxes, such as Security's Email the Security Team. */
 export const mailtoFor = (mailbox: Mailbox) => `mailto:${mailbox}@${EMAIL_DOMAIN}`;
