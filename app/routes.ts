@@ -52,7 +52,8 @@ export default [
   route("terms", "routes/legal-page.tsx", { id: "legal-terms" }),
   route("accessibility", "routes/legal-page.tsx", { id: "legal-accessibility" }),
   route("starter-pack/terms", "routes/legal-page.tsx", { id: "legal-starter-pack-terms" }),
-  // The thank you pages (sitemap 10 to 11d) share one module; noindex and kept out of sitemap.xml.
+  // The thank you pages (sitemap 10 to 11d) share one module. They're noindex, and the sitemap.xml
+  // script (not built yet) must skip them.
   route("thank-you/demo", "routes/thank-you.tsx", { id: "thank-you-demo" }),
   // One page per Ready system, from THANK_YOU_STARTER_PACK_PATHS (docs/forms.md section 8).
   route("thank-you/starter-pack/:system", "routes/thank-you.tsx", { id: "thank-you-starter-pack" }),

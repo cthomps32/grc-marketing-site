@@ -70,8 +70,9 @@ export function BaseHero({
   hero: CopySection;
   /**
    * The small label above the headline: the menu the page sits in (menuLabelFor), or for a By
-   * Team page that menu plus the page's own link label, such as "Solutions for Internal Audit".
-   * Null for a page no menu holds, such as Demo (the canvas shows no label there).
+   * Team page that menu plus the page's own link label, such as "Solutions for Internal Audit",
+   * or for a thank you page the page its form was sent from, such as "Trust Center". Null where
+   * the canvas shows no label, such as Demo.
    */
   eyebrow: string | null;
   links: PageLinks;
