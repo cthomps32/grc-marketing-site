@@ -121,6 +121,34 @@ function parseValues(text: string, kind: BodyKind): Record<string, string> | und
   }
 }
 
+/**
+ * Reads the body as a stream, stopping and answering undefined as soon as it passes MAX_BODY_BYTES,
+ * so a sender with no (or a false) Content-Length can't make the function buffer a large body.
+ */
+async function readCapped(request: Request): Promise<string | undefined> {
+  if (request.body === null) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return undefined;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${String(character.charCodeAt(0))};`);
 
@@ -173,16 +201,19 @@ export async function handleForm(
   // 1. Method, type, and size (standards 4.2, 5.10).
   if (request.method !== "POST") return finish(405, "method", null, { Allow: "POST" });
   if (kind === undefined) return finish(415, "type", null);
+  // A declared size over the cap is refused unread; the streamed read enforces it either way.
   if (Number(request.headers.get("Content-Length") ?? 0) > MAX_BODY_BYTES) {
     return finish(413, "size", null);
   }
   let text: string;
   try {
-    text = await request.text();
+    const read = await readCapped(request);
+    if (read === undefined) return finish(413, "size", null);
+    text = read;
   } catch {
+    // A broken stream or bytes that aren't UTF-8.
     return fail(400, "body", {}, deps.words.serverError);
   }
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return finish(413, "size", null);
 
   try {
     // 2. Rate limit: over it, nothing is saved.

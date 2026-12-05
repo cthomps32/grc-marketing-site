@@ -97,6 +97,27 @@ describe("handleForm", () => {
     expect(saved).toEqual([]);
   });
 
+  it("stops reading a body that passes the cap, even with no Content-Length", async () => {
+    const { deps, saved } = setup();
+    const chunk = new TextEncoder().encode("a".repeat(4096));
+    let sent = 0;
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        sent += 1;
+        controller.enqueue(chunk);
+      },
+    });
+    const request = new Request("https://site.example/api/forms/demo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: endless,
+      duplex: "half",
+    } as RequestInit);
+    expect((await handleForm("demo", request, deps)).status).toBe(413);
+    expect(sent).toBeLessThan(10);
+    expect(saved).toEqual([]);
+  });
+
   it("names failing and unknown fields, never echoing what was sent", async () => {
     const { deps, saved } = setup();
     const response = await handleForm(
