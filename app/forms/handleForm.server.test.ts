@@ -44,6 +44,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     },
     sourceKey: () => Promise.resolve("source"),
     words: {
+      title: "Request Not Sent",
       invalid: "Fix these fields.",
       rateLimited: "Too many.",
       serverError: "Didn't go through.",
@@ -74,7 +75,7 @@ describe("handleForm", () => {
       { formId: "demo", values: demo, spam: false, receivedAt: "2026-12-04T12:00:00.000Z" },
     ]);
     expect(mail).toEqual(["notify demo", "confirm demo"]);
-    expect(marks).toEqual(["id-1 notified"]);
+    expect(marks).toEqual(["id-1 notified", "id-1 confirmed"]);
   });
 
   it("sends Starter Pack no confirmation, and lands on its system's page", async () => {
@@ -157,7 +158,7 @@ describe("handleForm", () => {
   it("keeps the 200 when an email fails, marking the record for the retry job", async () => {
     const { deps, marks } = setup({ mailFails: true });
     expect((await handleForm("demo", post(JSON.stringify(demo)), deps)).status).toBe(200);
-    expect(marks).toEqual(["id-1 notify_failed"]);
+    expect(marks).toEqual(["id-1 notify_failed", "id-1 confirmed"]);
   });
 
   it("fails secure with a 500 when the store is down, and logs no visitor details", async () => {
@@ -187,5 +188,46 @@ describe("handleForm", () => {
     const page = await bad.text();
     expect(page).toContain("Fix these fields.");
     expect(page).toContain('<a href="/demo">Go Back</a>');
+  });
+});
+
+describe("handleForm, from the review", () => {
+  it("saves the cleaned values: trimmed, with the email domain lowercased", async () => {
+    const { deps, saved } = setup();
+    const messy = { ...demo, name: "  Sam Example ", email: "Sam@Example.COM" };
+    await handleForm("demo", post(JSON.stringify(messy)), deps);
+    expect(saved[0]?.values).toEqual({ ...demo, email: "Sam@example.com" });
+  });
+
+  it("marks a failed confirmation apart from the team email", async () => {
+    const { deps, marks } = setup();
+    deps.mailer.confirm = () => Promise.reject(new Error("mail down"));
+    expect((await handleForm("demo", post(JSON.stringify(demo)), deps)).status).toBe(200);
+    expect(marks).toEqual(["id-1 notified", "id-1 confirm_failed"]);
+  });
+
+  it("keeps the 200 when marking the record fails, or the log throws", async () => {
+    const { deps } = setup();
+    deps.store.mark = () => Promise.reject(new Error("store down"));
+    deps.log = () => {
+      throw new Error("log down");
+    };
+    expect((await handleForm("demo", post(JSON.stringify(demo)), deps)).status).toBe(200);
+  });
+
+  it("answers 404 for a form we don't have", async () => {
+    const { deps, saved } = setup();
+    const response = await handleForm("nope" as "demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(404);
+    expect(saved).toEqual([]);
+  });
+
+  it("gives the no-script error page a title and a headline", async () => {
+    const { deps } = setup();
+    const page = await (
+      await handleForm("demo", post("name=", "application/x-www-form-urlencoded"), deps)
+    ).text();
+    expect(page).toContain("<title>Request Not Sent | Countersign</title>");
+    expect(page).toContain("<h1>Request Not Sent</h1>");
   });
 });

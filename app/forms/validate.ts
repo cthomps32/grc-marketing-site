@@ -54,11 +54,15 @@ export function plainText(max: number) {
     .refine((text) => !HIDDEN_CHARACTERS.test(text));
 }
 
-/** A work email: any domain, at most 254 characters (docs/forms.md section 4). */
+/** A work email: any domain, at most 254 characters, the domain lowercased (docs/forms.md section 4). */
 export function workEmail() {
   return cleanText()
     .refine((email) => length(email) <= 254)
-    .regex(EMAIL);
+    .regex(EMAIL)
+    .transform((email) => {
+      const at = email.lastIndexOf("@");
+      return `${email.slice(0, at)}@${email.slice(at + 1).toLowerCase()}`;
+    });
 }
 
 /** True for plain text of 1 to `max` characters with no hidden characters. */
@@ -150,8 +154,26 @@ export const HONEYPOT = "website";
  * Postcondition: an empty list means every field passed.
  */
 export function invalidFields(rules: FormSchema, values: FieldValues): string[] {
+  return checkFields(rules, values).failing;
+}
+
+/**
+ * The rules' answer in full: the failing field names, as invalidFields gives them, and when none
+ * fail, the cleaned values the server saves (trimmed, NFC, the email domain lowercased; an unticked
+ * box left out), never the raw ones (standards 5.12).
+ * Postcondition: data is empty unless failing is.
+ */
+export function checkFields(
+  rules: FormSchema,
+  values: FieldValues,
+): { failing: string[]; data: FieldValues } {
   const result = rules.safeParse(values);
-  if (result.success) return [];
+  if (result.success) {
+    const data = Object.entries(result.data).flatMap(([name, value]) =>
+      typeof value === "string" ? [[name, value] as const] : [],
+    );
+    return { failing: [], data: Object.fromEntries(data) };
+  }
   const failing = new Set(result.error.issues.map((issue) => issue.path[0]));
-  return Object.keys(rules.shape).filter((name) => failing.has(name));
+  return { failing: Object.keys(rules.shape).filter((name) => failing.has(name)), data: {} };
 }

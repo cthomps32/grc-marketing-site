@@ -15,8 +15,9 @@ export interface RateLimiter {
 
 /**
  * A limiter that counts in memory, in fixed windows: five submits to one form per ten minutes, and
- * twenty to all forms per day, from one source (RATE_LIMITS). Counts vanish with the process, so
- * it never holds anything past its window. Precondition: now gives milliseconds since the epoch.
+ * twenty to all forms per day, from one source (RATE_LIMITS). Counts vanish with the process.
+ * Ended windows aren't pruned, so it suits tests and short local runs only, never a live server.
+ * Precondition: now gives milliseconds since the epoch.
  */
 export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
   const windows = new Map<string, { count: number; endsAt: number }>();

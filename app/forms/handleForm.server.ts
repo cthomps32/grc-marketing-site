@@ -12,7 +12,7 @@ import {
   AUDITOR_CALL_RULES,
   DEMO_REQUEST_RULES,
   HONEYPOT,
-  invalidFields,
+  checkFields,
   PARTNER_REQUEST_RULES,
   SECURITY_DOCUMENTS_RULES,
   STARTER_PACK_RULES,
@@ -50,10 +50,13 @@ export interface NewSubmission {
   receivedAt: string;
 }
 
+/** A record's email status after its save (forms.md section 5 step 6); the retry job resends *_failed. */
+export type SubmissionStatus = "notified" | "notify_failed" | "confirmed" | "confirm_failed";
+
 /** The submissions table (forms.md section 10). save answers the record's id. */
 export interface SubmissionStore {
   save(submission: NewSubmission): Promise<string>;
-  mark(id: string, status: "notified" | "notify_failed"): Promise<void>;
+  mark(id: string, status: SubmissionStatus): Promise<void>;
 }
 
 /** The email provider behind its adapter (forms.md section 6). */
@@ -77,12 +80,19 @@ export interface FormLogLine {
  * the summary) plus a Go Back label, filled when the host wires the function.
  */
 export interface ErrorPageWords {
+  /** The page's headline and title start, such as a request-not-sent line from the copy. */
+  title: string;
   invalid: string;
   rateLimited: string;
   serverError: string;
   goBack: string;
 }
 
+/**
+ * Everything the function needs from the host, so the function itself stays host-neutral
+ * (standards 1.3): the store, limiter, and mailer, the source key, the error page's words, and a
+ * log that never receives visitor details. now and requestId are for tests.
+ */
 export interface FormDeps {
   store: SubmissionStore;
   limiter: RateLimiter;
@@ -156,14 +166,16 @@ const escapeHtml = (text: string) =>
  * The small server-made error page for a no-script post: our own words only, never visitor text,
  * and a Go Back link to the form's page (a plain link, so the strict CSP needs no script).
  */
-function errorPage(message: string, goBack: string, formPage: string): string {
-  const safe = escapeHtml(message);
+function errorPage(words: ErrorPageWords, message: string, formPage: string): string {
+  const title = escapeHtml(words.title);
+  const goBack = escapeHtml(words.goBack);
   return [
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
     '<meta name="robots" content="noindex">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<title>${safe}</title></head><body><main><p>${safe}</p>`,
-    `<p><a href="${formPage}">${escapeHtml(goBack)}</a></p></main></body></html>`,
+    `<title>${title} | Countersign</title></head><body><main><h1>${title}</h1>`,
+    `<p>${escapeHtml(message)}</p>`,
+    `<p><a href="${formPage}">${goBack}</a></p></main></body></html>`,
   ].join("");
 }
 
@@ -184,12 +196,16 @@ export async function handleForm(
   const now = deps.now ?? Date.now;
   const kind = bodyKindOf(request);
   const finish = (status: number, outcome: string, body: BodyInit | null, headers = {}) => {
-    deps.log({ formId, status, requestId, outcome });
+    try {
+      deps.log({ formId, status, requestId, outcome });
+    } catch {
+      // A broken logger never changes the visitor's answer.
+    }
     return new Response(body, { status, headers: { "X-Request-Id": requestId, ...headers } });
   };
   const fail = (status: number, outcome: string, json: object, message: string, headers = {}) =>
     kind === "form"
-      ? finish(status, outcome, errorPage(message, deps.words.goBack, FORM_PAGES[formId]), {
+      ? finish(status, outcome, errorPage(deps.words, message, FORM_PAGES[formId]), {
           "Content-Type": "text/html; charset=utf-8",
           ...headers,
         })
@@ -197,6 +213,11 @@ export async function handleForm(
           "Content-Type": "application/json",
           ...headers,
         });
+
+  // The host may pass a URL segment through; only our six forms exist (fail secure, standards 1.4).
+  if (!Object.hasOwn(FORM_RULES, formId)) {
+    return new Response(null, { status: 404, headers: { "X-Request-Id": requestId } });
+  }
 
   // 1. Method, type, and size (standards 4.2, 5.10).
   if (request.method !== "POST") return finish(405, "method", null, { Allow: "POST" });
@@ -228,10 +249,12 @@ export async function handleForm(
     const rules = FORM_RULES[formId];
     const parsed = parseValues(text, kind);
     if (parsed === undefined) return fail(422, "shape", { fieldErrors: {} }, deps.words.invalid);
-    const { [HONEYPOT]: honeypot = "", ...values } = parsed;
+    const { [HONEYPOT]: honeypot = "", ...sent } = parsed;
     const known = new Set(Object.keys(rules.shape));
-    const unknown = Object.keys(values).filter((name) => !known.has(name));
-    const failing = [...unknown, ...invalidFields(rules, values)];
+    const unknown = Object.keys(sent).filter((name) => !known.has(name));
+    // The cleaned values are what gets saved and emailed, never the raw ones (standards 5.12).
+    const { failing: invalid, data: values } = checkFields(rules, sent);
+    const failing = [...unknown, ...invalid];
     const redirectTo = thankYouPath(formId, values);
     if (failing.length > 0 || redirectTo === undefined) {
       // The page shows each field's own message from its copy file; the server names fields only.
@@ -249,13 +272,28 @@ export async function handleForm(
     // 5. Save before send: a lead is never emailed without first being saved.
     const id = await deps.store.save({ formId, values, spam: false, receivedAt });
 
-    // 6. The emails. A failure marks the record for the retry job; the visitor's answer stays 200.
-    try {
-      await deps.mailer.notify(formId, values);
-      if (formId !== "starter-pack") await deps.mailer.confirm(formId, values);
-      await deps.store.mark(id, "notified");
-    } catch {
-      await deps.store.mark(id, "notify_failed");
+    // 6. The emails, each marked on its own, so the retry job resends only what failed. The lead
+    // is saved, so neither a failed email nor a failed mark changes the visitor's 200.
+    const mark = async (status: SubmissionStatus) => {
+      try {
+        await deps.store.mark(id, status);
+      } catch {
+        // The record stays "received"; the health check and retry job find it (forms.md 5, 11).
+      }
+    };
+    const delivered = async (send: () => Promise<void>) => {
+      try {
+        await send();
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const notified = await delivered(() => deps.mailer.notify(formId, values));
+    await mark(notified ? "notified" : "notify_failed");
+    if (formId !== "starter-pack") {
+      const confirmed = await delivered(() => deps.mailer.confirm(formId, values));
+      await mark(confirmed ? "confirmed" : "confirm_failed");
     }
 
     // 7. The thank you page.
