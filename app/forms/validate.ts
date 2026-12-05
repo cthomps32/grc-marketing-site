@@ -29,6 +29,21 @@ const HIDDEN_CHARACTERS = new RegExp(
 );
 
 /**
+ * Line breaks and control characters: C0 controls (tab, line feed, and carriage return included),
+ * delete, C1 controls, and the Unicode line and paragraph separators. Text with them could add an
+ * email header or forge a line in a CRM note or export (assessment Finding 4). Built from code
+ * points, like HIDDEN_CHARACTERS.
+ */
+const CONTROL_RANGES: readonly (readonly [number, number])[] = [
+  [0x0000, 0x001f],
+  [0x007f, 0x009f],
+  [0x2028, 0x2029],
+];
+const CONTROL_CHARACTERS = new RegExp(
+  `[${CONTROL_RANGES.map(([from, to]) => `${String.fromCharCode(from)}-${String.fromCharCode(to)}`).join("")}]`,
+);
+
+/**
  * An email address: a local part, an at sign, and two or more dot-separated domain labels, each
  * starting and ending with a letter or digit. Anchored, with bounded label lengths and no nested
  * open-ended repeats, so it can't backtrack badly (standards 5.8). Any domain is accepted (Q-15 A).
@@ -47,11 +62,12 @@ const length = (value: string) => Array.from(value).length;
 /** Text trimmed and normalized to NFC before any refinement runs (standards 5.12). */
 const cleanText = () => z.string().normalize("NFC").trim();
 
-/** Plain text of 1 to `max` characters with no hidden characters. */
+/** Plain text of 1 to `max` characters with no hidden characters, line breaks, or controls. */
 export function plainText(max: number) {
   return cleanText()
     .refine((text) => length(text) >= 1 && length(text) <= max)
-    .refine((text) => !HIDDEN_CHARACTERS.test(text));
+    .refine((text) => !HIDDEN_CHARACTERS.test(text))
+    .refine((text) => !CONTROL_CHARACTERS.test(text));
 }
 
 /** A work email: any domain, at most 254 characters, the domain lowercased (docs/forms.md section 4). */
@@ -65,7 +81,7 @@ export function workEmail() {
     });
 }
 
-/** True for plain text of 1 to `max` characters with no hidden characters. */
+/** True for plain text that passes plainText. */
 export function isPlainText(value: string, max: number): boolean {
   return plainText(max).safeParse(value).success;
 }

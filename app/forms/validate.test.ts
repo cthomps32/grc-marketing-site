@@ -58,6 +58,37 @@ describe("isPlainText", () => {
     expect(isPlainText("Ex" + String.fromCharCode(0x202e) + "ample", 20)).toBe(false);
   });
 
+  // Line breaks and control characters could add email headers or forge CRM and export lines
+  // (assessment Finding 4). Trimming removes them only at the ends, so they're checked inside.
+  it.each([
+    ["NUL", 0x00],
+    ["tab", 0x09],
+    ["line feed", 0x0a],
+    ["carriage return", 0x0d],
+    ["escape", 0x1b],
+    ["unit separator", 0x1f],
+    ["delete", 0x7f],
+    ["C1 control", 0x80],
+    ["next line", 0x85],
+    ["last C1 control", 0x9f],
+    ["line separator", 0x2028],
+    ["paragraph separator", 0x2029],
+  ])("rejects a %s inside the text", (_label, codePoint) => {
+    expect(isPlainText(`Ada${String.fromCharCode(codePoint)}Example`, 50)).toBe(false);
+  });
+
+  it("rejects a header injection attempt", () => {
+    expect(isPlainText("Ada\r\nBcc: someone@example.com", 100)).toBe(false);
+  });
+
+  it("keeps accepting the characters next to the control ranges", () => {
+    expect(isPlainText("Ada Example", 50)).toBe(true);
+    expect(isPlainText("O'Brien-Smith ~ Co", 50)).toBe(true);
+    expect(isPlainText(`Caf${String.fromCharCode(0xa0)}${String.fromCharCode(0xe9)}`, 50)).toBe(
+      true,
+    );
+  });
+
   it("normalizes to NFC before counting", () => {
     // "e" plus a combining acute accent becomes the one character "é".
     const decomposed = "e" + String.fromCharCode(0x0301);

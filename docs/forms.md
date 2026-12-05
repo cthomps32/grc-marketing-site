@@ -76,6 +76,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
   | honeypot `website` | must be empty |
   | booleans | `true` or absent |
 
+- Every typed text field (name, company, firm, system, systems, documents) also rejects hidden and direction-changing characters (standards 5.12) and line breaks and control characters: U+0000 to U+001F, U+007F to U+009F, U+2028, and U+2029, so visitor text can't add an email header or forge a CRM or export line (security assessment Finding 4, W-0257).
 - Unknown fields are rejected (`422`), so a crafted post can't add data we never asked for.
 - Visitor text is stored as plain text and escaped wherever it's shown, in email or anywhere else (W-0007, standards 5.8).
 - Vitest covers each schema with good, bad, and edge cases (site-stack section 9).
