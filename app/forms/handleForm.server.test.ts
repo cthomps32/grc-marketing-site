@@ -383,3 +383,54 @@ const partner = {
   firm: "Example Partners",
   systems: "Example ERP",
 };
+
+// A flood from many IPs, or many submits naming one address (assessment Finding 2, W-0260).
+describe("handleForm caps", () => {
+  it("refuses with 429 once the form's global total is reached, saving nothing", async () => {
+    const { deps, saved, logs } = setup();
+    deps.limiter.hitForm = () => Promise.resolve({ allowed: false, retryAfterSeconds: 120 });
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("120");
+    expect(saved).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("rate_form");
+  });
+
+  it("doesn't count a submit the source limit refused toward the global total", async () => {
+    const { deps } = setup();
+    let formHits = 0;
+    deps.limiter.hit = () => Promise.resolve({ allowed: false, retryAfterSeconds: 60 });
+    deps.limiter.hitForm = () => {
+      formHits += 1;
+      return Promise.resolve({ allowed: true });
+    };
+    await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(formHits).toBe(0);
+  });
+
+  it("saves a submit over the address cap as spam, sends nothing, and answers as usual", async () => {
+    const { deps, saved, mail, logs } = setup();
+    const addresses: string[] = [];
+    deps.limiter.hitAddress = (address) => {
+      addresses.push(address);
+      return Promise.resolve({ allowed: false, retryAfterSeconds: 60 });
+    };
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
+    expect(addresses).toEqual(["key:sam@example.com"]);
+    expect(saved).toHaveLength(1);
+    expect(saved[0]?.spam).toBe(true);
+    expect(mail).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("address_capped");
+  });
+
+  it("refuses with 500 when the host gives no client IP (fail secure)", async () => {
+    const { deps, saved, logs } = setup();
+    deps.sourceKey = () => Promise.resolve(undefined);
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(500);
+    expect(saved).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("no_client_ip");
+  });
+});

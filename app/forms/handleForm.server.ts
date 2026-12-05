@@ -6,7 +6,7 @@
  */
 import type { ConfirmationDetails } from "./confirmation";
 import { confirmationFor } from "./confirmation";
-import type { RateLimiter } from "./rateLimit.server";
+import type { RateDecision, RateLimiter } from "./rateLimit.server";
 import type { FormId } from "./submit";
 import { thankYouPath } from "./submit";
 import type { FieldValues, FormSchema } from "./validate";
@@ -108,9 +108,12 @@ export interface FormDeps {
   store: SubmissionStore;
   limiter: RateLimiter;
   mailer: FormMailer;
-  /** The request's source key: a keyed hash of its IP (sourceKeyFor), never the raw address. */
-  sourceKey: (request: Request) => Promise<string>;
-  /** A keyed hash of a lowercased email address (recipientKeyFor), for the confirmation cap. */
+  /**
+   * The request's source key: a keyed hash (sourceKeyFor) of the IP from trustedClientIp, never
+   * the raw address. Undefined when the host gave no IP; the post is then refused (W-0260).
+   */
+  sourceKey: (request: Request) => Promise<string | undefined>;
+  /** A keyed hash of a lowercased email address (recipientKeyFor), for the address caps. */
   recipientKey: (email: string) => Promise<string>;
   /**
    * The origins our own pages post from, such as "https://countersign.example": scheme, host, and
@@ -274,13 +277,21 @@ export async function handleForm(
   }
 
   try {
-    // 2. Rate limit: over it, nothing is saved.
-    const decision = await deps.limiter.hit(await deps.sourceKey(request), formId);
-    if (!decision.allowed) {
-      return fail(429, "rate", {}, deps.words.rateLimited, {
-        "Retry-After": String(decision.retryAfterSeconds),
-      });
-    }
+    // 2. Rate limits: per source, then the form's global total (counted only for posts the
+    // source limit let through, so one source can't use up everyone's). Over either, nothing is
+    // saved. No trusted IP means no source to count, so the post is refused (W-0260).
+    const source = await deps.sourceKey(request);
+    if (source === undefined) return fail(500, "no_client_ip", {}, deps.words.serverError);
+    const limited = (decision: RateDecision, outcome: string) =>
+      decision.allowed
+        ? undefined
+        : fail(429, outcome, {}, deps.words.rateLimited, {
+            "Retry-After": String(decision.retryAfterSeconds),
+          });
+    const overSource = limited(await deps.limiter.hit(source, formId), "rate");
+    if (overSource) return overSource;
+    const overForm = limited(await deps.limiter.hitForm(formId), "rate_form");
+    if (overForm) return overForm;
 
     // 3. Unknown fields and the rules, the same ones the page used.
     const rules = FORM_RULES[formId];
@@ -304,6 +315,15 @@ export async function handleForm(
     if (honeypot !== "") {
       await deps.store.save({ formId, values, spam: true, receivedAt });
       return succeed(redirectTo, "spam");
+    }
+
+    // Over the per-address cap: saved as spam, nothing sent, and the normal answer (W-0260).
+    // Every form's rules require the email; a missing one is a bug, answered 500 (standards 3.10).
+    if (values.email === undefined) throw new Error("Checked values have no email.");
+    const address = await deps.recipientKey(values.email.toLowerCase());
+    if (!(await deps.limiter.hitAddress(address)).allowed) {
+      await deps.store.save({ formId, values, spam: true, receivedAt });
+      return succeed(redirectTo, "address_capped");
     }
 
     // 5. Save before send: a lead is never emailed without first being saved.

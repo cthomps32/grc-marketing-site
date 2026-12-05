@@ -3,7 +3,7 @@
  * don't know which store counts. The host's key-value store with expiry implements it later
  * ([HOST: rate limit store, site-stack 11.4]); the memory version here serves tests and local runs.
  */
-import { RATE_LIMITS } from "../config/site";
+import { CLIENT_IP_HEADER, RATE_LIMITS } from "../config/site";
 import type { FormId } from "./submit";
 
 export type RateDecision = { allowed: true } | { allowed: false; retryAfterSeconds: number };
@@ -12,6 +12,13 @@ export type RateDecision = { allowed: true } | { allowed: false; retryAfterSecon
 export interface RateLimiter {
   /** Counts one submit from a source to a form, against both windows. */
   hit(source: string, formId: FormId): Promise<RateDecision>;
+  /** Counts one submit to a form from all sources together (RATE_LIMITS.formTotal). */
+  hitForm(formId: FormId): Promise<RateDecision>;
+  /**
+   * Counts one submit naming an email address, across all forms (RATE_LIMITS.perAddress).
+   * address is the same keyed hash as for hitConfirmation, counted apart from it.
+   */
+  hitAddress(address: string): Promise<RateDecision>;
   /**
    * Counts one confirmation email to a recipient, across all forms. recipient is a keyed hash of
    * the lowercased address (FormDeps.recipientKey), never the address itself.
@@ -39,6 +46,12 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
     windows.set(key, window);
     return { count: window.count, retryAfterSeconds: Math.ceil((window.endsAt - time) / 1000) };
   };
+  const decide = (key: string, limit: number, windowSeconds: number): RateDecision => {
+    const counted = count(key, windowSeconds);
+    return counted.count > limit
+      ? { allowed: false, retryAfterSeconds: counted.retryAfterSeconds }
+      : { allowed: true };
+  };
   return {
     hit(source, formId) {
       const one = count(`${source}:${formId}`, RATE_LIMITS.oneForm.windowSeconds);
@@ -51,14 +64,47 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
       }
       return Promise.resolve({ allowed: true });
     },
+    hitForm(formId) {
+      return Promise.resolve(
+        decide(
+          `form:${formId}`,
+          RATE_LIMITS.formTotal.submits,
+          RATE_LIMITS.formTotal.windowSeconds,
+        ),
+      );
+    },
+    hitAddress(address) {
+      return Promise.resolve(
+        decide(
+          `address:${address}`,
+          RATE_LIMITS.perAddress.submits,
+          RATE_LIMITS.perAddress.windowSeconds,
+        ),
+      );
+    },
     hitConfirmation(recipient) {
-      const sent = count(`confirm:${recipient}`, RATE_LIMITS.confirmations.windowSeconds);
-      if (sent.count > RATE_LIMITS.confirmations.sends) {
-        return Promise.resolve({ allowed: false, retryAfterSeconds: sent.retryAfterSeconds });
-      }
-      return Promise.resolve({ allowed: true });
+      return Promise.resolve(
+        decide(
+          `confirm:${recipient}`,
+          RATE_LIMITS.confirmations.sends,
+          RATE_LIMITS.confirmations.windowSeconds,
+        ),
+      );
     },
   };
+}
+
+/** An IPv4 or IPv6 address's characters only, so a list or other text is never taken as one. */
+const IP_ADDRESS = /^[0-9A-Fa-f:.]{2,45}$/;
+
+/**
+ * The visitor's IP from the host's own header (CLIENT_IP_HEADER) and nowhere else, never the
+ * client-sent X-Forwarded-For (assessment Finding 2, W-0260). Undefined when it's missing or isn't
+ * one address; handleForm then refuses (fail secure, standards 1.4).
+ */
+export function trustedClientIp(request: Request): string | undefined {
+  const ip = request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "";
+  return IP_ADDRESS.test(ip) ? ip : undefined;
 }
 
 /**

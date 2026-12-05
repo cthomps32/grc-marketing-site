@@ -105,6 +105,10 @@ export const FORMS_ADAPTER: "mock" | "http" = "mock";
 export const RATE_LIMITS = {
   oneForm: { submits: 5, windowSeconds: 10 * 60 },
   allForms: { submits: 20, windowSeconds: 24 * 60 * 60 },
+  /** Submits to one form from all sources together, per hour; over it, 429 (W-0260). */
+  formTotal: { submits: 100, windowSeconds: 60 * 60 },
+  /** Submits naming one email address, across all forms; over it, saved as spam (W-0260). */
+  perAddress: { submits: 5, windowSeconds: 24 * 60 * 60 },
   /** Confirmation emails per recipient address, across all forms (W-0256, assessment Finding 1). */
   confirmations: { sends: 1, windowSeconds: 24 * 60 * 60 },
 } as const;
@@ -114,6 +118,13 @@ export const RATE_LIMITS = {
  * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
  * forms to http can't ship a page that fakes uploads.
  */
+/**
+ * The request header the host sets to the visitor's IP, the only place it's read from
+ * (W-0260). Vercel sets x-real-ip itself and overwrites X-Forwarded-For, so a client can't choose
+ * it; a proxy in front of Vercel would need a new rule here.
+ */
+export const CLIENT_IP_HEADER = "x-real-ip";
+
 export const UPLOAD_ADAPTER: "mock" | "http" = "mock";
 
 /**
