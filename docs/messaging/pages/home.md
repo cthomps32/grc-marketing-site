@@ -53,7 +53,7 @@ Seven problems that slow down audit, SOX, and security teams, and how we solve e
 - **Rules Fall Behind the ERP:** a new ruleset release follows each ERP vendor release.
 - **Too Many SoD Conflicts to Work Through:** we help you scope the conflicts that apply and map mitigating controls, so false positives drop out. [LAUNCH CHECK C-0060]
 - **Slow Setup and Little Training:** full rulesets, training, and consulting hours from day one. [LAUNCH CHECK C-0061]
-- **Every ERP Grants Access Its Own Way:** each ERP mapped from the vendor's own sources.
+- **Every ERP Grants Access Its Own Way:** each Risk Analysis engine is built to report against that ERP's own access model. [LAUNCH CHECK C-0207]
 - **Software That Finds Risks but Leaves You to Fix Them:** we consult with your team on fixing each risk. [LAUNCH CHECK C-0062]
 
 Link: See More Details on the Problems We Solve

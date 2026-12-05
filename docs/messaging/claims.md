@@ -2,7 +2,7 @@
 
 **Purpose:** one row per claim the site makes before it's true (W-0180). Each tag in `pages/*.md` carries its ID, as `[LAUNCH CHECK C-0042]`; the same claim on several pages shares one ID. A row closes when its proof is in the "Can claim" tables of `proof-inventory.md`, or the claim comes off every page it's on. Nothing is published while a row is open (launch gate, ban 11).
 
-**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 205 claims (C-0197 and C-0198 added by hand, 2026-12-03; C-0199 and C-0200 too, W-0212; C-0201 to C-0205, W-0213); 14 legend lines in the file notes explain the tag and carry no ID.
+**Made by:** `_tools/launch_sweep.py number`, run once. New claims get the next free ID by hand. 207 claims (C-0197 and C-0198 added by hand, 2026-12-03; C-0199 and C-0200 too, W-0212; C-0201 to C-0205, W-0213; C-0207, 2026-12-04); 14 legend lines in the file notes explain the tag and carry no ID.
 
 | ID | Pages | Claim | Proof needed | Status | Closes it |
 |---|---|---|---|---|---|
@@ -212,3 +212,4 @@
 | C-0204 | `erp-systems` | Acumatica is Ready: release v1.0 built from Acumatica's own published sources | Acumatica's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
 | C-0205 | `erp-systems` | Sage Intacct is Ready: release v1.0 built from Sage's own published sources | Sage Intacct's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
 | C-0206 | `contact` | We reply within one business day (hero) | Mailboxes staffed to reply within one business day at launch, matching C-0196 and the demo form (W-0024); or the line reworded (critic review, 2026-12-04) | open | Connor |
+| C-0207 | `home` | Each Risk Analysis engine is built to report against that ERP's own access model | A Risk Analysis engine built for each system the site lists as Ready, before launch (Connor, 2026-12-04) | open | Connor |
