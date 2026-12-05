@@ -101,7 +101,7 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 15 | `/subprocessors` | Subprocessors | PRV-004 list, its own short page linked from the footer and the privacy policy (Claude's call at Connor's request, Q-07) | none | Yes |
 | 15a | `/starter-pack/terms` | Free Access Risk Check Terms | Processing terms the uploader accepts before uploading (legal review L-007, W-0149); linked from the starter pack page and upload email | none | Yes |
 | 15b | `/starter-pack/upload` | Upload Your Reports | The starter pack upload page, reached only from the upload link email; terms box, CSV upload, and every state (`pages/starter-pack-upload.md`, `docs/forms.md` section 9, W-0161). No artboard yet | Upload My Reports | No (noindex, not in sitemap) |
-| 16 | (any unknown URL) | 404 | Keep the visitor; real 404 status (WEB-009) | Go to the Home Page | No |
+| 16 | (any unknown URL) | 404 | Keep the visitor; real 404 status (WEB-009) | Book a Demo (and See How We Build Rulesets, answer 37) | No |
 
 Pages 12 to 15 are legal pages. Their copy comes from counsel and the privacy work (PRV-001, PRV-003, PRV-004), not from Phase 2. Drafts for counsel are in `pages/` (`privacy.md`, `terms.md`, `subprocessors.md`, `accessibility.md`, `starter-pack-terms.md`, W-0149), each with an artboard (W-0150).
 

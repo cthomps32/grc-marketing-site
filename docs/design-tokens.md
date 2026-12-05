@@ -105,7 +105,7 @@ Line heights in use: 1.04 to 1.12 for hero and section headings, 1.25 for button
   --p-inv-action: #A63B5B;
   --p-inv-action-ink: #FFFFFF;
   /* added from the canvas audit (W-0158) */
-  --p-card: #FFFFFF;          /* cards and form fields on paper; white text on raspberry */
+  --p-card: #FFFFFF;          /* cards and form fields on paper; white text on raspberry; also the one white band, Home's How It Works (W-0254) */
   --p-ink-soft: #3D2433;      /* body text on legal pages: 12.6:1 on paper */
   --p-border: #D9C2BF;        /* row and table dividers on paper (decorative, 1.5:1) */
   --p-border-soft: #EADAD6;   /* table cell dividers */
