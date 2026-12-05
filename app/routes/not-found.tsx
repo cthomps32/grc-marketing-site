@@ -5,10 +5,8 @@ import type { PageLinks } from "../components/base/pageLinks";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
+import { NOT_FOUND_PATH } from "../config/site";
 import type { Route } from "./+types/not-found";
-
-/** The path the build pre-renders this page at; host config serves it for any unknown path. */
-export const NOT_FOUND_PATH = "/404";
 
 /** Where the two buttons go, as on the canvas NotFound artboard. */
 const LINKS: PageLinks = {
@@ -19,6 +17,22 @@ const LINKS: PageLinks = {
 /** Runs only in the pre-render: reads docs/messaging/pages/404.md (site-stack 5). */
 export function loader() {
   return { copy: loadCopy("404") };
+}
+
+/**
+ * A link inside the site to a path that was never built. With no server, the browser would ask for
+ * that path's data, which doesn't exist, so it loads the address for real instead: the host then
+ * answers with 404.html and a real 404 status. Never runs when the 404 page itself first loads,
+ * since that page carries its own data. The address check stops a reload loop on a server that
+ * answers every path with one page (vite preview); there the error page shows instead.
+ */
+export async function clientLoader({ request, serverLoader }: Route.ClientLoaderArgs) {
+  if (request.url !== window.location.href) {
+    window.location.assign(request.url);
+    // The page is leaving; never resolving keeps the old page in place until it goes.
+    return new Promise<never>(() => undefined);
+  }
+  return serverLoader();
 }
 
 /**

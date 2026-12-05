@@ -2,7 +2,7 @@ import type { RouteConfigEntry } from "@react-router/dev/routes";
 
 import { ARTICLE_SLUGS, articlePath } from "../app/content/articles";
 import { THANK_YOU_STARTER_PACK_PATHS } from "../app/forms/submit";
-import { NOT_FOUND_PATH } from "../app/routes/not-found";
+import { NOT_FOUND_PATH } from "../app/config/site";
 
 /**
  * Turns the route list into the URL paths to check, so every page in

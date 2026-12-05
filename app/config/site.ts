@@ -18,6 +18,12 @@ export const SITE_URL: string = PLACEHOLDER_SITE_URL;
  */
 export const EMAIL_DOMAIN = new URL(SITE_URL).hostname.replace(/^www\./, "");
 
+/**
+ * Where the build pre-renders Page Not Found (sitemap 16). The build also copies it to 404.html,
+ * the file static hosts serve with a 404 status for any unknown path (site-stack 10 and 13).
+ */
+export const NOT_FOUND_PATH = "/404";
+
 /** The role mailboxes a page links to (sitemap, Contact, the legal pages). */
 export const ROLE_MAILBOXES = [
   "sales",

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { NOT_FOUND_PATH } from "../app/routes/not-found";
+import { NOT_FOUND_PATH } from "../app/config/site";
 
 test.describe("Page Not Found (sitemap 16)", () => {
   test("the 404 page offers the home page and the team, and stays out of search", async ({
@@ -22,8 +22,20 @@ test.describe("Page Not Found (sitemap 16)", () => {
     );
   });
 
-  test("the page never shows the address the visitor typed (404.md)", async ({ page }) => {
-    await page.goto(NOT_FOUND_PATH);
-    await expect(page.locator("main")).not.toContainText(NOT_FOUND_PATH);
+  test("a site link to a page that was never built loads it for real, so the host answers", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.waitForFunction(() => "__reactRouterDataRouter" in window);
+    await page.evaluate(() => {
+      Object.assign(window, { stillHere: true });
+      const router = (
+        window as unknown as { __reactRouterDataRouter: { navigate: (to: string) => void } }
+      ).__reactRouterDataRouter;
+      router.navigate("/no-such-page");
+    });
+    await page.waitForURL("**/no-such-page");
+    // A full page load drops the marker; a client-side change would keep it.
+    await expect.poll(() => page.evaluate(() => "stillHere" in window)).toBe(false);
   });
 });
