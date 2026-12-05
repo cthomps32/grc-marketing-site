@@ -88,9 +88,14 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 2. **Rate limit** (section 7). Over the limit: `429`, nothing saved.
 3. **Validate** with the shared schema. Fails: `422`, nothing saved.
 4. **Honeypot.** If `website` has anything in it, save the record marked `spam` (kept 30 days, retention doc), send nothing, and answer `200` with the normal `redirectTo`, so a bot learns nothing.
-5. **Save before send.** Write the record with status `received`. If the save fails, answer `5xx` (the visitor sees the server error and can try again, or email sales@). A lead is never emailed without first being saved.
-6. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
-7. **Answer `200`** with `redirectTo`.
+5. **Bot check** (Cloudflare Turnstile, W-0266), after the rules so a typo doesn't spend the one-use token. The widget adds `cf-turnstile-response` to the post; the server asks Cloudflare through the `botCheck` port (`app/forms/botCheck.server.ts`), with the secret key from host settings, never code.
+   - **Passes:** go on as usual.
+   - **Fails** (Cloudflare refuses the token, or it's over 2048 characters): `403` with `{ "botCheck": "failed" }`, nothing saved or counted; the page resets the widget and asks the visitor to do the check again. A no-script post gets the error page with the same words.
+   - **No token** (a no-script post, or the widget never loaded): saved as a lead flagged `unverified`, sent to the team, no confirmation (record marked `confirm_skipped`).
+   - **No answer** (timeout, outage, our own setup error): the same, flagged `bot_check_error`, so a Cloudflare outage never loses a lead.
+6. **Save before send.** Write the record with status `received`. If the save fails, answer `5xx` (the visitor sees the server error and can try again, or email sales@). A lead is never emailed without first being saved.
+7. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
+8. **Answer `200`** with `redirectTo`.
 
 **Retry and alert:** a job every 15 minutes resends any `notify_failed` record (up to 5 tries, passing its stored review flags to `notify`, W-0262), then alerts Connor and Daniel by email `[HOST: scheduler]`. Logs record the form, the status, and a request ID, never the visitor's name, email, or company (standards 7.3).
 
@@ -108,6 +113,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 - Notification emails carry the visitor's text escaped, with a link to nothing outside our systems.
 - **Confirmations carry no typed text** (security assessment Finding 1, W-0255, W-0256): anyone can type anyone's address, so a confirmation reaches that person from our real domain. The mailer's `confirm` gets only `ConfirmationDetails` (`app/forms/confirmation.ts`): the checked address, a first name that is plainly a name (letters, hyphens, apostrophes; otherwise "Hi there,"), and on Demo the Ready system's name from `systems.ts`. Never the company, a typed system, or any other field. Visitor text never goes in a header but the checked address in To.
 - **Confirmation cap:** one per recipient address per 24 hours across all five forms (`RATE_LIMITS.confirmations`), counted on a keyed hash of the lowercased address. Over the cap, or if the cap can't be checked, the lead is still saved and the team notified, no confirmation goes out, the record is marked `confirm_capped` (not retried), and the log outcome is `confirm_capped` or `confirm_cap_error`. The visitor sees the normal thank you page (W-0256).
+- **No confirmation without a passed bot check:** a lead flagged `unverified` or `bot_check_error` gets no confirmation, since a bot could have typed anyone's address; the record is marked `confirm_skipped`, not retried (W-0266).
 - **Book a Time:** the two links on `/thank-you/demo` and `/thank-you/auditor-call` stay `#` until the calendar tool is picked `[VENDOR: calendar, legal call 10]`. If launch comes first, Jorgen writes the fallback line (for example, a reply-with-times line) `[TBD Jorgen, Book a Time fallback]`.
 
 ## 7. Honeypot and Rate Limits
@@ -128,7 +134,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 - The global total counts only posts that passed the per-source limit, the rules, and the honeypot, so one source or junk posts can't use it up for everyone. A flood of well-formed fake leads from many IPs can still close a form for up to an hour; that trade-off is accepted (W-0260, W-0262), and the alert in section 11 tells us.
 - If the address cap can't be checked (limiter store down), the lead is still saved and sent, flagged `address_cap_error`, rather than lost.
 - **The visitor's IP** comes only from the host's own header, `CLIENT_IP_HEADER` in `app/config/site.ts` (`trustedRateSource`). On Vercel that's `x-real-ip`: Vercel sets it and overwrites `X-Forwarded-For`, so a client can't choose its IP. Never read the first `X-Forwarded-For` value. A proxy in front of Vercel needs a new rule. The address is parsed, not pattern-matched: IPv4 counts as itself, IPv4 written as IPv6 (`::ffff:a.b.c.d`) as that IPv4 address, and other IPv6 by its /64, since one visitor usually holds a whole /64 and could switch addresses inside it (W-0263). No IP (or anything but one valid address): `500`, log outcome `no_client_ip` (fail secure, W-0260).
-- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `spam_dropped`, `spam_cap_error`, `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. A lead with more than one review flag logs them joined with `+`, so alerts match on each flag's name, not the whole outcome. Never the address, IP, or hash.
+- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `spam_dropped`, `spam_cap_error`, `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`; for the bot check (section 5 step 5), `bot_check`, `unverified`, `bot_check_error`. A lead with more than one review flag logs them joined with `+`, so alerts match on each flag's name, not the whole outcome. Never the address, IP, or hash.
 - **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
 - `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
 
@@ -184,7 +190,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 | Table | Holds |
 |---|---|
-| `submissions` | every form request: form, fields, status, flags (`spam`, `test`), review flags (none, or any of `address_capped` and `address_cap_error`, each shown in the team email, W-0262), timestamps |
+| `submissions` | every form request: form, fields, status, flags (`spam`, `test`), review flags (none, or any of `address_capped`, `address_cap_error`, `unverified`, and `bot_check_error`, each shown in the team email, W-0262, W-0266), timestamps |
 | `upload_links` | token hash, request ID, issued, expires, spent |
 | `uploads` | files, scan result, check result, deletion date |
 | `terms_acceptances` | the L-007 record (section 9) |
@@ -203,7 +209,7 @@ Proposed as a headless job (DEV-017):
 
 - **Trigger and schedule:** once a day at 07:13 Mountain, from the host's scheduler `[HOST: scheduler]`.
 - **What it does:** for each of the six forms, posts a real submission marked `test` (email `healthcheck+<form>@<domain>`) to the live function, then checks that the record was saved and that the notification reached a test inbox (via the email provider's delivery events `[VENDOR]`). Test records skip the real mailboxes and are deleted after 24 hours.
-- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcomes `confirm_cap_error`, `address_cap_error`, and `spam_cap_error` included), `no_client_ip` at all, any `rate_form` or `spam_dropped` (a many-IP bot flood), or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
+- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcomes `confirm_cap_error`, `address_cap_error`, and `spam_cap_error` included), any `bot_check_error` (Cloudflare down, or our secret key wrong), `no_client_ip` at all, any `rate_form` or `spam_dropped` (a many-IP bot flood), or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
 - **Before hosting exists:** a Playwright test runs the same six submits against the mock on every page commit.
 
 This also belongs in the launch runbook (gap review section 3, flagged follow-up).

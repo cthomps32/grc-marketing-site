@@ -4,6 +4,8 @@
  * store, rate limiter, and email sender come in as small interfaces; the host wires the real ones.
  * Nothing here runs until the host exists (FORMS_ADAPTER stays "mock").
  */
+import type { BotCheck, BotCheckResult } from "./botCheck.server";
+import { MAX_BOT_CHECK_TOKEN } from "./botCheck.server";
 import type { ConfirmationDetails } from "./confirmation";
 import { confirmationFor } from "./confirmation";
 import type { RateDecision, RateLimiter } from "./rateLimit.server";
@@ -12,6 +14,7 @@ import { thankYouPath } from "./submit";
 import type { FieldValues, FormSchema } from "./validate";
 import {
   AUDITOR_CALL_RULES,
+  BOT_CHECK_FIELD,
   DEMO_REQUEST_RULES,
   HONEYPOT,
   checkFields,
@@ -46,9 +49,13 @@ export const MAX_BODY_BYTES = 8 * 1024;
 
 /**
  * Why a person should review a lead that was still saved and sent to the team: the typed address
- * was over its daily cap, or the cap couldn't be checked (W-0262).
+ * was over its daily cap, or the cap couldn't be checked (W-0262); the post had no bot check
+ * token, as a no-script post can't, or the check couldn't be made (W-0266).
  */
-export type ReviewFlag = "address_capped" | "address_cap_error";
+export type ReviewFlag = "address_capped" | "address_cap_error" | "unverified" | "bot_check_error";
+
+/** The flags that mean the bot check didn't pass: no confirmation is sent to such a lead. */
+const UNCHECKED: readonly ReviewFlag[] = ["unverified", "bot_check_error"];
 
 /** One saved request: the form, the fields (honeypot left out), and its flags, timed in UTC. */
 export interface NewSubmission {
@@ -67,7 +74,9 @@ export type SubmissionStatus =
   | "confirmed"
   | "confirm_failed"
   /** No confirmation sent: over the recipient cap, or the cap couldn't be checked. Not retried. */
-  | "confirm_capped";
+  | "confirm_capped"
+  /** No confirmation sent: the bot check didn't pass (W-0266). Not retried. */
+  | "confirm_skipped";
 
 /** The submissions table (forms.md section 10). save answers the record's id. */
 export interface SubmissionStore {
@@ -107,6 +116,8 @@ export interface ErrorPageWords {
   invalid: string;
   rateLimited: string;
   serverError: string;
+  /** Shown when the bot check fails: ask the visitor to do the check again and resend. */
+  botCheck: string;
   goBack: string;
 }
 
@@ -126,6 +137,8 @@ export interface FormDeps {
   sourceKey: (request: Request) => Promise<string | undefined>;
   /** A keyed hash of a lowercased email address (recipientKeyFor), for the address caps. */
   recipientKey: (email: string) => Promise<string>;
+  /** The Turnstile check (botCheck.server.ts), wired with the secret key from host settings. */
+  botCheck: BotCheck;
   /**
    * The origins our own pages post from, such as "https://countersign.example": scheme, host, and
    * any port, no trailing slash. The host's settings fill it (the live domain, and preview URLs).
@@ -227,7 +240,7 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 
 /**
  * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size;
- * rate limit; unknown fields and the rules; the honeypot; save before send; the emails; then the
+ * rate limit; unknown fields and the rules; the honeypot; the bot check; save before send; the emails; then the
  * redirect.
  * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
  * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
@@ -305,7 +318,7 @@ export async function handleForm(
     const rules = FORM_RULES[formId];
     const parsed = parseValues(text, kind);
     if (parsed === undefined) return fail(422, "shape", { fieldErrors: {} }, deps.words.invalid);
-    const { [HONEYPOT]: honeypot = "", ...sent } = parsed;
+    const { [HONEYPOT]: honeypot = "", [BOT_CHECK_FIELD]: token = "", ...sent } = parsed;
     const known = new Set(Object.keys(rules.shape));
     const unknown = Object.keys(sent).filter((name) => !known.has(name));
     // The cleaned values are what gets saved and emailed, never the raw ones (standards 5.12).
@@ -335,6 +348,26 @@ export async function handleForm(
       return succeed(redirectTo, "spam");
     }
 
+    // 5. The bot check, after the rules so a typo doesn't spend the one-use token (W-0266). A
+    // failed check is refused so the page can ask again; no token or no answer keeps the lead,
+    // flagged, with no confirmation, so a no-script visitor or a Cloudflare outage loses nothing.
+    const flags: ReviewFlag[] = [];
+    if (token === "") {
+      flags.push("unverified");
+    } else {
+      let check: BotCheckResult = "fail";
+      if (token.length <= MAX_BOT_CHECK_TOKEN) {
+        try {
+          check = await deps.botCheck(token);
+        } catch {
+          check = "error";
+        }
+      }
+      if (check === "fail")
+        return fail(403, "bot_check", { botCheck: "failed" }, deps.words.botCheck);
+      if (check === "error") flags.push("bot_check_error");
+    }
+
     // The form's global total, counting only valid, non-honeypot posts, so junk can't close the
     // form for everyone. Over it, nothing is saved (W-0260, W-0262).
     const overForm = limited(await deps.limiter.hitForm(formId), "rate_form");
@@ -345,7 +378,6 @@ export async function handleForm(
     // can't be checked, the lead is kept the same way rather than lost.
     // Every form's rules require the email; a missing one is a bug, answered 500 (standards 3.10).
     if (values.email === undefined) throw new Error("Checked values have no email.");
-    const flags: ReviewFlag[] = [];
     try {
       const address = await deps.recipientKey(values.email.toLowerCase());
       if (!(await deps.limiter.hitAddress(address)).allowed) flags.push("address_capped");
@@ -353,10 +385,10 @@ export async function handleForm(
       flags.push("address_cap_error");
     }
 
-    // 5. Save before send: a lead is never emailed without first being saved.
+    // 6. Save before send: a lead is never emailed without first being saved.
     const id = await deps.store.save({ formId, values, spam: false, flags, receivedAt });
 
-    // 6. The emails, each marked on its own, so the retry job resends only what failed. The lead
+    // 7. The emails, each marked on its own, so the retry job resends only what failed. The lead
     // is saved, so neither a failed email nor a failed mark changes the visitor's 200.
     const mark = async (status: SubmissionStatus) => {
       try {
@@ -377,7 +409,10 @@ export async function handleForm(
     await mark(notified ? "notified" : "notify_failed");
     // The log names every flag, joined with "+", so each can be alerted on (forms.md section 7).
     let outcome = flags.length > 0 ? flags.join("+") : "saved";
-    if (formId !== "starter-pack") {
+    if (flags.some((flag) => UNCHECKED.includes(flag))) {
+      // A bot could have typed someone else's address, so nothing is sent to it (W-0266).
+      if (formId !== "starter-pack") await mark("confirm_skipped");
+    } else if (formId !== "starter-pack") {
       // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
       // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
       const details = confirmationFor(formId, values);
@@ -398,7 +433,7 @@ export async function handleForm(
       }
     }
 
-    // 7. The thank you page.
+    // 8. The thank you page.
     return succeed(redirectTo, outcome);
   } catch {
     return fail(500, "server", {}, deps.words.serverError);

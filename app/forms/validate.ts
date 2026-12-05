@@ -164,6 +164,9 @@ export const SECURITY_DOCUMENTS_RULES = z.object({
 /** The honeypot's name: a field people never see, which a bot fills in (docs/forms.md section 7). */
 export const HONEYPOT = "website";
 
+/** The field the Turnstile widget adds to its form, holding the bot check token (W-0266). */
+export const BOT_CHECK_FIELD = "cf-turnstile-response";
+
 /**
  * The names of the fields that fail their rule, in the rules' order. A missing value fails. The honeypot is not checked here: a filled one is answered as a success and saved as
  * spam by the server (docs/forms.md section 5).

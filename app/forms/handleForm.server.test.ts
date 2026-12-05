@@ -4,14 +4,18 @@ import type { ConfirmationDetails } from "./confirmation";
 import type { FormDeps, FormLogLine, NewSubmission, ReviewFlag } from "./handleForm.server";
 import { handleForm, MAX_BODY_BYTES } from "./handleForm.server";
 import { createMemoryLimiter } from "./rateLimit.server";
+import { BOT_CHECK_FIELD } from "./validate";
 
-/** Synthetic values only (SEC-007). */
-const demo = {
+/** Synthetic values only (SEC-007): what a Demo request saves. */
+const demoValues = {
   name: "Sam Example",
   email: "sam@example.com",
   company: "Example Co",
   system: "netsuite",
 };
+
+/** A Demo post as the page sends it: the values plus the widget's bot check token. */
+const demo = { ...demoValues, [BOT_CHECK_FIELD]: "token-ok" };
 
 /** Stand-in store, mailer, and log that record what happened. */
 function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
@@ -21,6 +25,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
   const logs: FormLogLine[] = [];
   const confirmations: ConfirmationDetails[] = [];
   const notifiedFlags: (readonly ReviewFlag[])[] = [];
+  const botChecks: string[] = [];
   const deps: FormDeps = {
     store: {
       save: (submission) => {
@@ -49,19 +54,24 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     },
     sourceKey: () => Promise.resolve("source"),
     recipientKey: (email) => Promise.resolve(`key:${email}`),
+    botCheck: (token) => {
+      botChecks.push(token);
+      return Promise.resolve("pass");
+    },
     allowedOrigins: ["https://site.example"],
     words: {
       title: "Request Not Sent",
       invalid: "Fix these fields.",
       rateLimited: "Too many.",
       serverError: "Didn't go through.",
+      botCheck: "Check the box again.",
       goBack: "Go Back",
     },
     log: (line) => logs.push(line),
     now: () => Date.UTC(2026, 11, 4, 12),
     requestId: () => "req-1",
   };
-  return { deps, saved, marks, mail, logs, confirmations, notifiedFlags };
+  return { deps, saved, marks, mail, logs, confirmations, notifiedFlags, botChecks };
 }
 
 const post = (
@@ -163,7 +173,7 @@ describe("handleForm", () => {
     expect(saved).toEqual([
       {
         formId: "demo",
-        values: demo,
+        values: demoValues,
         spam: false,
         flags: [],
         receivedAt: "2026-12-04T12:00:00.000Z",
@@ -236,7 +246,7 @@ describe("handleForm", () => {
       deps,
     );
     expect(response.status).toBe(200);
-    expect(saved[0]).toMatchObject({ spam: true, values: demo });
+    expect(saved[0]).toMatchObject({ spam: true, values: demoValues });
     expect(mail).toEqual([]);
   });
 
@@ -291,7 +301,7 @@ describe("handleForm, from the review", () => {
     const { deps, saved } = setup();
     const messy = { ...demo, name: "  Sam Example ", email: "Sam@Example.COM" };
     await handleForm("demo", post(JSON.stringify(messy)), deps);
-    expect(saved[0]?.values).toEqual({ ...demo, email: "Sam@example.com" });
+    expect(saved[0]?.values).toEqual({ ...demoValues, email: "Sam@example.com" });
   });
 
   it("marks a failed confirmation apart from the team email", async () => {
@@ -335,6 +345,7 @@ describe("handleForm confirmations", () => {
     email: "sam@example.com",
     company: "Example Co",
     system: "Your account is locked, verify at https://evil.example",
+    [BOT_CHECK_FIELD]: "token-ok",
   };
 
   it("hands the mailer only the address and first name, never the typed system", async () => {
@@ -390,6 +401,7 @@ const partner = {
   email: "sam@example.com",
   firm: "Example Partners",
   systems: "Example ERP",
+  [BOT_CHECK_FIELD]: "token-ok",
 };
 
 // A flood from many IPs, or many submits naming one address (assessment Finding 2, W-0260).
@@ -496,5 +508,101 @@ describe("handleForm caps", () => {
     expect(response.status).toBe(500);
     expect(saved).toEqual([]);
     expect(logs.at(-1)?.outcome).toBe("no_client_ip");
+  });
+});
+
+// Cloudflare Turnstile tells a person from a bot (W-0266). A missing token or an outage never
+// loses a lead; a bad token is refused so the page can ask for the check again.
+describe("handleForm bot check", () => {
+  const noToken = demoValues;
+
+  it("checks the token once and saves the lead without it", async () => {
+    const { deps, saved, mail, botChecks } = setup();
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    expect(botChecks).toEqual(["token-ok"]);
+    expect(saved).toEqual([expect.objectContaining({ values: demoValues, flags: [] })]);
+    expect(mail).toEqual(["notify demo", "confirm demo"]);
+  });
+
+  it("keeps a post with no token as a flagged lead, sending no confirmation", async () => {
+    const { deps, saved, mail, marks, logs, notifiedFlags, botChecks } = setup();
+    const response = await handleForm("demo", post(JSON.stringify(noToken)), deps);
+    expect(response.status).toBe(200);
+    expect(botChecks).toEqual([]);
+    expect(saved).toEqual([expect.objectContaining({ spam: false, flags: ["unverified"] })]);
+    expect(notifiedFlags).toEqual([["unverified"]]);
+    expect(mail).toEqual(["notify demo"]);
+    expect(marks).toEqual(["id-1 notified", "id-1 confirm_skipped"]);
+    expect(logs.at(-1)?.outcome).toBe("unverified");
+  });
+
+  it("refuses a failed check with 403, saving and counting nothing", async () => {
+    const { deps, saved, mail, logs } = setup();
+    deps.botCheck = () => Promise.resolve("fail");
+    let formHits = 0;
+    deps.limiter.hitForm = () => {
+      formHits += 1;
+      return Promise.resolve({ allowed: true });
+    };
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toEqual({ botCheck: "failed" });
+    expect(saved).toEqual([]);
+    expect(mail).toEqual([]);
+    expect(formHits).toBe(0);
+    expect(logs.at(-1)?.outcome).toBe("bot_check");
+  });
+
+  it("shows a no-script sender our retry words on a failed check", async () => {
+    const { deps } = setup();
+    deps.botCheck = () => Promise.resolve("fail");
+    const body = new URLSearchParams(demo).toString();
+    const response = await handleForm(
+      "demo",
+      post(body, "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(response.status).toBe(403);
+    expect(await response.text()).toContain("Check the box again.");
+  });
+
+  it("refuses a token longer than Cloudflare issues without asking Cloudflare", async () => {
+    const { deps, saved, botChecks } = setup();
+    const long = { ...demo, [BOT_CHECK_FIELD]: "t".repeat(2049) };
+    const response = await handleForm("demo", post(JSON.stringify(long)), deps);
+    expect(response.status).toBe(403);
+    expect(botChecks).toEqual([]);
+    expect(saved).toEqual([]);
+  });
+
+  it.each([
+    ["answers error", () => Promise.resolve("error" as const)],
+    ["throws", () => Promise.reject(new Error("timeout"))],
+  ])("keeps the lead, flagged, when the check %s", async (_label, botCheck) => {
+    const { deps, saved, mail, logs } = setup();
+    deps.botCheck = botCheck;
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    expect(saved).toEqual([expect.objectContaining({ flags: ["bot_check_error"] })]);
+    expect(mail).toEqual(["notify demo"]);
+    expect(logs.at(-1)?.outcome).toBe("bot_check_error");
+  });
+
+  it("names both flags when an unverified post is also over the address cap", async () => {
+    const { deps, saved, logs } = setup();
+    deps.limiter.hitAddress = () => Promise.resolve({ allowed: false, retryAfterSeconds: 60 });
+    await handleForm("demo", post(JSON.stringify(noToken)), deps);
+    expect(saved).toEqual([expect.objectContaining({ flags: ["unverified", "address_capped"] })]);
+    expect(logs.at(-1)?.outcome).toBe("unverified+address_capped");
+  });
+
+  it.each([
+    ["a honeypot post", { ...demo, website: "https://bot.example" }],
+    ["an invalid post", { ...demo, email: "not-an-email" }],
+  ])("doesn't spend the one-use token on %s", async (_label, body) => {
+    const { deps, botChecks } = setup();
+    await handleForm("demo", post(JSON.stringify(body)), deps);
+    expect(botChecks).toEqual([]);
   });
 });
