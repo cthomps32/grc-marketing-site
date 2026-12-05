@@ -7,16 +7,11 @@ import { CloseSection } from "../components/CloseSection";
 import { loadCopy } from "../content/copy.server";
 import type { CopyPage, CopySection } from "../content/copyTree";
 import { getField, getSection, sectionsBetween, textOf } from "../content/copyTree";
+import { BOOKING_URL } from "../config/site";
 import { pageMeta } from "../content/pageMeta";
 import { findReadySystem } from "../content/systems";
 import { THANK_YOU_PATHS } from "../forms/submit";
 import type { Route } from "./+types/thank-you";
-
-/**
- * The calendar booking link: "#" until the calendar tool is picked (docs/forms.md, legal call 10).
- * A plain link when it lands, never an embed (PRV-019).
- */
-const BOOKING_LINK = "#";
 
 /** How each thank you page is drawn, from its canvas ThankYou* artboard. */
 interface ThankYouPage {
@@ -37,7 +32,7 @@ const PAGES: Readonly<Record<string, ThankYouPage>> = {
     layout: "compact",
     action: "Book a Time",
     close: false,
-    links: { "Book a Time": BOOKING_LINK, "See the Report Audit Trail": "/product/audit-trail" },
+    links: { "Book a Time": BOOKING_URL, "See the Report Audit Trail": "/product/audit-trail" },
   },
   [THANK_YOU_PATHS["starter-pack"]]: {
     copy: "thank-you-starter-pack",
@@ -62,7 +57,7 @@ const PAGES: Readonly<Record<string, ThankYouPage>> = {
     action: "Book a Time",
     close: false,
     links: {
-      "Book a Time": BOOKING_LINK,
+      "Book a Time": BOOKING_URL,
       "See How We Build Rulesets": "/product/how-we-build-rulesets",
     },
   },
@@ -94,7 +89,8 @@ function closeOf(copy: CopyPage): CopySection {
  * Runs only in the pre-render. Starter Pack's page is one per Ready system: the code in the URL is
  * our own label (WEB-011), filled into the copy's [system name]. Only Ready codes are pre-rendered
  * (react-router.config.ts), so the host answers any other code with its 404 (docs/forms.md
- * section 8); the guard here only catches a wrong pre-render list. Only the sections the page draws are returned.
+ * section 8); the guard here only catches a wrong pre-render list. Only the sections the page
+ * draws are returned.
  */
 export function loader({ request, params }: Route.LoaderArgs) {
   if (params.system !== undefined) {

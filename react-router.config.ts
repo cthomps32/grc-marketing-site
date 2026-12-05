@@ -1,9 +1,11 @@
 import type { Config } from "@react-router/dev/config";
 
 import {
+  assertBookingReady,
   assertBusinessInfoReady,
   assertFormsReady,
   assertSiteUrlReady,
+  BOOKING_URL,
   BUSINESS_INFO,
   FORMS_ADAPTER,
   SITE_URL,
@@ -30,5 +32,6 @@ export default {
     assertSiteUrlReady(SITE_URL, isProductionBuild);
     assertBusinessInfoReady(BUSINESS_INFO, isProductionBuild);
     assertFormsReady(FORMS_ADAPTER, isProductionBuild);
+    assertBookingReady(BOOKING_URL, isProductionBuild);
   },
 } satisfies Config;

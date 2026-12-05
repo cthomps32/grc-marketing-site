@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  assertBookingReady,
   assertBusinessInfoReady,
   assertFormsReady,
   assertSiteUrlReady,
@@ -80,5 +81,22 @@ describe("mailtoFor", () => {
   it("builds a role mailbox's link on the site's domain", () => {
     expect(mailtoFor("security")).toBe(`mailto:security@${EMAIL_DOMAIN}`);
     expect(EMAIL_DOMAIN).not.toMatch(/^www\./);
+  });
+});
+
+describe("assertBookingReady", () => {
+  it("lets a preview build keep the placeholder link", () => {
+    expect(() => {
+      assertBookingReady("#", false);
+    }).not.toThrow();
+  });
+
+  it("fails a production build until the link is an https page", () => {
+    expect(() => {
+      assertBookingReady("#", true);
+    }).toThrow(/no calendar page yet/);
+    expect(() => {
+      assertBookingReady("https://calendar.example.com/countersign", true);
+    }).not.toThrow();
   });
 });

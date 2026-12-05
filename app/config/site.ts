@@ -96,3 +96,24 @@ export function assertFormsReady(adapter: "mock" | "http", isProductionBuild: bo
       "server functions first (docs/forms.md step 5), or run npm run build:preview.",
   );
 }
+
+/**
+ * The calendar booking page behind Book a Time on the demo and auditor call thank you pages: "#"
+ * until the calendar tool is picked (docs/forms.md, legal call 10). A plain link, never an embed
+ * (PRV-019).
+ */
+export const BOOKING_URL = "#";
+
+/**
+ * Stops a production build whose Book a Time button would go nowhere (ban 27, WCAG 2.4.4).
+ *
+ * Preconditions: none. Postconditions: returns only when the build is not a production build, or
+ * when the booking link is an https page; otherwise throws with the fix.
+ */
+export function assertBookingReady(url: string, isProductionBuild: boolean): void {
+  if (!isProductionBuild || url.startsWith("https://")) return;
+  throw new Error(
+    "BOOKING_URL in app/config/site.ts has no calendar page yet, so Book a Time would go nowhere. " +
+      "Set it once the calendar tool is picked (docs/forms.md), or run npm run build:preview.",
+  );
+}
