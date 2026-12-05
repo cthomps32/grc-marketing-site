@@ -99,6 +99,15 @@ export function assertSiteUrlReady(siteUrl: string, isProductionBuild: boolean):
 export const FORMS_ADAPTER: "mock" | "http" = "mock";
 
 /**
+ * The form rate limits per source (docs/forms.md section 7): a starting point, changed here only,
+ * with a W- entry. The source is a keyed hash of the IP address, never the raw address.
+ */
+export const RATE_LIMITS = {
+  oneForm: { submits: 5, windowSeconds: 10 * 60 },
+  allForms: { submits: 20, windowSeconds: 24 * 60 * 60 },
+} as const;
+
+/**
  * Which upload adapter the Starter Pack upload page uses (docs/forms.md section 9): the mock until
  * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
  * forms to http can't ship a page that fakes uploads.
