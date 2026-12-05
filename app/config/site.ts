@@ -107,6 +107,8 @@ export const RATE_LIMITS = {
   allForms: { submits: 20, windowSeconds: 24 * 60 * 60 },
   /** Submits to one form from all sources together, per hour; over it, 429 (W-0260). */
   formTotal: { submits: 100, windowSeconds: 60 * 60 },
+  /** Honeypot posts saved per form per hour; past it, not saved, normal answer (W-0264). */
+  spamTotal: { submits: 100, windowSeconds: 60 * 60 },
   /** Submits naming one email address, across all forms; over it, saved as spam (W-0260). */
   perAddress: { submits: 5, windowSeconds: 24 * 60 * 60 },
   /** Confirmation emails per recipient address, across all forms (W-0256, assessment Finding 1). */

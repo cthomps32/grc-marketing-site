@@ -25,6 +25,15 @@ describe("createMemoryLimiter", () => {
     await expect(limiter.hitForm("demo")).resolves.toEqual({ allowed: true });
   });
 
+  it("caps honeypot saves per form per hour, apart from the valid total", async () => {
+    const limiter = createMemoryLimiter(() => 0);
+    for (let index = 0; index < RATE_LIMITS.spamTotal.submits; index += 1) {
+      await expect(limiter.hitSpam("demo")).resolves.toEqual({ allowed: true });
+    }
+    await expect(limiter.hitSpam("demo")).resolves.toMatchObject({ allowed: false });
+    await expect(limiter.hitForm("demo")).resolves.toEqual({ allowed: true });
+  });
+
   it("allows five submits a day per typed address, apart from confirmations", async () => {
     const limiter = createMemoryLimiter(() => 0);
     for (let index = 0; index < RATE_LIMITS.perAddress.submits; index += 1) {

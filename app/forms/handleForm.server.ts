@@ -314,7 +314,10 @@ export async function handleForm(
     const receivedAt = new Date(now()).toISOString();
 
     // 4. Honeypot: saved as spam, nothing sent, and the normal answer, so a bot learns nothing.
+    // Spam saves have their own global total, so a bot flood from many IPs can't fill the store;
+    // past it they're dropped, with the same answer (W-0264).
     if (honeypot !== "") {
+      if (!(await deps.limiter.hitSpam(formId)).allowed) return succeed(redirectTo, "spam_dropped");
       await deps.store.save({ formId, values, spam: true, receivedAt });
       return succeed(redirectTo, "spam");
     }

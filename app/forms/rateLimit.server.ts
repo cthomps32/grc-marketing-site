@@ -14,6 +14,8 @@ export interface RateLimiter {
   hit(source: string, formId: FormId): Promise<RateDecision>;
   /** Counts one submit to a form from all sources together (RATE_LIMITS.formTotal). */
   hitForm(formId: FormId): Promise<RateDecision>;
+  /** Counts one honeypot save to a form from all sources together (RATE_LIMITS.spamTotal). */
+  hitSpam(formId: FormId): Promise<RateDecision>;
   /**
    * Counts one submit naming an email address, across all forms (RATE_LIMITS.perAddress).
    * address is the same keyed hash as for hitConfirmation, counted apart from it.
@@ -70,6 +72,15 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
           `form:${formId}`,
           RATE_LIMITS.formTotal.submits,
           RATE_LIMITS.formTotal.windowSeconds,
+        ),
+      );
+    },
+    hitSpam(formId) {
+      return Promise.resolve(
+        decide(
+          `spam:${formId}`,
+          RATE_LIMITS.spamTotal.submits,
+          RATE_LIMITS.spamTotal.windowSeconds,
         ),
       );
     },

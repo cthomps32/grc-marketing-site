@@ -121,13 +121,14 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
   | All forms, one source | 20 submits in 24 hours |
   | Upload page, one link | 10 upload starts in 1 hour (section 9) |
   | One form, all sources together | 100 valid submits in 1 hour (honeypot and invalid posts don't count); over it, `429` for everyone until the hour resets (W-0260, W-0262) |
+  | Honeypot saves, one form, all sources | 100 in 1 hour; past it, not saved, same normal answer, log outcome `spam_dropped` (W-0264) |
   | One typed email address, all forms | 5 submits in 24 hours; over it, still saved and sent to the team, flagged `address_capped` for review, normal answer, so nobody can hide a real buyer's lead by filling their count (W-0262) |
   | Confirmation emails, one recipient address | 1 in 24 hours (section 6) |
 
 - The global total counts only posts that passed the per-source limit, the rules, and the honeypot, so one source or junk posts can't use it up for everyone. A flood of well-formed fake leads from many IPs can still close a form for up to an hour; that trade-off is accepted (W-0260, W-0262), and the alert in section 11 tells us.
 - If the address cap can't be checked (limiter store down), the lead is still saved and sent, flagged `address_cap_error`, rather than lost.
 - **The visitor's IP** comes only from the host's own header, `CLIENT_IP_HEADER` in `app/config/site.ts` (`trustedClientIp`). On Vercel that's `x-real-ip`: Vercel sets it and overwrites `X-Forwarded-For`, so a client can't choose its IP. Never read the first `X-Forwarded-For` value. A proxy in front of Vercel needs a new rule. The address is parsed, not pattern-matched: IPv4 counts as itself, IPv4 written as IPv6 (`::ffff:a.b.c.d`) as that IPv4 address, and other IPv6 by its /64, since one visitor usually holds a whole /64 and could switch addresses inside it (W-0263). No IP (or anything but one valid address): `500`, log outcome `no_client_ip` (fail secure, W-0260).
-- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. Never the address, IP, or hash.
+- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `spam_dropped`, `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. Never the address, IP, or hash.
 - **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
 - `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
 

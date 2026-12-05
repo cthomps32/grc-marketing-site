@@ -452,6 +452,17 @@ describe("handleForm caps", () => {
     expect(counted).toEqual([]);
   });
 
+  it("stops saving honeypot posts past the spam total, answering as usual", async () => {
+    const { deps, saved, logs } = setup();
+    deps.limiter.hitSpam = () => Promise.resolve({ allowed: false, retryAfterSeconds: 60 });
+    const bot = { ...demo, website: "https://bot.example" };
+    const response = await handleForm("demo", post(JSON.stringify(bot)), deps);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
+    expect(saved).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("spam_dropped");
+  });
+
   it("refuses with 500 when the host gives no client IP (fail secure)", async () => {
     const { deps, saved, logs } = setup();
     deps.sourceKey = () => Promise.resolve(undefined);
