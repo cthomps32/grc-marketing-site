@@ -64,4 +64,6 @@ export default [
   route("thank-you/security-documents", "routes/thank-you.tsx", {
     id: "thank-you-security-documents",
   }),
+  // Page Not Found (sitemap 16): any unknown path. Pre-rendered once at NOT_FOUND_PATH; noindex.
+  route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
