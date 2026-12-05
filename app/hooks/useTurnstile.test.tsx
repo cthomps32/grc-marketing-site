@@ -13,6 +13,7 @@ function fakeTurnstile() {
   const calls: string[] = [];
   let token: string | null = null;
   let failWidget: () => void = () => undefined;
+  let failDuringRender = false;
   const api = {
     render: (
       container: HTMLElement,
@@ -22,10 +23,14 @@ function fakeTurnstile() {
       failWidget = () => {
         options["error-callback"]();
       };
+      if (failDuringRender) failWidget();
       return "widget-1";
     },
     fail: () => {
       failWidget();
+    },
+    failOnRender: () => {
+      failDuringRender = true;
     },
     getResponse: () => token,
     solve: () => {
@@ -139,6 +144,16 @@ describe("useTurnstile", () => {
     act(() => {
       api.fail();
     });
+    expect(pendingState()).toBe("ready");
+  });
+
+  it("keeps a failure Cloudflare reports from inside render", async () => {
+    const hook = await freshHook();
+    const { api } = fakeTurnstile();
+    api.failOnRender();
+    Object.assign(window, { turnstile: api });
+    render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    await flush();
     expect(pendingState()).toBe("ready");
   });
 

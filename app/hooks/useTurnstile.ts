@@ -92,8 +92,11 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
         // Picked once: a box that later narrows (a phone turned) keeps this size until the next
         // render, so CopyForm.css may reserve more height than the widget uses until then.
         const size = box.clientWidth >= FLEXIBLE_MIN_WIDTH ? "flexible" : "compact";
+        // The record exists before render, since Cloudflare may call error-callback from inside
+        // render (a bad site key), and that failure must not be lost.
+        const shown = { api, id: "", failed: false };
         const fail = () => {
-          if (widget.current) widget.current.failed = true;
+          shown.failed = true;
         };
         const id = api.render(box, {
           sitekey: siteKey,
@@ -105,7 +108,9 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
           },
           "timeout-callback": fail,
         });
-        if (id !== undefined) widget.current = { api, id, failed: false };
+        if (id === undefined) return;
+        shown.id = id;
+        widget.current = shown;
       })
       .catch(() => {
         // No widget: the form still sends, and the server flags the lead unverified.
