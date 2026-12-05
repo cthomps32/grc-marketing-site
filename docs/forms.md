@@ -122,7 +122,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 ## 8. Thank You Page: The System Name Without a Session (W-0162)
 
-- The starter pack function redirects to **`/thank-you/starter-pack/<system>`**, where `<system>` is a code from the Ready list (`netsuite`, `fusion-cloud`, `business-central`, `sap-concur`).
+- The starter pack function redirects to **`/thank-you/starter-pack/<system>`**, where `<system>` is a code from the Ready list in `app/content/systems.ts` (all nine since W-0240; the paths are `THANK_YOU_STARTER_PACK_PATHS` in `app/forms/submit.ts`, W-0244).
 - The build pre-renders one page per Ready system from `app/content/systems.ts`, so the heading ("Your NetSuite Check Is Next", as on the canvas) is real HTML. It needs no JavaScript, no storage, and no server session.
 - The code is our own label, not lead data, so WEB-011 holds. Visitor text never goes in the URL.
 - A missing or unknown code gets the site's 404. The two other versions in `pages/thank-you-starter-pack.md` (not ready yet, Other) stay unused while the form lists Ready systems only (W-0100); if they ever return, they become their own pre-rendered pages the same way (`/thank-you/starter-pack/<system>/waiting`), with the name still from our list. The copy file's "read from the server session" note changes to match.
