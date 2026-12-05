@@ -47,4 +47,9 @@ export default [
   route("demo", "routes/demo.tsx"),
   route("talk-to-an-auditor", "routes/talk-to-an-auditor.tsx"),
   route("starter-pack", "routes/starter-pack.tsx"),
+  // The legal pages (sitemap 12 to 15a) share one module, one id each.
+  route("privacy", "routes/legal-page.tsx", { id: "legal-privacy" }),
+  route("terms", "routes/legal-page.tsx", { id: "legal-terms" }),
+  route("accessibility", "routes/legal-page.tsx", { id: "legal-accessibility" }),
+  route("starter-pack/terms", "routes/legal-page.tsx", { id: "legal-starter-pack-terms" }),
 ] satisfies RouteConfig;
