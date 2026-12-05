@@ -1,0 +1,243 @@
+/**
+ * One form's server function (docs/forms.md sections 3 and 5), written against the web standard
+ * Request and Response, so any host runtime can call it ([HOST: runtime, site-stack 11.4]). The
+ * store, rate limiter, and email sender come in as small interfaces; the host wires the real ones.
+ * Nothing here runs until the host exists (FORMS_ADAPTER stays "mock").
+ */
+import type { RateLimiter } from "./rateLimit.server";
+import type { FormId } from "./submit";
+import { thankYouPath } from "./submit";
+import type { FieldValues, FormSchema } from "./validate";
+import {
+  AUDITOR_CALL_RULES,
+  DEMO_REQUEST_RULES,
+  HONEYPOT,
+  invalidFields,
+  PARTNER_REQUEST_RULES,
+  SECURITY_DOCUMENTS_RULES,
+  STARTER_PACK_RULES,
+  SYSTEM_REQUEST_RULES,
+} from "./validate";
+
+/** Each form's rules, the same file the page checks with (forms.md section 4). */
+export const FORM_RULES: Readonly<Record<FormId, FormSchema>> = {
+  demo: DEMO_REQUEST_RULES,
+  "starter-pack": STARTER_PACK_RULES,
+  "auditor-call": AUDITOR_CALL_RULES,
+  "system-request": SYSTEM_REQUEST_RULES,
+  partner: PARTNER_REQUEST_RULES,
+  "security-documents": SECURITY_DOCUMENTS_RULES,
+};
+
+/** Each form's page, where the no-script error page's Go Back link returns. */
+export const FORM_PAGES: Readonly<Record<FormId, string>> = {
+  demo: "/demo",
+  "starter-pack": "/starter-pack",
+  "auditor-call": "/talk-to-an-auditor",
+  "system-request": "/erp-systems/request",
+  partner: "/who-we-are/partners",
+  "security-documents": "/trust",
+};
+
+/** The largest body a form may send (forms.md section 3). */
+export const MAX_BODY_BYTES = 8 * 1024;
+
+/** One saved request: the form, the fields (honeypot left out), and its flags, timed in UTC. */
+export interface NewSubmission {
+  formId: FormId;
+  values: FieldValues;
+  spam: boolean;
+  receivedAt: string;
+}
+
+/** The submissions table (forms.md section 10). save answers the record's id. */
+export interface SubmissionStore {
+  save(submission: NewSubmission): Promise<string>;
+  mark(id: string, status: "notified" | "notify_failed"): Promise<void>;
+}
+
+/** The email provider behind its adapter (forms.md section 6). */
+export interface FormMailer {
+  /** The request, to the form's team mailbox. */
+  notify(formId: FormId, values: FieldValues): Promise<void>;
+  /** The short confirmation to the visitor; never sent for Starter Pack. */
+  confirm(formId: FormId, values: FieldValues): Promise<void>;
+}
+
+/** What a log line may hold: never a name, email, company, or IP (standards 7.3). */
+export interface FormLogLine {
+  formId: FormId;
+  status: number;
+  requestId: string;
+  outcome: string;
+}
+
+/**
+ * The no-script error page's words, from each form's copy file (Too many requests, Server error,
+ * the summary) plus a Go Back label, filled when the host wires the function.
+ */
+export interface ErrorPageWords {
+  invalid: string;
+  rateLimited: string;
+  serverError: string;
+  goBack: string;
+}
+
+export interface FormDeps {
+  store: SubmissionStore;
+  limiter: RateLimiter;
+  mailer: FormMailer;
+  /** The request's source key: a keyed hash of its IP (sourceKeyFor), never the raw address. */
+  sourceKey: (request: Request) => Promise<string>;
+  words: ErrorPageWords;
+  log: (line: FormLogLine) => void;
+  /** Milliseconds since the epoch; the server clock (standards 6.5). */
+  now?: () => number;
+  /** A new request ID per call, sent in X-Request-Id and logged with every outcome (standards 7.3). */
+  requestId?: () => string;
+}
+
+type BodyKind = "json" | "form";
+
+/** Which of the two accepted body types the request sends, or undefined for any other. */
+function bodyKindOf(request: Request): BodyKind | undefined {
+  const type = (request.headers.get("Content-Type") ?? "").split(";")[0]?.trim().toLowerCase();
+  if (type === "application/json") return "json";
+  if (type === "application/x-www-form-urlencoded") return "form";
+  return undefined;
+}
+
+/** The body's fields as strings, or undefined when it isn't a flat object of strings. */
+function parseValues(text: string, kind: BodyKind): Record<string, string> | undefined {
+  if (kind === "form") return Object.fromEntries(new URLSearchParams(text));
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return undefined;
+    const entries = Object.entries(parsed);
+    if (!entries.every(([, value]) => typeof value === "string")) return undefined;
+    return Object.fromEntries(entries);
+  } catch {
+    return undefined;
+  }
+}
+
+const escapeHtml = (text: string) =>
+  text.replace(/[&<>"']/g, (character) => `&#${String(character.charCodeAt(0))};`);
+
+/**
+ * The small server-made error page for a no-script post: our own words only, never visitor text,
+ * and a Go Back link to the form's page (a plain link, so the strict CSP needs no script).
+ */
+function errorPage(message: string, goBack: string, formPage: string): string {
+  const safe = escapeHtml(message);
+  return [
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
+    '<meta name="robots" content="noindex">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    `<title>${safe}</title></head><body><main><p>${safe}</p>`,
+    `<p><a href="${formPage}">${escapeHtml(goBack)}</a></p></main></body></html>`,
+  ].join("");
+}
+
+/**
+ * Answers one form post, in the order forms.md section 5 sets: method, type, and size; rate limit;
+ * unknown fields and the rules; the honeypot; save before send; the emails; then the redirect.
+ * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
+ * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
+ * saved that couldn't be checked, and the answer is a 500 (standards 1.4).
+ * Postcondition: never throws; never echoes visitor text; every answer carries X-Request-Id.
+ */
+export async function handleForm(
+  formId: FormId,
+  request: Request,
+  deps: FormDeps,
+): Promise<Response> {
+  const requestId = (deps.requestId ?? (() => crypto.randomUUID()))();
+  const now = deps.now ?? Date.now;
+  const kind = bodyKindOf(request);
+  const finish = (status: number, outcome: string, body: BodyInit | null, headers = {}) => {
+    deps.log({ formId, status, requestId, outcome });
+    return new Response(body, { status, headers: { "X-Request-Id": requestId, ...headers } });
+  };
+  const fail = (status: number, outcome: string, json: object, message: string, headers = {}) =>
+    kind === "form"
+      ? finish(status, outcome, errorPage(message, deps.words.goBack, FORM_PAGES[formId]), {
+          "Content-Type": "text/html; charset=utf-8",
+          ...headers,
+        })
+      : finish(status, outcome, JSON.stringify(json), {
+          "Content-Type": "application/json",
+          ...headers,
+        });
+
+  // 1. Method, type, and size (standards 4.2, 5.10).
+  if (request.method !== "POST") return finish(405, "method", null, { Allow: "POST" });
+  if (kind === undefined) return finish(415, "type", null);
+  if (Number(request.headers.get("Content-Length") ?? 0) > MAX_BODY_BYTES) {
+    return finish(413, "size", null);
+  }
+  let text: string;
+  try {
+    text = await request.text();
+  } catch {
+    return fail(400, "body", {}, deps.words.serverError);
+  }
+  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return finish(413, "size", null);
+
+  try {
+    // 2. Rate limit: over it, nothing is saved.
+    const decision = await deps.limiter.hit(await deps.sourceKey(request), formId);
+    if (!decision.allowed) {
+      return fail(429, "rate", {}, deps.words.rateLimited, {
+        "Retry-After": String(decision.retryAfterSeconds),
+      });
+    }
+
+    // 3. Unknown fields and the rules, the same ones the page used.
+    const rules = FORM_RULES[formId];
+    const parsed = parseValues(text, kind);
+    if (parsed === undefined) return fail(422, "shape", { fieldErrors: {} }, deps.words.invalid);
+    const { [HONEYPOT]: honeypot = "", ...values } = parsed;
+    const known = new Set(Object.keys(rules.shape));
+    const unknown = Object.keys(values).filter((name) => !known.has(name));
+    const failing = [...unknown, ...invalidFields(rules, values)];
+    const redirectTo = thankYouPath(formId, values);
+    if (failing.length > 0 || redirectTo === undefined) {
+      // The page shows each field's own message from its copy file; the server names fields only.
+      const fieldErrors = Object.fromEntries(failing.map((name) => [name, "invalid"]));
+      return fail(422, "invalid", { fieldErrors }, deps.words.invalid);
+    }
+    const receivedAt = new Date(now()).toISOString();
+
+    // 4. Honeypot: saved as spam, nothing sent, and the normal answer, so a bot learns nothing.
+    if (honeypot !== "") {
+      await deps.store.save({ formId, values, spam: true, receivedAt });
+      return succeed(redirectTo, "spam");
+    }
+
+    // 5. Save before send: a lead is never emailed without first being saved.
+    const id = await deps.store.save({ formId, values, spam: false, receivedAt });
+
+    // 6. The emails. A failure marks the record for the retry job; the visitor's answer stays 200.
+    try {
+      await deps.mailer.notify(formId, values);
+      if (formId !== "starter-pack") await deps.mailer.confirm(formId, values);
+      await deps.store.mark(id, "notified");
+    } catch {
+      await deps.store.mark(id, "notify_failed");
+    }
+
+    // 7. The thank you page.
+    return succeed(redirectTo, "saved");
+  } catch {
+    return fail(500, "server", {}, deps.words.serverError);
+  }
+
+  function succeed(redirectTo: string, outcome: string): Response {
+    return kind === "form"
+      ? finish(303, outcome, null, { Location: redirectTo })
+      : finish(200, outcome, JSON.stringify({ redirectTo }), {
+          "Content-Type": "application/json",
+        });
+  }
+}

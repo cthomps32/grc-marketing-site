@@ -1,0 +1,170 @@
+import { describe, expect, it } from "vitest";
+
+import type { FormDeps, FormLogLine, NewSubmission } from "./handleForm.server";
+import { handleForm, MAX_BODY_BYTES } from "./handleForm.server";
+import { createMemoryLimiter } from "./rateLimit.server";
+
+/** Synthetic values only (SEC-007). */
+const demo = {
+  name: "Sam Example",
+  email: "sam@example.com",
+  company: "Example Co",
+  system: "netsuite",
+};
+
+/** Stand-in store, mailer, and log that record what happened. */
+function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
+  const saved: NewSubmission[] = [];
+  const marks: string[] = [];
+  const mail: string[] = [];
+  const logs: FormLogLine[] = [];
+  const deps: FormDeps = {
+    store: {
+      save: (submission) => {
+        if (options.storeFails) return Promise.reject(new Error("store down"));
+        saved.push(submission);
+        return Promise.resolve(`id-${String(saved.length)}`);
+      },
+      mark: (id, status) => {
+        marks.push(`${id} ${status}`);
+        return Promise.resolve();
+      },
+    },
+    limiter: createMemoryLimiter(() => 0),
+    mailer: {
+      notify: (formId) => {
+        if (options.mailFails) return Promise.reject(new Error("mail down"));
+        mail.push(`notify ${formId}`);
+        return Promise.resolve();
+      },
+      confirm: (formId) => {
+        mail.push(`confirm ${formId}`);
+        return Promise.resolve();
+      },
+    },
+    sourceKey: () => Promise.resolve("source"),
+    words: {
+      invalid: "Fix these fields.",
+      rateLimited: "Too many.",
+      serverError: "Didn't go through.",
+      goBack: "Go Back",
+    },
+    log: (line) => logs.push(line),
+    now: () => Date.UTC(2026, 11, 4, 12),
+    requestId: () => "req-1",
+  };
+  return { deps, saved, marks, mail, logs };
+}
+
+const post = (body: string, type = "application/json", method = "POST") =>
+  new Request("https://site.example/api/forms/demo", {
+    method,
+    headers: { "Content-Type": type },
+    body: method === "GET" ? null : body,
+  });
+
+describe("handleForm", () => {
+  it("saves, emails, and answers with the thank you page", async () => {
+    const { deps, saved, marks, mail } = setup();
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
+    expect(response.headers.get("X-Request-Id")).toBe("req-1");
+    expect(saved).toEqual([
+      { formId: "demo", values: demo, spam: false, receivedAt: "2026-12-04T12:00:00.000Z" },
+    ]);
+    expect(mail).toEqual(["notify demo", "confirm demo"]);
+    expect(marks).toEqual(["id-1 notified"]);
+  });
+
+  it("sends Starter Pack no confirmation, and lands on its system's page", async () => {
+    const { deps, mail } = setup();
+    const response = await handleForm("starter-pack", post(JSON.stringify(demo)), deps);
+    await expect(response.json()).resolves.toEqual({
+      redirectTo: "/thank-you/starter-pack/netsuite",
+    });
+    expect(mail).toEqual(["notify starter-pack"]);
+  });
+
+  it("refuses other methods, other types, and big bodies before anything else", async () => {
+    const { deps, saved } = setup();
+    const get = await handleForm("demo", post("", "application/json", "GET"), deps);
+    expect(get.status).toBe(405);
+    expect(get.headers.get("Allow")).toBe("POST");
+    expect((await handleForm("demo", post("x", "text/plain"), deps)).status).toBe(415);
+    const big = JSON.stringify({ ...demo, name: "a".repeat(MAX_BODY_BYTES) });
+    expect((await handleForm("demo", post(big), deps)).status).toBe(413);
+    expect(saved).toEqual([]);
+  });
+
+  it("names failing and unknown fields, never echoing what was sent", async () => {
+    const { deps, saved } = setup();
+    const response = await handleForm(
+      "demo",
+      post(JSON.stringify({ ...demo, email: "<b>nope</b>", role: "admin" })),
+      deps,
+    );
+    expect(response.status).toBe(422);
+    const body = await response.text();
+    expect(JSON.parse(body)).toEqual({ fieldErrors: { role: "invalid", email: "invalid" } });
+    expect(body).not.toContain("nope");
+    expect(saved).toEqual([]);
+  });
+
+  it("saves a filled honeypot as spam, sends nothing, and answers as normal", async () => {
+    const { deps, saved, mail } = setup();
+    const response = await handleForm(
+      "demo",
+      post(JSON.stringify({ ...demo, website: "x" })),
+      deps,
+    );
+    expect(response.status).toBe(200);
+    expect(saved[0]).toMatchObject({ spam: true, values: demo });
+    expect(mail).toEqual([]);
+  });
+
+  it("asks a busy source to wait, saving nothing", async () => {
+    const { deps, saved } = setup();
+    for (let index = 0; index < 5; index += 1)
+      await handleForm("demo", post(JSON.stringify(demo)), deps);
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Retry-After")).toBe("600");
+    expect(saved).toHaveLength(5);
+  });
+
+  it("keeps the 200 when an email fails, marking the record for the retry job", async () => {
+    const { deps, marks } = setup({ mailFails: true });
+    expect((await handleForm("demo", post(JSON.stringify(demo)), deps)).status).toBe(200);
+    expect(marks).toEqual(["id-1 notify_failed"]);
+  });
+
+  it("fails secure with a 500 when the store is down, and logs no visitor details", async () => {
+    const { deps, mail, logs } = setup({ storeFails: true });
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(500);
+    expect(mail).toEqual([]);
+    expect(JSON.stringify(logs)).not.toContain("Sam");
+    expect(logs).toEqual([{ formId: "demo", status: 500, requestId: "req-1", outcome: "server" }]);
+  });
+
+  it("answers a no-script post with a 303, or a small error page", async () => {
+    const { deps } = setup();
+    const ok = await handleForm(
+      "demo",
+      post(new URLSearchParams(demo).toString(), "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(ok.status).toBe(303);
+    expect(ok.headers.get("Location")).toBe("/thank-you/demo");
+    const bad = await handleForm(
+      "demo",
+      post("name=&email=x", "application/x-www-form-urlencoded"),
+      deps,
+    );
+    expect(bad.status).toBe(422);
+    const page = await bad.text();
+    expect(page).toContain("Fix these fields.");
+    expect(page).toContain('<a href="/demo">Go Back</a>');
+  });
+});
