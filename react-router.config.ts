@@ -18,6 +18,7 @@ import {
 } from "./app/config/site";
 import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
 import { THANK_YOU_STARTER_PACK_PATHS } from "./app/forms/submit";
+import { findBrokenLinks, readBuiltPages } from "./scripts/pages";
 
 /**
  * No runtime server yet: every route in app/routes.ts is pre-rendered to
@@ -47,5 +48,16 @@ export default {
     const page = join(client, NOT_FOUND_PATH, "index.html");
     if (!existsSync(page)) throw new Error(`Expected the pre-rendered 404 page at ${page}`);
     copyFileSync(page, join(client, "404.html"));
+    // The launch link check: every internal link lands on a built page or file. A production
+    // build fails on any miss; a preview build lists what's still unbuilt.
+    const broken = findBrokenLinks(client, readBuiltPages(client));
+    if (broken.length > 0) {
+      const list = [
+        `${String(broken.length)} internal links point at pages or files the build didn't make:`,
+        ...broken,
+      ].join("\n");
+      if (isProductionBuild) throw new Error(list);
+      console.warn(`Link check (fails a production build): ${list}`);
+    }
   },
 } satisfies Config;
