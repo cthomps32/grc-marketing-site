@@ -47,7 +47,7 @@ export default function LegalPage({ loaderData }: Route.ComponentProps): ReactEl
         eyebrow={null}
         action={null}
         links={{}}
-        layout="legal"
+        layout="compact"
       />
       <BaseRows sections={copy.sections.filter(({ heading }) => heading !== "Hero")} links={{}} />
     </>
