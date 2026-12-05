@@ -22,6 +22,24 @@ test.describe("Page Not Found (sitemap 16)", () => {
     );
   });
 
+  test("a typed address that doesn't exist gets a real 404 status and the 404 page", async ({
+    page,
+  }) => {
+    const response = await page.goto("/no-such-page");
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("h1")).toHaveText("Page Not Found");
+    // The page never echoes the typed address back (it holds no visitor text).
+    await expect(page.locator("main")).not.toContainText("no-such-page");
+  });
+
+  test("the trailing slash form of a page moves to its bare path with a 301", async ({
+    request,
+  }) => {
+    const response = await request.get("/contact/", { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe("/contact");
+  });
+
   test("a site link to a page that was never built loads it for real, so the host answers", async ({
     page,
   }) => {

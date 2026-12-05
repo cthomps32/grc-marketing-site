@@ -11,7 +11,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${String(port)}` },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npm run build:preview && vite preview --outDir build/client --port ${String(port)} --strictPort`,
+    command: `npm run build:preview && node scripts/serve-static.ts ${String(port)}`,
     url: `http://localhost:${String(port)}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

@@ -140,7 +140,7 @@ These go in `root.tsx` and the shared components in the scaffold, so no page can
 |---|---|
 | Every change | ESLint and Prettier on the changed files, `tsc --noEmit`, and the unit tests for the touched file |
 | Before a commit you'll build on | Unit tests for the changed area, plus the Playwright and axe check for changed pages |
-| Builds | `npm run build` is the production build and fails while `SITE_URL` is the placeholder (section 13). `npm run build:preview` (Vite mode `preview`) skips that guard; Playwright checks run against it, served by `vite preview` |
+| Builds | `npm run build` is the production build and fails while `SITE_URL` is the placeholder (section 13). `npm run build:preview` (Vite mode `preview`) skips that guard; Playwright checks run against it, served by `scripts/serve-static.ts`, which acts like the host: a 301 from the trailing slash form, and `404.html` with a 404 status for unknown paths (`vite preview` answers every path with Home) |
 | Before a merge to main or a release | Everything: full unit run, every page's Playwright and axe check, the consent test (5.13), and a production build (which fails on leftover tags) |
 
 Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow `docs/a11y-protocol.md` (W-0167).
@@ -271,7 +271,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 - **robots.txt, generated:** production allows everything and lists the sitemap URL. Any preview or non-production build writes `Disallow: /`, and host config adds `X-Robots-Tag: noindex` there, so previews never get indexed (WEB-019).
 - **Meta:** every indexable page has a unique title (`Page | Countersign`) and a meta description from its copy file. A production build fails if an indexable page has none, and warns above 160 characters. The 20 article pages still need theirs (Jorgen).
 - **Structured data (JSON-LD):** Organization on the home page (name, URL, and later logo and LinkedIn page, once WEB-004 and WEB-005 land); Article on each article page (headline, description, date published and updated, author, publisher). Built by one helper (`app/components/JsonLd.tsx`) from our own build-time data only, with `<` escaped. Rendering JSON inside a `<script type="application/ld+json">` needs raw text in React, which is the one narrow exception to standards 3.6 `[CONFIRM Connor: allow this exception, or skip structured data at launch]`. Data blocks don't run as script, so the CSP needs no change.
-- **Real 404 status:** the pre-rendered `404.html` (the NotFound artboard) is served with HTTP status 404 for any unknown path, by host config (section 10). A Playwright test against the preview server checks the status code, not just the page text.
+- **Real 404 status:** the pre-rendered `404.html` (the NotFound artboard) is served with HTTP status 404 for any unknown path, by host config (section 10). A Playwright test against the static test server (`scripts/serve-static.ts`) checks the status code, not just the page text.
 - **Other:** `<html lang="en">`; no `hreflang` (English only); Open Graph title, description, and a default share image once WEB-004 lands.
 
 ## 14. Tagged PDFs (W-0169)
