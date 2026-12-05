@@ -52,5 +52,5 @@ Gaps only, not legal advice; each goes to counsel with the privacy policy (`docs
 - **The team inbox keeps copies.** Each lead's notification email sits in sales@ (and partners@ or audit@, once decided). Those copies follow the same windows; the quarterly check covers the inbox.
 - **CRM not chosen.** Once it is, name it in the quarterly check (purge cadence step 2) and set its own retention to match this table `[VENDOR: CRM]`.
 - **Consent before analytics.** The consent tool, the footer consent link, and Global Privacy Control handling aren't built; Umami stays off until they are (standards 5.13, PRV-019).
-- **Open values.** The EU and UK upload limit is undecided (legal review question 4), and `privacy.md` still has [TBD] values (the production build refuses them).
+- **Open values.** The EU and UK upload limit is undecided (legal review question 4), and `privacy.md` still has [TBD] values (the production build fails while any open marker is left).
 - **Already fine:** the marketing opt-in is unticked by default, and no outside request or cookie runs before consent (the no-tracking test).

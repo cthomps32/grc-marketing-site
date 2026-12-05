@@ -187,7 +187,7 @@ Once the page reads the token, it replaces the address with the same path and qu
 - The page needs JavaScript to upload (it streams files to storage). Without it, the page says so and offers sales@ (see the copy file).
 - CSP: the storage domain is added to `connect-src` only once the vendor is approved (site-stack section 10).
 
-**The terms acceptance record** is kept as proof of what was agreed. Proposed: kept 12 months after its upload is deleted, holding no data from the upload itself `[CONFIRM counsel, add a row to docs/form-data-retention.md]`.
+**The terms acceptance record** is kept as proof of what was agreed. Proposed: kept 12 months after its upload is deleted, holding no data from the upload itself `[CONFIRM counsel; row in docs/form-data-retention.md, legal review question 14]`.
 
 ## 10. Where the Data Lives and the Purge Job
 
