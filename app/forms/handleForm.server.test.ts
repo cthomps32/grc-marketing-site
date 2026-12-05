@@ -197,9 +197,14 @@ describe("handleForm", () => {
     const get = await handleForm("demo", post("", "application/json", "GET"), deps);
     expect(get.status).toBe(405);
     expect(get.headers.get("Allow")).toBe("POST");
-    expect((await handleForm("demo", post("x", "text/plain"), deps)).status).toBe(415);
+    const wrongType = await handleForm("demo", post("x", "text/plain"), deps);
+    expect(wrongType.status).toBe(415);
     const big = JSON.stringify({ ...demo, name: "a".repeat(MAX_BODY_BYTES) });
-    expect((await handleForm("demo", post(big), deps)).status).toBe(413);
+    const tooBig = await handleForm("demo", post(big), deps);
+    expect(tooBig.status).toBe(413);
+    for (const answer of [wrongType, tooBig]) {
+      expect(answer.headers.get("Cache-Control")).toBe("no-store");
+    }
     expect(saved).toEqual([]);
   });
 
@@ -257,6 +262,7 @@ describe("handleForm", () => {
     const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
     expect(response.status).toBe(429);
     expect(response.headers.get("Retry-After")).toBe("600");
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(saved).toHaveLength(5);
   });
 
@@ -270,6 +276,7 @@ describe("handleForm", () => {
     const { deps, mail, logs } = setup({ storeFails: true });
     const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
     expect(response.status).toBe(500);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(mail).toEqual([]);
     expect(JSON.stringify(logs)).not.toContain("Sam");
     expect(logs).toEqual([{ formId: "demo", status: 500, requestId: "req-1", outcome: "server" }]);

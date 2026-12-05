@@ -241,6 +241,7 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 /**
  * Headers on every answer: the request ID the logs hold, and no-store, so no browser, proxy, or CDN
  * keeps an answer that may carry a visitor's form state (security assessment Findings 5 and 8).
+ * The upload server functions reuse these when they're built (forms.md section 9).
  */
 const answerHeaders = (requestId: string) => ({
   "X-Request-Id": requestId,
@@ -254,7 +255,8 @@ const answerHeaders = (requestId: string) => ({
  * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
  * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
  * saved that couldn't be checked, and the answer is a 500 (standards 1.4).
- * Postcondition: never throws; never echoes visitor text; every answer carries X-Request-Id.
+ * Postcondition: never throws; never echoes visitor text; every answer carries X-Request-Id and
+ * Cache-Control: no-store, which no caller's headers can override.
  */
 export async function handleForm(
   formId: FormId,
@@ -270,7 +272,7 @@ export async function handleForm(
     } catch {
       // A broken logger never changes the visitor's answer.
     }
-    return new Response(body, { status, headers: { ...answerHeaders(requestId), ...headers } });
+    return new Response(body, { status, headers: { ...headers, ...answerHeaders(requestId) } });
   };
   const fail = (status: number, outcome: string, json: object, message: string, headers = {}) =>
     kind === "form"
