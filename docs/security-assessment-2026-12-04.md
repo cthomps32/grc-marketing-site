@@ -14,6 +14,8 @@ An unattended, read-only run of Connor's security assessment brief, measured aga
 
 ## 2. Questions for Connor (with the assumption used)
 
+**Answered 2026-12-05 (W-0255):** Q1 A (Vercel), Q2 A (our own server functions), Q3 B (Cloudflare Turnstile), Q4 B (first name only), Q5 C (undecided), Q6 A (a path on our own domain). Turnstile adds work to fix step 4: a Subprocessors entry, a CSP allowance, its place in the consent design, and an approved domain in the no-tracking test for the form pages.
+
 - **Q1. Which host will serve the site and run the form functions?** A) Vercel B) Cloudflare Pages and Workers C) Netlify D) Something else. *Assumed A ("likely Vercel" in the log); fixes are host-neutral.*
 - **Q2. How will form submissions be handled?** A) Our own server functions, as in docs/forms.md B) A hosted form service C) CRM forms. *Assumed A.*
 - **Q3. A human check on the forms beyond the honeypot?** A) No outside service: an Origin check plus per-address and per-form caps only B) Cloudflare Turnstile (an outside script, with consent and privacy impact) C) A self-hosted proof-of-work widget such as ALTCHA (a new dependency). *Assumed A first.*
