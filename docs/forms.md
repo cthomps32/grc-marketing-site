@@ -153,6 +153,10 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 **The link:** the upload link email carries `https://<domain>/starter-pack/upload#t=<token>`. The token sits after `#`, so browsers never send it to the server in the page request, in logs, or in the Referer header.
 
+Once the page reads the token, it replaces the address with the same path and query and no `#t=` (`history.replaceState`), so the token leaves the address bar, history, and synced profiles, and Back never returns to it. The token is kept in memory only, never in local or session storage or a cookie. A reload then shows Link Not Recognized, whose copy says to reopen the email link (security assessment Finding 8, W-0269).
+
+**No caching:** every `/api/upload/status`, `start`, and `complete` answer sends `Cache-Control: no-store`, since the status answer names the company and the start answer holds upload URLs. The form answers already do (`answerHeaders` in `handleForm.server.ts`, W-0270).
+
 **Tokens:**
 
 - 32 random bytes, stored only as a hash, tied to one starter pack request.

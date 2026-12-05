@@ -239,6 +239,15 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 }
 
 /**
+ * Headers on every answer: the request ID the logs hold, and no-store, so no browser, proxy, or CDN
+ * keeps an answer that may carry a visitor's form state (security assessment Findings 5 and 8).
+ */
+const answerHeaders = (requestId: string) => ({
+  "X-Request-Id": requestId,
+  "Cache-Control": "no-store",
+});
+
+/**
  * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size;
  * rate limit; unknown fields and the rules; the honeypot; the bot check; save before send; the
  * emails; then the redirect.
@@ -261,7 +270,7 @@ export async function handleForm(
     } catch {
       // A broken logger never changes the visitor's answer.
     }
-    return new Response(body, { status, headers: { "X-Request-Id": requestId, ...headers } });
+    return new Response(body, { status, headers: { ...answerHeaders(requestId), ...headers } });
   };
   const fail = (status: number, outcome: string, json: object, message: string, headers = {}) =>
     kind === "form"
@@ -276,7 +285,7 @@ export async function handleForm(
 
   // The host may pass a URL segment through; only our six forms exist (fail secure, standards 1.4).
   if (!Object.hasOwn(FORM_RULES, formId)) {
-    return new Response(null, { status: 404, headers: { "X-Request-Id": requestId } });
+    return new Response(null, { status: 404, headers: answerHeaders(requestId) });
   }
 
   // 1. Method, origin, type, and size (standards 4.2, 5.10).

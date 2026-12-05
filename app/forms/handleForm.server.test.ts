@@ -294,6 +294,21 @@ describe("handleForm", () => {
     expect(page).toContain("Fix these fields.");
     expect(page).toContain('<a href="/demo">Go Back</a>');
   });
+
+  it("tells every cache not to keep any answer (assessment Findings 5 and 8)", async () => {
+    const { deps } = setup();
+    const urlencoded = "application/x-www-form-urlencoded";
+    const answers = [
+      await handleForm("demo", post(JSON.stringify(demo)), deps),
+      await handleForm("demo", post(new URLSearchParams(demo).toString(), urlencoded), deps),
+      await handleForm("demo", post("name=&email=x", urlencoded), deps),
+      await handleForm("demo", post("", "application/json", "GET"), deps),
+      await handleForm("demo", post("{}", "application/json", "POST", { Origin: "null" }), deps),
+      await handleForm("nope" as "demo", post(JSON.stringify(demo)), deps),
+    ];
+    expect(answers.map((answer) => answer.status)).toEqual([200, 303, 422, 405, 403, 404]);
+    for (const answer of answers) expect(answer.headers.get("Cache-Control")).toBe("no-store");
+  });
 });
 
 describe("handleForm, from the review", () => {
