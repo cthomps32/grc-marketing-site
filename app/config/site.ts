@@ -105,6 +105,8 @@ export const FORMS_ADAPTER: "mock" | "http" = "mock";
 export const RATE_LIMITS = {
   oneForm: { submits: 5, windowSeconds: 10 * 60 },
   allForms: { submits: 20, windowSeconds: 24 * 60 * 60 },
+  /** Confirmation emails per recipient address, across all forms (W-0256, assessment Finding 1). */
+  confirmations: { sends: 1, windowSeconds: 24 * 60 * 60 },
 } as const;
 
 /**

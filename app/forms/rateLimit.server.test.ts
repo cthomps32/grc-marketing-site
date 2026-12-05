@@ -4,6 +4,22 @@ import { RATE_LIMITS } from "../config/site";
 import { createMemoryLimiter, sourceKeyFor } from "./rateLimit.server";
 
 describe("createMemoryLimiter", () => {
+  it("allows one confirmation per recipient per day, across every form", async () => {
+    let time = 0;
+    const limiter = createMemoryLimiter(() => time);
+    await expect(limiter.hitConfirmation("recipient")).resolves.toEqual({ allowed: true });
+    time = 60 * 60 * 1000;
+    await expect(limiter.hitConfirmation("recipient")).resolves.toEqual({
+      allowed: false,
+      retryAfterSeconds: RATE_LIMITS.confirmations.windowSeconds - 60 * 60,
+    });
+    // Another recipient still gets one; the submit limits don't count confirmations.
+    await expect(limiter.hitConfirmation("other")).resolves.toEqual({ allowed: true });
+    await expect(limiter.hit("recipient", "demo")).resolves.toEqual({ allowed: true });
+    time = RATE_LIMITS.confirmations.windowSeconds * 1000;
+    await expect(limiter.hitConfirmation("recipient")).resolves.toEqual({ allowed: true });
+  });
+
   it("allows five submits to one form in ten minutes, then asks the source to wait", async () => {
     let time = 0;
     const limiter = createMemoryLimiter(() => time);

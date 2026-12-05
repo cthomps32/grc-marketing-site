@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { ConfirmationDetails } from "./confirmation";
 import type { FormDeps, FormLogLine, NewSubmission } from "./handleForm.server";
 import { handleForm, MAX_BODY_BYTES } from "./handleForm.server";
 import { createMemoryLimiter } from "./rateLimit.server";
@@ -18,6 +19,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
   const marks: string[] = [];
   const mail: string[] = [];
   const logs: FormLogLine[] = [];
+  const confirmations: ConfirmationDetails[] = [];
   const deps: FormDeps = {
     store: {
       save: (submission) => {
@@ -37,12 +39,14 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
         mail.push(`notify ${formId}`);
         return Promise.resolve();
       },
-      confirm: (formId) => {
+      confirm: (formId, details) => {
         mail.push(`confirm ${formId}`);
+        confirmations.push(details);
         return Promise.resolve();
       },
     },
     sourceKey: () => Promise.resolve("source"),
+    recipientKey: (email) => Promise.resolve(`key:${email}`),
     allowedOrigins: ["https://site.example"],
     words: {
       title: "Request Not Sent",
@@ -55,7 +59,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     now: () => Date.UTC(2026, 11, 4, 12),
     requestId: () => "req-1",
   };
-  return { deps, saved, marks, mail, logs };
+  return { deps, saved, marks, mail, logs, confirmations };
 }
 
 const post = (
@@ -131,6 +135,7 @@ describe("handleForm refuses posts from other websites", () => {
     const { deps } = setup();
     let hits = 0;
     deps.limiter = {
+      ...deps.limiter,
       hit: () => {
         hits += 1;
         return Promise.resolve({ allowed: true });
@@ -313,3 +318,68 @@ describe("handleForm, from the review", () => {
     expect(page).toContain("<h1>Request Not Sent</h1>");
   });
 });
+
+// Anyone can type anyone's address, so confirmations carry no typed text and are capped per
+// recipient (assessment Finding 1, W-0256).
+describe("handleForm confirmations", () => {
+  const request = {
+    name: "Sam Example",
+    email: "sam@example.com",
+    company: "Example Co",
+    system: "Your account is locked, verify at https://evil.example",
+  };
+
+  it("hands the mailer only the address and first name, never the typed system", async () => {
+    const { deps, confirmations } = setup();
+    await handleForm("system-request", post(JSON.stringify(request)), deps);
+    expect(confirmations).toEqual([{ to: "sam@example.com", firstName: "Sam" }]);
+  });
+
+  it("names a Ready system on the Demo confirmation", async () => {
+    const { deps, confirmations } = setup();
+    await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(confirmations).toEqual([
+      { to: "sam@example.com", firstName: "Sam", systemName: "Oracle NetSuite" },
+    ]);
+  });
+
+  it("over the cap, still saves and notifies, skips the confirmation, and answers as usual", async () => {
+    const { deps, saved, mail, marks, logs } = setup();
+    await handleForm("demo", post(JSON.stringify(demo)), deps);
+    const response = await handleForm("partner", post(JSON.stringify(partner)), deps);
+    expect(response.status).toBe(200);
+    expect(saved).toHaveLength(2);
+    expect(mail).toEqual(["notify demo", "confirm demo", "notify partner"]);
+    expect(marks.slice(2)).toEqual(["id-2 notified", "id-2 confirm_capped"]);
+    expect(logs.at(-1)?.outcome).toBe("confirm_capped");
+  });
+
+  it("counts the address in any letter case as one recipient", async () => {
+    const { deps, mail } = setup();
+    await handleForm("demo", post(JSON.stringify(demo)), deps);
+    await handleForm(
+      "partner",
+      post(JSON.stringify({ ...partner, email: "SAM@example.com" })),
+      deps,
+    );
+    expect(mail.filter((line) => line.startsWith("confirm"))).toHaveLength(1);
+  });
+
+  it("sends no confirmation when the cap can't be checked (fail secure)", async () => {
+    const { deps, saved, mail, marks, logs } = setup();
+    deps.limiter.hitConfirmation = () => Promise.reject(new Error("store down"));
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    expect(saved).toHaveLength(1);
+    expect(mail).toEqual(["notify demo"]);
+    expect(marks).toEqual(["id-1 notified", "id-1 confirm_capped"]);
+    expect(logs.at(-1)?.outcome).toBe("confirm_cap_error");
+  });
+});
+
+const partner = {
+  name: "Sam Example",
+  email: "sam@example.com",
+  firm: "Example Partners",
+  systems: "Example ERP",
+};

@@ -4,6 +4,8 @@
  * store, rate limiter, and email sender come in as small interfaces; the host wires the real ones.
  * Nothing here runs until the host exists (FORMS_ADAPTER stays "mock").
  */
+import type { ConfirmationDetails } from "./confirmation";
+import { confirmationFor } from "./confirmation";
 import type { RateLimiter } from "./rateLimit.server";
 import type { FormId } from "./submit";
 import { thankYouPath } from "./submit";
@@ -51,7 +53,13 @@ export interface NewSubmission {
 }
 
 /** A record's email status after its save (forms.md section 5 step 6); the retry job resends *_failed. */
-export type SubmissionStatus = "notified" | "notify_failed" | "confirmed" | "confirm_failed";
+export type SubmissionStatus =
+  | "notified"
+  | "notify_failed"
+  | "confirmed"
+  | "confirm_failed"
+  /** No confirmation sent: over the recipient cap, or the cap couldn't be checked. Not retried. */
+  | "confirm_capped";
 
 /** The submissions table (forms.md section 10). save answers the record's id. */
 export interface SubmissionStore {
@@ -63,8 +71,11 @@ export interface SubmissionStore {
 export interface FormMailer {
   /** The request, to the form's team mailbox. */
   notify(formId: FormId, values: FieldValues): Promise<void>;
-  /** The short confirmation to the visitor; never sent for Starter Pack. */
-  confirm(formId: FormId, values: FieldValues): Promise<void>;
+  /**
+   * The short confirmation to the visitor; never sent for Starter Pack. It gets the details only,
+   * never the form's values, so no typed text can reach whoever's address was entered (W-0256).
+   */
+  confirm(formId: FormId, details: ConfirmationDetails): Promise<void>;
 }
 
 /** What a log line may hold: never a name, email, company, or IP (standards 7.3). */
@@ -99,6 +110,8 @@ export interface FormDeps {
   mailer: FormMailer;
   /** The request's source key: a keyed hash of its IP (sourceKeyFor), never the raw address. */
   sourceKey: (request: Request) => Promise<string>;
+  /** A keyed hash of a lowercased email address (sourceKeyFor), for the confirmation cap. */
+  recipientKey: (email: string) => Promise<string>;
   /**
    * The origins our own pages post from, such as "https://countersign.example": scheme, host, and
    * any port, no trailing slash. The host's settings fill it (the live domain, and preview URLs).
@@ -315,13 +328,30 @@ export async function handleForm(
     };
     const notified = await delivered(() => deps.mailer.notify(formId, values));
     await mark(notified ? "notified" : "notify_failed");
+    let outcome = "saved";
     if (formId !== "starter-pack") {
-      const confirmed = await delivered(() => deps.mailer.confirm(formId, values));
-      await mark(confirmed ? "confirmed" : "confirm_failed");
+      // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
+      // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
+      const details = confirmationFor(formId, values);
+      let capOutcome: string | undefined;
+      try {
+        const recipient = await deps.recipientKey(details.to.toLowerCase());
+        const decision = await deps.limiter.hitConfirmation(recipient);
+        if (!decision.allowed) capOutcome = "confirm_capped";
+      } catch {
+        capOutcome = "confirm_cap_error";
+      }
+      if (capOutcome === undefined) {
+        const confirmed = await delivered(() => deps.mailer.confirm(formId, details));
+        await mark(confirmed ? "confirmed" : "confirm_failed");
+      } else {
+        await mark("confirm_capped");
+        outcome = capOutcome;
+      }
     }
 
     // 7. The thank you page.
-    return succeed(redirectTo, "saved");
+    return succeed(redirectTo, outcome);
   } catch {
     return fail(500, "server", {}, deps.words.serverError);
   }

@@ -8,14 +8,21 @@ import type { FormId } from "./submit";
 
 export type RateDecision = { allowed: true } | { allowed: false; retryAfterSeconds: number };
 
-/** Counts one submit from a source to a form, against both windows. */
+/** Counts submits and confirmation emails against their windows (RATE_LIMITS). */
 export interface RateLimiter {
+  /** Counts one submit from a source to a form, against both windows. */
   hit(source: string, formId: FormId): Promise<RateDecision>;
+  /**
+   * Counts one confirmation email to a recipient, across all forms. recipient is a keyed hash of
+   * the lowercased address (FormDeps.recipientKey), never the address itself.
+   */
+  hitConfirmation(recipient: string): Promise<RateDecision>;
 }
 
 /**
  * A limiter that counts in memory, in fixed windows: five submits to one form per ten minutes, and
- * twenty to all forms per day, from one source (RATE_LIMITS). Counts vanish with the process.
+ * twenty to all forms per day, from one source, and one confirmation per recipient per day
+ * (RATE_LIMITS). Counts vanish with the process.
  * Ended windows aren't pruned, so it suits tests and short local runs only, never a live server.
  * Precondition: now gives milliseconds since the epoch.
  */
@@ -41,6 +48,13 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
       }
       if (all.count > RATE_LIMITS.allForms.submits) {
         return Promise.resolve({ allowed: false, retryAfterSeconds: all.retryAfterSeconds });
+      }
+      return Promise.resolve({ allowed: true });
+    },
+    hitConfirmation(recipient) {
+      const sent = count(`confirm:${recipient}`, RATE_LIMITS.confirmations.windowSeconds);
+      if (sent.count > RATE_LIMITS.confirmations.sends) {
+        return Promise.resolve({ allowed: false, retryAfterSeconds: sent.retryAfterSeconds });
       }
       return Promise.resolve({ allowed: true });
     },

@@ -106,6 +106,8 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 - Sent through the email provider behind an adapter (`app/forms/email.ts`), with a mock that writes emails to a local folder in dev `[VENDOR: email provider, legal call 10]`.
 - Confirmations are transactional: strictly about the request, no pitch, legal name and postal address in the footer, no tracking pixels (L-016, WEB-014 lean). They come from the routed role mailbox, so a reply reaches a person.
 - Notification emails carry the visitor's text escaped, with a link to nothing outside our systems.
+- **Confirmations carry no typed text** (security assessment Finding 1, W-0255, W-0256): anyone can type anyone's address, so a confirmation reaches that person from our real domain. The mailer's `confirm` gets only `ConfirmationDetails` (`app/forms/confirmation.ts`): the checked address, a first name that is plainly a name (letters, hyphens, apostrophes; otherwise "Hi there,"), and on Demo the Ready system's name from `systems.ts`. Never the company, a typed system, or any other field. Visitor text never goes in a header but the checked address in To.
+- **Confirmation cap:** one per recipient address per 24 hours across all five forms (`RATE_LIMITS.confirmations`), counted on a keyed hash of the lowercased address. Over the cap, or if the cap can't be checked, the lead is still saved and the team notified, no confirmation goes out, the record is marked `confirm_capped` (not retried), and the log outcome is `confirm_capped` or `confirm_cap_error`. The visitor sees the normal thank you page (W-0256).
 - **Book a Time:** the two links on `/thank-you/demo` and `/thank-you/auditor-call` stay `#` until the calendar tool is picked `[VENDOR: calendar, legal call 10]`. If launch comes first, Jorgen writes the fallback line (for example, a reply-with-times line) `[TBD Jorgen, Book a Time fallback]`.
 
 ## 7. Honeypot and Rate Limits
@@ -118,6 +120,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
   | One form, one source | 5 submits in 10 minutes |
   | All forms, one source | 20 submits in 24 hours |
   | Upload page, one link | 10 upload starts in 1 hour (section 9) |
+  | Confirmation emails, one recipient address | 1 in 24 hours (section 6) |
 
 - **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
 - `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
