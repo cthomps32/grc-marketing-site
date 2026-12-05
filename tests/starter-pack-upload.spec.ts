@@ -49,7 +49,9 @@ test.describe("Starter Pack upload (sitemap 15b)", () => {
     // Replaced, not pushed: Back goes to the page before, not to the address with the token.
     await page.goBack();
     expect(new URL(page.url()).pathname).toBe("/");
-    // A dead token is cleared too.
+  });
+
+  test("a dead token leaves the address bar too", async ({ page }) => {
     await open(page, "?link-mock=expired");
     await expect(page.locator("h1")).toHaveText("This Upload Link Has Expired");
     expect(new URL(page.url()).hash).toBe("");

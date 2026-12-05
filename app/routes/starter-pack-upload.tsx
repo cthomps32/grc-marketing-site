@@ -79,7 +79,8 @@ export default function StarterPackUpload({ loaderData }: Route.ComponentProps):
     linkToken.current ??= { value: readToken(window.location.hash) };
     const token = linkToken.current.value;
     // Off the address bar, history, and synced profiles; replaced, so Back never returns to it.
-    // React Router's own history state is kept as it is.
+    // React Router's own history state is kept as it is. Its in-memory location keeps the old
+    // hash on purpose: navigating through the router would re-run the route or add an entry.
     const cleaned = urlWithoutToken(window.location);
     const { pathname, search, hash } = window.location;
     if (cleaned !== `${pathname}${search}${hash}`) {

@@ -50,6 +50,15 @@ describe("urlWithoutToken", () => {
     );
   });
 
+  it("leaves a hash with no t exactly as it is", () => {
+    expect(urlWithoutToken(at("/starter-pack/upload", "", "#main"))).toBe(
+      "/starter-pack/upload#main",
+    );
+    expect(urlWithoutToken(at("/starter-pack/upload", "", "#a+b%20c"))).toBe(
+      "/starter-pack/upload#a+b%20c",
+    );
+  });
+
   it("leaves a URL with no hash as it is", () => {
     expect(urlWithoutToken(at("/starter-pack/upload", "?a=1", ""))).toBe(
       "/starter-pack/upload?a=1",

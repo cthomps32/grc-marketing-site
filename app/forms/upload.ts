@@ -51,7 +51,8 @@ export function readToken(hash: string): string | undefined {
 /**
  * The page's own address with the `t` part of the hash removed (security assessment Finding 8), so
  * the token leaves the address bar, history, and synced profiles once read. Any `t` goes, even a
- * malformed one; the path, the query, and any other hash part stay.
+ * malformed one; the path, the query, and any other hash part stay, and a hash with no `t` is
+ * returned untouched.
  */
 export function urlWithoutToken(location: {
   pathname: string;
@@ -59,6 +60,8 @@ export function urlWithoutToken(location: {
   hash: string;
 }): string {
   const rest = new URLSearchParams(location.hash.replace(/^#/, ""));
+  // A hash with no t (an anchor like #main) stays exactly as it is.
+  if (!rest.has("t")) return `${location.pathname}${location.search}${location.hash}`;
   rest.delete("t");
   const hash = rest.toString();
   return `${location.pathname}${location.search}${hash === "" ? "" : `#${hash}`}`;
