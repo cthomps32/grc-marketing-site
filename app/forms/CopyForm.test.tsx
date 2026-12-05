@@ -38,6 +38,7 @@ const COPY: FormCopy = {
     "Too many requests": ["That's a lot of requests from one place."],
     "Server error": ["The request didn't go through on our side."],
     "Bot check failed": ["The security check didn't go through."],
+    "Bot check running": ["The security check is still running."],
   },
 };
 
@@ -180,10 +181,13 @@ describe("CopyForm", () => {
       fillIn(GOOD);
       const send = await screen.findByRole("button", { name: "Send System Request" });
       fireEvent.click(send);
+      const first = await screen.findByRole("alert");
+      expect(first.textContent).toBe("The security check is still running.");
       fireEvent.click(send);
-      expect((await screen.findByRole("alert")).textContent).toBe(
-        "The security check didn't go through.",
-      );
+      // A new alert element each held click, so screen readers announce it again.
+      const second = await screen.findByRole("alert");
+      expect(second.textContent).toBe("The security check is still running.");
+      expect(second).not.toBe(first);
       expect(screen.queryByRole("heading", { name: "Thanks" })).toBeNull();
       clock.mockReturnValue(3_000);
       fireEvent.click(send);

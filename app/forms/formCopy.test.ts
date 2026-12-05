@@ -130,6 +130,7 @@ describe("readFormCopy", () => {
       "Too many requests",
       "Server error",
       "Bot check failed",
+      "Bot check running",
     ]);
   });
 });

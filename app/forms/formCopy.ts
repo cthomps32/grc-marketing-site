@@ -32,7 +32,7 @@ export interface FormCopy {
   intro: CopyNode[] | null;
   /**
    * Each message by its key: a field's label, or Summary, Sending, Too many requests, Server
-   * error, Bot check failed.
+   * error, Bot check failed, Bot check running.
    */
   messages: Readonly<Record<string, CopyNode[]>>;
 }

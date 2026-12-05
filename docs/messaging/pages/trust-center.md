@@ -165,6 +165,7 @@ We use these details only to send the documents and follow up on your review. [P
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email security@[TBD domain].
 - Bot check failed: The security check didn't go through. Wait for it to finish, then send the request again.
+- Bot check running: The security check is still running. Give it a moment, then send the request again.
 
 ```
 Anchor #request (W-0122, item 7). Four fields, inside ban 12; the documents are typed in, like the system on Request a System. Launch check: every document exists (RSK-008) and the form is built with WEB-011's protections and a retention row in docs/form-data-retention.md. Reply time matches the demo form (W-0024). Messages moved from this note into the list above so the page can show them (as W-0212). Sent: redirect to /thank-you/security-documents.

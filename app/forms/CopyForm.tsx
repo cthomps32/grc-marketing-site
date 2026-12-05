@@ -32,15 +32,16 @@ export type FieldSetup =
   | { name: string; type: "text" | "email"; autoComplete: string }
   | { name: string; type: "select"; choices: readonly Choice[] };
 
-type Status = "idle" | "sending" | "rateLimited" | "botCheck" | "serverError";
+type Status = "idle" | "sending" | "rateLimited" | "botCheck" | "botCheckRunning" | "serverError";
 
 /** How long a held send waits for the bot check before a re-send goes without it. */
 const BOT_CHECK_WAIT_MS = 2000;
 
 /** The copy's message for each failed send status. */
-const FAILURE_MESSAGES: Readonly<Record<"rateLimited" | "botCheck" | "serverError", string>> = {
+const FAILURE_MESSAGES: Readonly<Record<Exclude<Status, "idle" | "sending">, string>> = {
   rateLimited: "Too many requests",
   botCheck: "Bot check failed",
+  botCheckRunning: "Bot check running",
   serverError: "Server error",
 };
 
@@ -134,6 +135,8 @@ export function CopyForm({
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
+  // Counts held sends; keying the alert on it remounts it, so each held click is announced.
+  const [holds, setHolds] = useState(0);
   const fieldId = (name: string) => `${baseId}-${name}`;
 
   // Focus the summary each time a send fails on field errors (standards 3.17).
@@ -163,7 +166,8 @@ export function CopyForm({
     if (botCheck.pending()) {
       const heldAt = (botCheckHeldAt.current ??= Date.now());
       if (Date.now() - heldAt < BOT_CHECK_WAIT_MS) {
-        setStatus("botCheck");
+        setStatus("botCheckRunning");
+        setHolds((count) => count + 1);
         return;
       }
     }
@@ -335,7 +339,7 @@ export function CopyForm({
       )}
       <div className="flex flex-col items-start gap-12">
         {status !== "idle" && status !== "sending" && (
-          <p role="alert" className="flex items-center gap-6 text-small text-error">
+          <p key={holds} role="alert" className="flex items-center gap-6 text-small text-error">
             <CircleAlert aria-hidden="true" size={16} />
             <Copy nodes={message(copy, FAILURE_MESSAGES[status])} />
           </p>
