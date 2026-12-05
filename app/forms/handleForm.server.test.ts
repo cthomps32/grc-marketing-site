@@ -20,6 +20,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
   const mail: string[] = [];
   const logs: FormLogLine[] = [];
   const confirmations: ConfirmationDetails[] = [];
+  const notifiedFlags: (NewSubmission["flag"] | undefined)[] = [];
   const deps: FormDeps = {
     store: {
       save: (submission) => {
@@ -34,7 +35,8 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     },
     limiter: createMemoryLimiter(() => 0),
     mailer: {
-      notify: (formId) => {
+      notify: (formId, _values, flag) => {
+        notifiedFlags.push(flag);
         if (options.mailFails) return Promise.reject(new Error("mail down"));
         mail.push(`notify ${formId}`);
         return Promise.resolve();
@@ -59,7 +61,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
     now: () => Date.UTC(2026, 11, 4, 12),
     requestId: () => "req-1",
   };
-  return { deps, saved, marks, mail, logs, confirmations };
+  return { deps, saved, marks, mail, logs, confirmations, notifiedFlags };
 }
 
 const post = (
@@ -409,7 +411,7 @@ describe("handleForm caps", () => {
   });
 
   it("keeps a lead over the address cap: saved, flagged, sent to the team, normal answer", async () => {
-    const { deps, saved, mail, logs } = setup();
+    const { deps, saved, mail, logs, notifiedFlags } = setup();
     const addresses: string[] = [];
     deps.limiter.hitAddress = (address) => {
       addresses.push(address);
@@ -422,6 +424,7 @@ describe("handleForm caps", () => {
     expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_capped" })]);
     expect(mail).toEqual(["notify demo", "confirm demo"]);
     expect(logs.at(-1)?.outcome).toBe("address_capped");
+    expect(notifiedFlags).toEqual(["address_capped"]);
   });
 
   it("keeps the lead, flagged, when the address cap can't be checked", async () => {
@@ -461,6 +464,16 @@ describe("handleForm caps", () => {
     await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
     expect(saved).toEqual([]);
     expect(logs.at(-1)?.outcome).toBe("spam_dropped");
+  });
+
+  it("answers a honeypot post as usual when the spam total can't be checked", async () => {
+    const { deps, saved, logs } = setup();
+    deps.limiter.hitSpam = () => Promise.reject(new Error("store down"));
+    const bot = { ...demo, website: "https://bot.example" };
+    const response = await handleForm("demo", post(JSON.stringify(bot)), deps);
+    expect(response.status).toBe(200);
+    expect(saved).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("spam_cap_error");
   });
 
   it("refuses with 500 when the host gives no client IP (fail secure)", async () => {

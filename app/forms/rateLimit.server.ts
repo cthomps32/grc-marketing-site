@@ -165,12 +165,12 @@ function rateSourceOf(ip: string): string | undefined {
 }
 
 /**
- * The visitor's rate limit source from the host's own header (CLIENT_IP_HEADER) and nowhere else,
+ * The visitor's rate limit source (an IP, or an IPv6 /64, not always a plain IP) from the host's own header (CLIENT_IP_HEADER) and nowhere else,
  * never the client-sent X-Forwarded-For (assessment Finding 2, W-0260), normalized by
  * rateSourceOf (an IPv6 visitor counts by /64). Undefined when it's missing or isn't one address;
  * handleForm then refuses (fail secure, standards 1.4).
  */
-export function trustedClientIp(request: Request): string | undefined {
+export function trustedRateSource(request: Request): string | undefined {
   return rateSourceOf(request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "");
 }
 

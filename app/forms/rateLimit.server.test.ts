@@ -5,7 +5,7 @@ import {
   createMemoryLimiter,
   recipientKeyFor,
   sourceKeyFor,
-  trustedClientIp,
+  trustedRateSource,
 } from "./rateLimit.server";
 
 describe("createMemoryLimiter", () => {
@@ -117,10 +117,10 @@ describe("recipientKeyFor", () => {
   });
 });
 
-describe("trustedClientIp", () => {
+describe("trustedRateSource", () => {
   const request = (headers: Record<string, string>) =>
     new Request("https://site.example/api/forms/demo", { method: "POST", headers });
-  const ipOf = (ip: string) => trustedClientIp(request({ "x-real-ip": ip }));
+  const ipOf = (ip: string) => trustedRateSource(request({ "x-real-ip": ip }));
 
   it.each([
     ["203.0.113.7", "203.0.113.7"],
@@ -142,7 +142,7 @@ describe("trustedClientIp", () => {
   });
 
   it("never reads X-Forwarded-For, which a client can send", () => {
-    expect(trustedClientIp(request({ "X-Forwarded-For": "198.51.100.1" }))).toBeUndefined();
+    expect(trustedRateSource(request({ "X-Forwarded-For": "198.51.100.1" }))).toBeUndefined();
   });
 
   it.each([

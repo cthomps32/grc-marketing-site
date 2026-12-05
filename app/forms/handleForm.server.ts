@@ -74,8 +74,11 @@ export interface SubmissionStore {
 
 /** The email provider behind its adapter (forms.md section 6). */
 export interface FormMailer {
-  /** The request, to the form's team mailbox. */
-  notify(formId: FormId, values: FieldValues): Promise<void>;
+  /**
+   * The request, to the form's team mailbox. flag, when set, is shown in the email so a person
+   * reviews the lead (W-0262).
+   */
+  notify(formId: FormId, values: FieldValues, flag?: NewSubmission["flag"]): Promise<void>;
   /**
    * The short confirmation to the visitor; never sent for Starter Pack. It gets the details only,
    * never the form's values, so no typed text can reach whoever's address was entered (W-0256).
@@ -114,7 +117,7 @@ export interface FormDeps {
   limiter: RateLimiter;
   mailer: FormMailer;
   /**
-   * The request's source key: a keyed hash (sourceKeyFor) of the IP from trustedClientIp, never
+   * The request's source key: a keyed hash (sourceKeyFor) of the source from trustedRateSource, never
    * the raw address. Undefined when the host gave no IP; the post is then refused (W-0260).
    */
   sourceKey: (request: Request) => Promise<string | undefined>;
@@ -317,7 +320,14 @@ export async function handleForm(
     // Spam saves have their own global total, so a bot flood from many IPs can't fill the store;
     // past it they're dropped, with the same answer (W-0264).
     if (honeypot !== "") {
-      if (!(await deps.limiter.hitSpam(formId)).allowed) return succeed(redirectTo, "spam_dropped");
+      // If the count errors, the bot still gets the normal answer (it learns nothing), unsaved.
+      let spamAllowed: boolean;
+      try {
+        spamAllowed = (await deps.limiter.hitSpam(formId)).allowed;
+      } catch {
+        return succeed(redirectTo, "spam_cap_error");
+      }
+      if (!spamAllowed) return succeed(redirectTo, "spam_dropped");
       await deps.store.save({ formId, values, spam: true, receivedAt });
       return succeed(redirectTo, "spam");
     }
@@ -366,7 +376,7 @@ export async function handleForm(
         return false;
       }
     };
-    const notified = await delivered(() => deps.mailer.notify(formId, values));
+    const notified = await delivered(() => deps.mailer.notify(formId, values, flag));
     await mark(notified ? "notified" : "notify_failed");
     let outcome: string = flag ?? "saved";
     if (formId !== "starter-pack") {
