@@ -31,7 +31,14 @@ export type FieldSetup =
   | { name: string; type: "text" | "email"; autoComplete: string }
   | { name: string; type: "select"; choices: readonly Choice[] };
 
-type Status = "idle" | "sending" | "rateLimited" | "serverError";
+type Status = "idle" | "sending" | "rateLimited" | "botCheck" | "serverError";
+
+/** The copy's message for each failed send status. */
+const FAILURE_MESSAGES: Readonly<Record<"rateLimited" | "botCheck" | "serverError", string>> = {
+  rateLimited: "Too many requests",
+  botCheck: "Bot check failed",
+  serverError: "Server error",
+};
 
 /** A text box's or dropdown's shared look, from the canvas form; the border color shows an error. */
 const CONTROL =
@@ -299,12 +306,10 @@ export function CopyForm({
         />
       </div>
       <div className="flex flex-col items-start gap-12">
-        {(status === "rateLimited" || status === "serverError") && (
+        {status !== "idle" && status !== "sending" && (
           <p role="alert" className="flex items-center gap-6 text-small text-error">
             <CircleAlert aria-hidden="true" size={16} />
-            <Copy
-              nodes={message(copy, status === "rateLimited" ? "Too many requests" : "Server error")}
-            />
+            <Copy nodes={message(copy, FAILURE_MESSAGES[status])} />
           </p>
         )}
         {/* aria-disabled, not disabled, so focus stays on the button while it sends; the onSubmit

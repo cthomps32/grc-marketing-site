@@ -59,6 +59,13 @@ describe("postForm", () => {
     await expect(postForm("demo", values, bare)).resolves.toMatchObject({ retryAfterSeconds: 300 });
   });
 
+  it("maps the bot check's 403 apart from any other 403", async () => {
+    const failed = answering(403, { botCheck: "failed" }).fetcher;
+    await expect(postForm("demo", values, failed)).resolves.toEqual({ kind: "botCheck" });
+    const other = answering(403, {}).fetcher;
+    await expect(postForm("demo", values, other)).resolves.toEqual({ kind: "serverError" });
+  });
+
   it("treats a 5xx, a broken body, or no network as a server error", async () => {
     await expect(postForm("demo", values, answering(503, {}).fetcher)).resolves.toEqual({
       kind: "serverError",

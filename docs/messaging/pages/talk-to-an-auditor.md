@@ -54,6 +54,7 @@ We use these details only to arrange the call and follow up on it. [Privacy Poli
 - Sending: Sending Request
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
+- Bot check failed: The security check didn't go through. Wait for it to finish, then send the request again.
 
 ```
 Four fields (ban 12), labels always visible, honeypot plus rate limits (W-0007), errors per standards 3.17, matching

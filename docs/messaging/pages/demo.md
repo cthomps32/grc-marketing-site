@@ -59,6 +59,7 @@ Sent: redirect to /thank-you/demo. Ready systems only, no Other (W-0100): all ni
 - Sending: Sending Request
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
+- Bot check failed: The security check didn't go through. Wait for it to finish, then send the request again.
 
 ```
 The summary sits at the top on submit, with a link to each field (standards 3.17); same wording as the other forms.

@@ -46,10 +46,12 @@ export type SubmitResult =
   | { kind: "ok"; redirectTo: string }
   | { kind: "invalid"; fieldErrors: readonly string[] }
   | { kind: "rateLimited"; retryAfterSeconds: number }
+  /** Cloudflare refused the bot check token: the page asks for the check again (W-0266). */
+  | { kind: "botCheck" }
   | { kind: "serverError" };
 
 /** The answers the mock can give, picked by a dev setting, so every form state can be built and tested. */
-export const MOCK_OUTCOMES = ["ok", "invalid", "rate", "error", "slow"] as const;
+export const MOCK_OUTCOMES = ["ok", "invalid", "rate", "bot", "error", "slow"] as const;
 export type MockOutcome = (typeof MOCK_OUTCOMES)[number];
 
 const isMockOutcome = (value: string | null | undefined): value is MockOutcome =>
@@ -97,6 +99,8 @@ export async function submitForm(
       return { kind: "invalid", fieldErrors: ["email"] };
     case "rate":
       return { kind: "rateLimited", retryAfterSeconds: 300 };
+    case "bot":
+      return { kind: "botCheck" };
     case "error":
       return { kind: "serverError" };
     case "slow":

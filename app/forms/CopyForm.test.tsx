@@ -31,6 +31,7 @@ const COPY: FormCopy = {
     Sending: ["Sending Request"],
     "Too many requests": ["That's a lot of requests from one place."],
     "Server error": ["The request didn't go through on our side."],
+    "Bot check failed": ["The security check didn't go through."],
   },
 };
 
@@ -151,6 +152,16 @@ describe("CopyForm", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Send System Request" }));
     expect((await screen.findByRole("alert")).textContent).toBe(
       "That's a lot of requests from one place.",
+    );
+    expect(screen.getByLabelText(/^Company/)).toHaveProperty("value", "Example Co");
+  });
+
+  it("asks for the security check again when it fails, keeping what was typed", async () => {
+    renderForm("?forms-mock=bot");
+    fillIn(GOOD);
+    fireEvent.click(await screen.findByRole("button", { name: "Send System Request" }));
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "The security check didn't go through.",
     );
     expect(screen.getByLabelText(/^Company/)).toHaveProperty("value", "Example Co");
   });

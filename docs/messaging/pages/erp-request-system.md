@@ -103,6 +103,7 @@ We use these details only to reply about your system and follow up on it. [Priva
 - Sending: Sending Request
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
+- Bot check failed: The security check didn't go through. Wait for it to finish, then send the request again.
 
 ```
 Each field's message shows beside it, and the summary at the top lists each one with a link, then takes focus

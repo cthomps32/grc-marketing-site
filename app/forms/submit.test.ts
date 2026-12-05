@@ -12,6 +12,11 @@ describe("mockOutcome", () => {
     expect(mockOutcome("", undefined)).toBe("ok");
   });
 
+  it("can answer as a failed bot check, so the page's retry state can be built", async () => {
+    expect(mockOutcome("?forms-mock=bot", undefined)).toBe("bot");
+    expect(await submitForm("demo", VALUES, "bot")).toEqual({ kind: "botCheck" });
+  });
+
   it("ignores anything that isn't a known answer", () => {
     expect(mockOutcome("?forms-mock=drop-tables", "nonsense")).toBe("ok");
   });

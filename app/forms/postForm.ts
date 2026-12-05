@@ -58,6 +58,10 @@ export async function postForm(
     };
   }
   const body = await jsonOf(response);
+  // The server's bot check refusal (W-0266); any other 403, such as the origin check, is an error.
+  if (response.status === 403 && isRecord(body) && body.botCheck === "failed") {
+    return { kind: "botCheck" };
+  }
   if (response.status === 200 && isRecord(body) && typeof body.redirectTo === "string") {
     return THANK_YOU.has(body.redirectTo)
       ? { kind: "ok", redirectTo: body.redirectTo }

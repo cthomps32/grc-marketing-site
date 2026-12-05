@@ -129,6 +129,7 @@ describe("readFormCopy", () => {
       "Sending",
       "Too many requests",
       "Server error",
+      "Bot check failed",
     ]);
   });
 });

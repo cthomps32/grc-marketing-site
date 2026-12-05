@@ -30,7 +30,7 @@ export interface FormCopy {
   privacy: CopyNode[];
   /** A paragraph before the fields, such as the Trust Center's, or null when there is none. */
   intro: CopyNode[] | null;
-  /** Each message by its key: a field's label, or Summary, Sending, Too many requests, Server error. */
+  /** Each message by its key: a field's label, or Summary, Sending, Too many requests, Server error, Bot check failed. */
   messages: Readonly<Record<string, CopyNode[]>>;
 }
 

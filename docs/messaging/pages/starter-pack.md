@@ -103,6 +103,7 @@ W-0134). Options match app/content/systems.ts in order. Sent: redirect to /thank
 - Sending: Sending
 - Too many requests: That's a lot of requests from one place. Wait a few minutes and send it again.
 - Server error: The request didn't go through on our side. Send it again, or email sales@[TBD domain].
+- Bot check failed: The security check didn't go through. Wait for it to finish, then send the request again.
 
 ## Close
 
