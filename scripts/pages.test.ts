@@ -61,8 +61,15 @@ describe("isNoindex", () => {
 describe("findBrokenLinks", () => {
   it("names each link whose page or file the build didn't make", () => {
     put("index.html", '<a href="/pricing">x</a><a href="/guide.pdf">y</a><a href="/trust">z</a>');
-    put("pricing/index.html", '<a href="/">home</a>');
+    put(
+      "pricing/index.html",
+      '<a href="/">home</a><a href="/pricing/">slash</a><a href="/%E0">bad</a>',
+    );
     put("guide.pdf", "%PDF");
-    expect(findBrokenLinks(client, readBuiltPages(client))).toEqual(["/ -> /trust"]);
+    expect(findBrokenLinks(client, readBuiltPages(client))).toEqual([
+      "/ -> /trust",
+      "/pricing -> /%E0",
+      "/pricing -> /pricing/",
+    ]);
   });
 });

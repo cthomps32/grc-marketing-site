@@ -26,7 +26,11 @@ export function copyFilesByRoute(folder: string): Map<string, string> {
   return files;
 }
 
-/** The date (YYYY-MM-DD) of the last commit to a file, or undefined when git has none. */
+/**
+ * The date (YYYY-MM-DD) of the last commit to a file, or undefined when git has none. Needs the
+ * full history: in a shallow clone (the default on many hosts and CI), every file would get the
+ * clone's date, so the host's build must fetch the whole history (site-stack 13).
+ */
 export function lastCommitDate(path: string): string | undefined {
   try {
     const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", path], {

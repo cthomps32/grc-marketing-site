@@ -48,9 +48,20 @@ export function internalLinks(html: string): string[] {
   return [...links];
 }
 
-/** Whether a site path is served by the build: a page folder or a file such as a PDF. */
+/**
+ * Whether a site path is served by the build at that exact address: a page folder or a file such
+ * as a PDF. A trailing slash (other than Home's) or a malformed escape counts as not served, since
+ * the host would 301 the first (site-stack 13) and can't read the second.
+ */
 export function isBuilt(client: string, path: string): boolean {
-  const target = join(client, decodeURIComponent(path));
+  if (path.length > 1 && path.endsWith("/")) return false;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    return false;
+  }
+  const target = join(client, decoded);
   return (
     existsSync(join(target, "index.html")) || (existsSync(target) && statSync(target).isFile())
   );

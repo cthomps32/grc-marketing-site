@@ -14,6 +14,7 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 
 const ROOT = resolve("build/client");
 const PORT = Number(process.argv[2] ?? 4173);
+if (!Number.isInteger(PORT) || PORT <= 0) throw new Error(`Not a port: ${process.argv[2] ?? ""}`);
 
 const TYPES: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",

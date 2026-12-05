@@ -28,10 +28,11 @@ for (const path of sitePaths(routes)) {
     await page.goto(path, { waitUntil: "networkidle" });
     expect(outside, "requests to unapproved domains").toEqual([]);
     expect(await context.cookies(), "cookies").toEqual([]);
-    const stored = await page.evaluate(() => ({
+    const stored = await page.evaluate(async () => ({
       local: Object.keys(localStorage),
       session: Object.keys(sessionStorage),
+      databases: (await indexedDB.databases()).map((database) => database.name),
     }));
-    expect(stored).toEqual({ local: [], session: [] });
+    expect(stored).toEqual({ local: [], session: [], databases: [] });
   });
 }

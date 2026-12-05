@@ -58,7 +58,7 @@ The standards' front-end layout (section 3) is for the app. The site uses this v
 
 ```
 app/
-  routes.ts          every route in one place, also the source for sitemap.xml and the pre-render list  [FE-010]
+  routes.ts          every route in one place, the source for the pre-render list, and so for sitemap.xml  [FE-010]
   root.tsx           html shell: lang, skip link, header, main, footer, meta defaults
   routes/            one file per page or page template (thin: load copy, pick a layout)
   components/        shared UI (Button, NavMenu, Card, RankBadge); one component per file, PascalCase
@@ -267,7 +267,7 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 
 - **No trailing slash** (Connor, 2026-12-01): every route and internal link is `/pricing`, as in `docs/messaging/sitemap.md`. Host config sends `/pricing/` to `/pricing` with a 301 (section 10). A Vitest check fails on any internal link ending in `/` (except the home page `/`).
 - **One canonical domain variable:** `SITE_URL` in `app/config/site.ts`, a placeholder (`https://example.invalid`) until the domain is picked (legal call 2). Every indexable page gets an absolute `<link rel="canonical">` and `og:url` built from it. A production build fails while `SITE_URL` is the placeholder.
-- **sitemap.xml, generated:** `scripts/sitemap.ts` builds it from `app/routes.ts` at build time, leaving out every `noindex` route (thank you pages, the upload page, the 404). `lastmod` is the date of the last commit to that page's copy file. No hand-kept sitemap (WEB-018).
+- **sitemap.xml, generated:** `scripts/sitemap.ts` builds it at the build end from the pages pre-rendered from `app/routes.ts`, leaving out every page marked `noindex` (thank you pages, the upload page, the 404). `lastmod` is the date of the last commit to that page's copy file (matched by the Route line in its header), so the host's build needs the full git history, not a shallow clone. The build end also runs the launch link check: a production build fails on any internal link to a page or file the build didn't make, or one ending in `/`. No hand-kept sitemap (WEB-018).
 - **robots.txt, generated:** production allows everything and lists the sitemap URL. Any preview or non-production build writes `Disallow: /`, and host config adds `X-Robots-Tag: noindex` there, so previews never get indexed (WEB-019).
 - **Meta:** every indexable page has a unique title (`Page | Countersign`) and a meta description from its copy file. A production build fails if an indexable page has none, and warns above 160 characters. The 20 article pages still need theirs (Jorgen).
 - **Structured data (JSON-LD):** Organization on the home page (name, URL, and later logo and LinkedIn page, once WEB-004 and WEB-005 land); Article on each article page (headline, description, date published and updated, author, publisher). Built by one helper (`app/components/JsonLd.tsx`) from our own build-time data only, with `<` escaped. Rendering JSON inside a `<script type="application/ld+json">` needs raw text in React, which is the one narrow exception to standards 3.6 `[CONFIRM Connor: allow this exception, or skip structured data at launch]`. Data blocks don't run as script, so the CSP needs no change.

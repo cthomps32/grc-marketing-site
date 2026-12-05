@@ -49,8 +49,6 @@ export default {
     const page = join(client, NOT_FOUND_PATH, "index.html");
     if (!existsSync(page)) throw new Error(`Expected the pre-rendered 404 page at ${page}`);
     copyFileSync(page, join(client, "404.html"));
-    // The launch link check: every internal link lands on a built page or file. A production
-    // build fails on any miss; a preview build lists what's still unbuilt.
     const pages = readBuiltPages(client);
     // sitemap.xml from the indexable pages, and robots.txt by build kind (site-stack 13).
     const copyFiles = copyFilesByRoute("docs/messaging/pages");
@@ -60,6 +58,8 @@ export default {
     };
     writeFileSync(join(client, "sitemap.xml"), buildSitemap(pages, SITE_URL, lastmodFor));
     writeFileSync(join(client, "robots.txt"), buildRobots(SITE_URL, isProductionBuild));
+    // The launch link check: every internal link lands on a built page or file. A production
+    // build fails on any miss; a preview build lists what's still unbuilt.
     const broken = findBrokenLinks(client, pages);
     if (broken.length > 0) {
       const list = [
