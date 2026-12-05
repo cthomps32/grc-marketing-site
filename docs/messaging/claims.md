@@ -212,4 +212,4 @@
 | C-0204 | `erp-systems` | Acumatica is Ready: release v1.0 built from Acumatica's own published sources | Acumatica's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
 | C-0205 | `erp-systems` | Sage Intacct is Ready: release v1.0 built from Sage's own published sources | Sage Intacct's ruleset signed off by a Certified Internal Auditor before launch (W-0213) | open | Connor |
 | C-0206 | `contact` | We reply within one business day (hero) | Mailboxes staffed to reply within one business day at launch, matching C-0196 and the demo form (W-0024); or the line reworded (critic review, 2026-12-04) | open | Connor |
-| C-0207 | `home` | Each Risk Analysis engine is built to report against that ERP's own access model | A Risk Analysis engine built for each system the site lists as Ready, before launch (Connor, 2026-12-04) | open | Connor |
+| C-0207 | `home`, `problems` | Each Risk Analysis engine is built to report against an ERP's distinct access model | A Risk Analysis engine built for each system the site lists as Ready, before launch (Connor, 2026-12-04) | open | Connor |
