@@ -1,5 +1,5 @@
 ```
-Legal page. Route /accessibility. Linked from the footer. No artboard. Draft by Claude from docs/legal-review.md
+Legal page. Route /accessibility. Linked from the footer. Artboard Accessibility (W-0150). Draft by Claude from docs/legal-review.md
 section 5.4 (W-0149). Publish only after the W-0147 manual test pass (keyboard, screen reader, contrast, zoom,
 reduced motion) on every page, and claim only what was tested. [LAUNCH CHECK C-0008]
 ```

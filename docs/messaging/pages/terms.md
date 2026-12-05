@@ -1,5 +1,5 @@
 ```
-Legal page. Route /terms. Linked from the footer. No artboard (legal page). Draft by Claude from docs/legal-review.md
+Legal page. Route /terms. Linked from the footer. Artboard Terms (W-0150). Draft by Claude from docs/legal-review.md
 section 5.2 (W-0149). Counsel reviews before launch (PRV-016). The software is governed by the MSA, DPA, and order
 form, offered on request (legal review Question 9), never by these site terms.
 ```

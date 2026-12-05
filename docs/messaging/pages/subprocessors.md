@@ -1,5 +1,5 @@
 ```
-Legal page. Route /subprocessors (W-0020). Linked from the footer, the privacy policy, and the Trust Center. No artboard.
+Legal page. Route /subprocessors (W-0020). Linked from the footer, the privacy policy, and the Trust Center. Artboard Subprocessors (W-0150).
 Draft by Claude from docs/legal-review.md section 5.3 (W-0149). Every vendor row is [TBD] until chosen (legal review
 section 7, item 6; RSK-008 and PRV-004 for the app). Add a row the day a vendor is added, and date it. Customer DPAs
 usually require notice before a new app subprocessor starts: the notify line below covers it.

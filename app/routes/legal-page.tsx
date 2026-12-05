@@ -41,8 +41,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 
 /**
  * A legal page (Privacy, Terms, Accessibility, Free Access Risk Check Terms, Subprocessors), from
- * the canvas artboards of the same names: the hero with its date or version line, no label and no button,
- * then every section as a ruled row. These are drafts for counsel, so every word comes from the
+ * the canvas artboards of the same names: the hero with its date or version line, no label and no
+ * button, then every section as a ruled row. These are drafts for counsel, so every word comes from the
  * copy file as written. One module serves all five (app/routes.ts gives each its own id).
  */
 export default function LegalPage({ loaderData }: Route.ComponentProps): ReactElement {

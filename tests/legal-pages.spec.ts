@@ -111,6 +111,8 @@ test.describe("Legal pages (sitemap 12 to 15a)", () => {
 
   test("Subprocessors lists the software's and the website's companies", async ({ page }) => {
     await page.goto("/subprocessors");
+    // The date sits in the hero's sub-line here, not on a line of its own.
+    await expect(page.locator("main section").first()).toContainText("Last updated");
     const tables = page.locator("main table");
     await expect(tables).toHaveCount(2);
     await expect(tables.first().locator("thead th")).toHaveText([

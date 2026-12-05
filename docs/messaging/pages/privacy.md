@@ -1,5 +1,5 @@
 ```
-Legal page. Route /privacy. Linked from the footer and every form's privacy line. No artboard (legal page).
+Legal page. Route /privacy. Linked from the footer and every form's privacy line. Artboard Privacy (W-0150).
 Draft by Claude from docs/legal-review.md section 5.1 (W-0149), written to GDPR Art. 13 so it also covers CalOPPA
 and PIPEDA. Counsel reviews before launch (PRV-015). Retention matches docs/form-data-retention.md row by row: change
 both together. [TBD] facts wait on the entity, domain, address, the consent link, and the form back end (legal review section 7).
