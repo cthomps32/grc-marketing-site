@@ -34,6 +34,9 @@ export type FieldSetup =
 
 type Status = "idle" | "sending" | "rateLimited" | "botCheck" | "serverError";
 
+/** How long a held send waits for the bot check before a re-send goes without it. */
+const BOT_CHECK_WAIT_MS = 2000;
+
 /** The copy's message for each failed send status. */
 const FAILURE_MESSAGES: Readonly<Record<"rateLimited" | "botCheck" | "serverError", string>> = {
   rateLimited: "Too many requests",
@@ -127,7 +130,7 @@ export function CopyForm({
   const summary = useRef<HTMLDivElement>(null);
   const botCheckBox = useRef<HTMLDivElement>(null);
   const botCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
-  const botCheckHeld = useRef(false);
+  const botCheckHeldAt = useRef<number | undefined>(undefined);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
@@ -154,14 +157,17 @@ export function CopyForm({
     }
     setErrors([]);
     // The check hasn't finished: sending now would arrive unverified, with no confirmation, so
-    // the visitor is asked to wait, once. A second send goes anyway, so a stuck widget can never
-    // stop a lead; the server keeps it, flagged (W-0266).
-    if (botCheck.pending() && !botCheckHeld.current) {
-      botCheckHeld.current = true;
-      setStatus("botCheck");
-      return;
+    // the visitor is asked to wait. A send at least BOT_CHECK_WAIT_MS after the first hold goes
+    // anyway, so a stuck widget can never stop a lead (the server keeps it, flagged), while a
+    // double click can't skip the wait (W-0266).
+    if (botCheck.pending()) {
+      const heldAt = (botCheckHeldAt.current ??= Date.now());
+      if (Date.now() - heldAt < BOT_CHECK_WAIT_MS) {
+        setStatus("botCheck");
+        return;
+      }
     }
-    botCheckHeld.current = false;
+    botCheckHeldAt.current = undefined;
     setStatus("sending");
     // The mock until the server functions exist; a production build refuses it (assertFormsReady).
     const result: SubmitResult =

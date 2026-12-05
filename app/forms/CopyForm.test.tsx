@@ -172,20 +172,25 @@ describe("CopyForm", () => {
     expect(screen.getByLabelText(/^Company/)).toHaveProperty("value", "Example Co");
   });
 
-  it("asks the visitor to wait once while the check runs, then sends anyway", async () => {
+  it("holds sends while the check runs, even a double click, then sends after the wait", async () => {
     widget.pending = true;
+    const clock = vi.spyOn(Date, "now").mockReturnValue(1_000);
     try {
       renderForm();
       fillIn(GOOD);
       const send = await screen.findByRole("button", { name: "Send System Request" });
       fireEvent.click(send);
+      fireEvent.click(send);
       expect((await screen.findByRole("alert")).textContent).toBe(
         "The security check didn't go through.",
       );
+      expect(screen.queryByRole("heading", { name: "Thanks" })).toBeNull();
+      clock.mockReturnValue(3_000);
       fireEvent.click(send);
       expect(await screen.findByRole("heading", { name: "Thanks" })).toBeTruthy();
     } finally {
       widget.pending = false;
+      clock.mockRestore();
     }
   });
 
