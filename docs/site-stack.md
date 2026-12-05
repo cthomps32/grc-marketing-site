@@ -293,7 +293,7 @@ Things only the real host can prove, so each is checked on the first preview dep
 | Item | Rule | How to check on the host |
 |---|---|---|
 | Deploy `build/client` only | The pages and assets come from `build/client`. `build/server/index.js` is the pre-render bundle and holds about 100 internal decision references and copy notes, so it never ships as a file. The form functions deploy as their own server functions, built from `app/forms`, not by publishing `build/server` | List the deployed files in the host's dashboard; `GET /build/server/index.js`, `/server/index.js`, and `/index.js` answer 404 |
-| No source maps | None in the build (`.map` files absent) | `GET` a hashed script's name plus `.map` answers 404 |
+| No source maps | None in the build (`.map` files absent) | `GET` a hashed script's and a hashed stylesheet's name plus `.map` answers 404 |
 | Trailing slash can't redirect off-site | The host's rule sends `/path/` to `/path` on our own domain only (site-stack 13); the local server is safe | `GET //evil.example/`, `/%2F%2Fevil.example/`, and `/\evil.example/` never answer with a `Location` on another host |
 | No directory listing | Folders never list their files | `GET /assets/` and `/assets/fonts/` answer 404 |
 | Unknown paths get `404.html` with a 404 status | Never a 200 with the 404 page, never Home | `GET /no-such-page` answers 404 with the Page Not Found text |
