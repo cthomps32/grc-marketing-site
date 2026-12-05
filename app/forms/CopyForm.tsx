@@ -6,9 +6,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { Copy } from "../components/Copy";
-import { FORMS_ADAPTER } from "../config/site";
+import { FORMS_ADAPTER, TURNSTILE_SITE_KEY } from "../config/site";
 import type { CopyNode } from "../content/copyTree";
 import { textOf } from "../content/copyTree";
+import { useTurnstile } from "../hooks/useTurnstile";
 import type { FieldCopy, FormCopy } from "./formCopy";
 import { postForm } from "./postForm";
 import type { FormId, SubmitResult } from "./submit";
@@ -124,6 +125,8 @@ export function CopyForm({
   const baseId = useId();
   const navigate = useNavigate();
   const summary = useRef<HTMLDivElement>(null);
+  const botCheckBox = useRef<HTMLDivElement>(null);
+  const resetBotCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
@@ -163,6 +166,8 @@ export function CopyForm({
       void navigate(result.redirectTo);
       return;
     }
+    // A token is single use, so any failed send asks the widget for a fresh one (W-0266).
+    resetBotCheck();
     if (result.kind === "invalid") {
       setStatus("idle");
       showErrors(result.fieldErrors);
@@ -305,6 +310,8 @@ export function CopyForm({
           autoComplete="off"
         />
       </div>
+      {/* Cloudflare's bot check widget (W-0266); absent until the site key exists. */}
+      {TURNSTILE_SITE_KEY !== "" && <div ref={botCheckBox} />}
       <div className="flex flex-col items-start gap-12">
         {status !== "idle" && status !== "sending" && (
           <p role="alert" className="flex items-center gap-6 text-small text-error">

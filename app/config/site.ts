@@ -123,6 +123,33 @@ export const RATE_LIMITS = {
 export const CLIENT_IP_HEADER = "x-real-ip";
 
 /**
+ * The Turnstile widget's site key (W-0266): public by design, so it lives here; the secret key
+ * lives only in host settings. Empty until the Cloudflare account exists; while it's empty the
+ * form pages load no Cloudflare script and every post arrives unverified (flagged, never lost).
+ */
+export const TURNSTILE_SITE_KEY = "" as string;
+
+/** Cloudflare's widget script, loaded on the six form pages only, for explicit rendering. */
+export const TURNSTILE_SCRIPT_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+/**
+ * Stops a production build whose live forms would have no bot check (W-0266).
+ * Postcondition: returns outside a production build, with the mock adapter, or with a site key.
+ */
+export function assertBotCheckReady(
+  siteKey: string,
+  adapter: "mock" | "http",
+  isProductionBuild: boolean,
+): void {
+  if (!isProductionBuild || adapter === "mock" || siteKey !== "") return;
+  throw new Error(
+    "TURNSTILE_SITE_KEY in app/config/site.ts is empty, so the live forms would have no bot " +
+      "check. Add the site key from Cloudflare (docs/forms.md section 5), or run npm run build:preview.",
+  );
+}
+
+/**
  * Which upload adapter the Starter Pack upload page uses (docs/forms.md section 9): the mock until
  * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
  * forms to http can't ship a page that fakes uploads.

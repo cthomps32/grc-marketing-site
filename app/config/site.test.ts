@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   assertBookingReady,
   assertBusinessInfoReady,
+  assertBotCheckReady,
   assertFormsReady,
   assertSiteUrlReady,
   BUSINESS_INFO,
@@ -74,6 +75,23 @@ describe("assertFormsReady", () => {
     expect(() => {
       assertFormsReady("http", true);
     }).not.toThrow();
+  });
+});
+
+describe("assertBotCheckReady", () => {
+  it("fails only a production build with live forms and no site key", () => {
+    expect(() => {
+      assertBotCheckReady("", "http", true);
+    }).toThrow(/TURNSTILE_SITE_KEY/);
+    for (const [key, adapter, production] of [
+      ["", "http", false],
+      ["", "mock", true],
+      ["synthetic-site-key", "http", true],
+    ] as const) {
+      expect(() => {
+        assertBotCheckReady(key, adapter, production);
+      }).not.toThrow();
+    }
   });
 });
 

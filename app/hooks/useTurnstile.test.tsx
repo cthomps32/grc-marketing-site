@@ -1,0 +1,95 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
+import { useRef } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { TURNSTILE_SCRIPT_URL } from "../config/site";
+
+type Hook = typeof import("./useTurnstile").useTurnstile;
+
+/** A stand-in for Cloudflare's widget API that records each call. */
+function fakeTurnstile() {
+  const calls: string[] = [];
+  const api = {
+    render: (container: HTMLElement, options: { sitekey: string }) => {
+      calls.push(`render ${container.id} ${options.sitekey}`);
+      return "widget-1";
+    },
+    reset: (id: string) => calls.push(`reset ${id}`),
+    remove: (id: string) => calls.push(`remove ${id}`),
+  };
+  return { api, calls };
+}
+
+/** A form-like box with a button that asks the widget for a new token. */
+function Widget({ useWidget, siteKey }: { useWidget: Hook; siteKey: string }): ReactElement {
+  const ref = useRef<HTMLDivElement>(null);
+  const reset = useWidget(ref, siteKey);
+  return (
+    <>
+      <div id="box" ref={ref} />
+      <button type="button" onClick={reset}>
+        Reset
+      </button>
+    </>
+  );
+}
+
+const resetWidget = () => fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+
+/** A fresh copy of the hook, so the script loader's one-time state starts empty in each test. */
+async function freshHook(): Promise<Hook> {
+  vi.resetModules();
+  return (await import("./useTurnstile")).useTurnstile;
+}
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+beforeEach(() => {
+  document.head.innerHTML = "";
+  delete (window as { turnstile?: unknown }).turnstile;
+});
+afterEach(cleanup);
+
+describe("useTurnstile", () => {
+  it("loads nothing without a site key, so the page calls no other domain", async () => {
+    render(<Widget useWidget={await freshHook()} siteKey="" />);
+    await flush();
+    expect(document.head.querySelector("script")).toBeNull();
+  });
+
+  it("loads Cloudflare's script once, then renders the widget in the box", async () => {
+    const hook = await freshHook();
+    const { api, calls } = fakeTurnstile();
+    render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    const scripts = document.head.querySelectorAll("script");
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0]?.src).toBe(TURNSTILE_SCRIPT_URL);
+    Object.assign(window, { turnstile: api });
+    scripts[0]?.dispatchEvent(new Event("load"));
+    await flush();
+    expect(calls).toEqual(["render box synthetic-site-key"]);
+  });
+
+  it("resets the widget for a new token, and removes it when the form goes", async () => {
+    const hook = await freshHook();
+    const { api, calls } = fakeTurnstile();
+    Object.assign(window, { turnstile: api });
+    const { unmount } = render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    await flush();
+    resetWidget();
+    unmount();
+    expect(calls).toEqual(["render box synthetic-site-key", "reset widget-1", "remove widget-1"]);
+  });
+
+  it("stays quiet when the script can't load: the post goes without a token", async () => {
+    const hook = await freshHook();
+    render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    document.head.querySelector("script")?.dispatchEvent(new Event("error"));
+    await flush();
+    expect(() => {
+      resetWidget();
+    }).not.toThrow();
+  });
+});

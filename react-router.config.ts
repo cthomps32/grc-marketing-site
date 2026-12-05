@@ -6,6 +6,7 @@ import type { Config } from "@react-router/dev/config";
 import {
   assertBookingReady,
   assertBusinessInfoReady,
+  assertBotCheckReady,
   assertFormsReady,
   assertSiteUrlReady,
   assertUploadReady,
@@ -14,6 +15,7 @@ import {
   FORMS_ADAPTER,
   NOT_FOUND_PATH,
   SITE_URL,
+  TURNSTILE_SITE_KEY,
   UPLOAD_ADAPTER,
 } from "./app/config/site";
 import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
@@ -42,6 +44,7 @@ export default {
     assertSiteUrlReady(SITE_URL, isProductionBuild);
     assertBusinessInfoReady(BUSINESS_INFO, isProductionBuild);
     assertFormsReady(FORMS_ADAPTER, isProductionBuild);
+    assertBotCheckReady(TURNSTILE_SITE_KEY, FORMS_ADAPTER, isProductionBuild);
     assertBookingReady(BOOKING_URL, isProductionBuild);
     assertUploadReady(UPLOAD_ADAPTER, isProductionBuild);
     // Static hosts serve 404.html, with a 404 status, for any unknown path (site-stack 13).
