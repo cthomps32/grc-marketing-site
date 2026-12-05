@@ -240,8 +240,8 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 
 /**
  * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size;
- * rate limit; unknown fields and the rules; the honeypot; the bot check; save before send; the emails; then the
- * redirect.
+ * rate limit; unknown fields and the rules; the honeypot; the bot check; save before send; the
+ * emails; then the redirect.
  * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
  * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
  * saved that couldn't be checked, and the answer is a 500 (standards 1.4).
