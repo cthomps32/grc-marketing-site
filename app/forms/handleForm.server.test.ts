@@ -408,7 +408,7 @@ describe("handleForm caps", () => {
     expect(formHits).toBe(0);
   });
 
-  it("saves a submit over the address cap as spam, sends nothing, and answers as usual", async () => {
+  it("keeps a lead over the address cap: saved, flagged, sent to the team, normal answer", async () => {
     const { deps, saved, mail, logs } = setup();
     const addresses: string[] = [];
     deps.limiter.hitAddress = (address) => {
@@ -419,10 +419,37 @@ describe("handleForm caps", () => {
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ redirectTo: "/thank-you/demo" });
     expect(addresses).toEqual(["key:sam@example.com"]);
-    expect(saved).toHaveLength(1);
-    expect(saved[0]?.spam).toBe(true);
-    expect(mail).toEqual([]);
+    expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_capped" })]);
+    expect(mail).toEqual(["notify demo", "confirm demo"]);
     expect(logs.at(-1)?.outcome).toBe("address_capped");
+  });
+
+  it("keeps the lead, flagged, when the address cap can't be checked", async () => {
+    const { deps, saved, mail, logs } = setup();
+    deps.limiter.hitAddress = () => Promise.reject(new Error("store down"));
+    const response = await handleForm("demo", post(JSON.stringify(demo)), deps);
+    expect(response.status).toBe(200);
+    expect(saved).toEqual([expect.objectContaining({ spam: false, flag: "address_cap_error" })]);
+    expect(mail).toContain("notify demo");
+    expect(logs.at(-1)?.outcome).toBe("address_cap_error");
+  });
+
+  it.each([
+    ["a honeypot post", { ...demo, website: "https://bot.example" }],
+    ["an invalid post", { ...demo, email: "not-an-email" }],
+  ])("doesn't count %s toward the global or address caps", async (_label, body) => {
+    const { deps } = setup();
+    const counted: string[] = [];
+    deps.limiter.hitForm = () => {
+      counted.push("form");
+      return Promise.resolve({ allowed: true });
+    };
+    deps.limiter.hitAddress = () => {
+      counted.push("address");
+      return Promise.resolve({ allowed: true });
+    };
+    await handleForm("demo", post(JSON.stringify(body)), deps);
+    expect(counted).toEqual([]);
   });
 
   it("refuses with 500 when the host gives no client IP (fail secure)", async () => {

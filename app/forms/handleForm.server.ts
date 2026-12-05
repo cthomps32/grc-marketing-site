@@ -49,6 +49,11 @@ export interface NewSubmission {
   formId: FormId;
   values: FieldValues;
   spam: boolean;
+  /**
+   * Set when the typed address was over its daily cap, or the cap couldn't be checked: still a
+   * lead, still sent to the team, marked for a person to review (W-0262).
+   */
+  flag?: "address_capped" | "address_cap_error";
   receivedAt: string;
 }
 
@@ -277,9 +282,8 @@ export async function handleForm(
   }
 
   try {
-    // 2. Rate limits: per source, then the form's global total (counted only for posts the
-    // source limit let through, so one source can't use up everyone's). Over either, nothing is
-    // saved. No trusted IP means no source to count, so the post is refused (W-0260).
+    // 2. Rate limit per source: over it, nothing is saved. No trusted IP means no source to
+    // count, so the post is refused (W-0260).
     const source = await deps.sourceKey(request);
     if (source === undefined) return fail(500, "no_client_ip", {}, deps.words.serverError);
     const limited = (decision: RateDecision, outcome: string) =>
@@ -290,8 +294,6 @@ export async function handleForm(
           });
     const overSource = limited(await deps.limiter.hit(source, formId), "rate");
     if (overSource) return overSource;
-    const overForm = limited(await deps.limiter.hitForm(formId), "rate_form");
-    if (overForm) return overForm;
 
     // 3. Unknown fields and the rules, the same ones the page used.
     const rules = FORM_RULES[formId];
@@ -317,17 +319,32 @@ export async function handleForm(
       return succeed(redirectTo, "spam");
     }
 
-    // Over the per-address cap: saved as spam, nothing sent, and the normal answer (W-0260).
+    // The form's global total, counting only valid, non-honeypot posts, so junk can't close the
+    // form for everyone. Over it, nothing is saved (W-0260, W-0262).
+    const overForm = limited(await deps.limiter.hitForm(formId), "rate_form");
+    if (overForm) return overForm;
+
+    // The per-address cap: anyone can type anyone's address, so going over it never hides the
+    // lead. It's saved and sent to the team as usual, flagged for review (W-0262). If the cap
+    // can't be checked, the lead is kept the same way rather than lost.
     // Every form's rules require the email; a missing one is a bug, answered 500 (standards 3.10).
     if (values.email === undefined) throw new Error("Checked values have no email.");
-    const address = await deps.recipientKey(values.email.toLowerCase());
-    if (!(await deps.limiter.hitAddress(address)).allowed) {
-      await deps.store.save({ formId, values, spam: true, receivedAt });
-      return succeed(redirectTo, "address_capped");
+    let flag: NewSubmission["flag"];
+    try {
+      const address = await deps.recipientKey(values.email.toLowerCase());
+      if (!(await deps.limiter.hitAddress(address)).allowed) flag = "address_capped";
+    } catch {
+      flag = "address_cap_error";
     }
 
     // 5. Save before send: a lead is never emailed without first being saved.
-    const id = await deps.store.save({ formId, values, spam: false, receivedAt });
+    const id = await deps.store.save({
+      formId,
+      values,
+      spam: false,
+      ...(flag === undefined ? {} : { flag }),
+      receivedAt,
+    });
 
     // 6. The emails, each marked on its own, so the retry job resends only what failed. The lead
     // is saved, so neither a failed email nor a failed mark changes the visitor's 200.
@@ -348,7 +365,7 @@ export async function handleForm(
     };
     const notified = await delivered(() => deps.mailer.notify(formId, values));
     await mark(notified ? "notified" : "notify_failed");
-    let outcome = "saved";
+    let outcome: string = flag ?? "saved";
     if (formId !== "starter-pack") {
       // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
       // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
@@ -366,7 +383,7 @@ export async function handleForm(
         await mark(confirmed ? "confirmed" : "confirm_failed");
       } else {
         await mark("confirm_capped");
-        outcome = capOutcome;
+        if (flag === undefined) outcome = capOutcome;
       }
     }
 

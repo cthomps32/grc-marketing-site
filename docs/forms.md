@@ -120,13 +120,14 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
   | One form, one source | 5 submits in 10 minutes |
   | All forms, one source | 20 submits in 24 hours |
   | Upload page, one link | 10 upload starts in 1 hour (section 9) |
-  | One form, all sources together | 100 submits in 1 hour; over it, `429` for everyone until the hour resets (W-0260) |
-  | One typed email address, all forms | 5 submits in 24 hours; over it, saved as spam, nothing sent, normal answer (W-0260) |
+  | One form, all sources together | 100 valid submits in 1 hour (honeypot and invalid posts don't count); over it, `429` for everyone until the hour resets (W-0260, W-0262) |
+  | One typed email address, all forms | 5 submits in 24 hours; over it, still saved and sent to the team, flagged `address_capped` for review, normal answer, so nobody can hide a real buyer's lead by filling their count (W-0262) |
   | Confirmation emails, one recipient address | 1 in 24 hours (section 6) |
 
-- The global total counts only posts the per-source limit let through, so one source can't use it up for everyone. A flood from many IPs can still close a form for up to an hour; that trade-off is accepted (W-0260), and the alert in section 11 tells us.
+- The global total counts only posts that passed the per-source limit, the rules, and the honeypot, so one source or junk posts can't use it up for everyone. A flood of well-formed fake leads from many IPs can still close a form for up to an hour; that trade-off is accepted (W-0260, W-0262), and the alert in section 11 tells us.
+- If the address cap can't be checked (limiter store down), the lead is still saved and sent, flagged `address_cap_error`, rather than lost.
 - **The visitor's IP** comes only from the host's own header, `CLIENT_IP_HEADER` in `app/config/site.ts` (`trustedClientIp`). On Vercel that's `x-real-ip`: Vercel sets it and overwrites `X-Forwarded-For`, so a client can't choose its IP. Never read the first `X-Forwarded-For` value. A proxy in front of Vercel needs a new rule. No IP (or anything but one address): `500`, log outcome `no_client_ip` (fail secure, W-0260).
-- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `address_capped`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. Never the address, IP, or hash.
+- **Log outcomes for caps:** `rate` (per source), `rate_form` (global), `address_capped`, `address_cap_error`, `confirm_capped`, `confirm_cap_error`, `no_client_ip`. Never the address, IP, or hash.
 - **The source key** is the IP address run through a keyed hash (HMAC with a secret from the host's settings), so the store never holds a raw IP. Keys expire with their window; nothing about IPs lives past 30 days (retention doc).
 - `429` carries `Retry-After` in seconds. The numbers are a starting point; change them in `app/config/site.ts` only, with a W- entry.
 
@@ -201,7 +202,7 @@ Proposed as a headless job (DEV-017):
 
 - **Trigger and schedule:** once a day at 07:13 Mountain, from the host's scheduler `[HOST: scheduler]`.
 - **What it does:** for each of the six forms, posts a real submission marked `test` (email `healthcheck+<form>@<domain>`) to the live function, then checks that the record was saved and that the notification reached a test inbox (via the email provider's delivery events `[VENDOR]`). Test records skip the real mailboxes and are deleted after 24 hours.
-- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcome `confirm_cap_error` included), `no_client_ip` at all, any `rate_form`, or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
+- **Alerts:** any failed step, any `notify_failed` past its retries, a missed purge, the rate limit store or database erroring (log outcomes `confirm_cap_error` and `address_cap_error` included), `no_client_ip` at all, any `rate_form`, or other caps tripping more than a few times an hour (`rate`, `address_capped`, `confirm_capped`) emails Connor and Daniel `[HOST: monitoring, site-stack 11.4]`.
 - **Before hosting exists:** a Playwright test runs the same six submits against the mock on every page commit.
 
 This also belongs in the launch runbook (gap review section 3, flagged follow-up).

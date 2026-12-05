@@ -114,17 +114,17 @@ export const RATE_LIMITS = {
 } as const;
 
 /**
- * Which upload adapter the Starter Pack upload page uses (docs/forms.md section 9): the mock until
- * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
- * forms to http can't ship a page that fakes uploads.
- */
-/**
  * The request header the host sets to the visitor's IP, the only place it's read from
  * (W-0260). Vercel sets x-real-ip itself and overwrites X-Forwarded-For, so a client can't choose
  * it; a proxy in front of Vercel would need a new rule here.
  */
 export const CLIENT_IP_HEADER = "x-real-ip";
 
+/**
+ * Which upload adapter the Starter Pack upload page uses (docs/forms.md section 9): the mock until
+ * the upload functions and storage vendor exist. Separate from FORMS_ADAPTER, so switching the
+ * forms to http can't ship a page that fakes uploads.
+ */
 export const UPLOAD_ADAPTER: "mock" | "http" = "mock";
 
 /**
