@@ -2,7 +2,7 @@
 
 **Purpose:** how long the marketing site keeps what people type into its forms, and how often old data is deleted. It feeds the privacy policy (PRV-015), retention (PRV-003) and the PII inventory (PRV-001). Covers the site only; the app's customer data follows the MSA and PRV-003.
 
-**Status:** draft proposed by Claude at Connor's request (2026-11-25, W-0027). Counsel reviews it with the privacy policy before launch. **Last updated:** 2026-11-26 (rows for the partner, auditor call, and security document forms, W-0121, W-0122).
+**Status:** draft proposed by Claude at Connor's request (2026-11-25, W-0027). Counsel reviews it with the privacy policy before launch. **Last updated:** 2026-12-05 (terms acceptance row and the security assessment's Finding 10 gaps, W-0272).
 
 ---
 
@@ -28,6 +28,7 @@ Name, email, company or firm, system (and the "Other" text, or the systems or do
 | Email service logs (delivery records at Resend or Postmark) | 30 days, set in the provider where it allows | Deleted by the provider |
 | Starter pack upload links, results links, and extras download links | 7 days | The link stops working |
 | A prospect's user access export for the starter pack check, and its results (W-0078) | Never more than 60 days after the upload (Connor, W-0082) | Deleted, files and results, by the first monthly purge after the export is 28 days old (so at most about 59 days), or sooner if the prospect asks. NDA on request. Counsel confirms with the privacy policy (PRV-015) |
+| Starter pack terms acceptance record (time, typed name, company, terms version, token ID; forms.md section 9) | Proposed: 12 months after its upload is deleted, holding no upload data [CONFIRM counsel] | Deleted |
 | A person's request to delete their data | Done within 30 days of the request | Confirmed to them by email |
 
 ## Purge cadence
@@ -42,3 +43,14 @@ Name, email, company or firm, system (and the "Other" text, or the systems or do
 - Leads copied into a CRM or a shared inbox follow the same windows; the quarterly check covers them.
 - The suppression list keeps the email address alone, so an unsubscribe is honored for good (CAN-SPAM).
 - Automation idea (DEV-017): the monthly job is a scheduled task on whatever hosts the form back end (PLAN section 9, Q2).
+
+## Gaps From the Security Assessment (Finding 10, 2026-12-05)
+
+Gaps only, not legal advice; each goes to counsel with the privacy policy (`docs/legal-review.md` section 6, questions 12 to 14). Source: `docs/security-assessment-2026-12-04.md` Finding 10.
+
+- **Vendor logs hold more than our app does.** The form code keeps only a keyed hash of the IP, but the host's request logs and the email provider's logs hold raw IPs and lead details (the team notification and confirmation emails) under their own retention. The 30-day rows above hold only if each vendor's retention is set to 30 days or less. Once Daniel picks the host and the email provider, record each one's real retention setting here, and in the privacy policy if it differs `[HOST]` `[VENDOR]`.
+- **The team inbox keeps copies.** Each lead's notification email sits in sales@ (and partners@ or audit@, once decided). Those copies follow the same windows; the quarterly check covers the inbox.
+- **CRM not chosen.** Once it is, name it in the quarterly check (purge cadence step 2) and set its own retention to match this table `[VENDOR: CRM]`.
+- **Consent before analytics.** The consent tool, the footer consent link, and Global Privacy Control handling aren't built; Umami stays off until they are (standards 5.13, PRV-019).
+- **Open values.** The EU and UK upload limit is undecided (legal review question 4), and `privacy.md` still has [TBD] values (the production build refuses them).
+- **Already fine:** the marketing opt-in is unticked by default, and no outside request or cookie runs before consent (the no-tracking test).

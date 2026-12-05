@@ -302,6 +302,9 @@ Per L-007, linked from the upload page and the upload email.
 9. **MSA and DPA:** publish them on the site, or offer them on request only? Is a public DPA page worth it for security reviews?
 10. **Retention windows:** are the 12-month lead windows, the 24-month waiting window, and the 60-day export window in `form-data-retention.md` defensible under GDPR's storage limitation rule? (Already [CONFIRM counsel] in that file.)
 11. **E&O and cyber insurance:** what limits suit consulting hours plus a SaaS tool that holds customer access data?
+12. **Consent and Global Privacy Control (security assessment Finding 10, 2026-12-05):** the consent tool, footer consent link, and GPC handling aren't built, and Umami waits on them. Does honoring GPC as an opt-out of analytics, with consent first for EU and UK visitors, meet the US state laws and Article 5(3) together? (Ties to question 6 and section 5.5.)
+13. **Vendor log retention:** host and email provider logs hold raw IPs and lead details under their own retention. Must each be set to our 30-day window, or is naming each vendor's own retention in the privacy policy enough? (`form-data-retention.md`, Gaps section.)
+14. **Terms acceptance record:** is keeping the starter pack terms record 12 months after its upload is deleted right, as proof of what was agreed? (`form-data-retention.md`, new row.)
 
 ---
 
