@@ -127,6 +127,7 @@ export function CopyForm({
   const summary = useRef<HTMLDivElement>(null);
   const botCheckBox = useRef<HTMLDivElement>(null);
   const botCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
+  const botCheckHeld = useRef(false);
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
@@ -153,11 +154,14 @@ export function CopyForm({
     }
     setErrors([]);
     // The check hasn't finished: sending now would arrive unverified, with no confirmation, so
-    // the visitor is asked to wait for it instead (W-0266).
-    if (botCheck.pending()) {
+    // the visitor is asked to wait, once. A second send goes anyway, so a stuck widget can never
+    // stop a lead; the server keeps it, flagged (W-0266).
+    if (botCheck.pending() && !botCheckHeld.current) {
+      botCheckHeld.current = true;
       setStatus("botCheck");
       return;
     }
+    botCheckHeld.current = false;
     setStatus("sending");
     // The mock until the server functions exist; a production build refuses it (assertFormsReady).
     const result: SubmitResult =

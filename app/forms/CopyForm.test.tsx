@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
 import type { Choice, FieldSetup } from "./CopyForm";
@@ -9,6 +9,12 @@ import { checkedChoices, CopyForm } from "./CopyForm";
 import type { FieldCopy, FormCopy } from "./formCopy";
 import type { FormSchema } from "./validate";
 import { plainText, SYSTEM_REQUEST_RULES, workEmail } from "./validate";
+
+/** The bot check widget, stood in: tests set whether its check is still running. */
+const widget = vi.hoisted(() => ({ pending: false }));
+vi.mock("../hooks/useTurnstile", () => ({
+  useTurnstile: () => ({ pending: () => widget.pending, reset: () => undefined }),
+}));
 
 const COPY: FormCopy = {
   fields: [
@@ -164,6 +170,23 @@ describe("CopyForm", () => {
       "The security check didn't go through.",
     );
     expect(screen.getByLabelText(/^Company/)).toHaveProperty("value", "Example Co");
+  });
+
+  it("asks the visitor to wait once while the check runs, then sends anyway", async () => {
+    widget.pending = true;
+    try {
+      renderForm();
+      fillIn(GOOD);
+      const send = await screen.findByRole("button", { name: "Send System Request" });
+      fireEvent.click(send);
+      expect((await screen.findByRole("alert")).textContent).toBe(
+        "The security check didn't go through.",
+      );
+      fireEvent.click(send);
+      expect(await screen.findByRole("heading", { name: "Thanks" })).toBeTruthy();
+    } finally {
+      widget.pending = false;
+    }
   });
 
   it("marks the button disabled, keeps it focusable, and announces sending while it sends", async () => {
