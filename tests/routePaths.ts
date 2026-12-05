@@ -1,6 +1,7 @@
 import type { RouteConfigEntry } from "@react-router/dev/routes";
 
 import { ARTICLE_SLUGS, articlePath } from "../app/content/articles";
+import { THANK_YOU_STARTER_PACK_PATHS } from "../app/forms/submit";
 
 /**
  * Turns the route list into the URL paths to check, so every page in
@@ -16,7 +17,14 @@ export function routePaths(entries: RouteConfigEntry[], parent = ""): string[] {
   });
 }
 
-/** Every pre-rendered page: the static routes plus each article (the prerender list, sitemap 5e). */
+/**
+ * Every pre-rendered page: the static routes, each article (sitemap 5e), and each Starter Pack
+ * thank you page (the prerender list in react-router.config.ts).
+ */
 export function sitePaths(entries: RouteConfigEntry[]): string[] {
-  return [...routePaths(entries), ...ARTICLE_SLUGS.map(articlePath)];
+  return [
+    ...routePaths(entries),
+    ...ARTICLE_SLUGS.map(articlePath),
+    ...THANK_YOU_STARTER_PACK_PATHS,
+  ];
 }

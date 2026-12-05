@@ -4,7 +4,7 @@
  * the http version, posting to /api/forms/<formId>, comes with the host (forms.md step 5), and a
  * production build refuses the mock (assertFormsReady in app/config/site.ts).
  */
-import { findReadySystem } from "../content/systems";
+import { findReadySystem, READY_SYSTEMS } from "../content/systems";
 import type { FieldValues } from "./validate";
 
 /** Each form's id, which is also its server function's name. */
@@ -32,6 +32,11 @@ export function thankYouPath(formId: FormId, values: FieldValues): string | unde
   const system = findReadySystem(values.system ?? "");
   return system && `${THANK_YOU_PATHS[formId]}/${system.code}`;
 }
+
+/** Starter Pack's thank you pages, one per Ready system: the pre-render list (forms.md section 8). */
+export const THANK_YOU_STARTER_PACK_PATHS: readonly string[] = READY_SYSTEMS.map(
+  ({ code }) => `${THANK_YOU_PATHS["starter-pack"]}/${code}`,
+);
 
 /** Where the browser posts each form when the page's script hasn't run (forms.md section 2). */
 export const formAction = (formId: FormId) => `/api/forms/${formId}`;
