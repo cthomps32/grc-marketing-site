@@ -94,17 +94,73 @@ export function createMemoryLimiter(now: () => number = Date.now): RateLimiter {
   };
 }
 
-/** An IPv4 or IPv6 address's characters only, so a list or other text is never taken as one. */
-const IP_ADDRESS = /^[0-9A-Fa-f:.]{2,45}$/;
+/** A dotted IPv4 address: four numbers of one to three digits (each checked to be 0 to 255). */
+const IPV4 = /^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$/;
+
+/** One IPv6 group: one to four hex digits. */
+const IPV6_GROUP = /^[0-9a-f]{1,4}$/;
+
+/** The IPv4 address's four numbers, or undefined when it isn't one. */
+function parseIpv4(text: string): number[] | undefined {
+  const match = IPV4.exec(text);
+  if (match === null) return undefined;
+  const parts = match.slice(1).map(Number);
+  return parts.every((part) => part <= 255) ? parts : undefined;
+}
+
+/** The IPv6 address's eight groups, or undefined when it isn't one (zone IDs refused). */
+function parseIpv6(text: string): number[] | undefined {
+  let rest = text.toLowerCase();
+  // A trailing dotted IPv4 (as in ::ffff:203.0.113.7) stands for the last two groups.
+  const lastColon = rest.lastIndexOf(":");
+  const tail = parseIpv4(rest.slice(lastColon + 1));
+  if (tail !== undefined) {
+    const [a = 0, b = 0, c = 0, d = 0] = tail;
+    rest = `${rest.slice(0, lastColon + 1)}${((a << 8) | b).toString(16)}:${((c << 8) | d).toString(16)}`;
+  }
+  const halves = rest.split("::");
+  if (halves.length > 2) return undefined;
+  const groupsOf = (half: string) => (half === "" ? [] : half.split(":"));
+  const head = groupsOf(halves[0] ?? "");
+  const end = halves.length === 2 ? groupsOf(halves[1] ?? "") : [];
+  const all = [...head, ...end];
+  if (!all.every((group) => IPV6_GROUP.test(group))) return undefined;
+  if (halves.length === 1 ? all.length !== 8 : all.length > 7) return undefined;
+  const zeros = Array.from({ length: 8 - all.length }, () => "0");
+  return [...head, ...zeros, ...end].map((group) => parseInt(group, 16));
+}
 
 /**
- * The visitor's IP from the host's own header (CLIENT_IP_HEADER) and nowhere else, never the
- * client-sent X-Forwarded-For (assessment Finding 2, W-0260). Undefined when it's missing or isn't
- * one address; handleForm then refuses (fail secure, standards 1.4).
+ * The rate limit source for an IP address (W-0263): an IPv4 address as itself; an IPv4 address
+ * written as IPv6 (::ffff:a.b.c.d) as that IPv4 address; any other IPv6 address as its /64,
+ * since one visitor usually holds a whole /64 and could switch addresses inside it. Undefined
+ * for anything that doesn't parse as one address.
+ */
+function rateSourceOf(ip: string): string | undefined {
+  if (ip.length > 45) return undefined;
+  const v4 = parseIpv4(ip);
+  if (v4 !== undefined) return v4.join(".");
+  const v6 = parseIpv6(ip);
+  if (v6 === undefined) return undefined;
+  const mapped = v6.slice(0, 5).every((group) => group === 0) && v6[5] === 0xffff;
+  if (mapped) {
+    const [high = 0, low = 0] = v6.slice(6);
+    return [high >> 8, high & 0xff, low >> 8, low & 0xff].join(".");
+  }
+  return `${v6
+    .slice(0, 4)
+    .map((group) => group.toString(16))
+    .join(":")}::/64`;
+}
+
+/**
+ * The visitor's rate limit source from the host's own header (CLIENT_IP_HEADER) and nowhere else,
+ * never the client-sent X-Forwarded-For (assessment Finding 2, W-0260), normalized by
+ * rateSourceOf (an IPv6 visitor counts by /64). Undefined when it's missing or isn't one address;
+ * handleForm then refuses (fail secure, standards 1.4).
  */
 export function trustedClientIp(request: Request): string | undefined {
-  const ip = request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "";
-  return IP_ADDRESS.test(ip) ? ip : undefined;
+  return rateSourceOf(request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "");
 }
 
 /**

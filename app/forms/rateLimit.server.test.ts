@@ -111,19 +111,49 @@ describe("recipientKeyFor", () => {
 describe("trustedClientIp", () => {
   const request = (headers: Record<string, string>) =>
     new Request("https://site.example/api/forms/demo", { method: "POST", headers });
+  const ipOf = (ip: string) => trustedClientIp(request({ "x-real-ip": ip }));
 
-  it.each(["203.0.113.7", "2001:db8::1"])("reads %s from the host's own header", (ip) => {
-    expect(trustedClientIp(request({ "x-real-ip": ip }))).toBe(ip);
+  it.each([
+    ["203.0.113.7", "203.0.113.7"],
+    [" 198.51.100.1 ", "198.51.100.1"],
+    // One IPv6 visitor usually holds a whole /64, so it counts as one source (W-0263).
+    ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2::/64"],
+    ["2001:DB8:1:2:ffff::1", "2001:db8:1:2::/64"],
+    ["2001:db8::1", "2001:db8:0:0::/64"],
+    ["::1", "0:0:0:0::/64"],
+    // IPv4 written as IPv6 counts as the IPv4 address, so it shares that address's count.
+    ["::ffff:203.0.113.7", "203.0.113.7"],
+    ["::ffff:cb00:7107", "203.0.113.7"],
+  ])("reads %j from the host's own header as the source %j", (ip, source) => {
+    expect(ipOf(ip)).toBe(source);
+  });
+
+  it("gives every address in one /64 the same source", () => {
+    expect(ipOf("2001:db8:aa:bb::1")).toBe(ipOf("2001:db8:aa:bb:9999:8888:7777:6666"));
   });
 
   it("never reads X-Forwarded-For, which a client can send", () => {
     expect(trustedClientIp(request({ "X-Forwarded-For": "198.51.100.1" }))).toBeUndefined();
   });
 
-  it.each(["", "203.0.113.7, 198.51.100.1", "not an ip", "1".repeat(46)])(
-    "gives no IP for %j",
-    (ip) => {
-      expect(trustedClientIp(request({ "x-real-ip": ip }))).toBeUndefined();
-    },
-  );
+  it.each([
+    "",
+    "203.0.113.7, 198.51.100.1",
+    "not an ip",
+    "1".repeat(46),
+    "256.1.1.1",
+    "1.2.3",
+    "1.2.3.4.5",
+    "::::",
+    "....",
+    "ab",
+    "1::2::3",
+    "1:2:3:4:5:6:7:8:9",
+    "1:2:3:4:5:6:7",
+    "12345::1",
+    "fe80::1%eth0",
+    "::ffff:300.1.1.1",
+  ])("gives no source for %j", (ip) => {
+    expect(ipOf(ip)).toBeUndefined();
+  });
 });
