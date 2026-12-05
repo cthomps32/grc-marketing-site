@@ -52,7 +52,6 @@ test.describe("Starter Pack (sitemap 9)", () => {
     await expect(summary.getByRole("link")).toHaveCount(4);
   });
 
-  // Checks the redirect only: the thank you pages are built at the end of the port (Connor, 2026-12-04).
   test("a good request goes to its system's thank you page", async ({ page }) => {
     await page.goto(PATH);
     await page.getByLabel("Name (required)").fill("Ada Example");
@@ -62,5 +61,6 @@ test.describe("Starter Pack (sitemap 9)", () => {
     await page.getByLabel("Also send the UAR readiness checklist").check();
     await page.getByRole("button", { name: SEND }).click();
     await expect(page).toHaveURL(/\/thank-you\/starter-pack\/fusion-cloud$/);
+    await expect(page.locator("h1")).toHaveText("Your Fusion Cloud Check Is Next");
   });
 });

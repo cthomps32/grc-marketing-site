@@ -43,6 +43,17 @@ test.describe("Request a System (sitemap 4f)", () => {
     await expect(page.getByLabel("Work email (required)")).toBeFocused();
   });
 
+  test("a sent request lands on its thank you page", async ({ page }) => {
+    await page.goto(PATH);
+    await page.getByLabel("Name (required)").fill("Ada Example");
+    await page.getByLabel("Work email (required)").fill("ada@example.com");
+    await page.getByLabel("Company (required)").fill("Example Co");
+    await page.getByLabel("Which system? (required)").fill("Example ERP");
+    await page.getByRole("button", { name: "Send System Request" }).click();
+    await expect(page).toHaveURL(/\/thank-you\/system-request$/);
+    await expect(page.locator("h1")).toHaveText("Your System Request Is In");
+  });
+
   test("the server error message shows and keeps what was typed", async ({ page }) => {
     await page.goto(`${PATH}?forms-mock=error`);
     await page.getByLabel("Name (required)").fill("Ada Example");

@@ -54,6 +54,17 @@ test.describe("Partners (sitemap 6b)", () => {
     await expect(page.getByText("Type at least one system.").first()).toBeVisible();
   });
 
+  test("a sent request lands on its thank you page", async ({ page }) => {
+    await page.goto(PATH);
+    await page.getByLabel("Name (required)").fill("Ada Example");
+    await page.getByLabel("Work email (required)").fill("ada@example.com");
+    await page.getByLabel("Firm (required)").fill("Example Advisory");
+    await page.getByLabel(`${SYSTEMS} (required)`).fill("NetSuite");
+    await page.getByRole("button", { name: "Send Partner Request" }).click();
+    await expect(page).toHaveURL(/\/thank-you\/partner$/);
+    await expect(page.locator("h1")).toHaveText("Your Partner Request Is In");
+  });
+
   test("the server error message shows and keeps what was typed", async ({ page }) => {
     await page.goto(`${PATH}?forms-mock=error`);
     await page.getByLabel("Name (required)").fill("Ada Example");

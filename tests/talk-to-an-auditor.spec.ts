@@ -43,7 +43,6 @@ test.describe("Talk to an Auditor (sitemap 8b)", () => {
     await expect(page.getByText("Type the system you'd like to talk about.").first()).toBeVisible();
   });
 
-  // Checks the redirect only: /thank-you/auditor-call is built at the end of the port (Connor, 2026-12-04).
   test("a good request goes to the auditor call thank you page", async ({ page }) => {
     await page.goto(PATH);
     await page.getByLabel("Name (required)").fill("Ada Example");
@@ -52,5 +51,6 @@ test.describe("Talk to an Auditor (sitemap 8b)", () => {
     await page.getByLabel(SYSTEM).fill("Workday");
     await page.getByRole("button", { name: "Send Call Request" }).click();
     await expect(page).toHaveURL(/\/thank-you\/auditor-call$/);
+    await expect(page.locator("h1")).toHaveText("Your Call Request Is In");
   });
 });
