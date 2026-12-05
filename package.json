@@ -37,7 +37,6 @@
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.65.2",
     "@react-router/dev": "8.5.3",
-    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
