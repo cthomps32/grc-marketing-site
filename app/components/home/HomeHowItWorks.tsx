@@ -11,7 +11,7 @@ const AUDIT_TRAIL_PATH = "/product/audit-trail";
  * Home's "How It Works" on the surface band: the two ways to bring data in as cards, then the
  * four numbered steps, four across on desktop and stacked on phones (docs/mobile.md). It shares
  * the surface band with the report section above, so a rule at content width opens it, as the
- * site's ruled rows do (Connor, 2026-12-04: the two ran together with only empty space between).
+ * site's ruled rows do; with only empty space between, the two ran together.
  * Precondition: the section has a label paragraph, the two-option list, the numbered steps, and
  * a Link line.
  */
