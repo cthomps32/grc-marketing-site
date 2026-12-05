@@ -18,6 +18,10 @@ interface TurnstileOptions {
   theme: "light";
   /** Flexible fills the box (300px or wider); compact (150 by 140) fits a narrow phone. */
   size: "flexible" | "compact";
+  /** Called when the widget can't run or its challenge fails; answering true marks it handled. */
+  "error-callback": () => boolean;
+  /** Called when an interactive challenge times out unsolved. */
+  "timeout-callback": () => void;
 }
 
 /** The narrowest box the flexible widget fits; CopyForm.css reserves height on the same line. */
@@ -25,7 +29,11 @@ const FLEXIBLE_MIN_WIDTH = 300;
 
 /** What the hook gives the form. */
 export interface BotCheckWidget {
-  /** True while a widget is shown but has no token yet, so a send now would be unverified. */
+  /**
+   * True while a widget is shown, hasn't failed, and has no token yet, so a send now would be
+   * unverified. False once the widget errors or times out: a blocked or broken widget must never
+   * stop a send (the server keeps the lead, flagged).
+   */
   pending: () => boolean;
   /** Asks the widget for a fresh token, after a send that may have spent the last one. */
   reset: () => void;
@@ -72,7 +80,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * false. A token is single use and lasts 5 minutes, hence reset.
  */
 export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string): BotCheckWidget {
-  const widget = useRef<{ api: TurnstileApi; id: string } | undefined>(undefined);
+  const widget = useRef<{ api: TurnstileApi; id: string; failed: boolean } | undefined>(undefined);
 
   useEffect(() => {
     const box = ref.current;
@@ -81,9 +89,23 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
     loadTurnstile()
       .then((api) => {
         if (gone) return;
+        // Picked once: a box that later narrows (a phone turned) keeps this size until the next
+        // render, so CopyForm.css may reserve more height than the widget uses until then.
         const size = box.clientWidth >= FLEXIBLE_MIN_WIDTH ? "flexible" : "compact";
-        const id = api.render(box, { sitekey: siteKey, theme: "light", size });
-        if (id !== undefined) widget.current = { api, id };
+        const fail = () => {
+          if (widget.current) widget.current.failed = true;
+        };
+        const id = api.render(box, {
+          sitekey: siteKey,
+          theme: "light",
+          size,
+          "error-callback": () => {
+            fail();
+            return true;
+          },
+          "timeout-callback": fail,
+        });
+        if (id !== undefined) widget.current = { api, id, failed: false };
       })
       .catch(() => {
         // No widget: the form still sends, and the server flags the lead unverified.
@@ -97,10 +119,13 @@ export function useTurnstile(ref: RefObject<HTMLElement | null>, siteKey: string
 
   const pending = useCallback(() => {
     const shown = widget.current;
-    return shown !== undefined && !shown.api.getResponse(shown.id);
+    return shown !== undefined && !shown.failed && !shown.api.getResponse(shown.id);
   }, []);
   const reset = useCallback(() => {
-    widget.current?.api.reset(widget.current.id);
+    const shown = widget.current;
+    if (!shown) return;
+    shown.failed = false;
+    shown.api.reset(shown.id);
   }, []);
   return useMemo(() => ({ pending, reset }), [pending, reset]);
 }

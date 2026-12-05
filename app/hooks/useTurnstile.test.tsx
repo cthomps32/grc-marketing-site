@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,10 +12,20 @@ type Hook = typeof import("./useTurnstile").useTurnstile;
 function fakeTurnstile() {
   const calls: string[] = [];
   let token: string | null = null;
+  let failWidget: () => void = () => undefined;
   const api = {
-    render: (container: HTMLElement, options: { sitekey: string; theme: string; size: string }) => {
+    render: (
+      container: HTMLElement,
+      options: { sitekey: string; theme: string; size: string; "error-callback": () => boolean },
+    ) => {
       calls.push(`render ${container.id} ${options.sitekey} ${options.theme} ${options.size}`);
+      failWidget = () => {
+        options["error-callback"]();
+      };
       return "widget-1";
+    },
+    fail: () => {
+      failWidget();
     },
     getResponse: () => token,
     solve: () => {
@@ -116,6 +126,19 @@ describe("useTurnstile", () => {
     await flush();
     expect(pendingState()).toBe("pending");
     api.solve();
+    expect(pendingState()).toBe("ready");
+  });
+
+  it("stops holding sends once the widget errors, so a blocked widget never stops a send", async () => {
+    const hook = await freshHook();
+    const { api } = fakeTurnstile();
+    Object.assign(window, { turnstile: api });
+    render(<Widget useWidget={hook} siteKey="synthetic-site-key" />);
+    await flush();
+    expect(pendingState()).toBe("pending");
+    act(() => {
+      api.fail();
+    });
     expect(pendingState()).toBe("ready");
   });
 
