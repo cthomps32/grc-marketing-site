@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 
+import { FORM_PAGES } from "../app/forms/handleForm.server";
 import routes from "../app/routes";
 import { sitePaths } from "./routePaths";
 
@@ -10,6 +11,13 @@ import { sitePaths } from "./routePaths";
  */
 const APPROVED_DOMAINS: readonly string[] = [];
 
+/**
+ * The six form pages may also load Cloudflare's Turnstile bot check, as strictly necessary for the
+ * form (W-0266, flagged for counsel). No other page may.
+ */
+const FORM_PAGE_DOMAINS: readonly string[] = ["challenges.cloudflare.com"];
+const FORM_PAGE_PATHS: ReadonlySet<string> = new Set(Object.values(FORM_PAGES));
+
 for (const path of sitePaths(routes)) {
   test(`page ${path} sets nothing and calls no other domain before consent (standards 5.13)`, async ({
     page,
@@ -17,11 +25,14 @@ for (const path of sitePaths(routes)) {
     baseURL,
   }) => {
     const origin = new URL(baseURL ?? "http://localhost").origin;
+    const approved = FORM_PAGE_PATHS.has(path)
+      ? [...APPROVED_DOMAINS, ...FORM_PAGE_DOMAINS]
+      : APPROVED_DOMAINS;
     const outside: string[] = [];
     page.on("request", (request) => {
       const url = new URL(request.url());
       if (url.protocol === "data:" || url.protocol === "blob:") return;
-      if (url.origin !== origin && !APPROVED_DOMAINS.includes(url.hostname)) {
+      if (url.origin !== origin && !approved.includes(url.hostname)) {
         outside.push(url.origin);
       }
     });

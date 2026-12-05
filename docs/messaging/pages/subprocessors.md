@@ -40,6 +40,9 @@ These companies process the details you give us on this website, as our Privacy 
 | [TBD upload storage] | Stores uploads for the free access risk check | The uploaded report and its results | [TBD region] | [TBD date] |
 | [TBD calendar tool] | Books demo and results calls | Name, email, and the time you pick | [TBD region] | [TBD date] |
 | [TBD CRM, if any] | Keeps track of requests | Form details | [TBD region] | [TBD date] |
+| Cloudflare (Turnstile) | Checks that a form on this website is sent by a person, not a bot | IP address and the browser and device signals the check reads, on our form pages only | [TBD region, Cloudflare's global network] | [TBD date] |
+
+[TBD counsel, W-0266: the Cloudflare row is a draft. Turnstile loads with the six form pages as strictly necessary for the form, before any consent choice (Connor's call). Counsel to confirm that basis, and whether the Privacy Policy and cookie notice need a matching line.]
 
 [TBD WEB-026: self-hosted analytics run on our own servers and add no row here. A third-party analytics host would.]
 

@@ -93,6 +93,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
    - **Fails** (Cloudflare refuses the token, or it's over 2048 characters): `403` with `{ "botCheck": "failed" }`, nothing saved or counted; the page resets the widget and asks the visitor to do the check again. A no-script post gets the error page with the same words.
    - **No token** (a no-script post, or the widget never loaded): saved as a lead flagged `unverified`, sent to the team, no confirmation (record marked `confirm_skipped`).
    - **No answer** (timeout, outage, our own setup error): the same, flagged `bot_check_error`, so a Cloudflare outage never loses a lead.
+   - **The widget** (`app/hooks/useTurnstile.ts`) loads Cloudflare's script with the six form pages only and renders into a box above the button; any failed send resets it for a fresh token. With no site key it loads nothing. The page shows the copy's Bot check failed line on a `403` bot check answer. CSP: site-stack section 10. The no-tracking test approves `challenges.cloudflare.com` on these six pages only.
 6. **Save before send.** Write the record with status `received`. If the save fails, answer `5xx` (the visitor sees the server error and can try again, or email sales@). A lead is never emailed without first being saved.
 7. **Send the emails** (section 6). Each success updates the record (`notified`, `confirmed`). A failure marks it `notify_failed` and does not change the answer to the visitor: the request is saved, so it isn't lost.
 8. **Answer `200`** with `redirectTo`.
@@ -234,3 +235,5 @@ This also belongs in the launch runbook (gap review section 3, flagged follow-up
 | Export columns per system | Connor, with each export guide | Upload column check |
 | Book a Time fallback line | Jorgen | Launch without a calendar tool |
 | Terms acceptance retention | Counsel | Retention doc row |
+| Cloudflare account: Turnstile site key in `TURNSTILE_SITE_KEY`, secret key in host settings, hostnames for `cloudflareBotCheck` | Connor, with Daniel (W-0266) | A production build with live forms (`assertBotCheckReady`) |
+| Turnstile before consent as strictly necessary; Subprocessors, Privacy Policy, cookie notice lines | Counsel (W-0266) | Launch |

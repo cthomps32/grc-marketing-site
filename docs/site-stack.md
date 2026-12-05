@@ -160,6 +160,8 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | `Cross-Origin-Opener-Policy` | `same-origin` | |
 | `Server`, `X-Powered-By` | removed | Standards 5.9 |
 
+**Turnstile (W-0266):** the six form pages only add `https://challenges.cloudflare.com` to `script-src` and `frame-src` (Cloudflare's documented allowance), set per route so every other page keeps the policy above. Cloudflare also supports a nonce on its script with `strict-dynamic`, but static pages can't carry a fresh nonce, so the host allowance it is. The widget posts its token inside our own form, so `connect-src` and `form-action` stay `'self'`.
+
 **Later additions:** the form back end and any approved vendor (email, calendar, analytics) each add only their own domain to `connect-src`, `form-action`, or `script-src` when they're approved (standards 5.13, WEB-014). `frame-ancestors`, HSTS, and the 404 status can only be set as headers, which is why this goes in host config, not a meta tag.
 
 **Checked in the build:** a Playwright test reads the headers from the local preview server, and a unit test checks that every inline script on every pre-rendered page has its hash in the policy.
