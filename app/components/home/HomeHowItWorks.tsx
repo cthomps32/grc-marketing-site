@@ -8,10 +8,10 @@ import { TextLink } from "../TextLink";
 const AUDIT_TRAIL_PATH = "/product/audit-trail";
 
 /**
- * Home's "How It Works" on the surface band: the two ways to bring data in as cards, then the
- * four numbered steps, four across on desktop and stacked on phones (docs/mobile.md). It shares
- * the surface band with the report section above, so a rule at content width opens it, as the
- * site's ruled rows do; with only empty space between, the two ran together.
+ * Home's "How It Works" on its own white band: the two ways to bring data in as paper cards, then
+ * the four numbered steps, four across on desktop and stacked on phones (docs/mobile.md). White
+ * parts it from the report section's surface band above and the paper band below; on a shared
+ * band, with only empty space between, the two sections ran together.
  * Precondition: the section has a label paragraph, the two-option list, the numbered steps, and
  * a Link line.
  */
@@ -20,9 +20,9 @@ export function HomeHowItWorks({ section }: { section: CopySection }): ReactElem
   if (!optionItems || !stepItems) throw new Error("home.md How It Works: expected two lists");
   const options = optionItems.map(splitTitledItem);
   return (
-    <section className="bg-surface">
+    <section className="bg-white">
       <div className="mx-auto max-w-content px-32 max-layout:px-20">
-        <div className="flex flex-col gap-40 border-t border-border pt-64 pb-96 max-layout:gap-24 max-layout:pt-40 max-layout:pb-56">
+        <div className="flex flex-col gap-40 py-96 max-layout:gap-24 max-layout:py-56">
           <h2 className="text-46 leading-110 font-medium tracking-display text-plum max-layout:text-32">
             {section.heading}
           </h2>
