@@ -78,6 +78,13 @@ const PAGES = [
       "Contact",
     ],
   },
+  {
+    path: "/subprocessors",
+    title: "Subprocessors | Countersign",
+    h1: "Subprocessors",
+    line: null,
+    headings: ["The Countersign Software", "This Website", "Changes"],
+  },
 ] as const;
 
 test.describe("Legal pages (sitemap 12 to 15a)", () => {
@@ -102,6 +109,19 @@ test.describe("Legal pages (sitemap 12 to 15a)", () => {
     await expect(page.locator("main table")).toHaveCount(2);
   });
 
+  test("Subprocessors lists the software's and the website's companies", async ({ page }) => {
+    await page.goto("/subprocessors");
+    const tables = page.locator("main table");
+    await expect(tables).toHaveCount(2);
+    await expect(tables.first().locator("thead th")).toHaveText([
+      "Company",
+      "What it does",
+      "Data",
+      "Location",
+      "Added",
+    ]);
+  });
+
   test("the terms link the check terms and the Trust Center", async ({ page }) => {
     await page.goto("/terms");
     const main = page.locator("main");
@@ -121,6 +141,7 @@ test.describe("Legal pages (sitemap 12 to 15a)", () => {
       ["/terms", ["legal"]],
       ["/accessibility", ["accessibility"]],
       ["/starter-pack/terms", ["sales", "privacy"]],
+      ["/subprocessors", ["privacy"]],
     ];
     for (const [path, names] of mailboxes) {
       await page.goto(path);

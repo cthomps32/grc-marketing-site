@@ -9,14 +9,14 @@ import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/legal-page";
 
 /**
- * Each legal page's path and its copy file (sitemap 12 to 15a). Subprocessors (15) joins at the
- * end of the port, with the form API.
+ * Each legal page's path and its copy file (sitemap 12 to 15a).
  */
 const LEGAL_PAGES: Readonly<Record<string, string>> = {
   "/privacy": "privacy",
   "/terms": "terms",
   "/accessibility": "accessibility",
   "/starter-pack/terms": "starter-pack-terms",
+  "/subprocessors": "subprocessors",
 };
 
 /** Runs only in the pre-render: reads the page's copy file, such as privacy.md (site-stack 5). */
@@ -40,10 +40,10 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 }
 
 /**
- * A legal page (Privacy, Terms, Accessibility, Free Access Risk Check Terms), from the canvas
- * artboards of the same names: the hero with its date or version line, no label and no button,
+ * A legal page (Privacy, Terms, Accessibility, Free Access Risk Check Terms, Subprocessors), from
+ * the canvas artboards of the same names: the hero with its date or version line, no label and no button,
  * then every section as a ruled row. These are drafts for counsel, so every word comes from the
- * copy file as written. One module serves all four (app/routes.ts gives each its own id).
+ * copy file as written. One module serves all five (app/routes.ts gives each its own id).
  */
 export default function LegalPage({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;
