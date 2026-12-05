@@ -285,3 +285,18 @@ The eight PDFs (four access guides, four datasheets) are untagged today, so scre
 - **Check:** veraPDF with the PDF/UA-1 profile on every rebuilt PDF, plus PAC (the free Windows PDF checker) once on Connor's PC before launch. Fix what's in our control; log anything Chromium's tagging can't reach as a known gap in the accessibility statement.
 - **Also on every PDF:** the trademark and copyright footer (L-028).
 - **When:** a small builder change in its own commit (Claude), then a rebuild and check of all eight; it can run any time before launch and doesn't block Phase 4.
+
+## 15. Host Launch Checklist (Security Assessment Finding 11, W-0273)
+
+Things only the real host can prove, so each is checked on the first preview deploy and again on the live domain before launch. **Owner: Daniel, with Connor.** Section 10's headers are checked at the same time. Source: `docs/security-assessment-2026-12-04.md` Finding 11 (ASVS 13.4.1, 13.4.3, 13.4.5; Top 10 A02). Already verified on the local static server (`scripts/serve-static.ts`): no source maps, path traversal blocked, no listing under `/assets/`, TRACE and POST to a page get 405.
+
+| Item | Rule | How to check on the host |
+|---|---|---|
+| Deploy `build/client` only | The pages and assets come from `build/client`. `build/server/index.js` is the pre-render bundle and holds about 100 internal decision references and copy notes, so it never ships as a file. The form functions deploy as their own server functions, built from `app/forms`, not by publishing `build/server` | List the deployed files in the host's dashboard; `GET /build/server/index.js`, `/server/index.js`, and `/index.js` answer 404 |
+| No source maps | None in the build (`.map` files absent) | `GET` a hashed script's name plus `.map` answers 404 |
+| Trailing slash can't redirect off-site | The host's rule sends `/path/` to `/path` on our own domain only (site-stack 13); the local server is safe | `GET //evil.example/`, `/%2F%2Fevil.example/`, and `/\evil.example/` never answer with a `Location` on another host |
+| No directory listing | Folders never list their files | `GET /assets/` and `/assets/fonts/` answer 404 |
+| Unknown paths get `404.html` with a 404 status | Never a 200 with the 404 page, never Home | `GET /no-such-page` answers 404 with the Page Not Found text |
+| Methods | Pages answer GET and HEAD only; TRACE and other methods are refused; form functions answer POST only (standards 4.2) | `TRACE /` and `POST /` answer 405 (or the host's 4xx); `GET /api/forms/demo` answers 405 |
+| No stack details | No `Server` or `X-Powered-By` header, debug off, no framework error pages (standards 5.9) | Read the headers on a page, a 404, and a form 400 |
+| SPF, DKIM, DMARC | Set for the sending domain before any form email goes out. DMARC starts at `p=none` with reports, then moves to `p=quarantine` or `p=reject` after a monitoring period with no legitimate mail failing. This also limits Finding 1 (no one else can send as us) | Check the DNS records with the email provider's checker; send a test confirmation and read its authentication results |
