@@ -43,6 +43,7 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
       },
     },
     sourceKey: () => Promise.resolve("source"),
+    allowedOrigins: ["https://site.example"],
     words: {
       title: "Request Not Sent",
       invalid: "Fix these fields.",
@@ -57,12 +58,81 @@ function setup(options: { mailFails?: boolean; storeFails?: boolean } = {}) {
   return { deps, saved, marks, mail, logs };
 }
 
-const post = (body: string, type = "application/json", method = "POST") =>
+const post = (
+  body: string,
+  type = "application/json",
+  method = "POST",
+  extraHeaders: Record<string, string> = {},
+) =>
   new Request("https://site.example/api/forms/demo", {
     method,
-    headers: { "Content-Type": type },
+    headers: { "Content-Type": type, ...extraHeaders },
     body: method === "GET" ? null : body,
   });
+
+// Other websites can make a visitor's browser post to us; the browser's own headers say where the
+// post came from (assessment Finding 3).
+describe("handleForm refuses posts from other websites", () => {
+  const form = new URLSearchParams(demo).toString();
+  const urlencoded = "application/x-www-form-urlencoded";
+
+  it.each([
+    ["our origin", { Origin: "https://site.example" }],
+    ["same-origin fetch metadata", { "Sec-Fetch-Site": "same-origin" }],
+    ["both headers, ours", { Origin: "https://site.example", "Sec-Fetch-Site": "same-origin" }],
+    // A strict referrer policy can make a browser send Origin: null on its own same-origin post.
+    [
+      "same-origin metadata with a null origin",
+      { Origin: "null", "Sec-Fetch-Site": "same-origin" },
+    ],
+    // Not a browser, so not cross-site forgery; the caps still apply.
+    ["neither header", {}],
+  ])("accepts a no-script post with %s", async (_label, headers) => {
+    const { deps, saved } = setup();
+    const response = await handleForm("demo", post(form, urlencoded, "POST", headers), deps);
+    expect(response.status).toBe(303);
+    expect(saved).toHaveLength(1);
+  });
+
+  it.each([
+    ["a foreign origin", { Origin: "https://evil.example" }],
+    ["a null origin", { Origin: "null" }],
+    ["our host on http", { Origin: "http://site.example" }],
+    ["a subdomain", { Origin: "https://www.site.example" }],
+    ["cross-site metadata", { "Sec-Fetch-Site": "cross-site" }],
+    ["same-site metadata", { "Sec-Fetch-Site": "same-site" }],
+    ["no-referrer metadata", { "Sec-Fetch-Site": "none" }],
+    [
+      "cross-site metadata with our origin",
+      { Origin: "https://site.example", "Sec-Fetch-Site": "cross-site" },
+    ],
+  ])("refuses a post with %s, saving and sending nothing", async (_label, headers) => {
+    const { deps, saved, mail, logs } = setup();
+    const response = await handleForm("demo", post(form, urlencoded, "POST", headers), deps);
+    expect(response.status).toBe(403);
+    expect(saved).toEqual([]);
+    expect(mail).toEqual([]);
+    expect(logs.at(-1)?.outcome).toBe("origin");
+  });
+
+  it("refuses a foreign JSON post before reading the rate limit", async () => {
+    const { deps } = setup();
+    let hits = 0;
+    deps.limiter = {
+      hit: () => {
+        hits += 1;
+        return Promise.resolve({ allowed: true });
+      },
+    };
+    const response = await handleForm(
+      "demo",
+      post(JSON.stringify(demo), "application/json", "POST", { Origin: "https://evil.example" }),
+      deps,
+    );
+    expect(response.status).toBe(403);
+    expect(hits).toBe(0);
+  });
+});
 
 describe("handleForm", () => {
   it("saves, emails, and answers with the thank you page", async () => {

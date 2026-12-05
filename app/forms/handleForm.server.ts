@@ -99,6 +99,11 @@ export interface FormDeps {
   mailer: FormMailer;
   /** The request's source key: a keyed hash of its IP (sourceKeyFor), never the raw address. */
   sourceKey: (request: Request) => Promise<string>;
+  /**
+   * The origins our own pages post from, such as "https://countersign.example": scheme, host, and
+   * any port, no trailing slash. The host's settings fill it (the live domain, and preview URLs).
+   */
+  allowedOrigins: readonly string[];
   words: ErrorPageWords;
   log: (line: FormLogLine) => void;
   /** Milliseconds since the epoch; the server clock (standards 6.5). */
@@ -159,6 +164,20 @@ async function readCapped(request: Request): Promise<string | undefined> {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
+/**
+ * True when the post may come from our own pages (assessment Finding 3, ASVS 3.5.1). Browsers set
+ * Sec-Fetch-Site and Origin themselves, and a page can't forge them. Sec-Fetch-Site wins when sent,
+ * since a strict referrer policy can make a browser send "Origin: null" on its own same-origin
+ * post. A post with neither header isn't from a browser, so it can't be a cross-site forgery; the
+ * rate limits still apply to it (W-0256).
+ */
+function fromOurSite(request: Request, allowedOrigins: readonly string[]): boolean {
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  if (fetchSite !== null) return fetchSite === "same-origin";
+  const origin = request.headers.get("Origin");
+  return origin === null || allowedOrigins.includes(origin);
+}
+
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${String(character.charCodeAt(0))};`);
 
@@ -180,7 +199,7 @@ function errorPage(words: ErrorPageWords, message: string, formPage: string): st
 }
 
 /**
- * Answers one form post, in the order forms.md section 5 sets: method, type, and size; rate limit;
+ * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size; rate limit;
  * unknown fields and the rules; the honeypot; save before send; the emails; then the redirect.
  * A JSON post gets the submit contract's JSON answers; a no-script post gets a 303 to the thank you
  * page, or the small error page. Fails secure: if the limiter or the store errors, nothing is
@@ -221,6 +240,10 @@ export async function handleForm(
 
   // 1. Method, type, and size (standards 4.2, 5.10).
   if (request.method !== "POST") return finish(405, "method", null, { Allow: "POST" });
+  // A post from another website is refused before it's read or counted (assessment Finding 3).
+  if (!fromOurSite(request, deps.allowedOrigins)) {
+    return fail(403, "origin", {}, deps.words.serverError);
+  }
   if (kind === undefined) return finish(415, "type", null);
   // A declared size over the cap is refused unread; the streamed read enforces it either way.
   if (Number(request.headers.get("Content-Length") ?? 0) > MAX_BODY_BYTES) {
