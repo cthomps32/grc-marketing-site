@@ -86,7 +86,7 @@ const GENERAL_ARTICLE_LINKS: Readonly<Record<string, string>> = {
 function articleFor(slug: string) {
   if (!ARTICLE_SLUGS.includes(slug)) throw new Error(`"${slug}" isn't in ARTICLE_SLUGS`);
   const general = GENERAL_ARTICLE_LINKS[slug];
-  if (general) return { slug, link: general };
+  if (general !== undefined) return { slug, link: general };
   const system = READY_SYSTEMS.find(({ code }) => slug.startsWith(`${code}-`));
   if (!system) throw new Error(`"${slug}" names no Ready ERP and has no general article link`);
   return { slug, link: `/resources/erp-access-guides#${system.code}` };
@@ -103,7 +103,7 @@ export function loader({ params }: Route.LoaderArgs) {
   return {
     copy,
     sections: placeFacts(loadArticle(draftPathFrom(body)), body),
-    guides: link,
+    bodyLink: link,
   };
 }
 
@@ -115,13 +115,13 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 /**
  * An article page (sitemap 5e; the template is NetSuite Access Model), in layout E from the canvas
  * ArticleNetSuiteAccessModel artboard: the hero with its eyebrow and byline, the draft's sections
- * with margin facts and the pulled line after the opening, the link to the ERP's other guides,
- * then the close. The publish date waits for a real date (copy file note), so it isn't shown.
+ * with margin facts and the pulled line after the opening, the Body link (the ERP's other guides,
+ * or a general article's own page), then the close. The publish date waits for a real date (copy file note), so it isn't shown.
  */
 export default function ResourcesArticle({ loaderData }: Route.ComponentProps): ReactElement {
-  const { copy, sections, guides } = loaderData;
+  const { copy, sections, bodyLink } = loaderData;
   const hero = getSection(copy, "Hero");
-  const guidesLabel = textOf(getField(getSection(copy, "Body"), "Link"));
+  const bodyLinkLabel = textOf(getField(getSection(copy, "Body"), "Link"));
   const close = copy.sections.at(-1);
   if (!close) throw new Error("The article's copy file has no close");
   return (
@@ -136,8 +136,8 @@ export default function ResourcesArticle({ loaderData }: Route.ComponentProps): 
         sections={sections}
         links={{}}
         after={
-          <TextLink to={guides} tone="paper" className="self-start text-19">
-            {guidesLabel}
+          <TextLink to={bodyLink} tone="paper" className="self-start text-19">
+            {bodyLinkLabel}
           </TextLink>
         }
       />
