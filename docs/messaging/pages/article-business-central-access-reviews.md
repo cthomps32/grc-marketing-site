@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: What to Test in a Business Central User Access Review | Countersign
 
+Meta description: What a Business Central user access review needs: the right population, the objects inside each permission set, and proof each decision was made.
+
 ## Hero
 
 Eyebrow: Business Central Access Guide

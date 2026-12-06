@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Mitigating SoD Conflicts in NetSuite: What Holds Up in Testing | Countersign
 
+Meta description: What makes a mitigating control for a NetSuite SoD conflict hold up in testing, and why a reviewer who can edit vendor bank details breaks it.
+
 ## Hero
 
 Eyebrow: NetSuite Access Guide

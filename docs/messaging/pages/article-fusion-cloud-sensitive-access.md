@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Why One Oracle Fusion Cloud Privilege Can Be a Finding on Its Own | Countersign
 
+Meta description: Why some Oracle Fusion Cloud privileges are a finding on their own, such as changing supplier bank accounts or paying an ad hoc payee.
+
 ## Hero
 
 Eyebrow: Oracle Fusion Cloud Access Guide

@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Mitigating SoD Conflicts in SAP Concur: What Holds Up in Testing | Countersign
 
+Meta description: What makes a mitigating control for an SAP Concur SoD conflict hold up in testing, and why a reviewer who approves or acts as a delegate breaks it.
+
 ## Hero
 
 Eyebrow: SAP Concur Access Guide

@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Mitigating SoD Conflicts in Business Central: What Holds Up in Testing | Countersign
 
+Meta description: What makes a mitigating control for a Business Central SoD conflict hold up in testing, and why the change log has to cover vendor bank accounts.
+
 ## Hero
 
 Eyebrow: Business Central Access Guide

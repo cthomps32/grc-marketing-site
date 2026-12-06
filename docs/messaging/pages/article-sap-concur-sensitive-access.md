@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Why One SAP Concur Role Can Be a Finding on Its Own | Countersign
 
+Meta description: Why some SAP Concur roles are a finding on their own, such as changing the accounts reimbursements are paid from or granting roles.
+
 ## Hero
 
 Eyebrow: SAP Concur Access Guide

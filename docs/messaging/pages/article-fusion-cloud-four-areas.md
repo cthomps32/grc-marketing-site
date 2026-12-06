@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: The Four Areas of Oracle Fusion Cloud Access to Control | Countersign
 
+Meta description: The five key areas of Oracle Fusion Cloud access to control, and why a clean invoice approval test can miss who can change the approval rules.
+
 ## Hero
 
 Eyebrow: Oracle Fusion Cloud Access Guide

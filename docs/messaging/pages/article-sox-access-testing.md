@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: SOX Access Testing for ERP Systems: What Testers Ask, and What Fails | Countersign
 
+Meta description: What a tester asks when testing ERP user access and SoD for SOX, why most testing fails on evidence, and what to have in hand before they ask.
+
 ## Hero
 
 Eyebrow: Article

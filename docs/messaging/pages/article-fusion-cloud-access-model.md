@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: How Oracle Fusion Cloud Access Works, and Where a Role Review Misses It | Countersign
 
+Meta description: How Oracle Fusion Cloud grants access through roles several levels deep, how data security limits records, and what a role name review misses.
+
 ## Hero
 
 Eyebrow: Oracle Fusion Cloud Access Guide

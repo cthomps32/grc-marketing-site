@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Why One Business Central Permission Can Be a Finding on Its Own | Countersign
 
+Meta description: Why some Business Central permissions are a finding on their own, such as changing vendor bank accounts or your own posting dates.
+
 ## Hero
 
 Eyebrow: Business Central Access Guide

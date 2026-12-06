@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: How SAP Concur Access Works, and Where a Role Review Misses It | Countersign
 
+Meta description: How SAP Concur grants access through roles, groups, approvers, delegates, and proxies, and what a review of the role list alone misses.
+
 ## Hero
 
 Eyebrow: SAP Concur Access Guide

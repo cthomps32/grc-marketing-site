@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Why One NetSuite Permission Can Be a Finding on Its Own | Countersign
 
+Meta description: Why some NetSuite permissions are a finding on their own, such as changing vendor bank details or turning off journal entry approval.
+
 ## Hero
 
 Eyebrow: NetSuite Access Guide

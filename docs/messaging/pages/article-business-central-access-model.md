@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: How Business Central Access Works, and Where a Permission Set Review Misses It | Countersign
 
+Meta description: How Business Central grants access, from licenses and permission sets to the company on each assignment, and what a permission set review misses.
+
 ## Hero
 
 Eyebrow: Business Central Access Guide

@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: What to Test in a NetSuite User Access Review | Countersign
 
+Meta description: What a NetSuite user access review needs: the full population, the permissions and access levels behind each role, and proof of each decision.
+
 ## Hero
 
 Eyebrow: NetSuite Access Guide

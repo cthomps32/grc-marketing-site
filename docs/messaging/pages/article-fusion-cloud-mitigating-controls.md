@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: Mitigating SoD Conflicts in Oracle Fusion Cloud: What Holds Up in Testing | Countersign
 
+Meta description: What makes a mitigating control for an Oracle Fusion Cloud SoD conflict hold up in testing, and why auditing has to be on all year.
+
 ## Hero
 
 Eyebrow: Oracle Fusion Cloud Access Guide

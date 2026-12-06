@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: What to Test in an Oracle Fusion Cloud User Access Review | Countersign
 
+Meta description: What an Oracle Fusion Cloud user access review needs: the right population, the privileges inside each role, and proof each decision was made.
+
 ## Hero
 
 Eyebrow: Oracle Fusion Cloud Access Guide

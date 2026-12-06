@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: What to Test in an SAP Concur User Access Review | Countersign
 
+Meta description: What an SAP Concur user access review needs: roles, plus who each person approves for, their delegates, and the groups their roles reach.
+
 ## Hero
 
 Eyebrow: SAP Concur Access Guide

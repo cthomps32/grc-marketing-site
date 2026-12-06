@@ -11,6 +11,8 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 Title: The Four Areas of Business Central Access to Control | Countersign
 
+Meta description: The five key areas of Business Central access to control, and why a clean journal approval test can miss a posting date window set too wide.
+
 ## Hero
 
 Eyebrow: Business Central Access Guide
