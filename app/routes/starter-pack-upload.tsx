@@ -56,7 +56,7 @@ type Phase =
  * line); in the browser it reads the token from the link's #t= part, asks for the link's state,
  * and shows the form for that system and company from our records, or the matching link state.
  * Every word comes from starter-pack-upload.md; the headline of the checking and message states is
- * the page title's. No artboard yet (W-0157): the compact hero, then the site's form card.
+ * the page title's. Artboards: Starter Pack Upload and its States board (W-0285).
  */
 export default function StarterPackUpload({ loaderData }: Route.ComponentProps): ReactElement {
   const copy = useMemo(() => readUploadCopy(loaderData.copy), [loaderData.copy]);

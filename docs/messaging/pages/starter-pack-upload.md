@@ -1,7 +1,7 @@
 ```
 Page 15b of sitemap.md. Route /starter-pack/upload. noindex, not in the XML sitemap. Reached only from the upload link
 email (../lead-magnet.md section 4); the link is /starter-pack/upload#t=<token>. Design and checks: docs/forms.md
-section 9 (W-0161). No artboard yet: one follows, and then the canvas wins (W-0157). Accepts CSV only (W-0161).
+section 9 (W-0161). Artboards: Starter Pack Upload and Starter Pack Upload: States (W-0285); the canvas wins (W-0157). Accepts CSV only (W-0161).
 [system name] and [company] come from our own records for that link, never from the URL.
 Every state below replaces the Upload Form block; the header and footer stay.
 ```

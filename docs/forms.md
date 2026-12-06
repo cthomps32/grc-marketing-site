@@ -149,7 +149,7 @@ Every form stays within ban 12 (four fields), keeps labels visible, and carries 
 
 ## 9. Starter Pack Upload Page (W-0161)
 
-**Where:** on the site, at `/starter-pack/upload`, pre-rendered once, `noindex`, out of `sitemap.xml`. Copy and states: `docs/messaging/pages/starter-pack-upload.md`. An artboard follows (canvas wins once it exists, W-0157).
+**Where:** on the site, at `/starter-pack/upload`, pre-rendered once, `noindex`, out of `sitemap.xml`. Copy and states: `docs/messaging/pages/starter-pack-upload.md`. Artboards: Starter Pack Upload (the page) and Starter Pack Upload: States (form errors, file problems, uploading, success, and one link state), W-0285; the canvas wins (W-0157).
 
 **The link:** the upload link email carries `https://<domain>/starter-pack/upload#t=<token>`. The token sits after `#`, so browsers never send it to the server in the page request, in logs, or in the Referer header.
 
