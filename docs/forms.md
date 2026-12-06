@@ -229,6 +229,17 @@ This also belongs in the launch runbook (gap review section 3, flagged follow-up
 4. The upload page against a mock status and storage.
 5. Once Daniel picks the host and legal call 10 picks vendors: the six functions, the store, the emails, the scheduler jobs, and the health check.
 
+### Shared error wiring (W-0284)
+
+Every site form takes its error handling from one set of pieces, so a fix lands once and a third form can't drift (standards 3.17, 8.4):
+
+- `app/hooks/useErrorSummary.ts`: the failing fields and the summary focus. A counter drives the focus, so a repeat failure with the same fields still moves focus back to the summary.
+- `app/components/forms/ErrorSummary.tsx`: the summary box, a focusable group named by its heading, with one plain-text link per failing field. `keepAddress` makes a link move focus by hand without changing the address. Use it on pages whose address must not change (the upload page's `#t=` token); other forms keep the plain hash jump.
+- `app/components/forms/FieldError.tsx`: the line under a failing field, with text and a hidden icon.
+- `app/forms/fieldWiring.ts`: the field control style, the hint and error id rules (`hintId`, `errorId`), and `describedBy`, which joins the ids that apply in order.
+
+What stays in each form: its own fields, the bot check hold line and status lines (CopyForm), and the file problem list and progress bars (UploadForm).
+
 ## 13. Open Slots
 
 | Slot | Who | Blocks |
