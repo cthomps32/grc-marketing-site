@@ -1,6 +1,6 @@
 import "./CopyForm.css";
 
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, Clock } from "lucide-react";
 import type { ReactElement, SyntheticEvent } from "react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
@@ -37,8 +37,8 @@ type Status = "idle" | "sending" | "rateLimited" | "botCheck" | "botCheckRunning
 /** How long a held send waits for the bot check before a re-send goes without it. */
 const BOT_CHECK_WAIT_MS = 2000;
 
-/** The copy's message for each failed send status. */
-const FAILURE_MESSAGES: Readonly<Record<Exclude<Status, "idle" | "sending">, string>> = {
+/** The copy's line for each status after a send that didn't go through. */
+const STATUS_MESSAGES: Readonly<Record<Exclude<Status, "idle" | "sending">, string>> = {
   rateLimited: "Too many requests",
   botCheck: "Bot check failed",
   botCheckRunning: "Bot check running",
@@ -135,7 +135,7 @@ export function CopyForm({
   const [errors, setErrors] = useState<readonly string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [summaryShown, setSummaryShown] = useState(0);
-  // Counts held sends; keying the alert on it remounts it, so each held click is announced.
+  // Counts held sends; keying the status line on it remounts it, so each held click is announced.
   const [holds, setHolds] = useState(0);
   const fieldId = (name: string) => `${baseId}-${name}`;
 
@@ -338,10 +338,17 @@ export function CopyForm({
         </div>
       )}
       <div className="flex flex-col items-start gap-12">
-        {status !== "idle" && status !== "sending" && (
-          <p key={holds} role="alert" className="flex items-center gap-6 text-small text-error">
+        {status === "botCheckRunning" && (
+          // Nothing has failed, so body text and a polite status, not red (red is errors only).
+          <p key={holds} role="status" className="flex items-center gap-6 text-small text-muted">
+            <Clock aria-hidden="true" size={16} />
+            <Copy nodes={message(copy, STATUS_MESSAGES[status])} />
+          </p>
+        )}
+        {status !== "idle" && status !== "sending" && status !== "botCheckRunning" && (
+          <p role="alert" className="flex items-center gap-6 text-small text-error">
             <CircleAlert aria-hidden="true" size={16} />
-            <Copy nodes={message(copy, FAILURE_MESSAGES[status])} />
+            <Copy nodes={message(copy, STATUS_MESSAGES[status])} />
           </p>
         )}
         {/* aria-disabled, not disabled, so focus stays on the button while it sends; the onSubmit

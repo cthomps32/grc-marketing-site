@@ -181,12 +181,14 @@ describe("CopyForm", () => {
       fillIn(GOOD);
       const send = await screen.findByRole("button", { name: "Send System Request" });
       fireEvent.click(send);
-      const first = await screen.findByRole("alert");
-      expect(first.textContent).toBe("The security check is still running.");
+      // Nothing has failed yet, so the line is a polite status in body text, not a red alert.
+      const first = await screen.findByText("The security check is still running.");
+      expect(first.closest("[role=status]")).not.toBeNull();
+      expect(first.closest("[class*=text-error]")).toBeNull();
+      expect(screen.queryByRole("alert")).toBeNull();
       fireEvent.click(send);
-      // A new alert element each held click, so screen readers announce it again.
-      const second = await screen.findByRole("alert");
-      expect(second.textContent).toBe("The security check is still running.");
+      // A new element each held click, so screen readers announce it again.
+      const second = await screen.findByText("The security check is still running.");
       expect(second).not.toBe(first);
       expect(screen.queryByRole("heading", { name: "Thanks" })).toBeNull();
       clock.mockReturnValue(3_000);
