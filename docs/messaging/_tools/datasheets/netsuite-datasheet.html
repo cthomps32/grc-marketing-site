@@ -39,47 +39,54 @@
   /* Hero: dark band, one subtle night to plum gradient (PLAN section 5) */
   header {
     background: linear-gradient(160deg, var(--night) 55%, var(--plum) 140%);
-    color: var(--paper); padding: 0.45in 0.6in 0.38in;
+    color: var(--paper); padding: 0.32in 0.6in 0.28in;
   }
-  .topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3in; }
+  .topline { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.16in; }
   .wordmark { font-weight: 500; font-size: 12pt; letter-spacing: -0.01em; }
   .label { font-size: 8pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ochre); }
   h1 { font-weight: 500; font-size: 27pt; line-height: 1.08; letter-spacing: -0.035em; }
-  .sub { margin-top: 10pt; font-size: 11pt; max-width: 6.6in; color: #EBDCE2; }
+  .sub { margin-top: 8pt; font-size: 11pt; max-width: 7.3in; color: #EBDCE2; }
 
-  .band { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.3in; border-top: 1px solid var(--ochre); }
-  .stat { padding: 12pt 12pt 0 0; }
+  .band { display: grid; grid-template-columns: 1fr 1fr 1fr 1.3fr; margin-top: 0.16in; border-top: 1px solid var(--ochre); }
+  .stat { padding: 9pt 12pt 0 0; }
   .stat + .stat { padding-left: 12pt; border-left: 1px solid rgba(185,128,71,0.45); }
   .num { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24pt; line-height: 1; color: var(--orange); letter-spacing: -0.02em; }
-  .what { margin-top: 6pt; font-size: 8.8pt; color: #EBDCE2; }
+  .what { margin-top: 4pt; font-size: 8.8pt; color: #EBDCE2; }
 
   /* Body: paper, two columns */
-  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.4in; padding: 0.3in 0.6in 0.04in; }
-  section { margin-bottom: 0.17in; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.4in; padding: 0.22in 0.6in 0.04in; }
+  section { margin-bottom: 0.1in; }
   h2 { font-weight: 500; font-size: 12.5pt; letter-spacing: -0.02em; color: var(--plum); margin-bottom: 5pt; }
   p + p { margin-top: 5pt; }
   ul { list-style: none; }
-  .sources li { padding: 5pt 0; border-top: 1px solid #E6D3D2; }
+  .sources li { padding: 3.5pt 0; border-top: 1px solid #E6D3D2; }
   .sources li:last-child { border-bottom: 1px solid #E6D3D2; }
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 10pt; margin-top: 6pt; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4pt 10pt; margin-top: 6pt; }
   .fields li { font-family: "JetBrains Mono", monospace; font-size: 8.2pt; color: var(--plum);
                padding: 4pt 6pt; border: 1px solid #E6D3D2; border-radius: 4px; background: #FFF8F6; }
 
   .crit { margin-top: 7pt; border-collapse: collapse; width: 100%; }
-  .crit td { padding: 5pt 0; border-top: 1px solid #E6D3D2; vertical-align: middle; }
+  .crit td { padding: 4pt 0; border-top: 1px solid #E6D3D2; vertical-align: middle; }
   .crit tr:last-child td { border-bottom: 1px solid #E6D3D2; }
   .crit td.n { text-align: right; font-family: "JetBrains Mono", monospace; font-weight: 500; }
   .badge { display: inline-block; font-size: 7.6pt; font-weight: 500; padding: 1.5pt 6pt; border-radius: 3px;
            background: var(--red); color: #FFFFFF; margin-right: 6pt; }
 
+  /* What we offer: full-width strip above the close (W-0286; matches the ERP pages' One Page to Forward line) */
+  .offer { padding: 0.06in 0.6in 0.14in; }
+  .offer ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 0.15in; margin-top: 2pt; }
+  .offer li { padding: 1.5pt 0 1.5pt 9pt; position: relative; }
+  .offer li::before { content: ""; position: absolute; left: 0; top: 7.5pt; width: 4pt; height: 4pt; border-radius: 1pt; background: var(--ochre-dark); }
+  .offer .plans { margin-top: 6pt; }
+
   /* Close: dark band */
-  footer { background: var(--night); color: var(--paper); padding: 0.28in 0.6in 0.28in; }
+  footer { background: var(--night); color: var(--paper); padding: 0.18in 0.6in 0.18in; }
   .close { display: flex; justify-content: space-between; align-items: center; gap: 0.3in; }
   .close h2 { color: var(--paper); font-size: 14pt; margin-bottom: 3pt; }
   .close p { color: #EBDCE2; font-size: 9.4pt; max-width: 4.6in; }
   .button { flex: none; background: var(--raspberry); color: #FFFFFF; font-weight: 500; font-size: 10pt;
             padding: 9pt 16pt; border-radius: 6px; box-shadow: 0 0 0 1px var(--paper); text-decoration: none; }
-  .fine { margin-top: 0.16in; padding-top: 8pt; border-top: 1px solid rgba(185,128,71,0.45);
+  .fine { margin-top: 0.1in; padding-top: 8pt; border-top: 1px solid rgba(185,128,71,0.45);
           display: flex; justify-content: space-between; font-size: 7.6pt; color: #CDB6C0; }
 </style>
 </head>
@@ -119,6 +126,10 @@
         <tr><td><span class="badge">Critical</span>SoD conflicts</td><td class="n">85 of 328</td></tr>
       </table>
     </section>
+    <section>
+      <h2>Approved by a Certified Internal Auditor</h2>
+      <p>Release v1.0 was approved on 17 November 2026 by a Certified Internal Auditor. Each ruleset release names the NetSuite release it covers and ships with release notes. The next ruleset release follows Oracle's NetSuite 2027.1 release.</p>
+    </section>
   </div>
 
   <div>
@@ -139,12 +150,21 @@
       <p>The ruleset sets out how NetSuite grants access: users, roles, permissions, access levels, and restrictions, and what each means for a finding.</p>
       <p>SoD conflicts never fire on view-only access. A rule flags view-only access only when seeing the data is the risk itself.</p>
     </section>
-    <section>
-      <h2>Approved by a Certified Internal Auditor</h2>
-      <p>Release v1.0 was approved on 17 November 2026 by a Certified Internal Auditor. Each ruleset release names the NetSuite release it covers and ships with release notes. The next ruleset release follows Oracle's NetSuite 2027.1 release.</p>
-    </section>
   </div>
 </main>
+
+<section class="offer">
+  <h2>What We Offer for NetSuite</h2>
+  <ul>
+    <li>Sensitive access and SoD reporting</li>
+    <li>An audit trail on every report</li>
+    <li>Data in by API or file upload</li>
+    <li>Every new premium ruleset release</li>
+    <li>User access reviews</li>
+    <li>Training guides and onboarding</li>
+  </ul>
+  <p class="plans">Four plans, Essentials, Professional, Enterprise, and Enterprise Intelligence, each with consulting hours for ITGC and SOX work; user access reviews are an add-on on Essentials. See [TBD domain]/pricing.</p>
+</section>
 
 <footer>
   <div class="close">
