@@ -18,7 +18,7 @@ Meta description: Every ERP system Countersign covers today, with a link to each
 
 # ERPs We Currently Cover
 
-Each system below has our sensitive access and SoD ruleset, built and kept current by our team. Running another system? Request it, or map it with us as a design partner.
+Each system below has our sensitive access and SoD ruleset, built and kept current by our team. [LAUNCH CHECK C-0208] Running another system? Request it, or map it with us as a design partner.
 
 Button: Book a Demo
 
