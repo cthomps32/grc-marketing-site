@@ -41,4 +41,10 @@ test.describe("Training and Docs (sitemap 5d)", () => {
       await expect(main.getByRole("link", { name })).toHaveAttribute("href", href);
     }
   });
+
+  test("serves the mitigating controls guide as a PDF", async ({ request }) => {
+    const response = await request.get("/training/common-mitigating-controls.pdf");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe("application/pdf");
+  });
 });
