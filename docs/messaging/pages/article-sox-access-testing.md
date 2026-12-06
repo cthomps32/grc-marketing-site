@@ -33,7 +33,7 @@ Button: Get a Starter Pack
 
 From `articles/general/sox-access-testing-v3.md`, everything below its `---` line. Headings in Title Case.
 
-Link: See SOX Access Testing
+Link: See How Countersign Supports SOX Access Testing
 
 ## Close
 

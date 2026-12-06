@@ -71,10 +71,9 @@ test.describe("Article pages published in W-0276", () => {
     await expect(page.locator("h1")).toHaveText(
       "SOX Access Testing for ERP Systems: What Testers Ask, and What Fails",
     );
-    await expect(page.getByRole("link", { name: "See SOX Access Testing" })).toHaveAttribute(
-      "href",
-      "/solutions/sox-access-testing",
-    );
+    await expect(
+      page.getByRole("link", { name: "See How Countersign Supports SOX Access Testing" }),
+    ).toHaveAttribute("href", "/solutions/sox-access-testing");
   });
 
   test("another ERP's article links that ERP's guides", async ({ page }) => {
