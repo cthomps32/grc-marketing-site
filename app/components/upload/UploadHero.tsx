@@ -6,8 +6,8 @@ import { Copy } from "../Copy";
 
 /**
  * The upload page's dark band, in the compact hero's type and spacing (canvas Starter Pack Upload,
- * W-0285): the state's headline and its lines. When the visitor's own
- * action brings a new state (Success), its headline takes focus so a screen reader hears it.
+ * W-0285): the state's headline and its lines. When the visitor's own action brings a new state
+ * (Success), its headline takes focus so a screen reader hears it.
  */
 export function UploadHero({
   id,
