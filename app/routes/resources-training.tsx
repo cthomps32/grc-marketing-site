@@ -17,15 +17,16 @@ const AFTER_QUESTIONS = "More Answers in Our Articles";
 const CLOSE = "See the Software Your Team Would Learn";
 
 /**
- * Where the page's links go, as on the canvas ResourcesTraining artboard. The article and the
- * worksheet aren't written yet (C-0120, C-0122; the canvas links them to #), so their links point
- * at the planned files in assets/training and 404 until those land.
+ * Where the page's links go, as on the canvas ResourcesTraining artboard. The finding article isn't
+ * written yet (C-0120; the canvas links it to #), so its link points at the planned file in
+ * assets/training and 404s until it lands. The mitigating controls guide is built by
+ * docs/messaging/_tools/training/build_controls_guide.py (W-0283).
  */
 const LINKS: PageLinks = {
   "Get a Starter Pack": "/starter-pack",
   "See How Your Data Gets In": "/product/integrations",
   "Download the Article (PDF)": "/training/how-to-read-a-finding.pdf",
-  "Download the Worksheet (PDF)": "/training/mitigating-control-worksheet.pdf",
+  "Download the Guide (PDF)": "/training/common-mitigating-controls.pdf",
   "See the Free Resources": "/resources#extras",
   "See Pricing": "/pricing",
   "Read the Articles": "/resources/articles",

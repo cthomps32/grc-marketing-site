@@ -12,7 +12,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Training and Docs | Countersign
 
-Meta description: Free guides from Countersign for ERP access work: export steps for each ERP, how to read a finding, and a mitigating control worksheet. Customers also get training.
+Meta description: Free guides from Countersign for ERP access work: export steps for each ERP, how to read a finding, and common mitigating controls. Customers also get training.
 
 Layout: C, questions first (W-0116)
 
@@ -56,16 +56,16 @@ Link: Download the Article (PDF)
 [LAUNCH CHECK C-0120] article still to write (W-0134), screenshot from the Sample Access Risk Report's made-up data (SEC-007). Fields from P-30 and P-31.
 ```
 
-## Free: Mitigating Control Worksheet
+## Free: A Guide to Common Mitigating Controls
 
-Question: How do we write a mitigating control that holds up in testing?
+Question: Which mitigating controls hold up in testing?
 
-A downloadable worksheet for each conflict you can't remove: what the control checks, who runs it and how often, what evidence it keeps, and why the reviewer can't hold the access being reviewed. [LAUNCH CHECK C-0121]
+A free guide to the controls teams use when an SoD conflict can't be removed: what makes one hold up in testing, then common controls for each business cycle, with notes for NetSuite, Business Central, Oracle Fusion Cloud, and SAP Concur. [LAUNCH CHECK C-0121]
 
-Link: Download the Worksheet (PDF)
+Link: Download the Guide (PDF)
 
 ```
-[LAUNCH CHECK C-0122] generic downloadable guide (W-0134), built from the topic 4 articles.
+[LAUNCH CHECK C-0122] generic downloadable guide (W-0134, W-0283), built from the topic 4 articles. [CONFIRM] Connor's edit of the control list.
 ```
 
 ## Free: UAR Readiness Checklist

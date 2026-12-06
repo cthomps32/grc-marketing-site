@@ -11,7 +11,7 @@ test.describe("Training and Docs (sitemap 5d)", () => {
     for (const question of [
       "How do we pull a complete export of users, roles, and entitlements?",
       "What does a finding actually tell us?",
-      "How do we write a mitigating control that holds up in testing?",
+      "Which mitigating controls hold up in testing?",
       "How do we get ready for our next access review?",
       "How does our team learn the software?",
       "Who helps when the rules don't fit our roles?",
@@ -33,10 +33,10 @@ test.describe("Training and Docs (sitemap 5d)", () => {
       ["See Pricing", "/pricing"],
       ["Read the Articles", "/resources/articles"],
       ["Get a Starter Pack", "/starter-pack"],
-      // Planned files, not written yet (C-0120, C-0122): their claim tags block a production build
-      // until they land, and the launch link check (PROJECT_LOG next steps) will catch them.
+      // Not written yet (C-0120): its claim tag blocks a production build until it lands, and the
+      // launch link check (PROJECT_LOG next steps) will catch it.
       ["Download the Article (PDF)", "/training/how-to-read-a-finding.pdf"],
-      ["Download the Worksheet (PDF)", "/training/mitigating-control-worksheet.pdf"],
+      ["Download the Guide (PDF)", "/training/common-mitigating-controls.pdf"],
     ] as const) {
       await expect(main.getByRole("link", { name })).toHaveAttribute("href", href);
     }

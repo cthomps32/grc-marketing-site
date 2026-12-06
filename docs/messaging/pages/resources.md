@@ -67,7 +67,7 @@ Link: See the ERP Access Guides
 
 ### Training and Docs
 
-Free downloadable guides, such as export steps for each ERP and a mitigating control worksheet, plus what customers get. [LAUNCH CHECK C-0132]
+Free downloadable guides, such as export steps for each ERP and a guide to common mitigating controls, plus what customers get. [LAUNCH CHECK C-0132]
 
 Link: See Training and Docs
 

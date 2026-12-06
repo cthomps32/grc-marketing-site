@@ -76,7 +76,7 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 5a | `/resources` | Resources | The starter pack check, the three extras, How We Build Rulesets, and a glossary (W-0046, W-0078) | Get a Starter Pack | Yes |
 | 5b | `/resources/articles` | Articles | The 20 articles by topic, five topics with four ERP versions each; one page per article under it (W-0111, W-0118) | Book a Demo | Yes |
 | 5c | `/resources/erp-access-guides` | ERP Access Guides | Each ERP's five articles under its own tab; each ERP page links here (W-0118) | Book a Demo | Yes |
-| 5d | `/resources/training` | Training and Docs | Free guides (export steps per ERP, how to read a finding, a mitigating control worksheet, the UAR checklist) and what customers get (W-0118) | Book a Demo | Yes |
+| 5d | `/resources/training` | Training and Docs | Free guides (export steps per ERP, how to read a finding, a guide to common mitigating controls, the UAR checklist) and what customers get (W-0118) | Book a Demo | Yes |
 | 5e | `/resources/articles/<erp>-<topic>` | Article pages | One per article; NetSuite Access Model (`/resources/articles/netsuite-access-model`) is the template, read from its file in `articles/` (W-0112, W-0118) | Book a Demo | Yes |
 | 5g | `/resources/self-check` | Access Control Self-Check | A free, ungated 20-question checklist scored in the browser, nothing sent or stored; the step before the Starter Pack (W-0122) | Get a Starter Pack | Yes |
 | 5h | `/resources/buyers-guide` | How to Choose Access Control Software | Ten questions to ask any SoD vendor, each with how we answer it and its proof; names no competitor (W-0015, W-0122) | Book a Demo | Yes |
