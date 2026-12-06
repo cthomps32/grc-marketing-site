@@ -39,7 +39,7 @@ test.describe("desktop nav", () => {
     await tab(page, "ERP Systems").focus();
     await expect(page.locator("#menu-erp")).toBeVisible();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: /ERPs We Currently Cover/ })).toBeFocused();
+    await expect(page.getByRole("link", { name: /ERP Systems Overview/ })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(tab(page, "ERP Systems")).toBeFocused();
     await expect(page.locator("#menu-erp")).toBeHidden();
@@ -110,7 +110,7 @@ test.describe("phone nav", () => {
     await page.getByRole("button", { name: "Open Menu" }).tap();
     await expect(tab(page, "Product")).toBeFocused(); // a11y-protocol 5: focus moves into it
     await tab(page, "ERP Systems").tap();
-    await expect(page.getByRole("link", { name: /ERPs We Currently Cover/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /ERP Systems Overview/ })).toBeVisible();
     await expect(page.getByRole("button", { name: "All Menus" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(tab(page, "ERP Systems")).toBeFocused();

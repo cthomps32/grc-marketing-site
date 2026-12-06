@@ -18,7 +18,7 @@
 |---|---|---|
 | Product | **Product:** Product Overview (`/product`); User Access Reviews (`/product/access-reviews`, tagged After launch). **How It Works:** How We Build Rulesets (`/product/how-we-build-rulesets`, W-0134); Integrations: API and Upload (`/product/integrations`); Report Audit Trail (`/product/audit-trail`) | Book a Demo |
 | Solutions | **By Job:** Solutions Overview (`/solutions`, the four jobs; nav line "Fewer access risks, cleaner audits, and faster compliance", W-0145); Access Control Problems We Solve (`/solutions/problems`, W-0103); IPO Readiness (`/solutions/ipo-readiness`, W-0122); SOX Access Testing (`/solutions/sox-access-testing`, W-0122). **By Team:** Internal Audit (`/solutions/internal-audit`); IT Audit (`/solutions/it-audit`); SOX and Compliance (`/solutions/sox-compliance`); Security and IAM (`/solutions/security-iam`); ERP and Finance Systems Teams (`/solutions/finance-systems`); For Audit and Advisory Firms (`/solutions/audit-firms`, W-0122) (W-0114) | Book a Demo |
-| ERP Systems | **ERP Systems** (one column, W-0267, W-0276): ERPs We Currently Cover (`/erp-systems/covered`); ERP Systems Overview (`/erp-systems`); Ruleset Release Notes (`/erp-systems/release-notes`, a public summary of each release, full notes for customers only); Request a System (`/erp-systems/request`) | Book a Demo |
+| ERP Systems | **ERP Systems** (one column, W-0267, W-0276): ERP Systems Overview (`/erp-systems`); Ruleset Release Notes (`/erp-systems/release-notes`, a public summary of each release, full notes for customers only); Request a System (`/erp-systems/request`) | Book a Demo |
 | Resources | **Free Tools:** Starter Pack (`/starter-pack`); Access Control Self-Check (`/resources/self-check`, W-0122); Resources Overview (`/resources`: the three extras and the glossary, W-0120). **Learn:** Articles (`/resources/articles`); ERP Access Guides (`/resources/erp-access-guides`); Training and Docs (`/resources/training`) (W-0118); How to Choose Access Control Software (`/resources/buyers-guide`, W-0122). How We Build Rulesets sits under Product only (W-0120) | Book a Demo |
 | Pricing | **Plans:** Plans (`/pricing`). **More:** Pricing Questions (`/pricing/questions`) (W-0120) | Book a Demo |
 | Who We Are | **Company:** Our Story and Team (`/who-we-are`); News (`/who-we-are/news`); Partners (`/who-we-are/partners`, W-0122); Contact (`/contact`). **Trust:** Security (`/security`); Trust Center (`/trust`, RSK-008) (W-0119) | Book a Demo |
@@ -71,7 +71,6 @@ SafePaaS is the model for the menus' structure and feel only; nothing is copied 
 | 4d | `/erp-systems/business-central` | Business Central | The same shape for Business Central; counts [TBD] until sign-off (W-0117) | Book a Demo | Yes |
 | 4e | `/erp-systems/release-notes` | Ruleset Release Notes | A public summary of each release; full notes are for customers only (W-0087) (W-0117) | Book a Demo | Yes |
 | 4f | `/erp-systems/request` | Request a System | Four-field form with the system typed in, and the design partner path (W-0112) (W-0117) | Send System Request | Yes |
-| 4g | `/erp-systems/covered` | ERPs We Currently Cover | A plain list of every covered ERP, linking each one that has a page (W-0267, W-0276) | Book a Demo | Yes |
 | 5 | `/pricing` | Pricing | Placeholder plans as a plan ladder plus one comparison table, never three cards (W-0026) | Book a Demo | Yes |
 | 5f | `/pricing/questions` | Pricing Questions | The six pricing questions, moved from Pricing word for word (W-0120) | Book a Demo | Yes |
 | 5a | `/resources` | Resources | The starter pack check, the three extras, How We Build Rulesets, and a glossary (W-0046, W-0078) | Get a Starter Pack | Yes |
@@ -296,10 +295,6 @@ One shared layout for all four, base plus the count band, so the ERPs compare si
 2. Five numbered steps beside a pinned heading (layout B): tell us, talk it through, map it with you, acceptance check, 80% off year one
 3. The form (name, work email, company, system typed in) and the privacy line
 4. Close
-
-### 4g. ERPs We Currently Cover (`pages/erp-systems-covered.md`)
-
-Hero with Book a Demo and Request a System; Covered Systems, the list read from `app/content/systems.ts`, each system with a page linked; the demo close.
 
 ### 11a. System request thank you (`pages/thank-you-system-request.md`)
 1. Confirmation

@@ -148,17 +148,12 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "erp",
     label: "ERP Systems",
-    // One column (W-0267, W-0276): a list of every covered ERP lives on its own page, so the menu
-    // doesn't grow with each new system.
+    // One column (W-0267, W-0276): the overview's tiles link each covered ERP's page (W-0281), so
+    // the menu doesn't grow with each new system.
     columns: [
       {
         heading: "ERP Systems",
         links: [
-          {
-            label: "ERPs We Currently Cover",
-            to: "/erp-systems/covered",
-            description: "Every ERP we cover, with links to their pages",
-          },
           {
             label: "ERP Systems Overview",
             to: "/erp-systems",

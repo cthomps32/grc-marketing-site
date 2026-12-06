@@ -20,7 +20,7 @@ describe("READY_SYSTEMS", () => {
   });
 
   it("link only to pages the sitemap plans, for each system with a page", () => {
-    // ERPs We Currently Cover links each system's page from this list, not the menu (W-0276).
+    // ERP Systems' tiles link each system's page from this list, not the menu (W-0281).
     const sitemap = readFileSync("docs/messaging/sitemap.md", "utf-8");
     for (const system of READY_SYSTEMS.filter(({ to }) => to !== undefined)) {
       expect(sitemap).toContain(`\`${String(system.to)}\``);
