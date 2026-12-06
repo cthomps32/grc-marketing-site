@@ -54,7 +54,7 @@ Pulled line: Least privilege starts with knowing exactly which entitlement to ta
 
 Every ruleset sets out how that ERP grants access, through users, roles, entitlements, access levels, and restrictions, so sensitive access is judged the way that system actually works.
 
-Link: See Every System's Stage
+Link: See the ERP Systems We Cover
 
 Margin fact: Every ruleset release is approved by a Certified Internal Auditor. [LAUNCH CHECK C-0199]
 

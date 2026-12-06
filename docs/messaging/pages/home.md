@@ -143,7 +143,7 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
-Link: See Every System's Stage
+Link: See the ERP Systems We Cover
 
 ```
 Generic wording (Connor, 2026-12-03, W-0188): no counts or system names, since more systems may be mapped by launch; the second figure is Complete (full coverage), and the third pitches the Design Partner Offer: we onboard an unmapped system with the reader, software at a discount (Connor, 2026-12-03; terms in pricing.md, L-034). A systems hub graphic loops beside the row (W-0166 rules).

@@ -17,7 +17,7 @@ Meta description: Which ERP systems Countersign covers today, the release each r
 
 ## Hero
 
-# ERP Systems We Map, and Each One's Stage
+# ERP Systems We Map
 
 Countersign is built to read any ERP's users, roles, and entitlements. Nine ERPs are ready today. Running another system? Map it with us as a design partner, below. [LAUNCH CHECK C-0052]
 

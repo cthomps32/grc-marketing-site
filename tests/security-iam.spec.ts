@@ -33,7 +33,7 @@ test.describe("Security and IAM (sitemap 3f)", () => {
     const main = page.locator("main");
     for (const [name, href] of [
       ["See the Product", "/product"],
-      ["See Every System's Stage", "/erp-systems"],
+      ["See the ERP Systems We Cover", "/erp-systems"],
       ["See Integrations", "/product/integrations"],
       ["See Security", "/security"],
     ] as const) {

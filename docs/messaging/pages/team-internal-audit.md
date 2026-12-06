@@ -62,7 +62,7 @@ Question: We run more than one ERP. Will each one report differently?
 
 Each ERP gets its own access model, and every report shares the same core fields, so your team reads each one the same way. Where a system needs more, such as access level columns for an ERP that grants access by level, its report adds those fields. [LAUNCH CHECK C-0170]
 
-Link: See Every System's Stage
+Link: See the ERP Systems We Cover
 
 ```
 P-13 (one written method), P-29 (access model). Four Ready ERPs is the ERP Systems launch check (W-0084).

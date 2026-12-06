@@ -17,7 +17,7 @@ const CLOSE = "See Sensitive Access Reporting in a 30-Minute Demo";
 const LINKS: PageLinks = {
   "Get a Starter Pack": "/starter-pack",
   "See the Product": "/product",
-  "See Every System's Stage": "/erp-systems",
+  "See the ERP Systems We Cover": "/erp-systems",
   "See Integrations": "/product/integrations",
   "See Security": "/security",
 };

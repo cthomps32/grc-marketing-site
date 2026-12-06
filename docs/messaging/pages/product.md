@@ -103,7 +103,7 @@ Field names from the ruleset's Column Guide (P-31, P-30). Training: OPS-006 (W-0
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
 
-Link: See Every System's Stage
+Link: See the ERP Systems We Cover
 
 ```
 Same two options and any-ERP line as Home (W-0074, W-0073). The API option needs DB-011 and SEC-013 for each ERP the page implies.

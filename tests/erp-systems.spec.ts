@@ -21,7 +21,7 @@ test.describe("ERP Systems (sitemap 4)", () => {
       "content",
       /^Which ERP systems Countersign covers/,
     );
-    await expect(page.locator("h1")).toHaveText("ERP Systems We Map, and Each One's Stage");
+    await expect(page.locator("h1")).toHaveText("ERP Systems We Map");
     await expect(page.locator("main h2")).toHaveText([
       "Systems",
       "Systems Not on This List",

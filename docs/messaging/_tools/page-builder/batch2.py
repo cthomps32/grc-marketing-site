@@ -37,7 +37,7 @@ SPECS = [
                 note="RPT-012, PRD-019 (batch 1 audit trail page)."),
             dict(h2="Consistent Reports Across Every ERP", lc=True, parts=[
                 ("p", "Each ERP gets its own access model, and every report shares the same core fields, so your team reads each one the same way. Where a system needs more, such as access level columns for an ERP that grants access by level, its report adds those fields."),
-                ("link", "See Every System's Stage", "ErpSystems.dc.html")],
+                ("link", "See the ERP Systems We Cover", "ErpSystems.dc.html")],
                 note="P-13 (one written method), P-29 (access model). Four Ready ERPs is the ERP Systems launch check (W-0084)."),
             dict(h2="A Summary Management Can Act On", lc=True, parts=[
                 ("p", "We help your team decide what matters most for the ERP you run, so findings are ranked by the risks you care about and management gets a clear, actionable view of which roles to fix first. Every run is kept, so you can show what changed between quarters.")],
@@ -134,7 +134,7 @@ SPECS = [
                 note="Kept generic, no system example (Connor, W-0136). P-28 fields."),
             dict(h2="Each ERP Read on Its Own Terms", parts=[
                 ("p", "Every ruleset sets out how that ERP grants access, through users, roles, entitlements, access levels, and restrictions, so sensitive access is judged the way that system actually works."),
-                ("link", "See Every System's Stage", "ErpSystems.dc.html")],
+                ("link", "See the ERP Systems We Cover", "ErpSystems.dc.html")],
                 note="P-29."),
             dict(h2="A Read-Only Connection", lc=True, parts=[
                 ("p", "Countersign reads users, roles, and entitlements through a read-only integration role we publish for each ERP, with credentials kept in a separate vault for each customer. We never ask for transactions."),

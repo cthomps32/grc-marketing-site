@@ -21,7 +21,7 @@ const LINKS: PageLinks = {
   "Talk to an Auditor": "/talk-to-an-auditor",
   "Read How We Build Rulesets": "/product/how-we-build-rulesets",
   "See the Audit Trail": "/product/audit-trail",
-  "See Every System's Stage": "/erp-systems",
+  "See the ERP Systems We Cover": "/erp-systems",
   "See the Plans": "/pricing",
 };
 

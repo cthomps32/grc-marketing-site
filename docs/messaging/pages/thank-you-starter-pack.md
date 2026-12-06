@@ -42,7 +42,7 @@ Planned systems only, one extra line: [system name] starts from a customer's own
 
 Button: Book a Demo
 
-Link: See Every System's Stage
+Link: See the ERP Systems We Cover
 
 ## Other System Version
 
