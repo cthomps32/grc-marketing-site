@@ -12,7 +12,7 @@ test.describe("Articles (sitemap 5b)", () => {
     await expect(page.locator("main h2")).toHaveText([
       "Access Models",
       "Why Sensitive Access Matters",
-      "The Four Areas to Control",
+      "The Five Key Areas to Control",
       "Mitigating Controls for SoD Conflicts",
       "What to Test in a User Access Review",
       "SOX Access Testing",

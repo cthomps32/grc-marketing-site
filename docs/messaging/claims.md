@@ -114,7 +114,7 @@
 | C-0106 | `product` | Work with us as a design partner: we build its ruleset and reports with you, and you... | Design partner terms agreed (W-0025) | open | Connor |
 | C-0107 | `resources-articles` | Section: Access Models | To fill in | open | Connor |
 | C-0108 | `resources-articles` | Section: Why Sensitive Access Matters | To fill in | open | Connor |
-| C-0109 | `resources-articles` | Section: The Four Areas to Control | To fill in | open | Connor |
+| C-0109 | `resources-articles` | Section: The Five Key Areas to Control | To fill in | open | Connor |
 | C-0110 | `resources-articles` | Section: Mitigating Controls for SoD Conflicts | Clearing a covered conflict built (RPT-014) | open | Connor |
 | C-0111 | `resources-articles` | Section: What to Test in a User Access Review | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0112 | `resources-articles` | Section: SOX Access Testing | To fill in | open | Connor |

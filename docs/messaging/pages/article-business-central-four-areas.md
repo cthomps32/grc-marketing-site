@@ -9,7 +9,7 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 ## Meta
 
-Title: The Four Areas of Business Central Access to Control | Countersign
+Title: The Five Key Areas of Business Central Access to Control | Countersign
 
 Meta description: The five key areas of Business Central access to control, and why a clean journal approval test can miss a posting date window set too wide.
 
@@ -17,7 +17,7 @@ Meta description: The five key areas of Business Central access to control, and 
 
 Eyebrow: Business Central Access Guide
 
-# The Four Areas of Business Central Access to Control
+# The Five Key Areas of Business Central Access to Control
 
 Why a clean journal approval test can miss a posting date window set wider than the company's.
 

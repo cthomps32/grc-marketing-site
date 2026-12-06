@@ -9,7 +9,7 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 ## Meta
 
-Title: The Four Areas of SAP Concur Access to Control | Countersign
+Title: The Five Key Areas of SAP Concur Access to Control | Countersign
 
 Meta description: The five key areas of SAP Concur access to control, and why a clean expense approval test can miss who can make someone an approver or raise a limit.
 
@@ -17,7 +17,7 @@ Meta description: The five key areas of SAP Concur access to control, and why a 
 
 Eyebrow: SAP Concur Access Guide
 
-# The Four Areas of SAP Concur Access to Control
+# The Five Key Areas of SAP Concur Access to Control
 
 Why a clean expense approval test can miss who is able to make someone an approver or raise a limit.
 

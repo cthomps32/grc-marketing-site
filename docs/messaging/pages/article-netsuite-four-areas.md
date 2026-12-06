@@ -9,7 +9,7 @@ Voice: the article's own (articles/skills, Connor's voice)
 
 ## Meta
 
-Title: The Four Areas of NetSuite Access to Control | Countersign
+Title: The Five Key Areas of NetSuite Access to Control | Countersign
 
 Meta description: The five key areas of NetSuite access to control, and why a journal approval test can pass all year while one preference could have switched it off.
 
@@ -17,7 +17,7 @@ Meta description: The five key areas of NetSuite access to control, and why a jo
 
 Eyebrow: NetSuite Access Guide
 
-# The Four Areas of NetSuite Access to Control
+# The Five Key Areas of NetSuite Access to Control
 
 Why a journal approval test can pass all year while one accounting preference could have switched it off.
 

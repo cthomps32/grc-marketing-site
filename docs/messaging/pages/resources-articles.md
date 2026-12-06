@@ -56,14 +56,14 @@ Why some single entitlements are risky on their own, with examples from each rul
 
 [LAUNCH CHECK C-0108]
 
-## The Four Areas to Control
+## The Five Key Areas to Control
 
-Master data, high-risk configuration, high-risk transactions, and sensitive data, with examples from each ERP.
+Master data, high-risk configuration, customization and development, high-risk transactions, and sensitive data, with examples from each ERP.
 
-- **The Four Areas of NetSuite Access to Control** (NetSuite, `/resources/articles/netsuite-four-areas`): Why a journal approval test can pass all year while one accounting preference could have switched it off.
-- **The Four Areas of SAP Concur Access to Control** (SAP Concur, `/resources/articles/sap-concur-four-areas`): Why a clean expense approval test can miss who is able to make someone an approver or raise a limit.
-- **The Four Areas of Oracle Fusion Cloud Access to Control** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-four-areas`): Why a clean invoice approval test can miss who is able to change the approval rules.
-- **The Four Areas of Business Central Access to Control** (Business Central, `/resources/articles/business-central-four-areas`): Why a clean journal approval test can miss a posting date window set wider than the company's.
+- **The Five Key Areas of NetSuite Access to Control** (NetSuite, `/resources/articles/netsuite-four-areas`): Why a journal approval test can pass all year while one accounting preference could have switched it off.
+- **The Five Key Areas of SAP Concur Access to Control** (SAP Concur, `/resources/articles/sap-concur-four-areas`): Why a clean expense approval test can miss who is able to make someone an approver or raise a limit.
+- **The Five Key Areas of Oracle Fusion Cloud Access to Control** (Oracle Fusion Cloud, `/resources/articles/fusion-cloud-four-areas`): Why a clean invoice approval test can miss who is able to change the approval rules.
+- **The Five Key Areas of Business Central Access to Control** (Business Central, `/resources/articles/business-central-four-areas`): Why a clean journal approval test can miss a posting date window set wider than the company's.
 
 [LAUNCH CHECK C-0109]
 

@@ -26,7 +26,7 @@ def article_artboard(erp, topic):
 TOPICS = [
     ("access-model", "Access Models", "How each ERP grants access: the smallest right, how rights are bundled into roles, how users get them, and the paths that skip the role."),
     ("sensitive-access", "Why Sensitive Access Matters", "Why some single entitlements are risky on their own, with examples from each ruleset by rule name and ranking."),
-    ("four-areas", "The Four Areas to Control", "Master data, high-risk configuration, high-risk transactions, and sensitive data, with examples from each ERP."),
+    ("four-areas", "The Five Key Areas to Control", "Master data, high-risk configuration, customization and development, high-risk transactions, and sensitive data, with examples from each ERP."),
     ("mitigating-controls", "Mitigating Controls for SoD Conflicts", "When a conflict can't be removed: system versus manual mitigation, and what holds up in testing."),
     ("access-reviews", "What to Test in a User Access Review", "What a thorough review checks, at the level each ERP grants access, not just the role name."),
 ]
@@ -38,28 +38,28 @@ ARTICLES = {
     "netsuite": {
         "access-model": ("How NetSuite Access Works, and Where a Role Review Misses It", "Access belongs to the user: roles, global permissions, employee records, and integration logins all add to it."),
         "sensitive-access": ("Why One NetSuite Permission Can Be a Finding on Its Own", "How a single permission earns its ranking, starting with who can change vendor bank details."),
-        "four-areas": ("The Four Areas of NetSuite Access to Control", "Why a journal approval test can pass all year while one accounting preference could have switched it off."),
+        "four-areas": ("The Five Key Areas of NetSuite Access to Control", "Why a journal approval test can pass all year while one accounting preference could have switched it off."),
         "mitigating-controls": ("Mitigating SoD Conflicts in NetSuite: What Holds Up in Testing", "System versus manual mitigation, and why a reviewer who can edit vendor bank details breaks the control."),
         "access-reviews": ("What to Test in a NetSuite User Access Review", "The full population, every permission and access level behind each role, and a list the reviewer can read."),
     },
     "sap-concur": {
         "access-model": ("How SAP Concur Access Works, and Where a Role Review Misses It", "One identity across Expense, Request, Invoice, and Travel, where groups, delegates, and approvers decide what a role reaches."),
         "sensitive-access": ("Why One SAP Concur Role Can Be a Finding on Its Own", "How one role, such as Reimbursement Manager, can reach both the funding accounts and the payment itself."),
-        "four-areas": ("The Four Areas of SAP Concur Access to Control", "Why a clean expense approval test can miss who is able to make someone an approver or raise a limit."),
+        "four-areas": ("The Five Key Areas of SAP Concur Access to Control", "Why a clean expense approval test can miss who is able to make someone an approver or raise a limit."),
         "mitigating-controls": ("Mitigating SoD Conflicts in SAP Concur: What Holds Up in Testing", "System versus manual mitigation, and why a reviewer who also approves, or acts as a delegate, breaks the control."),
         "access-reviews": ("What to Test in an SAP Concur User Access Review", "Roles, plus who each person approves for, who their delegates are, and which groups their roles reach."),
     },
     "fusion-cloud": {
         "access-model": ("How Oracle Fusion Cloud Access Works, and Where a Role Review Misses It", "Job and abstract roles inherit duty roles and privileges several levels deep, and data security decides which records they reach."),
         "sensitive-access": ("Why One Oracle Fusion Cloud Privilege Can Be a Finding on Its Own", "How one privilege can set up an ad hoc payee and pay it from a company bank account."),
-        "four-areas": ("The Four Areas of Oracle Fusion Cloud Access to Control", "Why a clean invoice approval test can miss who is able to change the approval rules."),
+        "four-areas": ("The Five Key Areas of Oracle Fusion Cloud Access to Control", "Why a clean invoice approval test can miss who is able to change the approval rules."),
         "mitigating-controls": ("Mitigating SoD Conflicts in Oracle Fusion Cloud: What Holds Up in Testing", "System versus manual mitigation, and why auditing has to be on all year for a bank change review to count."),
         "access-reviews": ("What to Test in an Oracle Fusion Cloud User Access Review", "The duty roles and privileges inside each role, not just its name, and a list the reviewer can read."),
     },
     "business-central": {
         "access-model": ("How Business Central Access Works, and Where a Permission Set Review Misses It", "A user's access is their license, every permission set that reaches them, and the company on each assignment."),
         "sensitive-access": ("Why One Business Central Permission Can Be a Finding on Its Own", "How one permission on the payment file setup can change where every payment it formats is sent."),
-        "four-areas": ("The Four Areas of Business Central Access to Control", "Why a clean journal approval test can miss a posting date window set wider than the company's."),
+        "four-areas": ("The Five Key Areas of Business Central Access to Control", "Why a clean journal approval test can miss a posting date window set wider than the company's."),
         "mitigating-controls": ("Mitigating SoD Conflicts in Business Central: What Holds Up in Testing", "System versus manual mitigation, and why the change log has to cover vendor bank accounts all year."),
         "access-reviews": ("What to Test in a Business Central User Access Review", "The objects inside each permission set, not just its name, and a list the reviewer can read."),
     },
