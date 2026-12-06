@@ -2,14 +2,18 @@ import "./CopyForm.css";
 
 import { CircleAlert, Clock } from "lucide-react";
 import type { ReactElement, SyntheticEvent } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 import { Copy } from "../components/Copy";
+import { ErrorSummary } from "../components/forms/ErrorSummary";
+import { FieldError } from "../components/forms/FieldError";
 import { FORMS_ADAPTER, TURNSTILE_SITE_KEY } from "../config/site";
 import type { CopyNode } from "../content/copyTree";
 import { textOf } from "../content/copyTree";
+import { useErrorSummary } from "../hooks/useErrorSummary";
 import { useTurnstile } from "../hooks/useTurnstile";
+import { CONTROL, describedBy, errorId, hintId } from "./fieldWiring";
 import type { FieldCopy, FormCopy } from "./formCopy";
 import { postForm } from "./postForm";
 import type { FormId, SubmitResult } from "./submit";
@@ -44,10 +48,6 @@ const STATUS_MESSAGES: Readonly<Record<Exclude<Status, "idle" | "sending">, stri
   botCheckRunning: "Bot check running",
   serverError: "Server error",
 };
-
-/** A text box's or dropdown's shared look, from the canvas form; the border color shows an error. */
-const CONTROL =
-  "min-h-tap-48 w-full rounded-btn border bg-white px-14 py-12 text-body text-ink focus-visible:outline-offset-2";
 
 /** A message from the copy, or a clear failure naming the missing key. */
 function message(copy: FormCopy, key: string): CopyNode[] {
@@ -128,26 +128,14 @@ export function CopyForm({
   }
   const baseId = useId();
   const navigate = useNavigate();
-  const summary = useRef<HTMLDivElement>(null);
   const botCheckBox = useRef<HTMLDivElement>(null);
   const botCheck = useTurnstile(botCheckBox, TURNSTILE_SITE_KEY);
   const botCheckHeldAt = useRef<number | undefined>(undefined);
-  const [errors, setErrors] = useState<readonly string[]>([]);
+  const { errors, summaryRef, showErrors, clearErrors, failed } = useErrorSummary<string>();
   const [status, setStatus] = useState<Status>("idle");
-  const [summaryShown, setSummaryShown] = useState(0);
   // Counts held sends; keying the status line on it remounts it, so each held click is announced.
   const [holds, setHolds] = useState(0);
   const fieldId = (name: string) => `${baseId}-${name}`;
-
-  // Focus the summary each time a send fails on field errors (standards 3.17).
-  useEffect(() => {
-    if (summaryShown > 0) summary.current?.focus();
-  }, [summaryShown]);
-
-  const showErrors = (names: readonly string[]) => {
-    setErrors(names);
-    setSummaryShown((count) => count + 1);
-  };
 
   const onSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -158,7 +146,7 @@ export function CopyForm({
       showErrors(failing);
       return;
     }
-    setErrors([]);
+    clearErrors();
     // The check hasn't finished: sending now would arrive unverified, with no confirmation, so
     // the visitor is asked to wait. A send at least BOT_CHECK_WAIT_MS after the first hold goes
     // anyway, so a stuck widget can never stop a lead (the server keeps it, flagged), while a
@@ -207,46 +195,28 @@ export function CopyForm({
       className="flex w-full max-w-form flex-col gap-20 rounded-lg border border-border bg-white p-32 max-layout:p-20"
     >
       {errors.length > 0 && (
-        <div
-          ref={summary}
-          tabIndex={-1}
-          className="rounded-md border border-error px-16 py-14 text-error"
-          aria-labelledby={`${baseId}-summary`}
-          role="group"
-        >
-          <p id={`${baseId}-summary`} className="flex items-center gap-8 text-body font-medium">
-            <CircleAlert aria-hidden="true" size={18} />
-            <Copy nodes={message(copy, "Summary")} />
-          </p>
-          <ul className="mt-8 flex flex-col gap-4 pl-26 text-small">
-            {setup
-              .filter(({ name }) => errors.includes(name))
-              .map(({ name }) => {
-                const label =
-                  copy.fields[setup.findIndex((field) => field.name === name)]?.label ?? name;
-                return (
-                  <li key={name}>
-                    <a
-                      href={`#${fieldId(name)}`}
-                      className="text-error underline underline-offset-3"
-                    >
-                      {fieldMessage(copy, label)}
-                    </a>
-                  </li>
-                );
-              })}
-          </ul>
-        </div>
+        <ErrorSummary
+          summaryRef={summaryRef}
+          headingId={`${baseId}-summary`}
+          heading={message(copy, "Summary")}
+          links={setup
+            .filter(({ name }) => failed(name))
+            .map(({ name }) => ({
+              fieldId: fieldId(name),
+              text: fieldMessage(
+                copy,
+                copy.fields[setup.findIndex((field) => field.name === name)]?.label ?? name,
+              ),
+            }))}
+        />
       )}
       {setup.map((field, index) => {
         const { name } = field;
         const fieldCopy = copy.fields[index] ?? { label: name };
         const { label, hint } = fieldCopy;
         const id = fieldId(name);
-        const failed = errors.includes(name);
-        const describedBy = [hint ? `${id}-hint` : "", failed ? `${id}-error` : ""]
-          .filter(Boolean)
-          .join(" ");
+        const fieldFailed = failed(name);
+        const fieldDescribedBy = describedBy(hint && hintId(id), fieldFailed && errorId(id));
         return (
           <div key={name} className="flex flex-col">
             <label htmlFor={id} className="mb-6 text-15 font-medium">
@@ -261,9 +231,9 @@ export function CopyForm({
                 name={name}
                 required
                 defaultValue=""
-                aria-invalid={failed || undefined}
-                aria-describedby={describedBy || undefined}
-                className={`${CONTROL} ${failed ? "border-error" : "border-field-border"}`}
+                aria-invalid={fieldFailed || undefined}
+                aria-describedby={fieldDescribedBy}
+                className={`${CONTROL} ${fieldFailed ? "border-error" : "border-field-border"}`}
               >
                 <option value="">{checkedChoices(fieldCopy, field.choices)}</option>
                 {field.choices.map((choice) => (
@@ -279,22 +249,17 @@ export function CopyForm({
                 type={field.type}
                 autoComplete={field.autoComplete}
                 required
-                aria-invalid={failed || undefined}
-                aria-describedby={describedBy || undefined}
-                className={`${CONTROL} ${failed ? "border-error" : "border-field-border"}`}
+                aria-invalid={fieldFailed || undefined}
+                aria-describedby={fieldDescribedBy}
+                className={`${CONTROL} ${fieldFailed ? "border-error" : "border-field-border"}`}
               />
             )}
             {hint && (
-              <p id={`${id}-hint`} className="mt-6 text-small leading-145 text-muted">
+              <p id={hintId(id)} className="mt-6 text-small leading-145 text-muted">
                 <Copy nodes={hint} />
               </p>
             )}
-            {failed && (
-              <p id={`${id}-error`} className="mt-6 flex items-center gap-6 text-small text-error">
-                <CircleAlert aria-hidden="true" size={16} />
-                {fieldMessage(copy, label)}
-              </p>
-            )}
+            {fieldFailed && <FieldError fieldId={id}>{fieldMessage(copy, label)}</FieldError>}
           </div>
         );
       })}
