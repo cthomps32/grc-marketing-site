@@ -12,7 +12,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: ERPs We Currently Cover | Countersign
 
-Meta description: Every ERP system Countersign covers today, with a link to each system's page for its ruleset, access model, and report, and a way to ask for the next one.
+Meta description: Every ERP system Countersign covers today, linking each one with its own page for its ruleset, access model, and report, and a way to ask for the next one.
 
 ## Hero
 

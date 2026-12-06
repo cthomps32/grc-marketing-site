@@ -1,12 +1,12 @@
 import type { ReactElement } from "react";
 import { useId } from "react";
-import { Link } from "react-router";
 
 import { BASE_ROW, BASE_ROW_H2 } from "../components/base/BaseRows";
 import { BaseHero } from "../components/base/BaseHero";
 import type { PageLinks } from "../components/base/pageLinks";
 import { SECTION_COPY, SectionCopy } from "../components/base/SectionCopy";
 import { CloseSection } from "../components/CloseSection";
+import { TextLink } from "../components/TextLink";
 import { loadCopy } from "../content/copy.server";
 import type { CopySection } from "../content/copyTree";
 import { getSection } from "../content/copyTree";
@@ -54,9 +54,9 @@ function CoveredList({ section }: { section: CopySection }): ReactElement {
                 {system.to === undefined ? (
                   system.name
                 ) : (
-                  <Link to={system.to} prefetch="intent" className="copy-link">
+                  <TextLink to={system.to} tone="paper">
                     {system.name}
-                  </Link>
+                  </TextLink>
                 )}
               </li>
             ))}

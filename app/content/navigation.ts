@@ -157,7 +157,7 @@ export const NAV_MENUS: NavMenu[] = [
           {
             label: "ERPs We Currently Cover",
             to: "/erp-systems/covered",
-            description: "Every ERP we cover, linked to its page",
+            description: "Every ERP we cover, with links to their pages",
           },
           {
             label: "ERP Systems Overview",

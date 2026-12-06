@@ -255,7 +255,8 @@
   grid-template-columns: 220px minmax(0, 1fr);
 }
 
-/* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043) */
+/* Dropdown layout from the canvas: two link columns and the 320px demo card (W-0043); a one
+   column menu leaves the middle track empty, since the card is pinned to the last (W-0276) */
 @utility grid-cols-menu {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 320px;
 }
