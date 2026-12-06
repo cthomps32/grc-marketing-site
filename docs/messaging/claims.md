@@ -126,8 +126,8 @@
 | C-0118 | `resources-training` | One PDF per Ready ERP | built, W-0082, W-0134 | open | Connor |
 | C-0119 | `resources-training` | One made-up finding walked through field by field, with a screenshot from a sample... | Clearing a covered conflict built (RPT-014) | open | Connor |
 | C-0120 | `resources-training` | Section: Free Article: What Does a Finding Tell Us? | article still to write (W-0134), screenshot from the Sample Access Risk Report's made-up data (SEC-007). Fields from P-30 and P-31. | open | Connor |
-| C-0121 | `resources-training` | A free guide to the controls teams use when an SoD conflict can't be removed: what makes one... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
-| C-0122 | `resources-training` | Section: Free: A Guide to Common Mitigating Controls | generic downloadable guide (W-0134, W-0283), built from the topic 4 articles; Connor edits the control list. | open | Connor |
+| C-0121 | `resources-training` | A free guide to the controls teams use when an SoD conflict can't be removed: what makes one... | Connor edits the guide's control list (W-0283) | open | Connor |
+| C-0122 | `resources-training` | Section: Free: A Guide to Common Mitigating Controls | generic downloadable guide (W-0134, W-0283), built from the topic 4 articles; Connor edits the control list. The PDF's close claims suggested mitigating controls in the software. | open | Connor |
 | C-0123 | `resources-training` | A checklist for getting a user access review ready before reviewers see their first... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0124 | `resources-training` | The three extras on the starter pack form (W-0019, W-0082, W-0134) | each built | open | Connor |
 | C-0125 | `resources-training` | Customers get written training guides and recorded, self-paced onboarding classes on... | Clearing a covered conflict built (RPT-014) | open | Connor |

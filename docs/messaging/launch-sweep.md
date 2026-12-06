@@ -139,4 +139,4 @@ Tags without an ID: 14. The 14 legend lines carry none; any more is a new claim 
 
 ## 4. Files Served from `assets/`: Checked by Hand
 
-The site serves `assets/` from its root (W-0210), so every file there ships in every build, and the copy build can't read them. Before launch, open each one: the datasheets (`assets/datasheets/`) and access guides (`assets/access-guides/`) carry no `[TBD domain]`, `[TBD legal entity]`, or other placeholder, and every count matches its system's signed-off release; then rebuild them (`_tools/datasheets/`). Only files meant to be public go in `assets/` (W-0212).
+The site serves `assets/` from its root (W-0210), so every file there ships in every build, and the copy build can't read them. Before launch, open each one: the datasheets (`assets/datasheets/`) access guides (`assets/access-guides/`), and the mitigating controls guide (`assets/training/`, source in `_tools/training/`, Book a Demo still links to #) carry no `[TBD domain]`, `[TBD legal entity]`, or other placeholder, and every count matches its system's signed-off release; then rebuild them (`_tools/datasheets/`). Only files meant to be public go in `assets/` (W-0212).
