@@ -9,8 +9,9 @@ import { PRODUCT_FRAME, PRODUCT_H2 } from "../components/product/productStyles";
 import { SplitHero } from "../components/SplitHero";
 import { loadCopy } from "../content/copy.server";
 import type { CopyElement } from "../content/copyTree";
-import { getBlock, getSection } from "../content/copyTree";
+import { getBlock, getField, getSection, textOf } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
+import { READY_SYSTEMS } from "../content/systems";
 import type { Route } from "./+types/erp-systems";
 
 const loadFunnel = () => import("../graphics/funnel/scene");
@@ -40,6 +41,20 @@ const LINKS: PageLinks = {
   "See the Design Partner Offer": "#design-partners",
 };
 
+/**
+ * Each system's page link under its tile (W-0281), keyed by the tile's name: the copy's Tile link
+ * line with {system} filled from READY_SYSTEMS, for each system that has a page. Throws when the
+ * line has no {system}, so every link names its system.
+ */
+function tileLinks(pattern: string): Record<string, { to: string; label: string }> {
+  if (!pattern.includes("{system}")) throw new Error('The Tile link line needs "{system}"');
+  return Object.fromEntries(
+    READY_SYSTEMS.flatMap(({ name, shortName, to }) =>
+      to === undefined ? [] : [[name, { to, label: pattern.replace("{system}", shortName) }]],
+    ),
+  );
+}
+
 /** Runs only in the pre-render: reads docs/messaging/pages/erp-systems.md (site-stack 5). */
 export function loader() {
   return { copy: loadCopy("erp-systems") };
@@ -52,7 +67,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 
 /**
  * ERP Systems (sitemap 4), from the canvas ErpSystems artboard: the split hero with the funnel,
- * the Ready systems as flip tiles on the pink band (W-0090), the design partner offer (the ERP
+ * the Ready systems as flip tiles on the pink band (W-0090), each with a page linked under its
+ * tile (W-0281), the design partner offer (the ERP
  * Systems menu links to its #design-partners), then the close. Every word comes from
  * erp-systems.md but the graphic's hidden line and the trademark line, from its notes.
  */
@@ -83,7 +99,11 @@ export default function ErpSystems({ loaderData }: Route.ComponentProps): ReactE
               <Copy nodes={getBlock(systems, "p")} />
             </p>
           </div>
-          <SystemTiles table={table} labelledBy="systems" />
+          <SystemTiles
+            table={table}
+            labelledBy="systems"
+            links={tileLinks(textOf(getField(systems, "Tile link")))}
+          />
           <p className="text-small text-muted">{TRADEMARK_LINE}</p>
         </div>
       </section>

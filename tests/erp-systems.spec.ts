@@ -76,3 +76,20 @@ test.describe("ERP Systems with reduced motion", () => {
     expect(Number.parseFloat(seconds)).toBeLessThan(0.016);
   });
 });
+
+test.describe("ERP Systems tile links (W-0281)", () => {
+  test("links each system with a page under its tile, and only those", async ({ page }) => {
+    await page.goto("/erp-systems");
+    const list = page.getByRole("list", { name: "Systems" });
+    await expect(list.getByRole("link")).toHaveText([
+      "Explore NetSuite Coverage",
+      "Explore SAP Concur Coverage",
+      "Explore Fusion Cloud Coverage",
+      "Explore Business Central Coverage",
+    ]);
+    await expect(list.getByRole("link", { name: "Explore SAP Concur Coverage" })).toHaveAttribute(
+      "href",
+      "/erp-systems/sap-concur",
+    );
+  });
+});

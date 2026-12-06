@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { createRoutesStub } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
 import type { CopyElement } from "../../content/copyTree";
@@ -21,13 +22,20 @@ const table = (...rows: CopyElement[]): CopyElement => ({
 const NETSUITE = row("Oracle NetSuite", "Ready", "Release v1.0 covers an example release.");
 const CONCUR = row("SAP Concur", "Ready", "Another fact.");
 
-function renderTiles(tiles: CopyElement) {
-  return render(
+/** Renders the tiles; with links, inside a router so each link can render (and catch errors). */
+function renderTiles(
+  tiles: CopyElement,
+  links?: Readonly<Record<string, { to: string; label: string }>>,
+) {
+  const tree = (
     <>
       <h2 id="systems">Systems</h2>
-      <SystemTiles table={tiles} labelledBy="systems" />
-    </>,
+      <SystemTiles table={tiles} labelledBy="systems" links={links} />
+    </>
   );
+  if (!links) return render(tree);
+  const Stub = createRoutesStub([{ path: "/", Component: () => tree }]);
+  return render(<Stub />);
 }
 
 describe("SystemTiles", () => {
@@ -65,5 +73,15 @@ describe("SystemTiles", () => {
       /not a Ready system/,
     );
     expect(() => renderTiles(table(NETSUITE, CONCUR, NETSUITE))).toThrow(/row of three/);
+  });
+
+  it("puts a system's page link under its tile, outside the part that turns (W-0281)", () => {
+    renderTiles(table(NETSUITE, CONCUR), {
+      "Oracle NetSuite": { to: "/erp-systems/netsuite", label: "Explore NetSuite Coverage" },
+    });
+    const link = screen.getByRole("link", { name: "Explore NetSuite Coverage" });
+    expect(link.getAttribute("href")).toBe("/erp-systems/netsuite");
+    expect(link.closest(".system-tile")).toBeNull();
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 });

@@ -27,7 +27,9 @@ Button: Get a Starter Pack
 
 ## Systems
 
-These are the systems we cover today. Running something else? See Systems Not on This List below.
+These are the systems we cover today. Systems with their own page link to it under their tile. Running something else? See Systems Not on This List below.
+
+Tile link: Explore {system} Coverage
 
 | System | Stage | Back of the tile |
 |---|---|---|

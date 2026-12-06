@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import type { CopyElement, CopyNode } from "../../content/copyTree";
 import { tableRows, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
+import { TextLink } from "../TextLink";
 
 /**
  * One tile. Escape turns it back to its front until the pointer or focus leaves (WCAG 1.4.13: the
@@ -79,10 +80,16 @@ function SystemTile({
 export function SystemTiles({
   table,
   labelledBy,
+  links = {},
 }: {
   table: CopyElement;
   /** The id of the heading that names the tiles, for screen readers. */
   labelledBy: string;
+  /**
+   * A page link per system name, shown under its tile (W-0281). Outside the part that turns, so
+   * hovering or focusing the tile never hides the link (WCAG 2.4.7). Systems without a page have none.
+   */
+  links?: Readonly<Record<string, { to: string; label: string }>>;
 }): ReactElement {
   const baseId = useId();
   const rows = tableRows(table, "tbody");
@@ -99,14 +106,20 @@ export function SystemTiles({
         if (!textOf(stage).trim().startsWith("Ready")) {
           throw new Error(`"${system}" is not a Ready system (W-0130)`);
         }
+        const link = links[system];
         return (
-          <li key={system}>
+          <li key={system} className="flex flex-col gap-12">
             <SystemTile
               system={system}
               stage={stage}
               back={back}
               id={`${baseId}-${String(index)}`}
             />
+            {link && (
+              <TextLink to={link.to} tone="paper" className="self-start">
+                {link.label}
+              </TextLink>
+            )}
           </li>
         );
       })}
