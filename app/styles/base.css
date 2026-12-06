@@ -352,8 +352,10 @@
     font-weight: 500;
   }
 
-  /* Links written into copy (Copy.tsx): plum and underlined on paper, paper on night (PLAN 5) */
+  /* Links written into copy (Copy.tsx): plum and underlined on paper, paper on night (PLAN 5).
+     A bare URL as link text breaks anywhere, so it never widens the page at 320px (WCAG 1.4.10). */
   .copy-link {
+    overflow-wrap: anywhere;
     color: var(--p-link);
     font-weight: 500;
     text-decoration: underline;
