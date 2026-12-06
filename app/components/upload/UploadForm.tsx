@@ -1,15 +1,19 @@
 import { CircleAlert } from "lucide-react";
 import type { ReactElement, SyntheticEvent } from "react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import type { FileProblem, FileProblemKind, UploadResult } from "../../forms/upload";
 import { pickMock, UPLOAD_MOCKS, uploadReports } from "../../forms/upload";
 import type { UploadCopy } from "../../forms/uploadCopy";
 import { fillSlots, keyed } from "../../forms/uploadCopy";
 import { checkPickedFiles, pickedFrom } from "../../forms/uploadFiles";
+import { CONTROL, describedBy, errorId, hintId } from "../../forms/fieldWiring";
 import { clean, isPlainText } from "../../forms/validate";
 import { textOf } from "../../content/copyTree";
+import { useErrorSummary } from "../../hooks/useErrorSummary";
 import { Copy } from "../Copy";
+import { ErrorSummary } from "../forms/ErrorSummary";
+import { FieldError } from "../forms/FieldError";
 
 /** The three things the form asks for, by their name in the form. */
 type Field = "name" | "reports" | "terms";
@@ -31,10 +35,6 @@ const PROBLEM_KEYS: Readonly<Record<FileProblemKind, string>> = {
 };
 
 type Status = "idle" | "uploading" | "checking" | "rateLimited" | "serverError";
-
-/** The shared field look, from the site's forms; the border color shows an error. */
-const CONTROL =
-  "min-h-tap-48 w-full rounded-btn border bg-white px-14 py-12 text-body text-ink focus-visible:outline-offset-2";
 
 /**
  * The upload form (docs/forms.md section 9, standards 3.17): the typed name for the terms record,
@@ -64,21 +64,14 @@ export function UploadForm({
 }): ReactElement {
   const words = copy.form;
   const baseId = useId();
-  const summary = useRef<HTMLDivElement>(null);
   const reportsInput = useRef<HTMLInputElement>(null);
-  const [errors, setErrors] = useState<readonly Field[]>([]);
-  const [summaryShown, setSummaryShown] = useState(0);
+  const { errors, summaryRef, showErrors, clearErrors, failed } = useErrorSummary<Field>();
   const [tooMany, setTooMany] = useState(false);
   const [problems, setProblems] = useState<readonly FileProblem[]>([]);
   const [progress, setProgress] = useState<readonly [string, number][]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const idOf = (field: Field) => `${baseId}-${field}`;
   const busy = status === "uploading" || status === "checking";
-
-  // Focus the summary each time a check fails on field errors (standards 3.17).
-  useEffect(() => {
-    if (summaryShown > 0) summary.current?.focus();
-  }, [summaryShown]);
 
   const onSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -91,11 +84,11 @@ export function UploadForm({
     if (typeof name !== "string" || !isPlainText(name, 100)) failing.push("name");
     if (files.length === 0) failing.push("reports");
     if (data.get("terms") !== "yes") failing.push("terms");
-    setErrors(failing);
     if (failing.length > 0) {
-      setSummaryShown((count) => count + 1);
+      showErrors(failing);
       return;
     }
+    clearErrors();
     const check = checkPickedFiles(await Promise.all(files.map(pickedFrom)));
     setTooMany(check.tooMany);
     setProblems(check.problems);
@@ -145,16 +138,10 @@ export function UploadForm({
       }),
     ),
   ];
-  const describedBy = (field: Field, extra: readonly string[]) =>
-    [...extra, errors.includes(field) ? `${idOf(field)}-error` : ""].filter(Boolean).join(" ") ||
-    undefined;
+  const fieldDescribedBy = (field: Field, ...extra: readonly (string | false)[]) =>
+    describedBy(...extra, failed(field) && errorId(idOf(field)));
   const fieldError = (field: Field) =>
-    errors.includes(field) && (
-      <p id={`${idOf(field)}-error`} className="mt-6 flex items-center gap-6 text-small text-error">
-        <CircleAlert aria-hidden="true" size={16} />
-        {errorText(field)}
-      </p>
-    );
+    failed(field) && <FieldError fieldId={idOf(field)}>{errorText(field)}</FieldError>;
 
   return (
     <form
@@ -164,36 +151,15 @@ export function UploadForm({
       className="flex w-full max-w-form flex-col gap-20 rounded-lg border border-border bg-white p-32 max-layout:p-20"
     >
       {errors.length > 0 && (
-        <div
-          ref={summary}
-          tabIndex={-1}
-          role="group"
-          aria-labelledby={`${baseId}-summary`}
-          className="rounded-md border border-error px-16 py-14 text-error"
-        >
-          <p id={`${baseId}-summary`} className="flex items-center gap-8 text-body font-medium">
-            <CircleAlert aria-hidden="true" size={18} />
-            <Copy nodes={keyed(words.errors, "Summary")} />
-          </p>
-          <ul className="mt-8 flex flex-col gap-4 pl-26 text-small">
-            {errors.map((field) => (
-              <li key={field}>
-                <a
-                  href={`#${idOf(field)}`}
-                  className="text-error underline underline-offset-3"
-                  onClick={(event) => {
-                    // The link's token lives in the address's #t= part, so jumping by hash would
-                    // erase it; move focus to the field without touching the address.
-                    event.preventDefault();
-                    document.getElementById(idOf(field))?.focus();
-                  }}
-                >
-                  {errorText(field)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        // The link's token lives in the address's #t= part, so jumping by hash would erase it;
+        // keepAddress moves focus to the field without touching the address.
+        <ErrorSummary
+          summaryRef={summaryRef}
+          headingId={`${baseId}-summary`}
+          heading={keyed(words.errors, "Summary")}
+          links={errors.map((field) => ({ fieldId: idOf(field), text: errorText(field) }))}
+          keepAddress
+        />
       )}
       <div className="flex flex-col">
         <label htmlFor={idOf("name")} className="mb-6 text-15 font-medium">
@@ -205,11 +171,11 @@ export function UploadForm({
           type="text"
           autoComplete="name"
           required
-          aria-invalid={errors.includes("name") || undefined}
-          aria-describedby={describedBy("name", [`${idOf("name")}-hint`])}
-          className={`${CONTROL} ${errors.includes("name") ? "border-error" : "border-field-border"}`}
+          aria-invalid={failed("name") || undefined}
+          aria-describedby={fieldDescribedBy("name", hintId(idOf("name")))}
+          className={`${CONTROL} ${failed("name") ? "border-error" : "border-field-border"}`}
         />
-        <p id={`${idOf("name")}-hint`} className="mt-6 text-small leading-145 text-muted">
+        <p id={hintId(idOf("name"))} className="mt-6 text-small leading-145 text-muted">
           <Copy nodes={words.nameHint} />
         </p>
         {fieldError("name")}
@@ -226,14 +192,15 @@ export function UploadForm({
           accept=".csv,text/csv"
           multiple
           required
-          aria-invalid={errors.includes("reports") || fileLines.length > 0 || undefined}
-          aria-describedby={describedBy("reports", [
-            `${idOf("reports")}-hint`,
-            fileLines.length > 0 ? `${idOf("reports")}-files` : "",
-          ])}
-          className={`${CONTROL} file:mr-12 file:rounded-btn file:border-0 file:bg-surface file:px-12 file:py-6 file:text-15 file:font-medium file:text-plum ${errors.includes("reports") || fileLines.length > 0 ? "border-error" : "border-field-border"}`}
+          aria-invalid={failed("reports") || fileLines.length > 0 || undefined}
+          aria-describedby={fieldDescribedBy(
+            "reports",
+            hintId(idOf("reports")),
+            fileLines.length > 0 && `${idOf("reports")}-files`,
+          )}
+          className={`${CONTROL} file:mr-12 file:rounded-btn file:border-0 file:bg-surface file:px-12 file:py-6 file:text-15 file:font-medium file:text-plum ${failed("reports") || fileLines.length > 0 ? "border-error" : "border-field-border"}`}
         />
-        <p id={`${idOf("reports")}-hint`} className="mt-6 text-small leading-145 text-muted">
+        <p id={hintId(idOf("reports"))} className="mt-6 text-small leading-145 text-muted">
           <Copy nodes={words.reportsHint} />
         </p>
         {fieldError("reports")}
@@ -258,8 +225,8 @@ export function UploadForm({
             name="terms"
             value="yes"
             required
-            aria-invalid={errors.includes("terms") || undefined}
-            aria-describedby={describedBy("terms", [])}
+            aria-invalid={failed("terms") || undefined}
+            aria-describedby={fieldDescribedBy("terms")}
             className="mt-2 size-20 flex-none accent-plum focus-visible:outline-offset-2"
           />
           <span>
