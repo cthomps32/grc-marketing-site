@@ -146,7 +146,7 @@ Connor's call (2026-11-26, W-0118, 3C): export guides for each ERP are public, p
 real value before a demo; the software's training guides and on-demand onboarding classes are for customers only
 (OPS-006). The free guides beyond the export guides are Claude's proposals [CONFIRM each]. Every guide is a
 [LAUNCH CHECK]: it exists before launch or comes off the page. Layout C (W-0116). No graphics (3D paused).""",
-    meta="Free guides from Countersign for ERP access work: export steps for each ERP, how to read a finding, and a mitigating control worksheet. Customers also get training.",
+    meta="Free guides from Countersign for ERP access work: export steps for each ERP, how to read a finding, and common mitigating controls. Customers also get training.",
     eyebrow="Resources", h1="Training and Docs for ERP Access Work",
     sub="Free guides anyone can use, from pulling a complete export to writing a mitigating control that holds up in testing. Customers also get the software's training guides and on-demand onboarding classes.",
     q_h2="What Teams Ask Before and After They Start",
@@ -159,10 +159,10 @@ real value before a demo; the software's training guides and on-demand onboardin
             ("p", "One made-up finding walked through field by field, with a screenshot from a sample sensitive access and SoD report: the user, the role, the entitlement and access level, the ranking and its rationale, and the suggested mitigating controls."),
             ("link", "Download the Article", "#")],
             note="[LAUNCH CHECK] article still to write (W-0134), screenshot from the Sample Access Risk Report's made-up data (SEC-007). Fields from P-30 and P-31."),
-        dict(q="How do we write a mitigating control that holds up in testing?", h2="Free: Mitigating Control Worksheet", lc=True, parts=[
-            ("p", "A downloadable worksheet for each conflict you can't remove: what the control checks, who runs it and how often, what evidence it keeps, and why the reviewer can't hold the access being reviewed."),
-            ("link", "Download the Worksheet", "#")],
-            note="[LAUNCH CHECK] generic downloadable guide (W-0134), built from the topic 4 articles."),
+        dict(q="Which mitigating controls hold up in testing?", h2="Free: A Guide to Common Mitigating Controls", lc=True, parts=[
+            ("p", "A free guide to the controls teams use when an SoD conflict can't be removed: what makes one hold up in testing, then common controls for each business cycle, with notes for NetSuite, Business Central, Oracle Fusion Cloud, and SAP Concur."),
+            ("link", "Download the Guide", "#")],
+            note="[LAUNCH CHECK] generic downloadable guide (W-0134, W-0283), built from the topic 4 articles. [CONFIRM] Connor's edit of the control list."),
         dict(q="How do we get ready for our next access review?", h2="Free: UAR Readiness Checklist", lc=True, parts=[
             ("p", "A checklist for getting a user access review ready before reviewers see their first list, plus a sample access review report and a sample access risk report on a made-up company."),
             ("link", "See the Free Resources", "Resources.dc.html")],
