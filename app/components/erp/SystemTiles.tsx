@@ -93,6 +93,11 @@ export function SystemTiles({
 }): ReactElement {
   const baseId = useId();
   const rows = tableRows(table, "tbody");
+  // A link whose system has no tile would vanish silently (standards 3.10), so a rename in one
+  // place only fails the build.
+  const names = new Set(rows.map(([name]) => (name ? textOf(name) : "")));
+  const orphan = Object.keys(links).find((name) => !names.has(name));
+  if (orphan !== undefined) throw new Error(`"${orphan}" has a tile link but no tile`);
   if (rows.length % 4 === 3)
     throw new Error("The system tiles would end in a row of three cards (ban 2)");
   return (

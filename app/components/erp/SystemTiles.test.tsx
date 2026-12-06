@@ -84,4 +84,16 @@ describe("SystemTiles", () => {
     expect(link.closest(".system-tile")).toBeNull();
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
+
+  it("refuses a tile link whose system has no tile", () => {
+    expect(() =>
+      render(
+        <SystemTiles
+          table={table(NETSUITE)}
+          labelledBy="systems"
+          links={{ "Renamed ERP": { to: "/erp-systems/netsuite", label: "Explore" } }}
+        />,
+      ),
+    ).toThrow(/"Renamed ERP" has a tile link but no tile/);
+  });
 });
