@@ -70,12 +70,26 @@ function placeFacts(sections: CopySection[], body: CopySection): CopySection[] {
   return placed;
 }
 
-/** The ERP an article covers, by its slug's code prefix (netsuite-access-model is NetSuite's). */
+/**
+ * Where a general article (one that covers every ERP) sends its Body link, by slug. Its copy
+ * file's Link line names that page (article-sox-access-testing.md: See SOX Access Testing).
+ */
+const GENERAL_ARTICLE_LINKS: Readonly<Record<string, string>> = {
+  "sox-access-testing": "/solutions/sox-access-testing",
+};
+
+/**
+ * An article's slug and where its Body link goes: an ERP's article (by its slug's code prefix,
+ * netsuite-access-model is NetSuite's) to that ERP's other guides, a general article to the page
+ * GENERAL_ARTICLE_LINKS gives. Throws for a slug that is neither, so a new one can't link nowhere.
+ */
 function articleFor(slug: string) {
   if (!ARTICLE_SLUGS.includes(slug)) throw new Error(`"${slug}" isn't in ARTICLE_SLUGS`);
+  const general = GENERAL_ARTICLE_LINKS[slug];
+  if (general) return { slug, link: general };
   const system = READY_SYSTEMS.find(({ code }) => slug.startsWith(`${code}-`));
-  if (!system) throw new Error(`"${slug}" names no Ready ERP`);
-  return { slug, system };
+  if (!system) throw new Error(`"${slug}" names no Ready ERP and has no general article link`);
+  return { slug, link: `/resources/erp-access-guides#${system.code}` };
 }
 
 /**
@@ -83,13 +97,13 @@ function articleFor(slug: string) {
  * names (W-0112), so each article page is one slug in ARTICLE_SLUGS.
  */
 export function loader({ params }: Route.LoaderArgs) {
-  const { slug, system } = articleFor(params.slug);
+  const { slug, link } = articleFor(params.slug);
   const copy = loadCopy(`article-${slug}`);
   const body = getSection(copy, "Body");
   return {
     copy,
     sections: placeFacts(loadArticle(draftPathFrom(body)), body),
-    guides: `/resources/erp-access-guides#${system.code}`,
+    guides: link,
   };
 }
 

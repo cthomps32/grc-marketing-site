@@ -64,3 +64,23 @@ test.describe("Article page, NetSuite Access Model (sitemap 5e)", () => {
     ).toHaveAttribute("href", "/resources/erp-access-guides#netsuite");
   });
 });
+
+test.describe("Article pages published in W-0276", () => {
+  test("a general article links its Solutions page, not an ERP's guides", async ({ page }) => {
+    await page.goto("/resources/articles/sox-access-testing");
+    await expect(page.locator("h1")).toHaveText(
+      "SOX Access Testing for ERP Systems: What Testers Ask, and What Fails",
+    );
+    await expect(page.getByRole("link", { name: "See SOX Access Testing" })).toHaveAttribute(
+      "href",
+      "/solutions/sox-access-testing",
+    );
+  });
+
+  test("another ERP's article links that ERP's guides", async ({ page }) => {
+    await page.goto("/resources/articles/sap-concur-four-areas");
+    await expect(
+      page.getByRole("link", { name: "Read the Other SAP Concur Guides" }),
+    ).toHaveAttribute("href", "/resources/erp-access-guides#sap-concur");
+  });
+});
