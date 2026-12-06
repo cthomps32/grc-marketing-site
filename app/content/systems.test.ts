@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
-import { NAV_MENUS } from "./navigation";
 import { findReadySystem, pageOf, READY_SYSTEMS } from "./systems";
 
 describe("READY_SYSTEMS", () => {
@@ -18,12 +19,11 @@ describe("READY_SYSTEMS", () => {
     ]);
   });
 
-  it("match the ERP menu's names and pages, for each system with a page", () => {
-    const erpLinks = NAV_MENUS.flatMap((menu) => menu.columns.flatMap((column) => column.links));
+  it("link only to pages the sitemap plans, for each system with a page", () => {
+    // ERPs We Currently Cover links each system's page from this list, not the menu (W-0276).
+    const sitemap = readFileSync("docs/messaging/sitemap.md", "utf-8");
     for (const system of READY_SYSTEMS.filter(({ to }) => to !== undefined)) {
-      expect(erpLinks).toContainEqual(
-        expect.objectContaining({ label: system.name, to: system.to }),
-      );
+      expect(sitemap).toContain(`\`${String(system.to)}\``);
     }
   });
 

@@ -50,7 +50,8 @@ function MenuColumn({
 }
 
 /**
- * One dropdown from the canvas: two link columns and the Book a Demo card (W-0043). It stays in the
+ * One dropdown from the canvas: two link columns (or one, W-0276) and the Book a Demo card
+ * (W-0043), the card always in the last track so it sits in the same place on every menu. It stays in the
  * page HTML when closed (hidden), so the links are pre-rendered and aria-controls always resolves.
  * Desktop: a full-width panel under the header. Phone: one column in the menu (docs/mobile.md).
  */
@@ -65,7 +66,7 @@ export function NavMenuPanel({ menu, open, onNavigate }: NavMenuPanelProps): Rea
         {menu.columns.map((column) => (
           <MenuColumn key={column.heading} column={column} onNavigate={onNavigate} />
         ))}
-        <div className="flex flex-col items-start gap-14 self-start rounded-lg border border-night-border bg-night p-24">
+        <div className="col-start-3 flex flex-col items-start gap-14 self-start rounded-lg border border-night-border bg-night p-24 max-nav:col-start-auto">
           <p className="text-19 leading-130 font-medium text-paper">{MENU_DEMO_CARD.title}</p>
           <p className="text-small leading-150 text-night-muted">{MENU_DEMO_CARD.body}</p>
           <DemoButton />

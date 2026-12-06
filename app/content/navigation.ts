@@ -23,7 +23,8 @@ export interface NavMenu {
   /** Used for element IDs, such as menu-product. */
   id: string;
   label: string;
-  columns: [NavColumn, NavColumn];
+  /** Two link columns as on the canvas, or one (ERP Systems, W-0276). */
+  columns: [NavColumn] | [NavColumn, NavColumn];
 }
 
 export const DEMO_PATH = "/demo";
@@ -147,39 +148,21 @@ export const NAV_MENUS: NavMenu[] = [
   {
     id: "erp",
     label: "ERP Systems",
+    // One column (W-0267, W-0276): a list of every covered ERP lives on its own page, so the menu
+    // doesn't grow with each new system.
     columns: [
       {
-        heading: "Ready ERPs",
+        heading: "ERP Systems",
         links: [
           {
-            label: "Oracle NetSuite",
-            to: "/erp-systems/netsuite",
-            description: "Its ruleset, access model, and report",
+            label: "ERPs We Currently Cover",
+            to: "/erp-systems/covered",
+            description: "Every ERP we cover, linked to its page",
           },
           {
-            label: "SAP Concur",
-            to: "/erp-systems/sap-concur",
-            description: "Its ruleset, access model, and report",
-          },
-          {
-            label: "Oracle Fusion Cloud",
-            to: "/erp-systems/fusion-cloud",
-            description: "Its ruleset, access model, and report",
-          },
-          {
-            label: "Microsoft Dynamics 365 Business Central",
-            to: "/erp-systems/business-central",
-            description: "Its ruleset, access model, and report",
-          },
-        ],
-      },
-      {
-        heading: "Coverage",
-        links: [
-          {
-            label: "Every System's Stage",
+            label: "ERP Systems Overview",
             to: "/erp-systems",
-            description: "The systems we map and where each one stands",
+            description: "The systems we map, and how to map yours with us",
           },
           {
             label: "Ruleset Release Notes",
