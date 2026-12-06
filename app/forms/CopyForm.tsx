@@ -199,15 +199,16 @@ export function CopyForm({
           summaryRef={summaryRef}
           headingId={`${baseId}-summary`}
           heading={message(copy, "Summary")}
-          links={setup
-            .filter(({ name }) => failed(name))
-            .map(({ name }) => ({
-              fieldId: fieldId(name),
-              text: fieldMessage(
-                copy,
-                copy.fields[setup.findIndex((field) => field.name === name)]?.label ?? name,
-              ),
-            }))}
+          links={setup.flatMap(({ name }, index) =>
+            failed(name)
+              ? [
+                  {
+                    fieldId: fieldId(name),
+                    text: fieldMessage(copy, copy.fields[index]?.label ?? name),
+                  },
+                ]
+              : [],
+          )}
         />
       )}
       {setup.map((field, index) => {

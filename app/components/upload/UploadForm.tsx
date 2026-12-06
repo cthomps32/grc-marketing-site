@@ -2,12 +2,12 @@ import { CircleAlert } from "lucide-react";
 import type { ReactElement, SyntheticEvent } from "react";
 import { useId, useRef, useState } from "react";
 
+import { CONTROL, describedBy, errorId, hintId } from "../../forms/fieldWiring";
 import type { FileProblem, FileProblemKind, UploadResult } from "../../forms/upload";
 import { pickMock, UPLOAD_MOCKS, uploadReports } from "../../forms/upload";
 import type { UploadCopy } from "../../forms/uploadCopy";
 import { fillSlots, keyed } from "../../forms/uploadCopy";
 import { checkPickedFiles, pickedFrom } from "../../forms/uploadFiles";
-import { CONTROL, describedBy, errorId, hintId } from "../../forms/fieldWiring";
 import { clean, isPlainText } from "../../forms/validate";
 import { textOf } from "../../content/copyTree";
 import { useErrorSummary } from "../../hooks/useErrorSummary";
