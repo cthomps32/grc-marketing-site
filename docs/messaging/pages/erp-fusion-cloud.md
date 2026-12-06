@@ -46,7 +46,7 @@ Sensitive access risks in system administration, development, configurations tha
 Create and Maintain Vendor Banking Detail Master Data vs Process Vendor Payments is ranked Critical: one person could change where a supplier's money goes and send it. Reports show the roles behind each finding, but matching happens at the privilege and data security policy level, so a copied or renamed role can't hide a conflict. Role analysis also flags any role that holds both sides on its own. [LAUNCH CHECK C-0027] [LAUNCH CHECK C-0028]
 
 ```
-Rule, ID, and ranking as named in articles/fusion-cloud/article-1-access-model.md. Coverage list from the ERP Systems tile (erp-systems.md). W-0130: covers line now uses the six sensitive access areas like the other pages [CONFIRM against the v1.0 SA tab]; role analysis (PRD-011) is a launch check.
+Rule, ID, and ranking as named in articles/fusion-cloud/article-1-access-model.md. Coverage list from the ERP Systems tile (erp-systems.md). W-0130: covers line now uses the six sensitive access areas like the other pages; checked against the v1.0 SA tab, each area has rules (W-0286); role analysis (PRD-011) is a launch check.
 ```
 
 ## Each Release, Named
