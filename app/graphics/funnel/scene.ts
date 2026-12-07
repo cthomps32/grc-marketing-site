@@ -2,8 +2,8 @@
  * ERP Systems hero: the funnel (W-0055, W-0063, W-0064). The nine systems we map sit down both
  * sides, each named, and each line curves into one point in the middle, marked by the small
  * Countersign seal with no words (W-0289; it replaced the engine label card). Every system is
- * drawn alike, with no stages: the point is that we cover them all (W-0063). Crisp points of light with short fading trails travel inward, three to a line; no blur
- * or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
+ * drawn alike, with no stages: the point is that we cover them all (W-0063). Crisp points of
+ * light with short fading trails travel inward, three to a line; no blur or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
  * it draws one still. Ported from the canvas ErpSystems artboard's hero script.
  */
 import { drawSeal, sealOuterRadius } from "../seal";

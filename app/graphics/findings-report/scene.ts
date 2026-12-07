@@ -22,11 +22,11 @@ const COLORS = {
 
 type Ranking = "critical" | "high" | "medium" | "low";
 
-/** Each ranking's chip: its color, its width, and whether it is filled or outlined. */
+/** Each ranking's chip: its color, its width (wider is more severe), and filled or outlined. */
 const CHIPS: Readonly<Record<Ranking, { color: Color; width: number; filled: boolean }>> = {
   critical: { color: COLORS.red, width: 58, filled: true },
-  high: { color: COLORS.orange, width: 46, filled: true },
-  medium: { color: COLORS.ochre, width: 52, filled: true },
+  high: { color: COLORS.orange, width: 50, filled: true },
+  medium: { color: COLORS.ochre, width: 42, filled: true },
   low: { color: COLORS.pink, width: 34, filled: false },
 };
 
