@@ -6,6 +6,7 @@ import {
   findSection,
   getParagraphs,
   isLinkedList,
+  nodesOf,
   readDatedItem,
   readLinkedItem,
   getSection,
@@ -227,5 +228,19 @@ describe("getParagraphs", () => {
 
   it("gives a section with no paragraphs an empty list", () => {
     expect(getParagraphs({ heading: "Empty", fields: [], blocks: [] })).toEqual([]);
+  });
+});
+
+describe("nodesOf", () => {
+  it("gives an element's children, bold and links included", () => {
+    const bold = { tag: "strong" as const, children: ["Upload"] };
+    expect(nodesOf({ tag: "li", children: [bold, " the reports."] })).toEqual([
+      bold,
+      " the reports.",
+    ]);
+  });
+
+  it("wraps plain text in a list, so both kinds read the same way", () => {
+    expect(nodesOf("Plain words.")).toEqual(["Plain words."]);
   });
 });

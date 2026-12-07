@@ -1,7 +1,14 @@
 import type { ReactElement } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getField, getLists, getParagraphs, splitTitledItem, textOf } from "../../content/copyTree";
+import {
+  getField,
+  getLists,
+  getParagraphs,
+  nodesOf,
+  splitTitledItem,
+  textOf,
+} from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { OutlineButton } from "../OutlineButton";
 
@@ -52,7 +59,7 @@ export function HomeReport({ section }: { section: CopySection }): ReactElement 
                   key={textOf([rule])}
                   className="border-t border-border py-12 text-body leading-145 font-medium"
                 >
-                  <Copy nodes={typeof rule === "string" ? [rule] : rule.children} />
+                  <Copy nodes={nodesOf(rule)} />
                 </li>
               ))}
             </ul>

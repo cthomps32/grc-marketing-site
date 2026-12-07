@@ -1,5 +1,5 @@
 import type { CopyNode, CopySection } from "../../content/copyTree";
-import { splitAtSubheadings, textOf } from "../../content/copyTree";
+import { nodesOf, splitAtSubheadings, textOf } from "../../content/copyTree";
 
 /**
  * What the route fills the copy's `[group]` slot with, so the score line keeps a stand-in the page
@@ -24,7 +24,7 @@ const BAND_HEADING = /^([0-9]+) to ([0-9]+): (.+)$/;
 export function questionsOf(group: CopySection): CopyNode[][] {
   const list = group.blocks.find((block) => typeof block !== "string" && block.tag === "ol");
   if (!list || typeof list === "string") throw new Error(`"## ${group.heading}" has no questions`);
-  return list.children.map((item) => (typeof item === "string" ? [item] : item.children));
+  return list.children.map(nodesOf);
 }
 
 /**

@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getBlock, getField, getLists, textOf } from "../../content/copyTree";
+import { getBlock, getField, getLists, nodesOf, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { TextLink } from "../TextLink";
 import { PRODUCT_BODY, PRODUCT_FRAME, PRODUCT_H2, PRODUCT_H3 } from "./productStyles";
@@ -9,10 +9,6 @@ import { ProductSplit } from "./ProductSplit";
 
 const ERP_SYSTEMS_PATH = "/erp-systems";
 const DESIGN_PARTNER_TERMS_PATH = "/pricing#design-partners";
-
-/** A list item's own words, bold title included, as written in the copy file. */
-const itemNodes = (item: CopySection["blocks"][number]) =>
-  typeof item === "string" ? [item] : item.children;
 
 /** "User Access Reviews": one paragraph, on the pink band. Leaves the page if its claim is cut. */
 export function ProductAccessReviews({ section }: { section: CopySection }): ReactElement {
@@ -40,7 +36,7 @@ export function RuledListSection({ section }: { section: CopySection }): ReactEl
         <ul>
           {items.map((item) => (
             <li key={textOf([item])} className="border-t border-border py-20 text-19 leading-150">
-              <Copy nodes={itemNodes(item)} />
+              <Copy nodes={nodesOf(item)} />
             </li>
           ))}
         </ul>
@@ -62,7 +58,7 @@ export function ProductDataIn({ section }: { section: CopySection }): ReactEleme
       <ul className="flex flex-col gap-16">
         {options.map((option) => (
           <li key={textOf([option])} className={PRODUCT_BODY}>
-            <Copy nodes={itemNodes(option)} />
+            <Copy nodes={nodesOf(option)} />
           </li>
         ))}
       </ul>

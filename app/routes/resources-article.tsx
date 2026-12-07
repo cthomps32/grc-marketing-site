@@ -7,7 +7,7 @@ import { CloseSection } from "../components/CloseSection";
 import { ARTICLE_SLUGS } from "../content/articles";
 import { loadArticle, loadCopy } from "../content/copy.server";
 import type { CopyNode, CopySection } from "../content/copyTree";
-import { getField, getFields, getSection, textOf } from "../content/copyTree";
+import { getField, getFields, getSection, nodesOf, textOf } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
 import { READY_SYSTEMS } from "../content/systems";
 import type { Route } from "./+types/resources-article";
@@ -34,7 +34,7 @@ function marginFacts(body: CopySection): Map<string, CopyNode[]> {
   if (!list || typeof list === "string") return new Map();
   return new Map(
     list.children.map((item) => {
-      const [first, ...rest] = typeof item === "string" ? [item] : item.children;
+      const [first, ...rest] = nodesOf(item);
       const split = typeof first === "string" ? first.indexOf(": ") : -1;
       if (typeof first !== "string" || split < 0) {
         const line = typeof item === "string" ? item : textOf(item.children);

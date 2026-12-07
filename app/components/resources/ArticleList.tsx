@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import type { CopySection } from "../../content/copyTree";
 import type { CopyNode } from "../../content/copyTree";
-import { getFields, readDatedItem, readLinkedItem, textOf } from "../../content/copyTree";
+import { getFields, nodesOf, readDatedItem, readLinkedItem, textOf } from "../../content/copyTree";
 import { linkTo, type PageLinks } from "../base/pageLinks";
 import { isEmptyParagraph } from "../base/SectionCopy";
 import { Copy } from "../Copy";
@@ -94,7 +94,7 @@ function ArticleTopic({
         ) : isEmptyParagraph(block) ? null : (
           // The intro, and a claim tag's paragraph until the claim is proven (then empty, skipped).
           <p key={index} className="mb-8 max-w-sub-wide text-17 leading-160 text-muted">
-            <Copy nodes={typeof block === "string" ? [block] : block.children} />
+            <Copy nodes={nodesOf(block)} />
           </p>
         ),
       )}

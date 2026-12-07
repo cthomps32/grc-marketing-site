@@ -1,7 +1,14 @@
 import type { ReactElement } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getBlock, getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
+import {
+  getBlock,
+  getField,
+  getLists,
+  nodesOf,
+  splitTitledItem,
+  textOf,
+} from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { TextLink } from "../TextLink";
 
@@ -48,7 +55,7 @@ export function HomeHowItWorks({ section }: { section: CopySection }): ReactElem
                   {index + 1}
                 </p>
                 <p className="mt-8 text-17 leading-145">
-                  <Copy nodes={typeof step === "string" ? [step] : step.children} />
+                  <Copy nodes={nodesOf(step)} />
                 </p>
               </li>
             ))}

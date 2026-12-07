@@ -2,16 +2,12 @@ import type { ReactElement } from "react";
 import { useId } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getLists, textOf } from "../../content/copyTree";
+import { getLists, nodesOf, textOf } from "../../content/copyTree";
 import type { PageLinks } from "../base/pageLinks";
 import { SECTION_COPY, SectionCopy } from "../base/SectionCopy";
 import { Copy } from "../Copy";
 import { PRODUCT_BODY } from "../product/productStyles";
 import { ProductSplit } from "../product/ProductSplit";
-
-/** A list item's own words, as written in the copy file. */
-const itemNodes = (item: CopySection["blocks"][number]) =>
-  typeof item === "string" ? [item] : item.children;
 
 /** One section: a list on its own as 18px ruled rows, or otherwise its copy and links. */
 function SplitSection({
@@ -36,7 +32,7 @@ function SplitSection({
         <ul className="border-b border-border">
           {items.map((item) => (
             <li key={textOf([item])} className="border-t border-border py-18 text-18 leading-150">
-              <Copy nodes={itemNodes(item)} />
+              <Copy nodes={nodesOf(item)} />
             </li>
           ))}
         </ul>

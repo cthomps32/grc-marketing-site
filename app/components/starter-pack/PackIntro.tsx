@@ -2,14 +2,10 @@ import type { ReactElement } from "react";
 import { useId } from "react";
 
 import type { CopySection } from "../../content/copyTree";
-import { getLists, textOf } from "../../content/copyTree";
+import { getLists, nodesOf, textOf } from "../../content/copyTree";
 import { SECTION_COPY, SectionCopy } from "../base/SectionCopy";
 import { Copy } from "../Copy";
 import { PRODUCT_FRAME, PRODUCT_H2 } from "../product/productStyles";
-
-/** A list item's own words, as written in the copy file. */
-const itemNodes = (item: CopySection["blocks"][number]) =>
-  typeof item === "string" ? [item] : item.children;
 
 /**
  * One boxed note beside the steps: its heading and copy on the paper box (canvas StarterPack). An
@@ -64,7 +60,7 @@ export function PackIntro({
                   {index + 1}
                 </span>
                 <span>
-                  <Copy nodes={itemNodes(item)} />
+                  <Copy nodes={nodesOf(item)} />
                 </span>
               </li>
             ))}

@@ -287,6 +287,11 @@ export function getLists(section: CopySection): CopyNode[][] {
     .map((block) => (typeof block === "string" ? [] : block.children));
 }
 
+/** An item's own words, such as a list item's: an element's children, or plain text in a list. */
+export function nodesOf(item: CopyNode): CopyNode[] {
+  return typeof item === "string" ? [item] : item.children;
+}
+
 /** The words of every paragraph in a section, in file order; none when it has no paragraphs. */
 export function getParagraphs(section: CopySection): CopyNode[][] {
   return section.blocks.flatMap((block) => (isElement(block, "p") ? [block.children] : []));
