@@ -5,7 +5,7 @@
  * motion is always the same picture. Loops while on screen, no pause button (W-0166).
  * Ported from the canvas Product artboard's hero script.
  */
-import { type Color, rgba, seeded } from "../kit";
+import { type Color, clamp, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
 type Kind = "user" | "role" | "perm";
@@ -35,7 +35,7 @@ const LINE_ALPHA = 0.11;
 const FRAME_SECONDS = 1 / 30;
 
 const smooth = (from: number, to: number, x: number) => {
-  const k = Math.min(1, Math.max(0, (x - from) / (to - from)));
+  const k = clamp((x - from) / (to - from));
   return k * k * (3 - 2 * k);
 };
 
@@ -100,7 +100,7 @@ export const createScene: SceneFactory = (context): Scene => {
     const depth = DISTANCE + z;
     const s = FOCAL / depth;
     const scale = height * 0.4;
-    const near = Math.min(1, Math.max(0, (DISTANCE + REACH - depth) / (2 * REACH)));
+    const near = clamp((DISTANCE + REACH - depth) / (2 * REACH));
     return { x: width * 0.74 + x * s * scale, y: height * 0.52 - y * s * scale, s, near };
   };
 

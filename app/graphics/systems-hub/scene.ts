@@ -6,7 +6,7 @@
  * "mapped with design partners" story loops. No names: the row stays generic as systems are added.
  * Loops continuously while on screen (W-0166); a still with reduced motion (docs/graphics.md).
  */
-import type { Color } from "../kit";
+import { type Color, clamp, easeOut } from "../kit";
 import type { Scene, SceneFactory, ScenePointer } from "../types";
 
 const COLORS = {
@@ -26,8 +26,6 @@ const PACKETS_PER_LINE = 2;
 
 // Its own rgba, not kit.ts: this one never rounds alpha, and rounding could change a pixel.
 const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${String(alpha)})`;
-const clamp = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
-const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
 interface Spot {
   x: number;

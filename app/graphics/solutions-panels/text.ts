@@ -2,10 +2,11 @@
  * Text helpers for the Solutions panels (W-0291): typing a line out over time, and wrapping words
  * to a width. Both are pure; wrapping takes a measure function so tests need no real canvas.
  */
+import { clamp } from "../kit";
 
 /** The start of `text` once `progress` (0 to 1) of it has been typed, whole characters only. */
 export function typedText(text: string, progress: number): string {
-  const shown = Math.round(text.length * Math.min(1, Math.max(0, progress)));
+  const shown = Math.round(text.length * clamp(progress));
   return text.slice(0, shown);
 }
 

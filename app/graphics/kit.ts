@@ -1,8 +1,8 @@
 /**
- * Shared pieces for the canvas graphics. Every graphic may use the color type, `rgba`, the easing,
- * and the seeded random numbers. The rest is for the panel graphics, the Solutions panels (W-0291)
- * and the Starter Pack check: the palette, the fonts, the rectangle type, the shape each panel
- * module exports, and the tag.
+ * Shared pieces for the canvas graphics. Every graphic may use the color type, `rgba`, `clamp`,
+ * the easing, and the seeded random numbers. The rest is for the panel graphics, the Solutions
+ * panels (W-0291) and the Starter Pack check: the palette, the fonts, the rectangle type, the shape
+ * each panel module exports, and the tag.
  * Red is kept for the Critical ranking only (brand rules); "remove" is marked in orange.
  */
 
@@ -45,6 +45,9 @@ export interface Panel {
    */
   draw: (context: CanvasRenderingContext2D, area: Rect, progress: number, fade: number) => void;
 }
+
+/** Keeps `value` between 0 and 1. */
+export const clamp = (value: number): number => Math.min(1, Math.max(0, value));
 
 /** Eases a 0 to 1 step out, so movements settle instead of stopping hard. */
 export const easeOut = (step: number): number => 1 - (1 - step) ** 3;

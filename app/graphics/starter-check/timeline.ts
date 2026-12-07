@@ -3,6 +3,7 @@
  * play one after another, top to bottom, for about 5 seconds in all, hold finished for 10
  * seconds, fade, and repeat (Connor's calls; the same 15 second loop as the Solutions panels).
  */
+import { clamp } from "../kit";
 
 /** Seconds for one loop. */
 export const PERIOD = 15;
@@ -14,8 +15,6 @@ const PLAY_FROM = 0.3;
 /** Each step's play time; the last ends at 4.7 seconds, then all four hold for about 10. */
 const STEP_SECONDS = 1.1;
 const FADE_FROM = 14.5;
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /**
  * How far each step has played (0 to 1, top step first) and how visible the graphic is (1 shown,

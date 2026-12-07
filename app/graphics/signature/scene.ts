@@ -6,7 +6,7 @@
  * strokes are made-up loops, never anyone's real signature. Ported from the canvas WhoWeAre
  * artboard's hero script. No glow (ban 17).
  */
-import { type Color, rgba, seeded } from "../kit";
+import { type Color, clamp, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
 type Point = readonly [number, number];
@@ -40,8 +40,6 @@ const FONT_WORDMARK = '500 13px "Host Grotesk", system-ui, sans-serif';
 /** About 30 frames a second is plenty for a pen stroke. */
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
-
-const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 /** One stroke's shape: how many loops, how big, how much it rises and falls, and its slant. */
 interface Stroke {
@@ -119,7 +117,7 @@ export const createScene: SceneFactory = (context): Scene => {
       context.fillText(NAMES[index] ?? "", startX - 8, startY - 26);
       const points = strokePath(stroke, [startX, startY], endX, meet);
       const drawn = Math.floor(
-        clamp01((seconds - stroke.delay) / STROKE_SECONDS) * (points.length - 1),
+        clamp((seconds - stroke.delay) / STROKE_SECONDS) * (points.length - 1),
       );
       if (drawn < 1) continue;
       context.strokeStyle = rgba(COLORS.paper, 0.9);
@@ -132,7 +130,7 @@ export const createScene: SceneFactory = (context): Scene => {
       context.stroke();
     }
     // The shared line all three meet on, running out to the wordmark.
-    const line = clamp01((seconds - LINE_START) / LINE_SECONDS);
+    const line = clamp((seconds - LINE_START) / LINE_SECONDS);
     const lineEnd = width - 24;
     context.strokeStyle = rgba(COLORS.ochre, 0.9);
     context.lineWidth = 2;

@@ -9,7 +9,7 @@
  * then holds still, so the idle sway and the running lights are gone; the cursor tilt and the
  * hover scan stay, since the visitor starts them.
  */
-import { type Color, seeded } from "../kit";
+import { type Color, clamp, easeOut, seeded } from "../kit";
 import type { Scene, SceneFactory, ScenePointer } from "../types";
 
 type Point3 = [number, number, number];
@@ -102,9 +102,7 @@ const LOCK = { x: 0.95, y: -0.12, hx: 0.17, hy: 0.36, hz: 0.46, holeY: 0.06 };
 const SHACKLE = { R: 0.29, L: 0.24, lift: 0.22, swing: 1.9 };
 const KEY = { startX: -0.9, insert: 0.3 };
 
-const clamp = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 /** Ease out with a small bounce at the end, for the shackle drop. */
 const easeBack = (x: number) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
 // Its own rgba, not kit.ts: this one never rounds alpha, and rounding could change a pixel.

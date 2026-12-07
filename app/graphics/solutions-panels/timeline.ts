@@ -3,6 +3,7 @@
  * panels play together for about 4.5 seconds, hold finished for 10 seconds, fade, and repeat
  * (Connor's calls).
  */
+import { clamp } from "../kit";
 
 /** Seconds for one loop. */
 export const PERIOD = 15;
@@ -13,8 +14,6 @@ const PLAY_FROM = 0.3;
 const PLAY_SECONDS = 4.2;
 /** Play ends at 4.5 seconds; the finished panels then hold for 10 seconds. */
 const FADE_FROM = 14.5;
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /**
  * How far the panels have played (0 to 1) and how visible they are (1 shown, 0 faded) `seconds`
