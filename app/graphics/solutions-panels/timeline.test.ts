@@ -20,8 +20,10 @@ describe("progressAt", () => {
     expect(progressAt(PERIOD + 2)).toEqual(progressAt(2));
   });
 
-  it("loops every 6 seconds", () => {
-    expect(PERIOD).toBe(6);
+  it("holds the finished panels for 10 seconds before fading (Connor's call)", () => {
+    expect(progressAt(4.5)).toEqual({ progress: 1, fade: 1 });
+    expect(progressAt(14.5)).toEqual({ progress: 1, fade: 1 });
+    expect(PERIOD).toBe(15);
   });
 });
 

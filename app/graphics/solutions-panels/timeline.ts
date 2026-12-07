@@ -1,16 +1,18 @@
 /**
  * The Solutions panels' timing (W-0291), kept apart from the drawing so it can be tested. All four
- * panels play together on one 6 second loop (Connor's call): play, hold finished, fade, repeat.
+ * panels play together for about 4.5 seconds, hold finished for 10 seconds, fade, and repeat
+ * (Connor's calls).
  */
 
 /** Seconds for one loop. */
-export const PERIOD = 6;
+export const PERIOD = 15;
 /** A moment when every panel is finished: the still under reduced motion. */
 export const STILL = 5;
 
 const PLAY_FROM = 0.3;
 const PLAY_SECONDS = 4.2;
-const FADE_FROM = 5.4;
+/** Play ends at 4.5 seconds; the finished panels then hold for 10 seconds. */
+const FADE_FROM = 14.5;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 

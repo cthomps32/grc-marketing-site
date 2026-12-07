@@ -1,7 +1,7 @@
 /**
- * Report for Auditors (W-0291): a report's summary lines fill in and count up, then the Countersign
- * seal (seal.ts, W-0289) stamps it, ready to share. Made-up counts (SEC-007). It says "ready to
- * share", never that an auditor accepts it: that is always the auditor's call (copy lessons).
+ * Report for Senior Management (W-0291): a report's summary lines fill in and count up, then the
+ * Countersign seal (seal.ts, W-0289) stamps it, ready to share. Made-up counts (SEC-007). It says
+ * "ready to share", never that anyone accepts or relies on it (copy lessons).
  */
 import { drawSeal, sealOuterRadius } from "../seal";
 import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
@@ -18,7 +18,7 @@ const FOOTER = 44;
 const SEAL_RADIUS = 12;
 
 export const report: Panel = {
-  title: "Report for Auditors",
+  title: "Report for Senior Management",
   draw: (context, area, progress, fade) => {
     const rowHeight = (area.height - HEADER - FOOTER) / LINES.length;
     context.save();

@@ -61,7 +61,8 @@ export const control: Panel = {
     DETAILS.forEach((detail, index) => {
       context.fillText(detail, area.x, fieldY + fieldHeight + 18 + index * 15);
     });
-    // Saved: a tag at the top right, beside the label, so it never meets the details on short windows.
+    // Saved: a tag at the top right, beside the label, so it never meets the details on short
+    // windows.
     const saved = stage(progress, 0.86, 0.96) * fade;
     if (saved > 0) {
       const width = tagWidth(context, SAVED);

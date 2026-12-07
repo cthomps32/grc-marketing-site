@@ -6,7 +6,7 @@ import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
 import { stage } from "./timeline";
 
 const USER = "T. Alvarez, Accounts Payable";
-const ENTITLEMENTS = ["Approve Payment", "Create Vendor", "Post Journal", "View Reports"];
+const ENTITLEMENTS = ["Approve Payment", "Create Vendor", "Enter AP Invoices", "View Reports"];
 /** The entitlement whose switch goes off. */
 const REMOVED = 1;
 const HEADER = 30;

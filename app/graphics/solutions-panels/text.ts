@@ -3,7 +3,7 @@
  * to a width. Both are pure; wrapping takes a measure function so tests need no real canvas.
  */
 
-/** The start of `text` shown once `progress` (0 to 1) of it has been typed, whole characters only. */
+/** The start of `text` once `progress` (0 to 1) of it has been typed, whole characters only. */
 export function typedText(text: string, progress: number): string {
   const shown = Math.round(text.length * Math.min(1, Math.max(0, progress)));
   return text.slice(0, shown);

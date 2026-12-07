@@ -1,10 +1,10 @@
 /**
  * Solutions hero: the Solutions panels (W-0291, replaced the Findings Report, W-0290). One card in
- * four panels, each a separate job Countersign handles: finding a conflict in a role and entitlement
- * table, removing a user's access, writing a mitigating control, and building a report for auditors.
- * All four play together on a 6 second loop (timeline.ts), like the other heroes with no pause
- * button (W-0166, W-0192); the still under reduced motion is every panel finished. Made-up data
- * only (SEC-007). No glow (ban 17).
+ * four panels, each a separate job Countersign handles: finding a conflict in a role and
+ * entitlement table, removing a user's access, writing a mitigating control, and building a report
+ * for senior management. All four play together, then hold finished for 10 seconds before looping
+ * (timeline.ts), like the other heroes with no pause button (W-0166, W-0192); the still under
+ * reduced motion is every panel finished. Made-up data only (SEC-007). No glow (ban 17).
  */
 import type { Scene, SceneFactory } from "../types";
 import { COLORS, FONTS, type Panel, rgba } from "./kit";

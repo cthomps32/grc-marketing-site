@@ -1,6 +1,6 @@
 /**
- * Find the Conflict (W-0291): a small role and entitlement table. Dots fill in where a role holds an
- * entitlement, then the Buyer's Create Vendor and Approve Payment are ringed as a conflict pair,
+ * Find the Conflict (W-0291): a small role and entitlement table. Dots fill in where a role holds
+ * an entitlement, then the Buyer's Create Vendor and Approve Payment are ringed as a conflict pair,
  * then Approve Payment is marked in orange as the one to remove. Generic entitlements only, since
  * Solutions is not about one system (copy lessons, W-0136).
  */
