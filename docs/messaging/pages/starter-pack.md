@@ -27,7 +27,7 @@ Send us user access reports from your ERP, and we'll run 20 key access risks fro
 
 1. Fill in the short form: your name, work email, company, and system.
 2. Within one business day, we email you a secure upload link, what to export, and a link to book your results call. [LAUNCH CHECK C-0159]
-3. Export your ERP's users, roles, and entitlements and upload the file. The email says exactly what to export.
+3. Export your ERP's users, roles, and entitlements and upload the file(s). The email says exactly what to export.
 4. On the call, we show a summary of how many of your users and roles hold Critical and High risk access across the 20 risks, with the users and roles behind 5 key SoD conflicts, in a walkthrough built for your ERP, and afterward we send you a short summary of the counts.
 
 ## The 20 Key Risks
