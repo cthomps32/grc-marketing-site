@@ -9,14 +9,15 @@ import { getSection, sectionsBetween } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/solutions";
 
-const loadAssemble = () => import("../graphics/assemble/scene");
+const loadFindingsReport = () => import("../graphics/findings-report/scene");
 
 /**
  * The canvas's hidden line for the graphic. Kept here, not in solutions.md, as W-0189 did for the
  * findings landscape: the copy files have no Graphic field.
  */
-const ASSEMBLE_DESCRIPTION =
-  "Graphic: scattered points that pull together into a neat cube-shaped lattice, then loop.";
+const REPORT_DESCRIPTION =
+  "Graphic: a findings report fills in row by row, each finding with its risk ranking, then a " +
+  "seal stamps it complete, and the report loops.";
 
 const CLOSE = "Start with the Job in Front of You";
 
@@ -48,8 +49,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 }
 
 /**
- * Solutions (sitemap 3a), from the canvas Solutions artboard: the split hero with Assemble
- * (W-0098), the four jobs as ruled rows, then the close. Every word comes from solutions.md.
+ * Solutions (sitemap 3a), from the canvas Solutions artboard: the split hero with the Findings
+ * Report (W-0290), the four jobs as ruled rows, then the close. Every word comes from solutions.md.
  */
 export default function Solutions({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;
@@ -58,8 +59,8 @@ export default function Solutions({ loaderData }: Route.ComponentProps): ReactEl
       <SplitHero
         hero={getSection(copy, "Hero")}
         links={LINKS}
-        load={loadAssemble}
-        description={ASSEMBLE_DESCRIPTION}
+        load={loadFindingsReport}
+        description={REPORT_DESCRIPTION}
         graphicHeight="hero-h-420"
         columns="grid-cols-2"
       />
