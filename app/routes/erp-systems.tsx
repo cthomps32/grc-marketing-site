@@ -24,8 +24,8 @@ const loadFunnel = () => import("../graphics/funnel/scene");
 const FUNNEL_DESCRIPTION =
   "Graphic: the nine systems we map, NetSuite, SAP Concur, Fusion Cloud, Business Central, " +
   "SAP S/4HANA, Dynamics 365 Finance and Operations, PeopleSoft, Acumatica, and Sage Intacct, " +
-  "split across both sides, each line curving into one point in the middle labeled Countersign " +
-  "Risk Analysis Engine.";
+  "split across both sides, each line curving into one point in the middle marked with a small " +
+  "seal.";
 
 /** The line the copy note says this page adds; the canvas puts it under the tiles. */
 const TRADEMARK_LINE = "Product names are trademarks of their owners.";

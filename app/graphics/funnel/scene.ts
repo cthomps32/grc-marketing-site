@@ -1,11 +1,12 @@
 /**
  * ERP Systems hero: the funnel (W-0055, W-0063, W-0064). The nine systems we map sit down both
- * sides, each named, and each line curves into one point in the middle labeled "One method, one
- * report". Every system is drawn alike, with no stages: the point is that we cover them all
+ * sides, each named, and each line curves into one point in the middle, marked by the small
+ * Countersign seal with no words (W-0289; it replaced the engine label card). Every system is drawn alike, with no stages: the point is that we cover them all
  * (W-0063). Crisp points of light with short fading trails travel inward, three to a line; no blur
  * or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
  * it draws one still. Ported from the canvas ErpSystems artboard's hero script.
  */
+import { drawSeal } from "../seal";
 import type { Scene, SceneFactory } from "../types";
 
 type Color = readonly [number, number, number];
@@ -32,7 +33,6 @@ const SYSTEMS = [
   "Acumatica",
   "Sage Intacct",
 ];
-const HUB_LABEL = "Countersign Risk Analysis Engine";
 const FONT = '500 14px "Host Grotesk Variable", system-ui, sans-serif';
 const SEED = 47;
 /** Room for the names at each side, and the space above and below the first and last line. */
@@ -47,8 +47,9 @@ const TRAIL_STEP = 0.012;
 /** About 30 frames a second, as the canvas helper drew. */
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
-/** The night card under the hub label: night at 0.94, so no line shows through the words. */
-const CARD_FILL = "rgba(26,8,32,0.94)";
+/** The seal's inner ring; the lines stop at its outer ring, which drawSeal sets at 1.45 times this. */
+const HUB_RADIUS = 11;
+const HUB_GAP = HUB_RADIUS * 1.45;
 
 const rgba = (color: Color, alpha: number) =>
   `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
@@ -143,37 +144,22 @@ export const createScene: SceneFactory = (context): Scene => {
     }
   };
 
-  /** The hub, and its label on a small night card below it, so no line runs through the words. */
+  /** The hub: the Countersign seal, with no words (W-0289). */
   const drawHub = () => {
-    const [x, y] = [width / 2, height / 2];
-    context.strokeStyle = rgba(COLORS.ochre, 0.9);
-    context.lineWidth = 1.5;
-    context.beginPath();
-    context.arc(x, y, 11, 0, TURN);
-    context.stroke();
-    context.fillStyle = rgba(COLORS.ochre, 1);
-    context.beginPath();
-    context.arc(x, y, 4.5, 0, TURN);
-    context.fill();
-    context.font = FONT;
-    const textWidth = context.measureText(HUB_LABEL).width;
-    const cardTop = y + 24;
-    context.fillStyle = CARD_FILL;
-    context.strokeStyle = rgba(COLORS.pink, 0.35);
-    context.lineWidth = 1;
-    context.beginPath();
-    context.roundRect(x - textWidth / 2 - 12, cardTop, textWidth + 24, 30, 8);
-    context.fill();
-    context.stroke();
-    context.textAlign = "center";
-    context.fillStyle = rgba(COLORS.paper, 1);
-    context.fillText(HUB_LABEL, x, cardTop + 20);
+    drawSeal(context, width / 2, height / 2, HUB_RADIUS, 1);
   };
 
   const draw = () => {
     if (width === 0) return;
     context.clearRect(0, 0, width, height);
+    // Clip out the seal's circle, so lines and lights stop at its edge and never cross the check.
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, width, height);
+    context.arc(width / 2, height / 2, HUB_GAP, 0, TURN);
+    context.clip("evenodd");
     lines.forEach(drawLine);
+    context.restore();
     drawHub();
   };
 

@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Key and lock hero | Home | Ships (W-0141) | 5 second intro, then still; hover effects stay (W-0146, unchanged) |
 | Constellation | Product | Ships (W-0051, built W-0189) | Loops continuously |
-| Funnel | ERP Systems | Ships (W-0055) | Loops continuously |
+| Funnel | ERP Systems | Ships (W-0055); the hub's engine label became a wordless seal (W-0289) | Loops continuously |
 | Book | Resources | Ships (W-0059) | Loops continuously |
 | Gem | Pricing | Ships (W-0066) | Loops continuously |
 | Assemble | Solutions | Ships (W-0098) | Loops continuously |
