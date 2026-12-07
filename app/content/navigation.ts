@@ -181,6 +181,11 @@ export const NAV_MENUS: NavMenu[] = [
         heading: "Free Tools",
         links: [
           {
+            label: "Resources Overview",
+            to: "/resources",
+            description: "Free tools for access reviews, and the glossary",
+          },
+          {
             label: "Starter Pack",
             to: "/starter-pack",
             description: "A free SoD check on your own data",
@@ -189,11 +194,6 @@ export const NAV_MENUS: NavMenu[] = [
             label: "Access Control Self-Check",
             to: "/resources/self-check",
             description: "Twenty questions, scored in your browser",
-          },
-          {
-            label: "Resources Overview",
-            to: "/resources",
-            description: "Free tools for access reviews, and the glossary",
           },
         ],
       },
