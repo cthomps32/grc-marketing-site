@@ -9,6 +9,7 @@
  * then holds still, so the idle sway and the running lights are gone; the cursor tilt and the
  * hover scan stay, since the visitor starts them.
  */
+import { seeded } from "../kit";
 import type { Scene, SceneFactory, ScenePointer } from "../types";
 
 type Color = readonly [number, number, number];
@@ -119,18 +120,6 @@ function at<T>(items: readonly T[], index: number): T {
   const item = items[index];
   if (item === undefined) throw new Error(`No item at ${String(index)}`);
   return item;
-}
-
-/** A seeded random number source, so the scene is the same on every visit. */
-function seeded(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /** Resamples a polyline to points about `step` apart. */

@@ -5,6 +5,7 @@
  * motion is always the same picture. Loops while on screen, no pause button (W-0166).
  * Ported from the canvas Product artboard's hero script.
  */
+import { seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
 type Color = readonly [number, number, number];
@@ -39,18 +40,6 @@ const smooth = (from: number, to: number, x: number) => {
   const k = Math.min(1, Math.max(0, (x - from) / (to - from)));
   return k * k * (3 - 2 * k);
 };
-
-/** Seeded random numbers (mulberry32), so the picture is the same every load. */
-function seeded(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let k = state;
-    k = Math.imul(k ^ (k >>> 15), k | 1);
-    k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
-    return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 interface Graph {
   nodes: { kind: Kind; at: Point3 }[];

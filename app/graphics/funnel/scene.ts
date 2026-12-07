@@ -6,6 +6,7 @@
  * light with short fading trails travel inward, three to a line; no blur or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
  * it draws one still. Ported from the canvas ErpSystems artboard's hero script.
  */
+import { seeded } from "../kit";
 import { drawSeal, sealOuterRadius } from "../seal";
 import type { Scene, SceneFactory } from "../types";
 
@@ -53,18 +54,6 @@ const HUB_GAP = sealOuterRadius(HUB_RADIUS);
 
 const rgba = (color: Color, alpha: number) =>
   `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
-
-/** Seeded random numbers (mulberry32), so the lights start in the same place every load. */
-function seeded(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let k = state;
-    k = Math.imul(k ^ (k >>> 15), k | 1);
-    k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
-    return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** A point `u` of the way along a cubic Bezier curve. */
 function bezier([p0, p1, p2, p3]: readonly [Point, Point, Point, Point], u: number): Point {

@@ -6,6 +6,7 @@
  * strokes are made-up loops, never anyone's real signature. Ported from the canvas WhoWeAre
  * artboard's hero script. No glow (ban 17).
  */
+import { seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
 type Color = readonly [number, number, number];
@@ -44,18 +45,6 @@ const TURN = Math.PI * 2;
 const rgba = (color: Color, alpha: number) =>
   `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
-
-/** Seeded random numbers (mulberry32), so the strokes are the same every load. */
-function seeded(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let k = state;
-    k = Math.imul(k ^ (k >>> 15), k | 1);
-    k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
-    return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** One stroke's shape: how many loops, how big, how much it rises and falls, and its slant. */
 interface Stroke {

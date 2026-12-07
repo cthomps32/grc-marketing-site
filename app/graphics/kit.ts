@@ -1,6 +1,8 @@
 /**
- * Shared pieces for the panel graphics, the Solutions panels (W-0291) and the Starter Pack check:
- * the palette, the fonts, the rectangle type, the shape each panel module exports, and the tag.
+ * Shared pieces for the canvas graphics. Every graphic may use the color type, `rgba`, the easing,
+ * and the seeded random numbers. The rest is for the panel graphics, the Solutions panels (W-0291)
+ * and the Starter Pack check: the palette, the fonts, the rectangle type, the shape each panel
+ * module exports, and the tag.
  * Red is kept for the Critical ranking only (brand rules); "remove" is marked in orange.
  */
 
@@ -46,6 +48,21 @@ export interface Panel {
 
 /** Eases a 0 to 1 step out, so movements settle instead of stopping hard. */
 export const easeOut = (step: number): number => 1 - (1 - step) ** 3;
+
+/**
+ * Seeded random numbers (mulberry32): the same seed gives the same numbers in the same order, so
+ * a graphic looks the same on every load. Returns a function that gives the next number, 0 to 1.
+ */
+export function seeded(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let k = state;
+    k = Math.imul(k ^ (k >>> 15), k | 1);
+    k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
+    return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 /** The width of a tag with `label`. Postcondition: leaves the small font set. */
 export function tagWidth(context: CanvasRenderingContext2D, label: string): number {

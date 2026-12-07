@@ -4,6 +4,7 @@
  * load, so the still under reduced motion is always the same picture. Loops while on screen, no
  * pause button (W-0166, W-0212). Ported from the canvas Resources artboard's hero script.
  */
+import { seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
 type Color = readonly [number, number, number];
@@ -34,18 +35,6 @@ const FRAME_SECONDS = 1 / 30;
 const STILL_SECONDS = TURN / 2;
 
 const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
-
-/** Seeded random numbers (mulberry32), so the picture is the same every load. */
-function seeded(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let k = state;
-    k = Math.imul(k ^ (k >>> 15), k | 1);
-    k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
-    return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** Each page's faint text lines: [height on the page, start, end], all from 0 to 1. */
 function buildTextLines(): (readonly [number, number, number])[] {
