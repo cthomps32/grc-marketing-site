@@ -8,7 +8,7 @@ export const GAP = 12;
 export const RAIL_X = 14;
 const STEPS_X = 40;
 /** How far below a step's top edge its title line, and so its rail dot, sits. */
-export const TITLE_Y = 22;
+export const TITLE_Y = 20;
 /** Space kept at the box's edges, so the card outlines are never clipped. */
 const EDGE = 1;
 

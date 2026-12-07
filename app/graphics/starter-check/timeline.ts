@@ -30,3 +30,7 @@ export function stepsAt(seconds: number): { steps: number[]; fade: number } {
     fade: 1 - clamp((t - FADE_FROM) / (PERIOD - FADE_FROM)),
   };
 }
+
+/** The share (0 to 1) of the part that runs from `from` to `to` of a step's progress. */
+export const stage = (progress: number, from: number, to: number): number =>
+  clamp((progress - from) / (to - from));

@@ -12,6 +12,8 @@ export const COLORS = {
   pink: [196, 171, 187],
   ochre: [185, 128, 71],
   orange: [218, 84, 49],
+  /** For the Critical ranking only (brand rules). */
+  red: [198, 64, 66],
 } as const satisfies Record<string, Color>;
 
 export const rgba = (color: Color, alpha: number): string =>
