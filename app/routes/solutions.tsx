@@ -9,15 +9,16 @@ import { getSection, sectionsBetween } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
 import type { Route } from "./+types/solutions";
 
-const loadFindingsReport = () => import("../graphics/findings-report/scene");
+const loadSolutionsPanels = () => import("../graphics/solutions-panels/scene");
 
 /**
  * The canvas's hidden line for the graphic. Kept here, not in solutions.md, as W-0189 did for the
  * findings landscape: the copy files have no Graphic field.
  */
-const REPORT_DESCRIPTION =
-  "Graphic: a findings report fills in row by row, each finding with its risk ranking, then a " +
-  "seal stamps it complete, and the report loops.";
+const PANELS_DESCRIPTION =
+  "Graphic: four panels show jobs Countersign handles: a role and entitlement table flags two " +
+  "entitlements in conflict and marks one to remove, a user's access is switched off, a mitigating " +
+  "control is written out, and a report for auditors is stamped ready to share.";
 
 const CLOSE = "Start with the Job in Front of You";
 
@@ -49,8 +50,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 }
 
 /**
- * Solutions (sitemap 3a), from the canvas Solutions artboard: the split hero with the Findings
- * Report (W-0290), the four jobs as ruled rows, then the close. Every word comes from solutions.md.
+ * Solutions (sitemap 3a), from the canvas Solutions artboard: the split hero with the Solutions
+ * panels (W-0291), the four jobs as ruled rows, then the close. Every word comes from solutions.md.
  */
 export default function Solutions({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;
@@ -59,9 +60,9 @@ export default function Solutions({ loaderData }: Route.ComponentProps): ReactEl
       <SplitHero
         hero={getSection(copy, "Hero")}
         links={LINKS}
-        load={loadFindingsReport}
-        description={REPORT_DESCRIPTION}
-        graphicHeight="hero-h-420"
+        load={loadSolutionsPanels}
+        description={PANELS_DESCRIPTION}
+        graphicHeight="hero-h-520"
         columns="grid-cols-2"
       />
       <SolutionsJobs
