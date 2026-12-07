@@ -44,3 +44,32 @@ export interface Panel {
 
 /** Eases a 0 to 1 step out, so movements settle instead of stopping hard. */
 export const easeOut = (step: number): number => 1 - (1 - step) ** 3;
+
+/**
+ * A small rounded tag with a label, its left edge at `x` and centered on `y`, outlined in `color`
+ * with the label in that color. Returns the tag's width. Postcondition: changes fill, stroke, font,
+ * and text settings, which every caller sets again before its own drawing.
+ */
+export function tag(
+  context: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  label: string,
+  color: Color,
+  alpha: number,
+): number {
+  context.font = FONTS.small;
+  const width = context.measureText(label).width + 14;
+  context.beginPath();
+  context.roundRect(x, y - 9, width, 18, 9);
+  context.fillStyle = rgba(color, 0.16 * alpha);
+  context.fill();
+  context.strokeStyle = rgba(color, 0.9 * alpha);
+  context.lineWidth = 1;
+  context.stroke();
+  context.fillStyle = rgba(color, alpha);
+  context.textAlign = "left";
+  context.textBaseline = "middle";
+  context.fillText(label, x + 7, y + 0.5);
+  return width;
+}

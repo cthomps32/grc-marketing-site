@@ -9,10 +9,11 @@
 import type { Scene, SceneFactory } from "../types";
 import { COLORS, FONTS, type Panel, rgba } from "./kit";
 import { panelRects } from "./layout";
+import { pivot } from "./pivot";
 import { PERIOD, STILL, progressAt } from "./timeline";
 
 /** The panels, top left, top right, bottom left, bottom right. */
-const PANELS: readonly Panel[] = [];
+const PANELS: readonly Panel[] = [pivot];
 /** Inside each panel: the space at its edges, and the band its title sits in. */
 const PAD = 14;
 const TITLE_BAND = 30;
