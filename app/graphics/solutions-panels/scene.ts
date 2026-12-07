@@ -7,7 +7,7 @@
  * reduced motion is every panel finished. Made-up data only (SEC-007). No glow (ban 17).
  */
 import type { Scene, SceneFactory } from "../types";
-import { COLORS, FONTS, type Panel, rgba } from "./kit";
+import { COLORS, FONTS, type Panel, rgba } from "../kit";
 import { panelRects } from "./layout";
 import { control } from "./control";
 import { pivot } from "./pivot";

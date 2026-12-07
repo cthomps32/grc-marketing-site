@@ -4,7 +4,7 @@
  * confirmed. Countersign reads ERP data and never changes access: the customer removes it in their
  * ERP and the next run confirms it (Connor's call after the critic review; proof inventory).
  */
-import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
+import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "../kit";
 import { stage } from "./timeline";
 
 const USER = "T. Alvarez, Accounts Payable";

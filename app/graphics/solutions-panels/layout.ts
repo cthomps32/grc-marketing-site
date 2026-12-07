@@ -1,5 +1,5 @@
 /** Where the four Solutions panels sit in the graphic's box (W-0291). */
-import type { Rect } from "./kit";
+import type { Rect } from "../kit";
 
 /** Space between panels. */
 export const GAP = 14;

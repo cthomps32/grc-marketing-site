@@ -4,7 +4,7 @@
  * "ready to share", never that anyone accepts or relies on it (copy lessons).
  */
 import { drawSeal, sealOuterRadius } from "../seal";
-import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
+import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "../kit";
 import { stage } from "./timeline";
 
 const LINES: readonly (readonly [string, number])[] = [

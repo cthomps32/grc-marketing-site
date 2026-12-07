@@ -1,7 +1,7 @@
 /**
- * Shared pieces for the Solutions panels (W-0291): the palette, the fonts, the rectangle type, and
- * the shape each panel module exports. Red is kept for the Critical ranking only (brand rules), so
- * no panel uses it; "remove" is marked in orange.
+ * Shared pieces for the panel graphics, the Solutions panels (W-0291) and the Starter Pack check:
+ * the palette, the fonts, the rectangle type, the shape each panel module exports, and the tag.
+ * Red is kept for the Critical ranking only (brand rules); "remove" is marked in orange.
  */
 
 export type Color = readonly [number, number, number];

@@ -3,7 +3,7 @@
  * field, then its reviewer and frequency appear and it is saved. Made-up control (SEC-007); no rule
  * or control IDs in visible copy (copy lessons, W-0136).
  */
-import { COLORS, FONTS, type Panel, rgba, tag, tagWidth } from "./kit";
+import { COLORS, FONTS, type Panel, rgba, tag, tagWidth } from "../kit";
 import { typedText, wrapLines } from "./text";
 import { stage } from "./timeline";
 

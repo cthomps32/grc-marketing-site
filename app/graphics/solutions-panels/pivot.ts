@@ -4,7 +4,7 @@
  * then Approve Payment is marked in orange as the one to remove. Generic entitlements only, since
  * Solutions is not about one system (copy lessons, W-0136).
  */
-import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
+import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "../kit";
 import { stage } from "./timeline";
 
 /** Column headers, two lines each so four fit across the panel. */
