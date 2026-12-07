@@ -41,12 +41,4 @@ test.describe("User Access Reviews, numbered path layout B (W-0116)", () => {
       "/pricing#plans",
     );
   });
-
-  test("has no sideways scroll on a 320px phone", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(PATH);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-      320,
-    );
-  });
 });

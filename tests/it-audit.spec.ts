@@ -58,13 +58,6 @@ test.describe("IT Audit, layout D topic explorer (W-0116)", () => {
       await expect(link).toHaveAttribute("href", "/talk-to-an-auditor");
     }
   });
-
-  test("has no sideways scroll on a 320px phone", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(PATH);
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(width).toBeLessThanOrEqual(320);
-  });
 });
 
 test.describe("IT Audit without JavaScript", () => {

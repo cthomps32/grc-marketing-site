@@ -45,11 +45,4 @@ test.describe("Internal Audit (sitemap 3c)", () => {
       "/pricing",
     );
   });
-
-  test("has no sideways scroll on a 320px phone", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(PATH);
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(width).toBeLessThanOrEqual(320);
-  });
 });

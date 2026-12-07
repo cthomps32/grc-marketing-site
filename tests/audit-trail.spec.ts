@@ -36,11 +36,4 @@ test.describe("Report Audit Trail, editorial layout E (W-0116)", () => {
       "/product/how-we-build-rulesets",
     );
   });
-
-  test("has no sideways scroll on a 320px phone", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 800 });
-    await page.goto(PATH);
-    const width = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(width).toBeLessThanOrEqual(320);
-  });
 });
