@@ -20,7 +20,7 @@
 | C-0012 | `buyers-guide` | Every finding names the user, the role, the entitlement, the access level, the... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0013 | `buyers-guide` | You can also use our rulesets or build your own | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0014 | `buyers-guide` | You can also use our rulesets or build your own (second claim) | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
-| C-0015 | `buyers-guide` | A covered conflict is cleared in the software with your control ID and a reason on... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0015 | `buyers-guide` | A covered conflict is cleared in the software with your control ID and a reason on... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0016 | `buyers-guide` | Every run is kept, so you can compare two runs between quarters | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0017 | `buyers-guide` | We read users, roles, and entitlements, never transactions, balances, or customer records | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
 | C-0018 | `buyers-guide` | Every plan includes our premium ruleset for each ERP, every new ruleset release,... | Training guides and onboarding built (OPS-006) | open | Connor |
@@ -65,7 +65,7 @@
 | C-0057 | `home` | Every finding traces to the exact user, role, and entitlement behind it | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0058 | `home` | Reviewers Approve Access They Can't Judge: every finding says what the access does,... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0059 | `home` | Auditors Can't Rely on the Report: every report carries an audit trail of the ruleset... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
-| C-0060 | `home` | Too Many SoD Conflicts to Work Through: we help you scope the conflicts that apply and... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0060 | `home` | Too Many SoD Conflicts to Work Through: we help you scope the conflicts that apply and... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0061 | `home` | Slow Setup and Little Training: full rulesets, training, and consulting hours from day one | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0062 | `home` | Software That Finds Risks but Leaves You to Fix Them: we consult with your team on... | To fill in | open | Connor |
 | C-0063 | `home` | Supportive analytics and clear reporting give management the ability to take action on the users, roles, and entitlements that matter most | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
@@ -100,13 +100,13 @@
 | C-0092 | `pricing` | Everything in Enterprise, plus AI insights (analysis of your findings, trends across... | AI insights, PRD-008 | open | Connor |
 | C-0093 | `problems` | How we solve it: every finding is mapped to the most granular entitlement and states... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0094 | `problems` | How we solve it: every access risk report carries an audit trail of the sensitive... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
-| C-0095 | `problems` | Our granular reporting model also lets you choose which access levels count toward SoD... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0095 | `problems` | Our granular reporting model also lets you choose which access levels count toward SoD... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0096 | `problems` | Your team gets training guides, on-demand onboarding classes, and consulting hours to... | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0097 | `problems` | If we don't cover your system yet, work with us as a design partner: we build its... | Design partner terms agreed (W-0025) | open | Connor |
-| C-0098 | `problems` | The software finds the risks, and we help you close them | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0098 | `problems` | The software finds the risks, and we help you close them | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0099 | `product` | Management gets a summary of what to fix first, so every report is clear and actionable | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0100 | `product` | System administration, development, configurations that affect controls, high-risk... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
-| C-0101 | `product` | You can tie your own control IDs to SoD risks, so a covered risk is cleared with a... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0101 | `product` | You can tie your own control IDs to SoD risks, so a covered risk is cleared with a... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0102 | `product` | Each run is kept as evidence, so you can show auditors what changed between quarters | Runs kept and compared (RPT-010) | open | Connor |
 | C-0103 | `product` | Testers can tie the report back to the ERP and trust it hasn't been altered | Report sealing built and tested (RPT-013, W-0124) | open | Connor |
 | C-0104 | `product` | Shows reviewers who has access to what, flags sensitive access risks and SoD... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
@@ -115,7 +115,7 @@
 | C-0107 | `resources-articles` | Section: Access Models | To fill in | open | Connor |
 | C-0108 | `resources-articles` | Section: Why Sensitive Access Matters | To fill in | open | Connor |
 | C-0109 | `resources-articles` | Section: The Five Key Areas to Control | To fill in | open | Connor |
-| C-0110 | `resources-articles` | Section: Mitigating Controls for SoD Conflicts | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0110 | `resources-articles` | Section: Mitigating Controls for SoD Conflicts | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0111 | `resources-articles` | Section: What to Test in a User Access Review | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0112 | `resources-articles` | Section: SOX Access Testing | To fill in | open | Connor |
 | C-0113 | `resources-erp-access-guides` | Section: SAP Concur | To fill in | open | Connor |
@@ -124,13 +124,13 @@
 | C-0116 | `resources-training` | Every guide is a launch check: it exists before launch or comes off the page | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0117 | `resources-training` | The same guides walk you through pulling the reports for a free access risk check | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0118 | `resources-training` | One PDF per Ready ERP | built, W-0082, W-0134 | open | Connor |
-| C-0119 | `resources-training` | One made-up finding walked through field by field, with a screenshot from a sample... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0119 | `resources-training` | One made-up finding walked through field by field, with a screenshot from a sample... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0120 | `resources-training` | Section: Free Article: What Does a Finding Tell Us? | article still to write (W-0134), screenshot from the Sample Access Risk Report's made-up data (SEC-007). Fields from P-30 and P-31. | open | Connor |
 | C-0121 | `resources-training` | A free guide to the controls teams use when an SoD conflict can't be removed: what makes one... | Connor edits the guide's control list (W-0283) | open | Connor |
 | C-0122 | `resources-training` | Section: Free: A Guide to Common Mitigating Controls | generic downloadable guide (W-0134, W-0283), built from the topic 4 articles; Connor edits the control list. The PDF's close claims suggested mitigating controls in the software. | open | Connor |
 | C-0123 | `resources-training` | A checklist for getting a user access review ready before reviewers see their first... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0124 | `resources-training` | The three extras on the starter pack form (W-0019, W-0082, W-0134) | each built | open | Connor |
-| C-0125 | `resources-training` | Customers get written training guides and recorded, self-paced onboarding classes on... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0125 | `resources-training` | Customers get written training guides and recorded, self-paced onboarding classes on... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0126 | `resources-training` | Every plan includes consulting hours with our ruleset team, to fit the rules to your... | List prices and plans set (W-0094, PRD-027) | open | Connor |
 | C-0127 | `resources` | We delete your reports and results within 60 days | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0128 | `resources` | A sensitive access and SoD report on a made-up company for your ERP, with pivot... | built per Ready ERP, W-0134 | open | Connor |
@@ -141,7 +141,7 @@
 | C-0133 | `run-record` | Each report is sealed when it runs, so testers can confirm it hasn't changed since it... | Report sealing built and tested (RPT-013, W-0124) | open | Connor |
 | C-0134 | `run-record` | Section: What the Audit Trail Holds | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0135 | `run-record` | If anyone edits the report or its data afterward, the fingerprint no longer matches,... | Report sealing built and tested (RPT-013, W-0124) | open | Connor |
-| C-0136 | `run-record` | Where a mitigating control covers a risk, you record your own control ID, and the... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0136 | `run-record` | Where a mitigating control covers a risk, you record your own control ID, and the... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0137 | `run-record` | Compare two runs to see which findings were fixed, which are new, and what changed... | Runs kept and compared (RPT-010) | open | Connor |
 | C-0138 | `security` | "How we protect your data" is a launch check: it ships only with its evidence | To fill in | open | Connor |
 | C-0139 | `security` | Each customer's data is kept apart in two layers: the application, and the database... | To fill in | open | Connor |
@@ -154,18 +154,18 @@
 | C-0146 | `security` | Our security documents, from completed questionnaires to our policy set, are in the... | see trust-center.md | open | Connor |
 | C-0147 | `solutions` | Find the job closest to the work in front of you | To fill in | open | Connor |
 | C-0148 | `solutions` | Each report's audit trail records the ruleset release it used and the data it read, so... | Report sealing built and tested (RPT-013, W-0124) | open | Connor |
-| C-0149 | `solutions` | Change a user's access, run it again, and track your progress, with consulting hours... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0149 | `solutions` | Change a user's access, run it again, and track your progress, with consulting hours... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0150 | `solutions` | Each run is kept with its audit trail, so you can show testers what changed between... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0151 | `sox-access-testing` | Every run starts from the full user list, and its audit trail names the source, the... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0152 | `sox-access-testing` | Every finding names the user, role, entitlement, access level, risk ranking, and risk... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
-| C-0153 | `sox-access-testing` | You choose whether mitigated results are left out of the report or reported with clear... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0153 | `sox-access-testing` | You choose whether mitigated results are left out of the report or reported with clear... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0154 | `sox-access-testing` | Access reviews record a keep or remove decision on every line, from the approver... | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0155 | `sox-access-testing` | When the ERP vendor ships a release, we offer an updated ruleset to address new risks... | Runs kept and compared (RPT-010) | open | Connor |
 | C-0156 | `sox-access-testing` | We share our release notes and proof that the software works as intended, such as an... | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0157 | `starter-pack-terms` | Everyone who works on your check is bound by confidentiality | secure upload and storage built, WEB-020 | open | Connor |
 | C-0158 | `starter-pack` | Then we walk you through the results on a 30-minute call, down to the users, roles,... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0159 | `starter-pack` | Within one business day, we email you a secure upload link, what to export, and a link... | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
-| C-0160 | `starter-pack` | Full user-level detail on every risk and suggested mitigating controls come with a plan | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0160 | `starter-pack` | Full user-level detail on every risk and suggested mitigating controls come with a plan | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0161 | `starter-pack` | The check runs under our Free Access Risk Check Terms, which you accept before you upload | terms page live, L-007 | open | Connor |
 | C-0162 | `starter-pack` | The check runs under our Free Access Risk Check Terms, which you accept before you upload (second claim) | API connection or upload built per ERP (DB-011, SEC-013) | open | Connor |
 | C-0163 | `talk-to-an-auditor` | How our software and consulting might help, from access reports to authentication,... | To fill in | open | Connor |
@@ -180,7 +180,7 @@
 | C-0172 | `team-internal-audit` | List prices are on the pricing page, set by users in scope and the ERPs you connect,... | List prices and plans set (W-0094, PRD-027) | open | Connor |
 | C-0173 | `team-it-audit` | Every finding traces to the user, role, entitlement, and access level behind it, with... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0174 | `team-it-audit` | An SoD finding shows both sides, and every report carries an audit trail you can tie... | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
-| C-0175 | `team-it-audit` | Each conflict carries suggested mitigating controls and a place for your own control... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0175 | `team-it-audit` | Each conflict carries suggested mitigating controls and a place for your own control... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0176 | `team-it-audit` | Nobody reviews their own access, and every decision is kept as evidence | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
 | C-0177 | `team-security-iam` | Sensitive access risks in system administration, development, configuration, and... | To fill in | open | Connor |
 | C-0178 | `team-security-iam` | A finding names the exact entitlement and access level that put a user there, not just... | Finding detail built: user, role, entitlement, level, ranking | open | Connor |
@@ -188,7 +188,7 @@
 | C-0180 | `team-sox-compliance` | Countersign supports the access control work behind your SOX program | Audit trail on every report built (RPT-012, PRD-019) | open | Connor |
 | C-0181 | `team-sox-compliance` | Some fields differ by ERP, since each system grants access its own way | To fill in | open | Connor |
 | C-0182 | `team-sox-compliance` | Every run is kept, so you can track your progress toward clean access controls | Runs kept and compared (RPT-010) | open | Connor |
-| C-0183 | `team-sox-compliance` | Each conflict carries suggested mitigating controls and a place for your own control... | Clearing a covered conflict built (RPT-014) | open | Connor |
+| C-0183 | `team-sox-compliance` | Each conflict carries suggested mitigating controls and a place for your own control... | Clearing a covered conflict built (RPT-014). Also clears the Solutions hero graphic's Removal Confirmed panel and its hidden description in `app/routes/solutions.tsx` (W-0291), which carry no tag since they live in code | open | Connor |
 | C-0184 | `team-sox-compliance` | Your team gets training guides, on-demand onboarding classes, and consulting hours to... | Training guides and onboarding built (OPS-006) | open | Connor |
 | C-0185 | `team-sox-compliance` | Nobody reviews their own access, and every decision is kept with who made it and when | Access reviews built, or the claim cut (Q-09 C, W-0112) | open | Connor |
 | C-0186 | `trust-center` | Written as done (W-0111): every document is a launch check and comes off the page if it | To fill in | open | Connor |

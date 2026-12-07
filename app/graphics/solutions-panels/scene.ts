@@ -1,6 +1,6 @@
 /**
  * Solutions hero: the Solutions panels (W-0291, replaced the Findings Report, W-0290). One card in
- * four panels, each a separate job Countersign handles: finding a conflict in a role and
+ * four panels, each a separate job Countersign helps with: finding a conflict in a role and
  * entitlement table, removing a user's access, writing a mitigating control, and building a report
  * for senior management. All four play together, then hold finished for 10 seconds before looping
  * (timeline.ts), like the other heroes with no pause button (W-0166, W-0192); the still under
