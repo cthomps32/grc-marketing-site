@@ -25,7 +25,7 @@
 
 ### 3D graphics
 
-- No 3D on phones. The seven pages with a graphic (Product, Solutions, Pricing, Resources, ERP Systems, How We Build Rulesets, Who We Are) hide it and its box, so the section ends cleanly; their Pause buttons hide too. A still image was weighed and dropped: a still of a wide desktop scene looks cramped on a phone.
+- No 3D on phones. The eight pages with a graphic (Product, Solutions, Pricing, Resources, ERP Systems, How We Build Rulesets, Who We Are, Starter Pack) hide it and its box, so the section ends cleanly; their Pause buttons hide too. A still image was weighed and dropped: a still of a wide desktop scene looks cramped on a phone.
 - Home is the one exception: it shows the finished lock as a still image under the hero copy (`docs/home-hero.md`).
 
 ## How it's built on the canvas

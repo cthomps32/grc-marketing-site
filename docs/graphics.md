@@ -16,6 +16,7 @@
 | Book | Resources | Ships (W-0059) | Loops continuously |
 | Gem | Pricing | Ships (W-0066) | Loops continuously |
 | Solutions Panels | Solutions | Ships (W-0291; four jobs in a two by two card, replaced the Findings Report, W-0290, which replaced Assemble, W-0098) | Plays about 4.5 seconds, holds 10, then loops; all four panels together |
+| Starter Check | Starter Pack | Ships (W-0293; built in code, no canvas artboard yet; four steps stacked on a numbered rail: Upload Reports, Run 20 Key Risks, Walk Through the Results, Delete Reports and Results) | Steps play in order over about 5 seconds, hold 10, then loop |
 | Second Key | Product, SoD Conflict Reporting (W-0106) | Ships, HTML and CSS (built W-0189) | Plays once when seen (5 seconds), then holds for good; no button, since motion that ends within 5 seconds needs no pause (WCAG 2.2.2) (Connor, 2026-12-03, W-0191, replaces W-0107's button) |
 | Findings landscape | Product, Reports Management Can Act On (W-0053) | Ships (built W-0189) | Still until hovered, then a gentle sway, as on the canvas |
 | Clock | How We Build Rulesets | Ships as drawn (W-0053) | Loops continuously |
