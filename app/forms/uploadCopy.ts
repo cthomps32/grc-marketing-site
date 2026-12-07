@@ -1,5 +1,13 @@
 import type { CopyNode, CopyPage, CopySection } from "../content/copyTree";
-import { getBlock, getField, getFields, getLists, getSection, textOf } from "../content/copyTree";
+import {
+  getBlock,
+  getField,
+  getFields,
+  getLists,
+  getParagraphs,
+  getSection,
+  textOf,
+} from "../content/copyTree";
 
 /**
  * The runtime slots in starter-pack-upload.md. The loader fills each [slot] with its {slot} form,
@@ -60,15 +68,8 @@ export interface UploadCopy {
   noJavaScript: CopyNode[];
 }
 
-/** The section's paragraphs, in order. */
-function paragraphs(section: CopySection): CopyNode[][] {
-  return section.blocks.flatMap((block) =>
-    typeof block !== "string" && block.tag === "p" ? [block.children] : [],
-  );
-}
-
 function state(section: CopySection): UploadState {
-  return { heading: getBlock(section, "h1"), paragraphs: paragraphs(section) };
+  return { heading: getBlock(section, "h1"), paragraphs: getParagraphs(section) };
 }
 
 /** A `Key: message` list item, split. */
@@ -107,7 +108,7 @@ export function readUploadCopy(copy: CopyPage): UploadCopy {
   const form = getSection(copy, "Upload Form");
   const [nameLabel, reportsLabel] = getFields(form, "Label").map(textOf);
   const [nameHint, reportsHint] = getFields(form, "Hint");
-  const [intro, privacy] = paragraphs(form);
+  const [intro, privacy] = getParagraphs(form);
   const [errorList] = getLists(form);
   if (
     !nameLabel ||
@@ -122,7 +123,7 @@ export function readUploadCopy(copy: CopyPage): UploadCopy {
       '"## Upload Form" needs two Label and Hint lines, two paragraphs, and its errors',
     );
   }
-  const uploading = paragraphs(getSection(copy, "Uploading State"));
+  const uploading = getParagraphs(getSection(copy, "Uploading State"));
   const [progress, checkingFiles] = uploading;
   if (!progress || !checkingFiles) throw new Error('"## Uploading State" needs two paragraphs');
   const [problemList] = getLists(getSection(copy, "File Problems"));

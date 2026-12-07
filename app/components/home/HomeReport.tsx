@@ -1,18 +1,11 @@
 import type { ReactElement } from "react";
 
-import type { CopyNode, CopySection } from "../../content/copyTree";
-import { getField, getLists, splitTitledItem, textOf } from "../../content/copyTree";
+import type { CopySection } from "../../content/copyTree";
+import { getField, getLists, getParagraphs, splitTitledItem, textOf } from "../../content/copyTree";
 import { Copy } from "../Copy";
 import { OutlineButton } from "../OutlineButton";
 
 const STARTER_PACK_PATH = "/starter-pack";
-
-/** The section's paragraphs in order: the intro, then the label over the rule names. */
-function paragraphs(section: CopySection): CopyNode[][] {
-  return section.blocks
-    .filter((block) => typeof block !== "string" && block.tag === "p")
-    .map((block) => (typeof block === "string" ? [] : block.children));
-}
 
 /**
  * Home's "What Every Access Report Includes" on the surface band: the six report fields as a
@@ -22,7 +15,8 @@ function paragraphs(section: CopySection): CopyNode[][] {
  * a Button line.
  */
 export function HomeReport({ section }: { section: CopySection }): ReactElement {
-  const [intro, label] = paragraphs(section);
+  // The intro, then the label over the rule names.
+  const [intro, label] = getParagraphs(section);
   const [fieldItems, ruleItems] = getLists(section);
   if (!intro || !label || !fieldItems || !ruleItems) {
     throw new Error("home.md report: expected an intro, the fields, a label, and the rules");

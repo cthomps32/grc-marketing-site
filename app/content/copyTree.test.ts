@@ -4,6 +4,7 @@ import type { CopyPage } from "./copyTree";
 import type { CopyElement, CopySection } from "./copyTree";
 import {
   findSection,
+  getParagraphs,
   isLinkedList,
   readDatedItem,
   readLinkedItem,
@@ -204,5 +205,27 @@ describe("isLinkedList", () => {
     expect(isLinkedList({ tag: "ul", children: [] })).toBe(false);
     expect(isLinkedList({ tag: "p", children: ["Text."] })).toBe(false);
     expect(isLinkedList("Text.")).toBe(false);
+  });
+});
+
+describe("getParagraphs", () => {
+  it("returns each paragraph's children in file order, skipping lists, headings, and loose text", () => {
+    const label = { tag: "strong" as const, children: ["Label"] };
+    const section: CopySection = {
+      heading: "Report",
+      fields: [],
+      blocks: [
+        { tag: "p", children: ["Intro."] },
+        { tag: "ul", children: [{ tag: "li", children: ["A field."] }] },
+        "loose text",
+        { tag: "h3", children: ["Rules"] },
+        { tag: "p", children: [label, " text."] },
+      ],
+    };
+    expect(getParagraphs(section)).toEqual([["Intro."], [label, " text."]]);
+  });
+
+  it("gives a section with no paragraphs an empty list", () => {
+    expect(getParagraphs({ heading: "Empty", fields: [], blocks: [] })).toEqual([]);
   });
 });

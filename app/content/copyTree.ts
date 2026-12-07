@@ -286,3 +286,8 @@ export function getLists(section: CopySection): CopyNode[][] {
     .filter((block) => typeof block !== "string" && (block.tag === "ul" || block.tag === "ol"))
     .map((block) => (typeof block === "string" ? [] : block.children));
 }
+
+/** The words of every paragraph in a section, in file order; none when it has no paragraphs. */
+export function getParagraphs(section: CopySection): CopyNode[][] {
+  return section.blocks.flatMap((block) => (isElement(block, "p") ? [block.children] : []));
+}

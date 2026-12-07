@@ -1,14 +1,8 @@
 import type { ReactElement } from "react";
 
-import type { CopyNode, CopySection } from "../../content/copyTree";
-import { splitAtSubheadings } from "../../content/copyTree";
+import type { CopySection } from "../../content/copyTree";
+import { getParagraphs, splitAtSubheadings } from "../../content/copyTree";
 import { Copy } from "../Copy";
-
-/** A part's paragraphs, in file order. */
-const paragraphs = (section: CopySection): CopyNode[][] =>
-  section.blocks.flatMap((block) =>
-    typeof block !== "string" && block.tag === "p" ? [block.children] : [],
-  );
 
 /** The price line's words that Title Case capitalizes and sentence case doesn't. */
 const SMALL_WORDS = /\b(A|Year|Month)\b/g;
@@ -42,7 +36,7 @@ export function PlanLadder({ section }: { section: CopySection }): ReactElement 
     throw new Error(`"## ${section.heading}" may hold only plans (h3 then a paragraph) and a note`);
   }
   const last = parts.at(-1);
-  const notes = last ? paragraphs(last).slice(1) : [];
+  const notes = last ? getParagraphs(last).slice(1) : [];
   return (
     <section
       aria-labelledby="plans"
@@ -53,7 +47,7 @@ export function PlanLadder({ section }: { section: CopySection }): ReactElement 
       </h2>
       {parts.map((part) => {
         const { name, price } = splitPlanHeading(part.heading);
-        const [adds] = paragraphs(part);
+        const [adds] = getParagraphs(part);
         if (!adds) throw new Error(`Plan "${part.heading}" needs a paragraph`);
         return (
           <div
