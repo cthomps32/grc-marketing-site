@@ -37,7 +37,7 @@ function marginFacts(body: CopySection): Map<string, CopyNode[]> {
       const [first, ...rest] = nodesOf(item);
       const split = typeof first === "string" ? first.indexOf(": ") : -1;
       if (typeof first !== "string" || split < 0) {
-        const line = typeof item === "string" ? item : textOf(item.children);
+        const line = textOf(nodesOf(item));
         throw new Error(`Margin fact "${line}" has no "Heading: " before it`);
       }
       const fact = [first.slice(split + 2).trimStart(), ...rest].filter((node) => node !== "");

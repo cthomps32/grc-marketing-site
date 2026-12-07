@@ -1,6 +1,6 @@
 /**
  * Shared pieces for the canvas graphics. Every graphic may use the color type, `rgba`, `clamp`,
- * the easing, and the seeded random numbers. The rest is for the panel graphics, the Solutions
+ * `easeOut`, and the seeded random numbers. The rest is for the panel graphics, the Solutions
  * panels (W-0291) and the Starter Pack check: the palette, the fonts, the rectangle type, the shape
  * each panel module exports, and the tag.
  * Red is kept for the Critical ranking only (brand rules); "remove" is marked in orange.
