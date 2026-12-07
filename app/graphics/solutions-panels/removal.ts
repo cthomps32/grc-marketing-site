@@ -1,6 +1,8 @@
 /**
  * Remove Access (W-0291): one made-up user's entitlements, each with an on and off switch. One
- * switch slides off, its entitlement is struck through, and the panel shows the access removed.
+ * switch slides off and its entitlement is struck through, then the tag says the removal is
+ * confirmed. Countersign reads ERP data and never changes access: the customer removes it in their
+ * ERP and the next run confirms it (Connor's call after the critic review; proof inventory).
  */
 import { COLORS, FONTS, type Panel, easeOut, rgba, tag } from "./kit";
 import { stage } from "./timeline";
@@ -73,7 +75,7 @@ export const removal: Panel = {
         context,
         area.x,
         area.y + area.height - TAG_ROOM / 2 + 2,
-        "Access Removed",
+        "Removal Confirmed",
         COLORS.ochre,
         done,
       );

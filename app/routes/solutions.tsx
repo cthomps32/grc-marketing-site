@@ -16,9 +16,10 @@ const loadSolutionsPanels = () => import("../graphics/solutions-panels/scene");
  * findings landscape: the copy files have no Graphic field.
  */
 const PANELS_DESCRIPTION =
-  "Graphic: four panels show jobs Countersign handles: a role and entitlement table flags two " +
-  "entitlements in conflict and marks one to remove, a user's access is switched off, a mitigating " +
-  "control is written out, and a report for senior management is stamped ready to share.";
+  "Graphic: four panels show jobs Countersign helps with: a role and entitlement table flags " +
+  "two entitlements in conflict and marks one to remove, a user's access, removed in their ERP, " +
+  "is confirmed by the next run, a mitigating control is written out, and a report for senior " +
+  "management is stamped ready to share.";
 
 const CLOSE = "Start with the Job in Front of You";
 
