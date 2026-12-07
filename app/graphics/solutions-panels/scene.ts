@@ -20,6 +20,11 @@ const PANELS: readonly Panel[] = [pivot, removal, control, report];
 /** Inside each panel: the space at its edges, and the band its title sits in. */
 const PAD = 14;
 const TITLE_BAND = 30;
+/**
+ * The box width the panels are laid out for (the hero at 1280 to 1440 wide). Narrower boxes draw
+ * the same layout scaled down, so headers and tags never crowd or clip just above 900px.
+ */
+const DESIGN_WIDTH = 552;
 /** About 30 frames a second is plenty. */
 const FRAME_SECONDS = 1 / 30;
 
@@ -33,7 +38,10 @@ export const createScene: SceneFactory = (context): Scene => {
     if (width === 0) return;
     context.clearRect(0, 0, width, height);
     const { progress, fade } = progressAt(seconds);
-    panelRects(width, height).forEach((rect, index) => {
+    const scale = Math.min(1, width / DESIGN_WIDTH);
+    context.save();
+    context.scale(scale, scale);
+    panelRects(width / scale, height / scale).forEach((rect, index) => {
       // The frame and title stay put; only each panel's content plays, holds, and fades.
       context.fillStyle = rgba(COLORS.night, 0.9);
       context.strokeStyle = rgba(COLORS.pink, 0.35);
@@ -62,6 +70,7 @@ export const createScene: SceneFactory = (context): Scene => {
       panel.draw(context, area, progress, fade);
       context.restore();
     });
+    context.restore();
   };
 
   return {

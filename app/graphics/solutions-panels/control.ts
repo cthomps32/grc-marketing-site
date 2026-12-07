@@ -11,7 +11,7 @@ const CONTROL =
   "The Controller reviews every journal over $50,000 posted by Payroll Admin each month and " +
   "signs off on exceptions.";
 const DETAILS = ["Reviewer: Controller", "Frequency: Monthly"];
-const LABEL = 20;
+const LABEL = 18;
 const FIELD_PAD = 9;
 const LINE_HEIGHT = 16;
 const SAVED = "Control Saved";
@@ -24,7 +24,7 @@ export const control: Panel = {
     context.textBaseline = "alphabetic";
     context.font = FONTS.small;
     context.fillStyle = rgba(COLORS.pink, 0.75);
-    context.fillText("Mitigating Control", area.x, area.y + 10);
+    context.fillText("Mitigating control", area.x, area.y + 10);
     // Wrap the whole control first, so lines never reflow while it types.
     context.font = FONTS.body;
     const lines = wrapLines(
@@ -61,12 +61,13 @@ export const control: Panel = {
     DETAILS.forEach((detail, index) => {
       context.fillText(detail, area.x, fieldY + fieldHeight + 18 + index * 15);
     });
-    // Saved: a tag at the top right, beside the label, so it never meets the details on short
-    // windows.
+    // Saved: a tag at the right end of the reviewer line, inside the content area so it is never
+    // clipped, and clear of the details on short windows.
     const saved = stage(progress, 0.86, 0.96) * fade;
     if (saved > 0) {
       const width = tagWidth(context, SAVED);
-      tag(context, area.x + area.width - width, area.y + 5, SAVED, COLORS.ochre, saved);
+      const tagY = fieldY + fieldHeight + 15;
+      tag(context, area.x + area.width - width, tagY, SAVED, COLORS.ochre, saved);
     }
     context.restore();
   },
