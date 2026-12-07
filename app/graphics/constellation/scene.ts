@@ -5,10 +5,9 @@
  * motion is always the same picture. Loops while on screen, no pause button (W-0166).
  * Ported from the canvas Product artboard's hero script.
  */
-import { seeded } from "../kit";
+import { type Color, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
-type Color = readonly [number, number, number];
 type Kind = "user" | "role" | "perm";
 type Point3 = readonly [number, number, number];
 
@@ -35,7 +34,6 @@ const LINE_ALPHA = 0.11;
 /** About 30 frames a second is plenty for a slow drift. */
 const FRAME_SECONDS = 1 / 30;
 
-const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
 const smooth = (from: number, to: number, x: number) => {
   const k = Math.min(1, Math.max(0, (x - from) / (to - from)));
   return k * k * (3 - 2 * k);

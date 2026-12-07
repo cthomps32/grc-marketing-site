@@ -6,10 +6,9 @@
  * strokes are made-up loops, never anyone's real signature. Ported from the canvas WhoWeAre
  * artboard's hero script. No glow (ban 17).
  */
-import { seeded } from "../kit";
+import { type Color, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
-type Color = readonly [number, number, number];
 type Point = readonly [number, number];
 
 const COLORS = {
@@ -42,8 +41,6 @@ const FONT_WORDMARK = '500 13px "Host Grotesk", system-ui, sans-serif';
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
 
-const rgba = (color: Color, alpha: number) =>
-  `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 /** One stroke's shape: how many loops, how big, how much it rises and falls, and its slant. */

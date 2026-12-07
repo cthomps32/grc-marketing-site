@@ -4,10 +4,9 @@
  * load, so the still under reduced motion is always the same picture. Loops while on screen, no
  * pause button (W-0166, W-0212). Ported from the canvas Resources artboard's hero script.
  */
-import { seeded } from "../kit";
+import { type Color, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
-type Color = readonly [number, number, number];
 type Point3 = readonly [number, number, number];
 
 const PAPER: Color = [251, 241, 238];
@@ -33,8 +32,6 @@ const TEXT_LINES = 11;
 const FRAME_SECONDS = 1 / 30;
 /** The still: the turning page midway, so the picture reads as a book being read. */
 const STILL_SECONDS = TURN / 2;
-
-const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
 
 /** Each page's faint text lines: [height on the page, start, end], all from 0 to 1. */
 function buildTextLines(): (readonly [number, number, number])[] {

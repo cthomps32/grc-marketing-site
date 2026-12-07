@@ -5,10 +5,9 @@
  * then the camera sways gently (as on the canvas); no motion with reduced motion.
  * Ported from the canvas Product artboard's LAND scene.
  */
+import { type Color, rgba } from "../kit";
 import type { Scene, SceneFactory, ScenePointer } from "../types";
 import { OWNERS } from "./owners";
-
-type Color = readonly [number, number, number];
 
 const PLUM: Color = [84, 23, 64];
 const OCHRE_INK: Color = [138, 90, 43];
@@ -20,8 +19,6 @@ const FONT_NAME = '500 13px "Host Grotesk Variable", system-ui, sans-serif';
 const FONT_STAT = '400 12px "JetBrains Mono Variable", ui-monospace, monospace';
 const CARD_HEIGHT = 42;
 const CARD_GAP = 10;
-
-const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
 
 /** Each owner is one smooth hill; its height follows their open findings. */
 function heightAt(x: number, z: number): number {

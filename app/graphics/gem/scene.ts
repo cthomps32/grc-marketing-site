@@ -5,9 +5,9 @@
  * shares that logged WCAG 2.2.2 gap. Reduced motion and phones get the starting frame as a still. No glow
  * (ban 17).
  */
+import { type Color, rgba } from "../kit";
 import type { Scene, SceneFactory } from "../types";
 
-type Color = readonly [number, number, number];
 type Point3 = readonly [number, number, number];
 
 const COLORS = {
@@ -33,8 +33,6 @@ const POINT: Point3 = [0, -1.25, 0];
 /** About 30 frames a second is plenty for a slow turn. */
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
-
-const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
 
 /** The table's corners, and the girdle's, set half a facet round from them. */
 function buildGem(): { table: Point3[]; girdle: Point3[] } {

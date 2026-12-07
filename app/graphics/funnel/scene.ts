@@ -6,11 +6,10 @@
  * light with short fading trails travel inward, three to a line; no blur or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
  * it draws one still. Ported from the canvas ErpSystems artboard's hero script.
  */
-import { seeded } from "../kit";
+import { type Color, rgba, seeded } from "../kit";
 import { drawSeal, sealOuterRadius } from "../seal";
 import type { Scene, SceneFactory } from "../types";
 
-type Color = readonly [number, number, number];
 type Point = readonly [number, number];
 
 const COLORS = {
@@ -51,9 +50,6 @@ const TURN = Math.PI * 2;
 /** The seal's inner ring; the lines stop at its outer ring. */
 const HUB_RADIUS = 11;
 const HUB_GAP = sealOuterRadius(HUB_RADIUS);
-
-const rgba = (color: Color, alpha: number) =>
-  `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
 
 /** A point `u` of the way along a cubic Bezier curve. */
 function bezier([p0, p1, p2, p3]: readonly [Point, Point, Point, Point], u: number): Point {

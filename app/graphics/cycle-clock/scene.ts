@@ -6,10 +6,8 @@
  * Ported from the canvas HowWeMap artboard's CLOCK script. Labels are 13px, not the canvas's 12px,
  * to keep the build's 13px minimum (W-0160).
  */
-import { seeded } from "../kit";
+import { type Color, rgba, seeded } from "../kit";
 import type { Scene, SceneFactory } from "../types";
-
-type Color = readonly [number, number, number];
 
 const COLORS = {
   ochre: [185, 128, 71],
@@ -49,8 +47,6 @@ const FONT = '500 13px "Host Grotesk Variable", system-ui, sans-serif';
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
 const TWELVE = -Math.PI / 2;
-
-const rgba = (color: Color, alpha: number) => `rgba(${color.join(",")},${alpha.toFixed(3)})`;
 
 /** Long names wrap onto two lines so every label stays short. */
 function wrap(name: string): string[] {
