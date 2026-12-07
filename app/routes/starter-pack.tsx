@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 
-import { BaseHero } from "../components/base/BaseHero";
 import { CloseSection } from "../components/CloseSection";
 import { PRODUCT_H2 } from "../components/product/productStyles";
 import { PackIntro } from "../components/starter-pack/PackIntro";
+import { SplitHero } from "../components/SplitHero";
 import { loadCopy } from "../content/copy.server";
 import { getSection } from "../content/copyTree";
 import { pageMeta } from "../content/pageMeta";
@@ -13,6 +13,17 @@ import { CopyForm } from "../forms/CopyForm";
 import { readFormCopy } from "../forms/formCopy";
 import { STARTER_PACK_RULES } from "../forms/validate";
 import type { Route } from "./+types/starter-pack";
+
+const loadStarterCheck = () => import("../graphics/starter-check/scene");
+
+/**
+ * The canvas's hidden line for the graphic. Kept here, not in starter-pack.md, as Solutions does:
+ * the copy files have no Graphic field.
+ */
+const CHECK_DESCRIPTION =
+  "Graphic: the free check in four steps. Your exported user and role reports are uploaded and " +
+  "only read; 20 key access risks are run against them; the results are walked through on a " +
+  "30-minute call; and the reports and results are deleted within 60 days.";
 
 const FORM = "Request Your Access Risk Check";
 const FORM_HEADING_ID = "request";
@@ -44,8 +55,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 }
 
 /**
- * Starter Pack (sitemap 9), from the canvas StarterPack artboard: the hero with no button or label
- * (as Demo), How It Works beside its two notes, the form on the surface band with its optional
+ * Starter Pack (sitemap 9), from the canvas StarterPack artboard: the split hero with no button or
+ * label (as Demo) and the four step check graphic, How It Works beside its two notes, the form on the surface band with its optional
  * boxes, then the close. A sent request goes to its system's thank you page. Every word comes
  * from starter-pack.md.
  */
@@ -53,7 +64,14 @@ export default function StarterPack({ loaderData }: Route.ComponentProps): React
   const { copy } = loaderData;
   return (
     <>
-      <BaseHero hero={getSection(copy, "Hero")} eyebrow={null} links={{}} action={null} />
+      <SplitHero
+        hero={getSection(copy, "Hero")}
+        action="none"
+        load={loadStarterCheck}
+        description={CHECK_DESCRIPTION}
+        graphicHeight="hero-h-480"
+        columns="grid-cols-2"
+      />
       <PackIntro
         steps={getSection(copy, "How It Works")}
         notes={[getSection(copy, "The 20 Key Risks"), getSection(copy, "Your Data")]}

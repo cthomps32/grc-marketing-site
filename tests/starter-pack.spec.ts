@@ -29,6 +29,19 @@ test.describe("Starter Pack (sitemap 9)", () => {
     await expect(page.locator("main").getByRole("link", { name: "Book a Demo" })).toHaveCount(1);
   });
 
+  test("shows the four step check graphic on desktop with no hero button, and hides it on phones", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(PATH);
+    const hero = page.locator("main section").first();
+    await expect(hero.locator(".split-hero-graphic canvas")).toBeVisible();
+    await expect(hero.getByRole("link")).toHaveCount(0);
+    await expect(hero).toContainText("Graphic: the free check in four steps.");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".split-hero-graphic")).toBeHidden();
+  });
+
   test("lists every Ready system and leaves every optional box unticked", async ({ page }) => {
     await page.goto(PATH);
     const form = page.getByRole("form", { name: "Request Your Access Risk Check" });
