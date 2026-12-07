@@ -1,12 +1,12 @@
 /**
  * ERP Systems hero: the funnel (W-0055, W-0063, W-0064). The nine systems we map sit down both
  * sides, each named, and each line curves into one point in the middle, marked by the small
- * Countersign seal with no words (W-0289; it replaced the engine label card). Every system is drawn alike, with no stages: the point is that we cover them all
- * (W-0063). Crisp points of light with short fading trails travel inward, three to a line; no blur
+ * Countersign seal with no words (W-0289; it replaced the engine label card). Every system is
+ * drawn alike, with no stages: the point is that we cover them all (W-0063). Crisp points of light with short fading trails travel inward, three to a line; no blur
  * or glow (ban 17). Loops while on screen, no pause button (W-0166, W-0192); under reduced motion
  * it draws one still. Ported from the canvas ErpSystems artboard's hero script.
  */
-import { drawSeal } from "../seal";
+import { drawSeal, sealOuterRadius } from "../seal";
 import type { Scene, SceneFactory } from "../types";
 
 type Color = readonly [number, number, number];
@@ -47,9 +47,9 @@ const TRAIL_STEP = 0.012;
 /** About 30 frames a second, as the canvas helper drew. */
 const FRAME_SECONDS = 1 / 30;
 const TURN = Math.PI * 2;
-/** The seal's inner ring; the lines stop at its outer ring, which drawSeal sets at 1.45 times this. */
+/** The seal's inner ring; the lines stop at its outer ring. */
 const HUB_RADIUS = 11;
-const HUB_GAP = HUB_RADIUS * 1.45;
+const HUB_GAP = sealOuterRadius(HUB_RADIUS);
 
 const rgba = (color: Color, alpha: number) =>
   `rgba(${color.join(",")},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
