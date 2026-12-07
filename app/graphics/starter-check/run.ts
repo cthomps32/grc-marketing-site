@@ -13,8 +13,8 @@ const TICK_WIDTH = 6;
 const TICK_HEIGHT = 18;
 const TICK_GAP = 4;
 const COUNTS: readonly (readonly [label: string, color: Color, users: number])[] = [
-  ["Critical", COLORS.red, 3],
-  ["High", COLORS.orange, 11],
+  ["Critical", COLORS.red, 35],
+  ["High", COLORS.orange, 72],
 ];
 
 const tickColor = (result: string | undefined): Color =>
