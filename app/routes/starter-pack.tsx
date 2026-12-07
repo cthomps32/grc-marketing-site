@@ -57,8 +57,9 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 /**
  * Starter Pack (sitemap 9), from the canvas StarterPack artboard: the split hero with no button or
  * label (as Demo) and the four step check graphic, How It Works beside its two notes, the form on the surface band with its optional
- * boxes, then the close. A sent request goes to its system's thank you page. Every word comes
- * from starter-pack.md.
+ * boxes, then the close. A sent request goes to its system's thank you page. Every word of the
+ * page comes from starter-pack.md; the graphic's words (step titles and tags) live in its scene,
+ * and its hidden line here, as on Solutions.
  */
 export default function StarterPack({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;

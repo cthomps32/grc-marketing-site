@@ -38,7 +38,7 @@ describe("SplitHero", () => {
             action="none"
             load={load}
             description="Graphic: the free check in four steps."
-            graphicHeight="hero-h-520"
+            graphicHeight="hero-h-480"
           />
         ),
       },
