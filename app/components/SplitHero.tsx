@@ -16,7 +16,8 @@ import { TextLink } from "./TextLink";
  * A hero on the night gradient with the copy on the left and a looping canvas graphic on the right,
  * in the canvas's 5:7 split or an even one (How We Build Rulesets' clock, Solutions' Assemble): headline, sub-line,
  * Book a Demo, and any further buttons as text links; or, with `action="outline"`, every button as
- * the night outline button (Resources, whose hero leads to the Starter Pack). The graphic's code loads after first paint,
+ * the night outline button (Resources, whose hero leads to the Starter Pack); or, with
+ * `action="none"`, no buttons at all (Starter Pack, whose form is further down the page). The graphic's code loads after first paint,
  * above 900px only; with reduced motion it draws one still. No pause button (W-0166, W-0192).
  * Precondition: the Hero section has an h1 and a paragraph; with the demo action, "Button: Book a
  * Demo" comes first; every other Button label is in links.
@@ -43,8 +44,11 @@ export function SplitHero({
    * would push the hero past a short window (W-0198), or 7:5 where the graphic is small (Pricing).
    */
   columns?: "grid-cols-split" | "grid-cols-2" | "grid-cols-report";
-  /** "demo": Book a Demo first, then text links (the default). "outline": outline buttons only. */
-  action?: "demo" | "outline";
+  /**
+   * "demo": Book a Demo first, then text links (the default). "outline": outline buttons only.
+   * "none": no buttons or links.
+   */
+  action?: "demo" | "outline" | "none";
 }): ReactElement {
   const labels = getFields(hero, "Button").map(textOf);
   const [demoLabel, ...others] = labels;
@@ -64,24 +68,26 @@ export function SplitHero({
           <p className="text-19 leading-150 text-night-muted">
             <Copy nodes={getBlock(hero, "p")} />
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-28">
-            {action === "outline" ? (
-              labels.map((label) => (
-                <OutlineButton key={label} to={linkTo(links, label)} tone="night">
-                  {label}
-                </OutlineButton>
-              ))
-            ) : (
-              <>
-                <DemoButton />
-                {others.map((label) => (
-                  <TextLink key={label} to={linkTo(links, label)} tone="night">
+          {action !== "none" && (
+            <div className="mt-8 flex flex-wrap items-center gap-28">
+              {action === "outline" ? (
+                labels.map((label) => (
+                  <OutlineButton key={label} to={linkTo(links, label)} tone="night">
                     {label}
-                  </TextLink>
-                ))}
-              </>
-            )}
-          </div>
+                  </OutlineButton>
+                ))
+              ) : (
+                <>
+                  <DemoButton />
+                  {others.map((label) => (
+                    <TextLink key={label} to={linkTo(links, label)} tone="night">
+                      {label}
+                    </TextLink>
+                  ))}
+                </>
+              )}
+            </div>
+          )}
         </div>
         <div className={`split-hero-graphic ${graphicHeight}`}>
           <Graphic className="split-hero-canvas" load={load} />
