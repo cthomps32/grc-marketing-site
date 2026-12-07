@@ -3,7 +3,7 @@
  * field, then its reviewer and frequency appear and it is saved. Made-up control (SEC-007); no rule
  * or control IDs in visible copy (copy lessons, W-0136).
  */
-import { COLORS, FONTS, type Panel, rgba, tag } from "./kit";
+import { COLORS, FONTS, type Panel, rgba, tag, tagWidth } from "./kit";
 import { typedText, wrapLines } from "./text";
 import { stage } from "./timeline";
 
@@ -11,10 +11,10 @@ const CONTROL =
   "The Controller reviews every journal over $50,000 posted by Payroll Admin each month and " +
   "signs off on exceptions.";
 const DETAILS = ["Reviewer: Controller", "Frequency: Monthly"];
-const LABEL = 18;
+const LABEL = 20;
 const FIELD_PAD = 9;
 const LINE_HEIGHT = 16;
-const TAG_ROOM = 30;
+const SAVED = "Control Saved";
 
 export const control: Panel = {
   title: "Write the Control",
@@ -61,16 +61,11 @@ export const control: Panel = {
     DETAILS.forEach((detail, index) => {
       context.fillText(detail, area.x, fieldY + fieldHeight + 18 + index * 15);
     });
+    // Saved: a tag at the top right, beside the label, so it never meets the details on short windows.
     const saved = stage(progress, 0.86, 0.96) * fade;
     if (saved > 0) {
-      tag(
-        context,
-        area.x,
-        area.y + area.height - TAG_ROOM / 2 + 2,
-        "Control Saved",
-        COLORS.ochre,
-        saved,
-      );
+      const width = tagWidth(context, SAVED);
+      tag(context, area.x + area.width - width, area.y + 5, SAVED, COLORS.ochre, saved);
     }
     context.restore();
   },

@@ -45,6 +45,12 @@ export interface Panel {
 /** Eases a 0 to 1 step out, so movements settle instead of stopping hard. */
 export const easeOut = (step: number): number => 1 - (1 - step) ** 3;
 
+/** The width of a tag with `label`. Postcondition: leaves the small font set. */
+export function tagWidth(context: CanvasRenderingContext2D, label: string): number {
+  context.font = FONTS.small;
+  return context.measureText(label).width + 14;
+}
+
 /**
  * A small rounded tag with a label, its left edge at `x` and centered on `y`, outlined in `color`
  * with the label in that color. Returns the tag's width. Postcondition: changes fill, stroke, font,
@@ -58,8 +64,7 @@ export function tag(
   color: Color,
   alpha: number,
 ): number {
-  context.font = FONTS.small;
-  const width = context.measureText(label).width + 14;
+  const width = tagWidth(context, label);
   context.beginPath();
   context.roundRect(x, y - 9, width, 18, 9);
   context.fillStyle = rgba(color, 0.16 * alpha);
