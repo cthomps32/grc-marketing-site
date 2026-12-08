@@ -249,6 +249,66 @@ const answerHeaders = (requestId: string) => ({
 });
 
 /**
+ * Step 7 of handleForm: emails a saved lead to the team, then sends the visitor's confirmation
+ * unless it's skipped or capped. Each email is marked on the record on its own, so the retry job
+ * resends only what failed. Returns the log outcome.
+ * Precondition: the lead is already saved as `id` (save before send). Postcondition: a failed
+ * email or a failed mark is recorded, never raised; anything else that throws reaches
+ * handleForm's catch, which answers 500.
+ */
+async function sendEmails(
+  deps: FormDeps,
+  formId: FormId,
+  id: string,
+  values: FieldValues,
+  flags: readonly ReviewFlag[],
+): Promise<string> {
+  const mark = async (status: SubmissionStatus) => {
+    try {
+      await deps.store.mark(id, status);
+    } catch {
+      // The record stays "received"; the health check and retry job find it (forms.md 5, 11).
+    }
+  };
+  const delivered = async (send: () => Promise<void>) => {
+    try {
+      await send();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const notified = await delivered(() => deps.mailer.notify(formId, values, flags));
+  await mark(notified ? "notified" : "notify_failed");
+  // The log names every flag, joined with "+", so each can be alerted on (forms.md section 7).
+  let outcome = flags.length > 0 ? flags.join("+") : "saved";
+  if (flags.some((flag) => UNCHECKED.includes(flag))) {
+    // A bot could have typed someone else's address, so nothing is sent to it (W-0266).
+    if (formId !== "starter-pack") await mark("confirm_skipped");
+  } else if (formId !== "starter-pack") {
+    // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
+    // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
+    const details = confirmationFor(formId, values);
+    let capOutcome: string | undefined;
+    try {
+      const recipient = await deps.recipientKey(details.to.toLowerCase());
+      const decision = await deps.limiter.hitConfirmation(recipient);
+      if (!decision.allowed) capOutcome = "confirm_capped";
+    } catch {
+      capOutcome = "confirm_cap_error";
+    }
+    if (capOutcome === undefined) {
+      const confirmed = await delivered(() => deps.mailer.confirm(formId, details));
+      await mark(confirmed ? "confirmed" : "confirm_failed");
+    } else {
+      await mark("confirm_capped");
+      if (flags.length === 0) outcome = capOutcome;
+    }
+  }
+  return outcome;
+}
+
+/**
  * Answers one form post, in the order forms.md section 5 sets: method, origin, type, and size;
  * rate limit; unknown fields and the rules; the honeypot; the bot check; save before send; the
  * emails; then the redirect.
@@ -399,50 +459,8 @@ export async function handleForm(
     // 6. Save before send: a lead is never emailed without first being saved.
     const id = await deps.store.save({ formId, values, spam: false, flags, receivedAt });
 
-    // 7. The emails, each marked on its own, so the retry job resends only what failed. The lead
-    // is saved, so neither a failed email nor a failed mark changes the visitor's 200.
-    const mark = async (status: SubmissionStatus) => {
-      try {
-        await deps.store.mark(id, status);
-      } catch {
-        // The record stays "received"; the health check and retry job find it (forms.md 5, 11).
-      }
-    };
-    const delivered = async (send: () => Promise<void>) => {
-      try {
-        await send();
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    const notified = await delivered(() => deps.mailer.notify(formId, values, flags));
-    await mark(notified ? "notified" : "notify_failed");
-    // The log names every flag, joined with "+", so each can be alerted on (forms.md section 7).
-    let outcome = flags.length > 0 ? flags.join("+") : "saved";
-    if (flags.some((flag) => UNCHECKED.includes(flag))) {
-      // A bot could have typed someone else's address, so nothing is sent to it (W-0266).
-      if (formId !== "starter-pack") await mark("confirm_skipped");
-    } else if (formId !== "starter-pack") {
-      // One confirmation per address per day: anyone can type anyone's address (W-0256). Over
-      // the cap, or if the cap can't be checked, the lead stands but no confirmation is sent.
-      const details = confirmationFor(formId, values);
-      let capOutcome: string | undefined;
-      try {
-        const recipient = await deps.recipientKey(details.to.toLowerCase());
-        const decision = await deps.limiter.hitConfirmation(recipient);
-        if (!decision.allowed) capOutcome = "confirm_capped";
-      } catch {
-        capOutcome = "confirm_cap_error";
-      }
-      if (capOutcome === undefined) {
-        const confirmed = await delivered(() => deps.mailer.confirm(formId, details));
-        await mark(confirmed ? "confirmed" : "confirm_failed");
-      } else {
-        await mark("confirm_capped");
-        if (flags.length === 0) outcome = capOutcome;
-      }
-    }
+    // 7. The emails (sendEmails). The lead is saved, so they never change the visitor's 200.
+    const outcome = await sendEmails(deps, formId, id, values, flags);
 
     // 8. The thank you page.
     return succeed(redirectTo, outcome);
