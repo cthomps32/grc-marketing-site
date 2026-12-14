@@ -79,6 +79,11 @@ export default function ErpSystems({ loaderData }: Route.ComponentProps): ReactE
     (block): block is CopyElement => typeof block !== "string" && block.tag === "table",
   );
   if (!table) throw new Error(`"## ${SYSTEMS}" has no table`);
+  // Lines written after the table sit under the tiles, such as the note on the Ready systems no
+  // signed client runs yet (W-0296), which overflowed the fixed-height tile backs.
+  const underTiles = systems.blocks
+    .slice(systems.blocks.indexOf(table) + 1)
+    .filter((block): block is CopyElement => typeof block !== "string" && block.tag === "p");
   const partners = getSection(copy, DESIGN_PARTNERS);
   return (
     <>
@@ -104,6 +109,14 @@ export default function ErpSystems({ loaderData }: Route.ComponentProps): ReactE
             labelledBy="systems"
             links={tileLinks(textOf(getField(systems, "Tile link")))}
           />
+          {underTiles.map((paragraph) => (
+            <p
+              key={textOf(paragraph.children)}
+              className="max-w-sub-wide text-17 leading-155 text-muted"
+            >
+              <Copy nodes={paragraph.children} />
+            </p>
+          ))}
           <p className="text-small text-muted">{TRADEMARK_LINE}</p>
         </div>
       </section>

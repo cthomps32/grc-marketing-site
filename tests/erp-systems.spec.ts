@@ -37,6 +37,15 @@ test.describe("ERP Systems (sitemap 4)", () => {
     ).toBeVisible();
   });
 
+  test("says under the tiles which Ready systems no signed client runs yet (W-0296)", async ({
+    page,
+  }) => {
+    await page.goto(PATH);
+    await expect(
+      page.getByText(/^SAP S\/4HANA, .* no signed client runs them with us yet/),
+    ).toBeVisible();
+  });
+
   test("turns a tile over on keyboard focus to show its fact", async ({ page }) => {
     await page.goto(PATH);
     const tile = page.getByRole("group", { name: "Oracle NetSuite" });
