@@ -20,7 +20,9 @@ import {
 } from "./app/config/site";
 import { ARTICLE_SLUGS, articlePath } from "./app/content/articles";
 import { THANK_YOU_STARTER_PACK_PATHS } from "./app/forms/submit";
+import { applyPolicies } from "./scripts/csp";
 import { findBrokenLinks, readBuiltPages } from "./scripts/pages";
+import { cloudFrontResponseHeadersPolicy, SECURITY_HEADERS } from "./scripts/security-headers";
 import { buildRobots, buildSitemap, copyFilesByRoute, lastCommitDate } from "./scripts/sitemap";
 
 /**
@@ -52,6 +54,15 @@ export default {
     const page = join(client, NOT_FOUND_PATH, "index.html");
     if (!existsSync(page)) throw new Error(`Expected the pre-rendered 404 page at ${page}`);
     copyFileSync(page, join(client, "404.html"));
+    // Each page's own Content-Security-Policy, from its inline script hashes (W-0300), and the
+    // header list for CloudFront and the local server, written beside client so it isn't deployed.
+    applyPolicies(client);
+    const headers = join(reactRouterConfig.buildDirectory, "security-headers.json");
+    writeFileSync(headers, JSON.stringify(SECURITY_HEADERS, null, 2));
+    writeFileSync(
+      join(reactRouterConfig.buildDirectory, "cloudfront-response-headers-policy.json"),
+      JSON.stringify(cloudFrontResponseHeadersPolicy("countersign-site-security-headers"), null, 2),
+    );
     const pages = readBuiltPages(client);
     // sitemap.xml from the indexable pages, and robots.txt by build kind (site-stack 13).
     const copyFiles = copyFilesByRoute("docs/messaging/pages");

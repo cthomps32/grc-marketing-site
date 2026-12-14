@@ -2,12 +2,12 @@
  * A small static server for the built site (build/client), standing in for the host's static
  * hosting so Playwright sees what a visitor will: each page's own file, a 301 from the trailing
  * slash form to the bare path (site-stack 13), and 404.html with a real 404 status for anything
- * else. vite preview can't stand in, since
+ * else, with the security headers the build wrote for CloudFront (W-0300). vite preview can't stand in, since
  * it answers every path with the Home page (site-stack 13). Run with
  * `node scripts/serve-static.ts [port]`. Local and test use only; never a live server.
  * Postcondition: never serves a file outside build/client.
  */
-import { createReadStream } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
@@ -15,6 +15,10 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 const ROOT = resolve("build/client");
 const PORT = Number(process.argv[2] ?? 4173);
 if (!Number.isInteger(PORT) || PORT <= 0) throw new Error(`Not a port: ${process.argv[2] ?? ""}`);
+/** The headers CloudFront adds (scripts/security-headers.ts), as the build wrote them. */
+const SECURITY_HEADERS = JSON.parse(
+  readFileSync(resolve("build/security-headers.json"), "utf8"),
+) as Record<string, string>;
 
 const TYPES: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",
@@ -56,7 +60,7 @@ async function fileFor(urlPath: string): Promise<string | undefined> {
 const server = createServer((request, response) => {
   void (async () => {
     if (request.method !== "GET" && request.method !== "HEAD") {
-      response.writeHead(405, { Allow: "GET, HEAD" }).end();
+      response.writeHead(405, { ...SECURITY_HEADERS, Allow: "GET, HEAD" }).end();
       return;
     }
     const url = new URL(request.url ?? "/", "http://localhost");
@@ -65,12 +69,13 @@ const server = createServer((request, response) => {
     // starts with one slash, so the Location stays on this site.
     if (urlPath.length > 1 && urlPath.endsWith("/")) {
       const bare = `/${urlPath.replace(/^\/+|\/+$/g, "")}`;
-      response.writeHead(301, { Location: bare + url.search }).end();
+      response.writeHead(301, { ...SECURITY_HEADERS, Location: bare + url.search }).end();
       return;
     }
     const found = await fileFor(urlPath);
     const path = found ?? join(ROOT, "404.html");
     response.writeHead(found ? 200 : 404, {
+      ...SECURITY_HEADERS,
       "Content-Type": TYPES[extname(path)] ?? "application/octet-stream",
     });
     if (request.method === "HEAD") {

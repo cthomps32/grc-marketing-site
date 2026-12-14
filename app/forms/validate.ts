@@ -2,6 +2,10 @@ import { z } from "zod";
 
 import { findReadySystem } from "../content/systems";
 
+// No eval: zod's speed-up builds parsers with new Function, which the site's CSP (no
+// 'unsafe-eval', W-0300) blocks; even its caught probe is reported as a policy violation.
+z.config({ jitless: true });
+
 /**
  * Field checks shared by the site's forms (docs/forms.md section 4), as zod schemas (W-0215). The
  * form runs them for instant errors; the server function will run the same schemas again, and its
