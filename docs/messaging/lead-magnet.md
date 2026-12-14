@@ -118,7 +118,7 @@ Shown on the thank you page when Other is picked (`pages/thank-you-starter-pack.
 >
 > Thanks for requesting an access risk check. We can't run it on [system name] yet. Our ready rulesets today cover NetSuite, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, and SAP Concur. [LAUNCH CHECK]
 >
-> We'd like to map [system name] with your company as a design partner. You'd send us an export of the system's roles and entitlements and join a feedback call each month in the first year. In return, you get 80% off your first year of the software, starting once your ruleset and reporting pass our acceptance check, with nothing to pay for the software before then.
+> We'd like to map [system name] with your company as a design partner. You'd send us an export of the system's roles and entitlements and join a feedback call each month in the first year. In return, you get 50% off your first year of the software and 20% off your second, on a two-year term, starting once your ruleset and reporting pass our acceptance check, with nothing to pay for the software before then. [CONFIRM terms with Jorgen, L-034]
 >
 > If that's worth a 30-minute call, reply with a few times that suit you, or book one here: [TBD booking link].
 >
@@ -145,7 +145,7 @@ For a system we map that has no ready ruleset yet (W-0044). Shown on the thank y
 >
 > [Planned systems only: [system name] starts from a customer's own export, so a design partner is the fastest way to a ruleset.]
 >
-> If your company would like [system name] mapped with your input, we take a few design partners at a time: 80% off your first year of the software, starting once your ruleset and reporting pass our acceptance check. The terms are on our pricing page.
+> If your company would like [system name] mapped with your input, we take a few design partners at a time: 50% off your first year of the software and 20% off your second, on a two-year term, starting once your ruleset and reporting pass our acceptance check. The terms are on our pricing page. [CONFIRM terms with Jorgen, L-034]
 >
 > Book a 30-minute call: [link to /demo]
 >

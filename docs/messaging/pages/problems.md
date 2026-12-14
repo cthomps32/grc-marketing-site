@@ -98,7 +98,7 @@ plan (W-0026). Launch check: training guides and the on-demand onboarding class 
 
 **The problem:** each ERP has its own security model, so rules built for one system miss or overstate risks in the next.
 
-**How we solve it:** each Risk Analysis engine is built to report against an ERP's distinct access model. [LAUNCH CHECK C-0207] If we don't cover your system yet, work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK C-0097]
+**How we solve it:** each Risk Analysis engine is built to report against an ERP's distinct access model. [LAUNCH CHECK C-0207] If we don't cover your system yet, work with us as a design partner: we build its ruleset and reports with you, and you get 50% off your first year of the software and 20% off your second, on a two-year term. [CONFIRM terms with Jorgen, L-034] [LAUNCH CHECK C-0097]
 
 Link: See the Design Partner Terms
 

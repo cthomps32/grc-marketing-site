@@ -60,7 +60,7 @@ row, never a row of three cards (ban 2). Re-check every back-of-tile fact agains
 Section id #design-partners, linked from this page's close. The ERP Systems dropdown links Request a System instead, which points back here (W-0212).
 ```
 
-We'll map a system your company runs if you work with us as a design partner: we build the sensitive access and SoD ruleset and Risk Analysis engine with you, and you get 80% off your first year of the software once your system's ruleset and reporting pass our acceptance check. Pricing has the full terms. [LAUNCH CHECK C-0056]
+We'll map a system your company runs if you work with us as a design partner: we build the sensitive access and SoD ruleset and Risk Analysis engine with you. Once your system's ruleset and reporting pass our acceptance check, you get 50% off your first year of the software and 20% off your second, on a two-year term. Pricing has the full terms. [CONFIRM terms with Jorgen, L-034] [LAUNCH CHECK C-0056]
 
 Button: Become a Design Partner
 

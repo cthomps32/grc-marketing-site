@@ -37,7 +37,7 @@ NetSuite v1.0 sign-off on 17 November 2026 (P-01). Never a date for a future rel
 ## December 2026
 
 - **20 Articles on ERP Access Risk** (December 2026): Articles for each ERP we map, from how it grants access to what to test in a user access review, now in Resources. [CONFIRM made-up item: fix the date and wording, or cut it]
-- **Design Partner Spots Open** (December 2026): Up to five companies can work with us to map a system we don't cover yet, with 80% off their first year of the software once it passes our acceptance check. [CONFIRM made-up item: fix the date and wording, or cut it]
+- **Design Partner Spots Open** (December 2026): Up to five companies can work with us to map a system we don't cover yet, with 50% off their first year of the software and 20% off their second once it passes our acceptance check. [CONFIRM made-up item: fix the date and wording, or cut it]
 
 Link: Read the Articles
 

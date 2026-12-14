@@ -32,7 +32,7 @@ Link: Read How We Build Rulesets
 
 ## The Terms
 
-Design partners get 80% off their first year of the software once their system passes our acceptance check.
+Once their system passes our acceptance check, design partners get 50% off their first year of the software and 20% off their second, on a two-year term. [CONFIRM terms with Jorgen, L-034]
 
 Link: See the Design Partner Terms
 

@@ -165,9 +165,9 @@ REQUEST = dict(
 any system can be named. The demo and starter pack forms keep W-0100's Ready-only list and still point other systems to
 /erp-systems#design-partners. Form rules: 4 fields max (ban 12, WEB-010), labels always visible, errors per standards
 3.17, honeypot plus rate limits (W-0007), any email domain. Retention: docs/form-data-retention.md, system request row.
-Design partner terms W-0025 (80% off year one; the step-up in pricing.md is [CONFIRM]). Layout B (W-0116).
+Design partner terms W-0296 (50% off year one, 20% off year two, list price from year three, two-year term; Jorgen still to confirm). Layout B (W-0116).
 No graphics (3D paused).""",
-    meta="Run a system Countersign doesn't map yet? Tell us which one. Design partners help us build its ruleset and get 80% off their first year of the software.",
+    meta="Run a system Countersign doesn't map yet? Tell us which one. Design partners help us build its ruleset and get 50% off their first year of the software.",
     eyebrow="ERP Systems", h1="Request a System We Don't Map Yet",
     sub="Countersign is built to read any ERP's users, roles, and entitlements. Tell us which system your company runs, and we'll talk through mapping it with you as a design partner.",
     sub_lc=True, starter=False,
@@ -186,8 +186,8 @@ No graphics (3D paused).""",
         dict(h2="It Passes Our Acceptance Check", lc=True, parts=[
             ("p", "Your system's ruleset and reporting go through the same checks as every release before you rely on them.")],
             note="W-0025: the discount starts once the ruleset and reporting pass our acceptance check."),
-        dict(h2="You Get 80% Off Your First Year", lc=True, parts=[
-            ("p", "As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms."),
+        dict(h2="You Get 50% Off Your First Year", lc=True, parts=[
+            ("p", "As a design partner, you pay nothing for the software until your system passes, then get 50% off your first year and 20% off your second, on a two-year term. Pricing has the full terms."),
             ("link", "See the Design Partner Terms", "Pricing.dc.html")],
             note="W-0025 terms agreed with Jorgen before launch. Any design partner quote shown discloses the discount (WEB-008)."),
         dict(h2="Request a System", outro=True, parts=[
@@ -218,7 +218,7 @@ No graphics.""",
             ("p", "If your IT audit lead or SOX manager will join, send them the method page first. It's the same five steps we'd use for your system."),
             ("link", "Read How We Build Rulesets", "HowWeMap.dc.html")]),
         dict(h2="The Terms", parts=[
-            ("p", "Design partners get 80% off their first year of the software once their system passes our acceptance check."),
+            ("p", "Once their system passes our acceptance check, design partners get 50% off their first year of the software and 20% off their second, on a two-year term."),
             ("link", "See the Design Partner Terms", "Pricing.dc.html")]),
     ],
     close_h2="Want to See the Software First?",

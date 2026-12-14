@@ -115,7 +115,7 @@ It doesn't provision users, take access requests, or manage privileged accounts.
 
 ## Running a System We Don't Cover Yet?
 
-Work with us as a design partner: we build its ruleset and reports with you, and you get 80% off your first year of the software. [LAUNCH CHECK C-0106]
+Work with us as a design partner: we build its ruleset and reports with you, and you get 50% off your first year of the software and 20% off your second, on a two-year term. [CONFIRM terms with Jorgen, L-034] [LAUNCH CHECK C-0106]
 
 Link: See the Design Partner Terms
 

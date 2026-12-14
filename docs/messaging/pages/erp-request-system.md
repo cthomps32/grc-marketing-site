@@ -4,7 +4,7 @@ Page 4f of sitemap.md. Route /erp-systems/request. ERP Systems dropdown, Coverag
 any system can be named. The demo and starter pack forms keep W-0100's Ready-only list and still point other systems to
 /erp-systems#design-partners. Form rules: 4 fields max (ban 12, WEB-010), labels always visible, errors per standards
 3.17, honeypot plus rate limits (W-0007), any email domain. Retention: docs/form-data-retention.md, system request row.
-Design partner terms W-0025 (80% off year one; the step-up in pricing.md is [CONFIRM]). Layout B (W-0116).
+Design partner terms W-0296 (50% off year one, 20% off year two, list price from year three, two-year term; Jorgen still to confirm). Layout B (W-0116).
 No graphics (3D paused).
 ```
 
@@ -14,7 +14,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Request a System | Countersign
 
-Meta description: Run a system Countersign doesn't map yet? Tell us which one. Design partners help us build its ruleset and get 80% off their first year of the software.
+Meta description: Run a system Countersign doesn't map yet? Tell us which one. Design partners help us build its ruleset and get 50% off their first year of the software.
 
 Layout: B, numbered path (W-0116)
 
@@ -64,9 +64,9 @@ Your system's ruleset and reporting go through the same checks as every release 
 W-0025: the discount starts once the ruleset and reporting pass our acceptance check.
 ```
 
-## You Get 80% Off Your First Year
+## You Get 50% Off Your First Year
 
-As a design partner, you get 80% off your first year of the software once your system passes, and nothing for the software before then. Pricing has the full terms. [LAUNCH CHECK C-0045]
+As a design partner, you pay nothing for the software until your system passes, then get 50% off your first year and 20% off your second, on a two-year term. Pricing has the full terms. [CONFIRM terms with Jorgen, L-034] [LAUNCH CHECK C-0045]
 
 Link: See the Design Partner Terms
 

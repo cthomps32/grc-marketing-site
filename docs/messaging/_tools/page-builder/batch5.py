@@ -37,7 +37,7 @@ The LinkedIn link waits on the company page (WEB-005) [TBD]. No graphics (3D pau
             _n("December 2026", "20 Articles on ERP Access Risk",
                "Articles for each ERP we map, from how it grants access to what to test in a user access review, now in Resources."),
             _n("December 2026", "Design Partner Spots Open",
-               "Up to five companies can work with us to map a system we don't cover yet, with 80% off their first year of the software once it passes our acceptance check."),
+               "Up to five companies can work with us to map a system we don't cover yet, with 50% off their first year of the software and 20% off their second once it passes our acceptance check."),
         ]), ("link", "Read the Articles", "ResourcesArticles.dc.html")]),
         dict(h2="November 2026", parts=[("guides", [
             _n("17 November 2026", "NetSuite Standard Ruleset v1.0 Released",

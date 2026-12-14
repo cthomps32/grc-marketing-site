@@ -18,7 +18,7 @@ test.describe("Request a System (sitemap 4f)", () => {
       "Talk It Through",
       "We Map It with You",
       "It Passes Our Acceptance Check",
-      "You Get 80% Off Your First Year",
+      "You Get 50% Off Your First Year",
     ]);
     await expect(
       page.locator("main").getByRole("link", { name: "See the Design Partner Terms" }),
