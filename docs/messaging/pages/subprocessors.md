@@ -38,9 +38,8 @@ These companies process the details you give us on this website, as our Privacy 
 
 | Company | What it does | Data | Location | Added |
 |---|---|---|---|---|
-| Amazon Web Services (AWS) | Hosts this website and its analytics | IP addresses in server logs | United States [TBD AWS region] | [TBD date] |
+| Amazon Web Services (AWS) | Hosts this website and its analytics, and stores uploads for the free access risk check | IP addresses in server logs, and the uploaded report and its results | United States [TBD AWS region] | [TBD date] |
 | [TBD form and email provider, Resend or Postmark] | Receives form requests and sends our replies | Form details and email delivery records | [TBD region] | [TBD date] |
-| Amazon Web Services (AWS) | Stores uploads for the free access risk check | The uploaded report and its results | United States [TBD AWS region] | [TBD date] |
 | Microsoft (Microsoft 365) | Our email, where form requests and replies are kept | Form details and email threads | United States | [TBD date] |
 | [TBD calendar tool] | Books demo and results calls | Name, email, and the time you pick | [TBD region] | [TBD date] |
 | [TBD CRM, if any] | Keeps track of requests | Form details | [TBD region] | [TBD date] |
