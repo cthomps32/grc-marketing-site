@@ -49,4 +49,4 @@ Users paper `#FBF1EE`, roles ochre `#B98047`, entitlements muted `#C4ABBB`, risk
 - **5 second intro, then still** (Connor, 2026-12-01, for WCAG 2.2.2): compress the timeline above to about 5 seconds, keeping the same beats in the same order, and drop the idle motion (sway and running lights). The cursor tilt and the hover scan stay, since the visitor starts them.
 - Pause the loop when the hero is off screen or the tab is hidden (the canvas code already does this).
 - Keep the canvas `aria-hidden`; the three lines and the hero copy carry the meaning.
-- Hosting is likely Vercel (Connor, 2026-11-29); the scene is plain canvas code with no library, so it needs nothing special there. A move to Three.js is optional, only for real lighting.
+- Hosting is AWS, CloudFront in front of S3 (W-0297, W-0300; was likely Vercel, 2026-11-29); the scene is plain canvas code with no library, so it needs nothing special there. A move to Three.js is optional, only for real lighting.

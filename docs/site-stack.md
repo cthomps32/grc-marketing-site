@@ -148,11 +148,11 @@ Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow `do
 
 ## 10. Security Headers and CSP Plan
 
-Written host-neutral: one list in `scripts/security-headers.ts`, turned into the host's format (for AWS, likely a CloudFront response headers policy; W-0297) at build. **Daniel decides the host and the format, with Connor's help (W-0153).**
+Two layers (Connor, 2026-12-14, W-0300; setup in `docs/hosting-aws.md`). **Each page** carries its own policy as a meta tag, written at build by `scripts/csp.ts` with the SHA-256 hash of each of its inline scripts, so there's no `unsafe-inline`. **Every response** gets the headers in `scripts/security-headers.ts`: the build writes them as CloudFront's response headers policy (`build/cloudfront-response-headers-policy.json`) and as the list `scripts/serve-static.ts` sends locally. The header CSP holds only `frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'`, since a meta tag can't set `frame-ancestors` and CloudFront caps a CSP header at 1,783 characters. A meta policy can't be report-only, so it enforces from the first build; the page check below is the safety net. The table is the combined policy a visitor gets.
 
 | Header | Value | Note |
 |---|---|---|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-...'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests` | Pre-rendered pages carry small inline scripts for hydration, and a static file can't use a fresh nonce, so a build step hashes each page's inline scripts into `script-src`. `style-src 'self'` holds only if markup has no inline `style` (section 4); if that ever can't hold, allow inline styles only, with Daniel's OK. Ship as `Content-Security-Policy-Report-Only` on the first preview, then enforce |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-...'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests` | Pre-rendered pages carry small inline scripts for hydration, and a static file can't use a fresh nonce, so a build step hashes each page's inline scripts into `script-src`. `style-src 'self'` holds only if markup has no inline `style` (section 4); if that ever can't hold, allow inline styles only, with Daniel's OK. A meta policy can't be report-only, so it enforces from the first build (W-0300) |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains` | Once the domain is live on HTTPS; `preload` only after a few weeks with no issues |
 | `X-Content-Type-Options` | `nosniff` | |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | |
@@ -161,11 +161,11 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | `Cross-Origin-Opener-Policy` | `same-origin` | |
 | `Server`, `X-Powered-By` | removed | Standards 5.9 |
 
-**Turnstile (W-0266):** the six form pages only add `https://challenges.cloudflare.com` to `script-src` and `frame-src` (Cloudflare's documented allowance), set per route so every other page keeps the policy above. Cloudflare also supports a nonce on its script with `strict-dynamic`, but static pages can't carry a fresh nonce, so the host allowance it is. The widget posts its token inside our own form, so `connect-src` and `form-action` stay `'self'`. The widget's box in `app/forms/CopyForm.css` reserves Cloudflare's own widget sizes (65px, or 140px under 300px wide) in raw px with a 300px container query: a proposed exception to the token and two-breakpoint rules (section 4), since the sizes are the vendor's, not ours; waiting on Connor's OK (W-0268).
+**Turnstile (W-0266):** the six form pages only add `https://challenges.cloudflare.com` to `script-src` and `frame-src` (Cloudflare's documented allowance), on every page (W-0300, critic review): a meta policy is fixed when the document loads and in-site links don't reload, so a visitor who reaches a form from another page keeps that page's policy. The allowance loads nothing by itself; only a form page asks for the script. Cloudflare also supports a nonce on its script with `strict-dynamic`, but static pages can't carry a fresh nonce, so the host allowance it is. The widget posts its token inside our own form, so `connect-src` and `form-action` stay `'self'`. The widget's box in `app/forms/CopyForm.css` reserves Cloudflare's own widget sizes (65px, or 140px under 300px wide) in raw px with a 300px container query: a proposed exception to the token and two-breakpoint rules (section 4), since the sizes are the vendor's, not ours; waiting on Connor's OK (W-0268).
 
 **Later additions:** the form back end and any approved vendor (email, calendar, analytics) each add only their own domain to `connect-src`, `form-action`, or `script-src` when they're approved (standards 5.13, WEB-014). `frame-ancestors`, HSTS, and the 404 status can only be set as headers, which is why this goes in host config, not a meta tag.
 
-**Checked in the build:** a Playwright test reads the headers from the local preview server, and a unit test checks that every inline script on every pre-rendered page has its hash in the policy.
+**Checked in the build:** `tests/security-headers.spec.ts` loads every page from the local server, checks its policy meta and headers, and fails on any policy violation in the console (a missed hash, an inline style, a source not allowed); `scripts/csp.test.ts` covers the hashing and the header list (W-0300).
 
 ## 11. Dependencies
 
@@ -216,8 +216,8 @@ Written host-neutral: one list in `scripts/security-headers.ts`, turned into the
 | Slot | Likely options | Why | Who decides | Blocked by |
 |---|---|---|---|---|
 | Form schema validation | `zod` (MIT) | One schema shared by the form and the server check (W-0007, `docs/forms.md`) | Installed, 4.6.7 (W-0215) | None |
-| Host adapter for the form runtime | the host's React Router adapter | Runs form actions as server functions | Daniel, with Connor | Item 3, host choice (W-0153) |
-| Rate limit store | a host key-value store or a small Redis service | Rate limits on serverless (W-0007) | Daniel, with Connor | Item 3 |
+| Host adapter for the form runtime | a Lambda Web Function behind CloudFront with origin access control (W-0300, `docs/hosting-aws.md`) | Runs form actions as server functions | Decided (Connor, W-0300) | Item 3 |
+| Rate limit store | DynamoDB with TTL (W-0300) | Rate limits on serverless (W-0007) | Decided (Connor, W-0300) | Item 3 |
 | Email sending | Resend or Postmark SDK | Form notifications, upload link and confirmation emails | Connor | Legal call 10 |
 | Upload storage and malware scan | storage SDK plus a scan service, or a vendor upload page | Starter pack free check (WEB-020) | Connor, with Daniel | Item 3, legal calls 10 and 11 |
 | CRM | to be chosen | Where leads live | Connor, with Jorgen | Legal call 10 |
