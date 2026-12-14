@@ -46,6 +46,27 @@ test.describe("ERP Systems (sitemap 4)", () => {
     ).toBeVisible();
   });
 
+  for (const width of [1024, 768]) {
+    test(`fits every tile's words, rows even, at ${String(width)}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PATH);
+      const tiles = await page.$$eval(".system-tile", (all) =>
+        all.map((tile) => ({
+          top: Math.round(tile.getBoundingClientRect().top),
+          height: Math.round(tile.getBoundingClientRect().height),
+          cut: [...tile.querySelectorAll<HTMLElement>(".system-tile-face")].some(
+            (face) => face.scrollHeight > face.clientHeight + 1,
+          ),
+        })),
+      );
+      expect(tiles.filter((tile) => tile.cut)).toEqual([]);
+      for (const tile of tiles) {
+        const row = tiles.filter((other) => other.top === tile.top);
+        expect(new Set(row.map((other) => other.height)).size).toBe(1);
+      }
+    });
+  }
+
   test("turns a tile over on keyboard focus to show its fact", async ({ page }) => {
     await page.goto(PATH);
     const tile = page.getByRole("group", { name: "Oracle NetSuite" });

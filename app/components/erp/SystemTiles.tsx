@@ -113,7 +113,7 @@ export function SystemTiles({
         }
         const link = links[system];
         return (
-          <li key={system} className="flex flex-col gap-12">
+          <li key={system} className="system-tile-cell">
             <SystemTile
               system={system}
               stage={stage}
