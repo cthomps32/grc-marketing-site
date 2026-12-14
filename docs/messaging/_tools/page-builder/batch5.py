@@ -109,7 +109,7 @@ item 7; replaces W-0119 2A's "no form"). A dated Updates list holds true items o
             ("link", "See Reporting a Vulnerability", "Security.dc.html")],
             note="Matches Security, Reporting a Vulnerability [CONFIRM, OPS-004]."),
         dict(q="Can we ask for every document at once?", h2="Request Documents", lc=True, id="request", parts=[
-            ("p", "Name the documents your review needs, or ask for all of them. The security team replies within one business day, and the pen test summary goes out once our NDA is signed."),
+            ("p", "Name the documents your review needs, or ask for all of them. The security team replies within three business days, and the pen test summary goes out once our NDA is signed."),
             ("form", "Security document request", [
                 ("t-name", "Name", "text", None),
                 ("t-email", "Work email", "email", "We'll send the documents here."),
@@ -134,9 +134,9 @@ TRUST_THANKS = dict(
     top_note="""Page 11d of sitemap.md. Route /thank-you/security-documents. noindex, not in the XML sitemap (WEB-016,
 WEB-019). Shown after the Trust Center request form (W-0122, item 7). Analytics: a conversion event (WEB-015), once a
 tool is chosen. No graphics.""",
-    meta="Your security document request reached us. Our security team replies within one business day; the pen test summary goes out once our NDA is signed.",
+    meta="Your security document request reached us. Our security team replies within three business days; the pen test summary goes out once our NDA is signed.",
     eyebrow="Trust Center", h1="Your Document Request Is In",
-    sub="Our security team replies within one business day with the documents you asked for. If you asked for the pen test summary, our NDA comes first.",
+    sub="Our security team replies within three business days with the documents you asked for. If you asked for the pen test summary, our NDA comes first.",
     starter=False,
     rows=[
         dict(h2="While You Wait", parts=[

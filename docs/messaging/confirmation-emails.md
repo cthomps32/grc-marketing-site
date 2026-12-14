@@ -77,6 +77,6 @@ The system is never named here: this form's system is the visitor's own text, an
 
 > Hi [first name],
 >
-> Thanks for asking for our security documents. A person on our team will reply within one business day. Some documents need an NDA first; if so, we'll send it.
+> Thanks for asking for our security documents. A person on our team will reply within three business days. Some documents need an NDA first; if so, we'll send it.
 >
 > Countersign

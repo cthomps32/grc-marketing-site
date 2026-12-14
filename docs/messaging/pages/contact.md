@@ -15,7 +15,7 @@ Meta description: Contact Countersign's sales, support, security, and privacy te
 
 # Contact the Countersign Team
 
-Call our main line or email the team you need. We reply within one business day. For a demo, book it directly.
+Call our main line or email the team you need. We reply within three business days. [LAUNCH CHECK C-0206] For a demo, book it directly.
 
 Button: Book a Demo
 

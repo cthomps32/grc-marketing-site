@@ -10,7 +10,7 @@ Voice: technical-dry with proof (positioning.md section 6)
 
 Title: Document Request Received | Countersign
 
-Meta description: Your security document request reached us. Our security team replies within one business day; the pen test summary goes out once our NDA is signed.
+Meta description: Your security document request reached us. Our security team replies within three business days; the pen test summary goes out once our NDA is signed.
 
 Layout: base (heading left, copy right) (W-0116)
 
@@ -20,7 +20,7 @@ Eyebrow: Trust Center
 
 # Your Document Request Is In
 
-Our security team replies within one business day with the documents you asked for. If you asked for the pen test summary, our NDA comes first.
+Our security team replies within three business days with the documents you asked for. If you asked for the pen test summary, our NDA comes first.
 
 Button: Book a Demo
 

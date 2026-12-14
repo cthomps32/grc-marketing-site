@@ -135,7 +135,7 @@ OPS-005.
 
 Question: Can we ask for every document at once?
 
-Name the documents your review needs, or ask for all of them. The security team replies within one business day, and the pen test summary goes out once our NDA is signed. [LAUNCH CHECK C-0196]
+Name the documents your review needs, or ask for all of them. The security team replies within three business days, and the pen test summary goes out once our NDA is signed. [LAUNCH CHECK C-0196]
 
 Label: Name
 
