@@ -164,14 +164,33 @@ function rateSourceOf(ip: string): string | undefined {
     .join(":")}::/64`;
 }
 
+/** "IP:port", IPv6 bracketed or not, as CloudFront writes the viewer address (W-0300). */
+const VIEWER_ADDRESS = /^(?:\[([^\]]+)\]|([^[\]]+)):([0-9]{1,5})$/;
+
+/**
+ * The IP part of a viewer address ("203.0.113.7:46532", "2001:db8::1:46532", or
+ * "[2001:db8::1]:46532"), or undefined when the port is missing or past 65535. An unbracketed
+ * IPv6 address with no port can't be told apart from one with a port (its last group reads as
+ * the port), but an IPv6 address only counts by its /64, so the last group never decides the
+ * source.
+ */
+function ipOfViewerAddress(value: string): string | undefined {
+  if (value.length > 53) return undefined;
+  const match = VIEWER_ADDRESS.exec(value);
+  if (match === null || Number(match[3]) > 65_535) return undefined;
+  return match[1] ?? match[2];
+}
+
 /**
  * The visitor's rate limit source (an IP, or an IPv6 /64, not always a plain IP) from the
- * host's own header (CLIENT_IP_HEADER) and nowhere else, never the client-sent X-Forwarded-For (assessment Finding 2, W-0260), normalized by
- * rateSourceOf (an IPv6 visitor counts by /64). Undefined when it's missing or isn't one address;
+ * host's own header (CLIENT_IP_HEADER, CloudFront's viewer address) and nowhere else, never the
+ * client-sent X-Forwarded-For (assessment Finding 2, W-0260, W-0300), normalized by rateSourceOf
+ * (an IPv6 visitor counts by /64). Undefined when it's missing or isn't one address with a port;
  * handleForm then refuses (fail secure, standards 1.4).
  */
 export function trustedRateSource(request: Request): string | undefined {
-  return rateSourceOf(request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "");
+  const ip = ipOfViewerAddress(request.headers.get(CLIENT_IP_HEADER)?.trim() ?? "");
+  return ip === undefined ? undefined : rateSourceOf(ip);
 }
 
 /**

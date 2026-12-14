@@ -120,11 +120,13 @@ describe("recipientKeyFor", () => {
 describe("trustedRateSource", () => {
   const request = (headers: Record<string, string>) =>
     new Request("https://site.example/api/forms/demo", { method: "POST", headers });
-  const ipOf = (ip: string) => trustedRateSource(request({ "x-real-ip": ip }));
+  const viewer = (value: string) =>
+    trustedRateSource(request({ "CloudFront-Viewer-Address": value }));
+  // CloudFront writes the viewer address as IP:port (W-0300).
+  const ipOf = (ip: string) => viewer(`${ip}:46532`);
 
   it.each([
     ["203.0.113.7", "203.0.113.7"],
-    [" 198.51.100.1 ", "198.51.100.1"],
     // One IPv6 visitor usually holds a whole /64, so it counts as one source (W-0263).
     ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2::/64"],
     ["2001:DB8:1:2:ffff::1", "2001:db8:1:2::/64"],
@@ -141,8 +143,33 @@ describe("trustedRateSource", () => {
     expect(ipOf("2001:db8:aa:bb::1")).toBe(ipOf("2001:db8:aa:bb:9999:8888:7777:6666"));
   });
 
+  it("reads a bracketed IPv6 address and trims the header", () => {
+    expect(viewer("[2001:db8:1:2::9]:443")).toBe("2001:db8:1:2::/64");
+    expect(viewer(" 198.51.100.1:443 ")).toBe("198.51.100.1");
+  });
+
+  it.each([
+    "203.0.113.7",
+    "203.0.113.7:",
+    "203.0.113.7:65536",
+    "203.0.113.7:123456",
+    "[2001:db8::1]",
+    "[203.0.113.7:1",
+  ])("refuses a viewer address with no valid port: %j", (value) => {
+    expect(viewer(value)).toBeUndefined();
+  });
+
+  it("keeps an unbracketed IPv6 address with no port in its own /64", () => {
+    // Its last group reads as the port, which never changes the /64 it counts by.
+    expect(viewer("2001:db8:1:2::5:6")).toBe("2001:db8:1:2::/64");
+  });
+
   it("never reads X-Forwarded-For, which a client can send", () => {
     expect(trustedRateSource(request({ "X-Forwarded-For": "198.51.100.1" }))).toBeUndefined();
+  });
+
+  it("never reads X-Real-IP, which CloudFront strips and so only a client could send", () => {
+    expect(trustedRateSource(request({ "X-Real-IP": "198.51.100.1" }))).toBeUndefined();
   });
 
   it.each([

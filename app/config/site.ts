@@ -116,11 +116,14 @@ export const RATE_LIMITS = {
 } as const;
 
 /**
- * The request header the host sets to the visitor's IP, the only place it's read from
- * (W-0260). Vercel sets x-real-ip itself and overwrites X-Forwarded-For, so a client can't choose
- * it; a proxy in front of Vercel would need a new rule here.
+ * The request header the host sets to the visitor's address, the only place it's read from
+ * (W-0260, W-0300). CloudFront sets CloudFront-Viewer-Address itself, as "IP:port", from the
+ * connection; the form behavior's origin request policy forwards it, and origin access control
+ * means only CloudFront reaches the form functions, so nobody can send their own. Never
+ * X-Forwarded-For, which CloudFront appends to whatever the client sent; CloudFront strips
+ * X-Real-IP, the old Vercel header.
  */
-export const CLIENT_IP_HEADER = "x-real-ip";
+export const CLIENT_IP_HEADER = "cloudfront-viewer-address";
 
 /**
  * The Turnstile widget's site key (W-0266): public by design, so it lives here; the secret key
