@@ -56,6 +56,10 @@
 | P-25 | Screenshots and demos use made-up data only. | SEC-007 | Checklist SEC-007; `website/CLAUDE.md` | Yes |
 | P-26 | AI tools used to write our code never see customer data. | Standards 11.5 | `CODING_STANDARDS.md` 11.5 | Yes |
 | P-27 | The site loads no third-party scripts, fonts or trackers beyond what we list. | W-0007, WEB-014, standards 3.x | `website/CLAUDE.md` | Yes, after the build proves it (Phase 5) |
+| P-33 | General and security replies go out within three business days (closes C-0196, C-0206). Sales replies stay one business day. | Connor's commitment, 2026-12-14 | `PROJECT_LOG.md` W-0296, W-0301 | Yes |
+| P-34 | We support a SOX program in reaching a stable state quickly, through the software and consulting (closes C-0197, C-0198). A statement of what we help with, not a promised result. | Connor's call, 2026-12-14; consulting hours in the Enterprise plan | `PROJECT_LOG.md` W-0296, W-0301 | Yes |
+| P-35 | The application is built to OWASP ASVS 5.0 Level 2 (closes C-0144). "Built to" until tested; "tested" needs its own proof. | ASVS Level 2 is the master security reference | `CODING_STANDARDS.md` section 5 | Yes |
+| P-36 | The site and application are built to WCAG 2.2 AA (closes C-0145, C-0008). "Built to" until the W-0147 manual test pass; "conforms" needs its own proof. | Standards 3.13; an axe check on every page in CI | `CODING_STANDARDS.md` 3.13; `tests/a11y.spec.ts` | Yes |
 
 ---
 
