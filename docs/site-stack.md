@@ -148,7 +148,7 @@ Manual checks (keyboard, screen reader, zoom, reduced motion; W-0147) follow `do
 
 ## 10. Security Headers and CSP Plan
 
-Written host-neutral: one list in `scripts/security-headers.ts`, turned into the host's format (for example `vercel.json` or a `_headers` file) at build. **Daniel decides the host and the format, with Connor's help (W-0153).**
+Written host-neutral: one list in `scripts/security-headers.ts`, turned into the host's format (for AWS, likely a CloudFront response headers policy; W-0297) at build. **Daniel decides the host and the format, with Connor's help (W-0153).**
 
 | Header | Value | Note |
 |---|---|---|

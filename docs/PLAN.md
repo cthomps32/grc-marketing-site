@@ -174,7 +174,7 @@ The root `design-resources.md` holds every design resource, including the inspir
 
 ## 9. Open questions
 
-1. Hosting: Vercel, Cloudflare Pages or Netlify (Daniel owns cloud decisions; feeds INF-001)
+1. Hosting: AWS, the same account as the app (decided 2026-12-14, W-0297; Daniel makes cloud calls with Connor; feeds INF-001)
 2. Form back end and email service: Resend or Postmark, and where leads are stored (CRM or a simple table, WEB-010)
 3. Pricing page approach (PRD-027). **Four-tier model and list prices set 2026-11-26 (W-0094) from Connor's research; revisit after the first five to ten deals.** The checklist's lean is tiered pricing with a higher top tier (including AI analysis) as a price anchor, sales-led only with no self-serve checkout. That fits, as long as the page doesn't look like a generic 3-tier table: for example, plans described by what each one covers, with "talk to us" for the price and a clear list of what drives it (pricing metric still open).
 4. Design partner discount: proposed terms in W-0025 (80% off year one of software). Connor, Daniel and Jorgen to agree before launch.
