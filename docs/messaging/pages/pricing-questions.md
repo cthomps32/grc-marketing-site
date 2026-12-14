@@ -66,7 +66,7 @@ Question: Which systems can we buy?
 
 Any system at the Ready stage on our ERP Systems page: NetSuite, SAP Concur, Oracle Fusion Cloud, Microsoft Dynamics 365 Business Central, SAP S/4HANA, Microsoft Dynamics 365 Finance and Operations, Oracle PeopleSoft, Acumatica, and Sage Intacct. [LAUNCH CHECK C-0087]
 
-For a system we're still mapping, the design partner terms on the Pricing page apply. [LAUNCH CHECK C-0086]
+For a system we're still mapping, the design partner terms on the Pricing page apply: 50% off year one, 20% off year two, and list price from year three, on a two-year term. [CONFIRM terms with Jorgen, L-034] [LAUNCH CHECK C-0086]
 
 Link: See the Design Partner Terms
 

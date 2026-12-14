@@ -30,19 +30,19 @@ Button: Book a Demo
 
 ### Essentials, from $24,000 a Year
 
-For one core ERP and up to 500 users in scope, usually a company in its early SOX years. Sensitive access and SoD reporting with an audit trail on every report, a premium sensitive access and SoD ruleset, automated ruleset updates with each vendor release, training and onboarding, and 20 hours of consulting on any ITGC or SOX work you'd like help with. [LAUNCH CHECK C-0089]
+For one core ERP and up to 500 users in scope, usually a company in its early SOX years. Sensitive access and SoD reporting with an audit trail on every report, a premium sensitive access and SoD ruleset, ruleset updates included with each vendor release, training and onboarding, and 20 hours of consulting on any ITGC or SOX work you'd like help with. [LAUNCH CHECK C-0089]
 
 ### Professional, from $54,000 a Year
 
-For one core ERP, one secondary ERP, and up to 2,500 users. Everything in Essentials, plus user access reviews, cross-system SoD between your two systems, and 40 consulting hours. [LAUNCH CHECK C-0090]
+For one core ERP, one secondary ERP, and up to 2,500 users. Everything in Essentials, plus user access reviews, cross-system SoD between your two systems, and 40 consulting hours. We're building user access reviews and cross-system SoD now, with release planned in the near future. [LAUNCH CHECK C-0090]
 
 ### Enterprise, from $110,000 a Year
 
-For two core ERPs, five secondary ERPs, and up to 10,000 users. Everything in Professional, plus custom rule changes to your ruleset, reporting across multiple instances, priority support, and 60 consulting hours. [LAUNCH CHECK C-0091]
+For two core ERPs, five secondary ERPs, and up to 10,000 users. Everything in Professional, plus custom rule changes to your ruleset, reporting across multiple instances, 60 consulting hours, and priority support: a guaranteed first reply within 72 hours, with most replies within 24. [LAUNCH CHECK C-0091]
 
 ### Enterprise Intelligence, from $185,000 a Year
 
-For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions your team reviews before any change), a quarterly findings briefing, a named advisor, and 100 consulting hours. [LAUNCH CHECK C-0092]
+For three core ERPs, six secondary ERPs, and up to 10,000 users, then priced by band. Everything in Enterprise, plus AI insights (analysis of your findings, trends across runs, and remediation suggestions your team reviews before any change), a quarterly findings briefing, a named advisor, and 100 consulting hours. We're building AI insights now, with release planned in the near future. [LAUNCH CHECK C-0092]
 
 ```
 Plan ladder: four full-width rows stacked, each saying what it adds over the one above. No "Most popular" badge.
@@ -71,12 +71,12 @@ Legal review L-020 (W-0149): each "from" price must be the real list price for t
 | Data in by API or upload | Yes | Yes | Yes | Yes |
 | Premium ruleset and every new ruleset release | Yes | Yes | Yes | Yes |
 | Training guides and on-demand onboarding | Yes | Yes | Yes | Yes |
-| User access reviews | Add-on | Yes | Yes | Yes |
-| Cross-system SoD | No | Yes | Yes | Yes |
+| User access reviews (in development) | Add-on | Yes | Yes | Yes |
+| Cross-system SoD (in development) | No | Yes | Yes | Yes |
 | Custom rule changes | No | No | Yes | Yes |
 | Multi-instance reporting | No | No | Yes | Yes |
 | Priority support | No | No | Yes | Yes |
-| AI insights | No | No | No | Yes |
+| AI insights (in development) | No | No | No | Yes |
 | Quarterly findings briefing and named advisor | No | No | No | Yes |
 | Consulting hours a year | 20 | 40 | 60 | 100 |
 
@@ -113,9 +113,9 @@ Workday HCM is secondary.
 
 We take on up to five design partners at a time: companies on a system we're still mapping, or that want to shape new features. We build the sensitive access and SoD ruleset and Risk Analysis engine for your system with you.
 
-- **Year one:** 80% off, starting once your system's ruleset and reporting pass our acceptance check, with nothing to pay for the software before then
+- **Year one:** 50% off, starting once your system's ruleset and reporting pass our acceptance check, with nothing to pay for the software before then
 - **Year two:** 20% off
-- **Year three on:** our standard price
+- **Year three on:** our list price
 
 In return, we ask for a two-year term, an export or test data from your system, a named subject matter expert for working sessions, a feedback call each month in the first year, and, only with your written approval, your logo and a short quote on this site. [CONFIRM terms with Jorgen, L-034]
 
