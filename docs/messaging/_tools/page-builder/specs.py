@@ -107,14 +107,14 @@ P-09, P-10) are true today; everything the software does is a [LAUNCH CHECK]. Ma
 ACCESS_REVIEWS = dict(
     file="access-reviews.md", artboard="ProductAccessReviews.dc.html", layout="B",
     title="User Access Reviews",
-    top_note="""Page 2c of sitemap.md. Route /product/access-reviews. Product dropdown, Product column; the nav keeps its "After launch"
-tag until access reviews ship (Q-09 C, W-0111). Written as the full page under [LAUNCH CHECK] (Connor, 2026-11-26, W-0112):
-cut it, or label it "Coming after launch", if access reviews aren't built by launch. Included from Professional up
+    top_note="""Page 2c of sitemap.md. Route /product/access-reviews. Product dropdown, Product column; the nav keeps its "In Development"
+tag until access reviews ship (Q-09 C, W-0111, W-0296). Written as the full page under [LAUNCH CHECK] (Connor, 2026-11-26, W-0112):
+until they're built, the hero says we're building them, with release planned in the near future (Connor, 2026-12-14, W-0296). Included from Professional up
 (pricing.md, W-0094). Ideas drawn from the article drafts' topic 5 (articles/*/article-5-uar.md); no article wording
 copied. """ + COMMON_B1,
     meta="User access reviews where reviewers see every entitlement and access level, with sensitive access and SoD conflicts marked and every decision kept as evidence.",
     eyebrow="Product", h1="User Access Reviews Reviewers Can Actually Judge",
-    sub="Reviewers see what each person can do, entitlement by entitlement, with sensitive access and SoD conflicts marked. Every decision is kept, and follow-up reports show whether access was actually removed.",
+    sub="Reviewers see what each person can do, entitlement by entitlement, with sensitive access and SoD conflicts marked. Every decision is kept, and follow-up reports show whether access was actually removed. We're building user access reviews now, with release planned in the near future.",
     sub_lc=True,
     path_h2="Five Steps in Every Review",
     path_p="Each review runs on the same ruleset and rankings as your access risk reports.",

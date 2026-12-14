@@ -10,7 +10,7 @@ export interface NavLink {
   to: string;
   /** One line under the label in a dropdown. */
   description?: string;
-  /** A small chip beside the label, such as "After launch" (W-0111). */
+  /** A small chip beside the label, such as "In Development" (W-0111, W-0296). */
   badge?: string;
 }
 
@@ -52,7 +52,7 @@ export const NAV_MENUS: NavMenu[] = [
             label: "User Access Reviews",
             to: "/product/access-reviews",
             description: "Reviewer lists with sensitive access and conflicts marked",
-            badge: "After launch",
+            badge: "In Development",
           },
         ],
       },

@@ -79,7 +79,7 @@ SPECS = [
             dict(h2="Access Reviews Reviewers Can Judge", lc=True, parts=[
                 ("p", "Each approver reviews the users or roles they're responsible for, with every entitlement and access level shown. Sensitive access and SoD risks are clearly marked. Nobody reviews their own access, and every decision is kept as evidence."),
                 ("link", "See User Access Reviews", "ProductAccessReviews.dc.html")],
-                note="Ships after launch (Q-09 C): cut this row with the access reviews page if it isn't built."),
+                note="Access reviews are being built, release planned in the near future (Connor, 2026-12-14, W-0296; was ships after launch, Q-09 C): if not built by launch, say so in this row."),
         ],
         close_h2="See How We'd Support Your Testing",
         close_p="In a 30-minute demo, we show you the software and its reports, learn how you test access today, and explain how we'd help.",
@@ -110,7 +110,7 @@ SPECS = [
             dict(h2="Access Reviews on the Same Rules", lc=True, parts=[
                 ("p", "When your access reviews run in Countersign, each approver reviews the users or roles they're responsible for, against the same rules and rankings. Nobody reviews their own access, and every decision is kept with who made it and when."),
                 ("link", "See User Access Reviews", "ProductAccessReviews.dc.html")],
-                note="Ships after launch (Q-09 C): cut this row with the access reviews page if it isn't built."),
+                note="Access reviews are being built, release planned in the near future (Connor, 2026-12-14, W-0296; was ships after launch, Q-09 C): if not built by launch, say so in this row."),
         ],
         close_h2="Talk Through Your SOX Access Controls",
         close_p="In a 30-minute demo, we show you the software, talk through the access control problems on your plate, and show how we can help solve them.",

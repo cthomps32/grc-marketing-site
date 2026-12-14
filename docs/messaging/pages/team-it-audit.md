@@ -79,7 +79,7 @@ Each approver reviews the users or roles they're responsible for, with every ent
 Link: See User Access Reviews
 
 ```
-Ships after launch (Q-09 C): cut this row with the access reviews page if it isn't built.
+Access reviews are being built, release planned in the near future (Connor, 2026-12-14, W-0296; was ships after launch, Q-09 C): if not built by launch, say so in this row.
 ```
 
 ## Close

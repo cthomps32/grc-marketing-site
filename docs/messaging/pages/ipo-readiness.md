@@ -112,8 +112,8 @@ Each ruleset sets out how its ERP grants access, and every rule carries its rank
 Link: See the Product
 
 ```
-First paragraph repeats Product and Audit Trail claims (RPT-012; access reviews ship after launch, Q-09 C; cut
-that item if not built). Second paragraph is true today: P-04, P-29, P-30, P-31.
+First paragraph repeats Product and Audit Trail claims (RPT-012; access reviews are being built, release planned in the near future, W-0296;
+if not built by launch, say so). Second paragraph is true today: P-04, P-29, P-30, P-31.
 ```
 
 ## Close

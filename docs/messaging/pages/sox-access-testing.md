@@ -106,8 +106,8 @@ A review holds up when every line has a decision, a name, and a reason, and when
 Access reviews record a keep or remove decision on every line, from the approver responsible for those users or roles and never from the user under review, and reports track progress over time. [LAUNCH CHECK C-0154]
 
 ```
-User Access Reviews ships after launch (Q-09 C): cut this row's last paragraph, or relabel "Coming after launch",
-if not built.
+Access reviews are being built, release planned in the near future (Connor, 2026-12-14, W-0296; was ships after launch,
+Q-09 C): if not built by launch, the last paragraph says so.
 ```
 
 ## Changes Between Quarters

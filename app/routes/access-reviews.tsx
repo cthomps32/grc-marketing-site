@@ -37,8 +37,8 @@ export function meta({ loaderData, location }: Route.MetaArgs): Route.MetaDescri
 /**
  * User Access Reviews (sitemap 2c), in the numbered path layout B (W-0116) from the canvas
  * ProductAccessReviews artboard: the centered hero, the five steps beside their pinned intro, the
- * plain row after them, then the close. Every word comes from access-reviews.md. Access reviews
- * ship after launch (Q-09 C): before launch this page is cut or labeled (C-0001, W-0112).
+ * plain row after them, then the close. Every word comes from access-reviews.md. Until access
+ * reviews are built, the hero says they're being built, release planned in the near future (C-0001, W-0296).
  */
 export default function AccessReviews({ loaderData }: Route.ComponentProps): ReactElement {
   const { copy } = loaderData;

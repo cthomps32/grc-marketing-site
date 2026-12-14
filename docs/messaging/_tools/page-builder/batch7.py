@@ -147,8 +147,8 @@ https://www.marcumllp.com/insights/going-public-what-companies-need-to-know-abou
             ("p", "Each step above maps to something in every report: the complete population, ranked sensitive access risks, SoD conflicts at the entitlement and access level, reviews with a decision on every line, and an audit trail on every report. [LAUNCH CHECK]"),
             ("p", "Each ruleset sets out how its ERP grants access, and every rule carries its ranking, the reason behind it, and suggested mitigating controls."),
             ("link", "See the Product", "Product.dc.html")],
-            note="""First paragraph repeats Product and Audit Trail claims (RPT-012; access reviews ship after launch, Q-09 C; cut
-that item if not built). Second paragraph is true today: P-04, P-29, P-30, P-31."""),
+            note="""First paragraph repeats Product and Audit Trail claims (RPT-012; access reviews are being built, release planned in the near future, W-0296;
+if not built by launch, say so). Second paragraph is true today: P-04, P-29, P-30, P-31."""),
     ],
     close_h2="Start Your First SOX Year With Access Evidence in Order",
     close_p="A 30-minute overview of how the reports work on your ERP, and what an auditor would see.",
@@ -196,8 +196,8 @@ https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/mastering-it-scoping-for-sox-
         dict(q="Who approved this access, and did the removals happen?", h2="Reviews and Removals", lc=True, parts=[
             ("p", "A review holds up when every line has a decision, a name, and a reason, and when removed access is gone on the next run."),
             ("p", "Access reviews record a keep or remove decision on every line, from the approver responsible for those users or roles and never from the user under review, and reports track progress over time.")],
-            note="""User Access Reviews ships after launch (Q-09 C): cut this row's last paragraph, or relabel "Coming after launch",
-if not built."""),
+            note="""Access reviews are being built, release planned in the near future (Connor, 2026-12-14, W-0296; was ships after launch,
+Q-09 C): if not built by launch, the last paragraph says so."""),
         dict(q="What changed since the last time we tested?", h2="Changes Between Quarters", lc=True, parts=[
             ("p", "Testers compare periods. That needs each run kept, with the rules it used, so two runs can be set side by side."),
             ("p", "Every run is kept, and two runs can be compared. When the ERP vendor ships a release, we offer an updated ruleset to address new risks the release has introduced.")],

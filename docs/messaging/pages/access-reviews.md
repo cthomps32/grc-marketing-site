@@ -1,7 +1,7 @@
 ```
-Page 2c of sitemap.md. Route /product/access-reviews. Product dropdown, Product column; the nav keeps its "After launch"
-tag until access reviews ship (Q-09 C, W-0111). Written as the full page under [LAUNCH CHECK C-0001] (Connor, 2026-11-26, W-0112):
-cut it, or label it "Coming after launch", if access reviews aren't built by launch. Included from Professional up
+Page 2c of sitemap.md. Route /product/access-reviews. Product dropdown, Product column; the nav keeps its "In Development"
+tag until access reviews ship (Q-09 C, W-0111, W-0296). Written as the full page under [LAUNCH CHECK C-0001] (Connor, 2026-11-26, W-0112):
+until they're built, the hero says we're building them, with release planned in the near future (Connor, 2026-12-14, W-0296). Included from Professional up
 (pricing.md, W-0094). Ideas drawn from the article drafts' topic 5 (articles/*/article-5-uar.md); no article wording
 copied. Launch-site copy (Q-08 B, W-0023). Every claim about the software is a [LAUNCH CHECK]. No graphics (3D paused).
 Synthetic data only in any screen (SEC-007).
@@ -21,7 +21,7 @@ Layout: B, numbered path (W-0116)
 
 # User Access Reviews Reviewers Can Actually Judge
 
-Reviewers see what each person can do, entitlement by entitlement, with sensitive access and SoD conflicts marked. Every decision is kept, and follow-up reports show whether access was actually removed. [LAUNCH CHECK C-0002]
+Reviewers see what each person can do, entitlement by entitlement, with sensitive access and SoD conflicts marked. Every decision is kept, and follow-up reports show whether access was actually removed. [LAUNCH CHECK C-0002] We're building user access reviews now, with release planned in the near future.
 
 Button: Book a Demo
 
