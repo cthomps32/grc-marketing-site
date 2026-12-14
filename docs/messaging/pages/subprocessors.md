@@ -28,9 +28,9 @@ These companies process customer data in the software, under our Data Processing
 
 | Company | What it does | Data | Location | Added |
 |---|---|---|---|---|
-| [TBD cloud host] | Hosts the application and database | Customer user access data | [TBD region] | [TBD date] |
+| Amazon Web Services (AWS) | Hosts the application, its database, and backups | Customer user access data, reports, and results | United States [TBD AWS region] | [TBD date] |
 | [TBD email provider] | Sends account and report emails | Names and work emails of customer users | [TBD region] | [TBD date] |
-| [TBD support tool, if any] | Support requests | Contact details and request text | [TBD region] | [TBD date] |
+| Microsoft (Microsoft 365) | Our email, where support requests arrive | Contact details and request text | United States | [TBD date] |
 
 ## This Website
 
@@ -38,14 +38,15 @@ These companies process the details you give us on this website, as our Privacy 
 
 | Company | What it does | Data | Location | Added |
 |---|---|---|---|---|
-| [TBD host, Vercel planned] | Hosts this website | IP addresses in server logs | [TBD region] | [TBD date] |
+| Amazon Web Services (AWS) | Hosts this website and its analytics | IP addresses in server logs | United States [TBD AWS region] | [TBD date] |
 | [TBD form and email provider, Resend or Postmark] | Receives form requests and sends our replies | Form details and email delivery records | [TBD region] | [TBD date] |
-| [TBD upload storage] | Stores uploads for the free access risk check | The uploaded report and its results | [TBD region] | [TBD date] |
+| Amazon Web Services (AWS) | Stores uploads for the free access risk check | The uploaded report and its results | United States [TBD AWS region] | [TBD date] |
+| Microsoft (Microsoft 365) | Our email, where form requests and replies are kept | Form details and email threads | United States | [TBD date] |
 | [TBD calendar tool] | Books demo and results calls | Name, email, and the time you pick | [TBD region] | [TBD date] |
 | [TBD CRM, if any] | Keeps track of requests | Form details | [TBD region] | [TBD date] |
 | Cloudflare (Turnstile) | Checks that a form on this website is sent by a person, not a bot | IP address and the browser and device signals the check reads, on our form pages only | [TBD region, Cloudflare's global network] | [TBD date] |
 
-[TBD WEB-026: self-hosted analytics run on our own servers and add no row here. A third-party analytics host would.]
+Our website analytics (Umami) run on our own servers at AWS and set no cookies, so they add no company of their own here.
 
 ## Changes
 
