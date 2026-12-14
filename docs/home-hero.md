@@ -12,7 +12,7 @@ Scattered access data (users, roles, and entitlements) comes together into one s
 
 - **Split layout (Connor, 2026-12-03, W-0187; replaces the centered layout):** above 900px the copy (eyebrow, h1, sub-line, Book a Demo, Get a Starter Pack) sits left-aligned in the left half and the scene in the right half, so the lock is in the first view at 100% zoom. The hero fills the first screen under the header, 620 to 860px tall. The h1 is 64px (56px from 901 to 1040px).
 - At 900px and under the copy is centered with the scene in a box under it (440px; 360px and a still at 760px and under).
-- When the lock settles, three lines fade in under it, each with a short ochre rule: **Secure Your ERP**, **Better IT General Controls**, **Reach SOX Compliance Faster** (claim C-0197). They are real text (`Graphic line:` fields in `home.md`), hidden at 1040px and under. ("IT General Controls" is the standard ITGC term; Connor wrote "General IT Controls".)
+- When the lock settles, three lines fade in under it, each with a short ochre rule: **Secure Your ERP**, **Better IT General Controls**, **Stabilize Your SOX Program** (claim C-0197; was Reach SOX Compliance Faster, W-0296). They are real text (`Graphic line:` fields in `home.md`), hidden at 1040px and under. ("IT General Controls" is the standard ITGC term; Connor wrote "General IT Controls".)
 - **Framing in the build:** the scene reads `--scene-center-x`, `--scene-top`, `--scene-scale-width`, `--scene-scale-height`, and `--scene-spread` from the canvas's CSS (`app/components/home/HomeHero.css`), so the points gather on the right and never cross the headline.
 
 ## Timeline (seconds, at speed 1, as on the canvas; the build compresses it to about 5 seconds)

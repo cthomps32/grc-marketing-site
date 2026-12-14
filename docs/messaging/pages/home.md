@@ -25,7 +25,7 @@ Label: For internal audit, IT audit, and SOX teams
 
 # Sensitive Access and SoD Reporting for ERP Systems
 
-Every finding traces to the exact user, role, and entitlement behind it. [LAUNCH CHECK C-0057] Our software and consulting services turn insights into action, helping you achieve SOX compliance and build more effective internal controls. [LAUNCH CHECK C-0198]
+Every finding traces to the exact user, role, and entitlement behind it. [LAUNCH CHECK C-0057] Our software and consulting services turn insights into action, supporting your SOX program in reaching a stable state quickly and helping you build more effective internal controls. [LAUNCH CHECK C-0198]
 
 Button: Book a Demo
 
@@ -35,10 +35,10 @@ Graphic line: Secure Your ERP
 
 Graphic line: Better IT General Controls
 
-Graphic line: Reach SOX Compliance Faster [LAUNCH CHECK C-0197]
+Graphic line: Stabilize Your SOX Program [LAUNCH CHECK C-0197]
 
 ```
-Sub-line (Connor, 2026-12-03, W-0187): replaces "...with its risk ranking and reason written down for management and auditors." "Helping you achieve SOX compliance" is Connor's call, read as support rather than a promise; it carries claim C-0198 until proven. This updates the How It Works note's rule for the hero only.
+Sub-line (Connor, 2026-12-03, W-0187): replaces "...with its risk ranking and reason written down for management and auditors." "Supporting your SOX program in reaching a stable state quickly" is Connor's wording (2026-12-14, W-0296; was "helping you achieve SOX compliance"); it carries claim C-0198 until proven. Graphic line C-0197 was "Reach SOX Compliance Faster" (W-0296). This updates the How It Works note's rule for the hero only.
 Graphic lines: the three lines that fade in beside the settled lock (W-0141, docs/home-hero.md); real text, hidden at 900px and under.
 h1: sensitive access first (Connor, 2026-11-25, W-0076; changes W-0046's wording). Sub-line: Connor's line, tightened (W-0069); answers T1 and T2. Proof: the finding screen and the rule fields further down.
 "Get a Starter Pack" is in Title Case on every button and link (Connor, 2026-11-25, W-0074; changes W-0046's sentence case).
@@ -137,8 +137,8 @@ that the tool makes a company SOX compliant or SOX ready (proof inventory, Not y
 
 ## Built for Every ERP
 
-- **Ready** major ERPs mapped and ready to run, with new systems added each quarter [LAUNCH CHECK C-0070]
-- **Complete** every entitlement in each vendor's published list reviewed, release by release [LAUNCH CHECK C-0071]
+- **Ready** major ERPs mapped and ready to run, with new systems added regularly [LAUNCH CHECK C-0070]
+- **Thorough** each vendor's published entitlement list reviewed, release by release [LAUNCH CHECK C-0071]
 - **Next** running a system we haven't mapped? We'll onboard it with you as a design partner, with the software at a discounted rate. [Become a Design Partner](/erp-systems#design-partners)
 
 Built to read any ERP's users, roles, and entitlements. Each system gets the same five steps, from the vendor's own published sources to a signed-off release.
